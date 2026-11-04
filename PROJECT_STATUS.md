@@ -2,16 +2,35 @@
 
 ## Current Batch
 
-Batch 24 — web visual refinement completed with `VISUAL_REFINEMENT_PASS`;
+Batch 24.1 — executive UI polish completed with `BATCH_24_1_PASS`; the prior
+Batch 24 web visual refinement remains `VISUAL_REFINEMENT_PASS`;
 publication-readiness statuses are `GITHUB_DOCS_PARTIAL`,
 `WEB_DASHBOARD_VERIFIED`, and `PUBLICATION_NOT_READY`.
 The dashboard keeps the validated Batch 23 data contract while applying the
 approved green palette, compact responsive layout, fixed navigation, readable
 zero-based charts, accessible band/state selection and a dense bounded state
-table. Exact-size local Chrome captures were reviewed at 1440×900, 1920×1080
-and 2560×1600, with native 100% display captures covering scrolled states.
-`npm run check` and `npm run build` passed. No DuckDB object, raw/reference
-file, Batch 19 export, Tableau asset, remote or publication changed.
+table. Batch 24.1 adds separated/confined chart tooltips, mouse-safe
+`:focus-visible` behavior and an explicit all-16-states scroll cue. Exact-size
+local Chrome captures were reviewed at 1440×900 and 1920×1080, with native
+100% display captures covering scrolled states and keyboard focus. `npm run
+check` and `npm run build` passed. No DuckDB object, raw/reference file, Batch
+19 export, Tableau asset, remote or publication changed.
+
+## Batch 24.1 deliverables
+
+- `web/src/pages/NationalSummary.tsx` and
+  `web/src/pages/GeographicView.tsx` — confined ECharts tooltips for all seven
+  charts and the explicit 16-state table scroll cue with table description.
+- `web/src/styles.css` — separated tooltip label/value layout, targeted
+  focus-visible behavior without global `outline: none`, and compact table
+  scroll-hint styling; the bounded table keeps native scrolling without a
+  browser-specific sticky-header paint artifact.
+- `docs/web-dashboard-design.md`, `docs/web-user-guide.md`, and
+  `docs/reproducibility.md` — updated interaction, accessibility, scrolling
+  and verification guidance.
+- `reports/batch24_1_final_ui_polish.md` and
+  `reports/batch24_1_visual_qa/` — final report plus exact 1440×900 and
+  1920×1080 national/geographic captures.
 
 ## Batch 24 deliverables
 

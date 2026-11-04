@@ -22,10 +22,16 @@ or select a state to connect the map, ranking, table, and BEV-penetration
 chart. The compact legend below the map describes the sequential point-count
 scale; it is not a geographic boundary source.
 
-The table is the exact-value alternative to the map. Use the sort control to
+The table is the exact-value alternative to the map. Its compact header states
+that all 16 states are available and that the bounded region can be scrolled;
+use the native table scroll to reach the lower rows. Use the sort control to
 change row order, use the row buttons/keyboard focus to select a state, and
 use the visible data bars as a quick comparison cue. Sorting does not change
 the underlying totals.
+
+Chart tooltips keep labels and values in separate columns and stay confined to
+their chart region. The band legend and state table provide exact keyboard-
+accessible alternatives when a canvas tooltip is not available.
 
 ## Keyboard and navigation
 

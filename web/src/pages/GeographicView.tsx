@@ -46,6 +46,7 @@ function buildMapOption(data: DashboardData, selectedState: string | null) {
     textStyle: chartTextStyle,
     tooltip: {
       trigger: 'item',
+      confine: true,
       backgroundColor: colors.deepForest,
       borderWidth: 0,
       textStyle: { color: '#FFFFFF' },
@@ -92,6 +93,7 @@ function buildRankingOption(rows: StateCharging[], selectedState: string | null)
     textStyle: chartTextStyle,
     tooltip: {
       trigger: 'axis',
+      confine: true,
       axisPointer: { type: 'shadow' },
       backgroundColor: colors.deepForest,
       borderWidth: 0,
@@ -121,6 +123,7 @@ function buildPenetrationOption(rows: StateComparison[], selectedState: string |
     textStyle: chartTextStyle,
     tooltip: {
       trigger: 'axis',
+      confine: true,
       axisPointer: { type: 'shadow' },
       backgroundColor: colors.deepForest,
       borderWidth: 0,
@@ -253,8 +256,12 @@ export function GeographicView({ data, geoJson }: GeographicViewProps) {
           actions={<div className="table-controls"><label htmlFor="state-sort">Sort by</label><select id="state-sort" value={sortKey} onChange={(event) => setSortKey(event.target.value as SortKey)}>{sortOptions.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}</select><button type="button" className="icon-button" onClick={toggleSortDirection} aria-label={`Sort ${sortDirection === 'desc' ? 'ascending' : 'descending'}`} title="Toggle sort direction">{sortDirection === 'desc' ? <ArrowDownWideNarrow size={16} /> : <ArrowUpWideNarrow size={16} />}</button></div>}
           note="Fast share is fast point slots divided by charging point slots. Cross-source dates are not contemporaneous; no adequacy interpretation is implied."
         >
+          <div className="table-scroll-hint" id="state-table-scroll-hint">
+            <span className="table-scroll-hint__count"><Table2 size={13} aria-hidden="true" /><strong>16 states</strong></span>
+            <span className="table-scroll-hint__direction">Scroll to view all 16 states <span aria-hidden="true">↓</span></span>
+          </div>
           <div className="table-wrap">
-            <table className="comparison-table">
+            <table className="comparison-table" aria-describedby="state-table-scroll-hint">
               <thead>
                 <tr><th scope="col">State</th><th scope="col">BEV stock</th><th scope="col">Charging points</th><th scope="col">Fast share</th><th scope="col">BEV penetration</th></tr>
               </thead>
@@ -271,7 +278,7 @@ export function GeographicView({ data, geoJson }: GeographicViewProps) {
               </tbody>
             </table>
           </div>
-          <div className="table-footnote"><Table2 size={14} aria-hidden="true" /> Click or focus a row, then press Enter or Space to select a state.</div>
+          <div className="table-footnote">Click or focus a row, then press Enter or Space to select a state.</div>
         </ChartCard>
 
         <ChartCard title="BEV Penetration by State" subtitle="KBA registered stock · July 2026 · all 16 states" className="chart-card--penetration" actions={<span className="chart-inline-label"><span className="legend-dot legend-dot--navy" /> BEV share</span>}>

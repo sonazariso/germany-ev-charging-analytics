@@ -2,6 +2,29 @@
 
 This changelog records project milestones and local repository changes. Historical Batch 01–03 entries describe work evidenced by local reports; they do not imply historical Git commits or inferred dates.
 
+## 2026-11-04 — Batch 24.1 executive UI polish
+
+- Corrected chart tooltip presentation across both dashboard routes: labels and
+  numerical values now occupy separate readable columns, including the
+  `BEV penetration 5.28%` case, and all seven ECharts tooltips are confined to
+  their chart regions so they do not escape into the fixed navigation or
+  viewport.
+- Replaced the global focus reset with a transparent mouse-focus baseline and
+  preserved visible lime-yellow `:focus-visible` indicators for keyboard users;
+  active navigation styling remains unchanged.
+- Added an explicit `16 states · Scroll to view all 16 states` cue linked to the
+  exact-value table and kept the native bounded scroller, sorting, data bars and
+  keyboard state selection intact. The table header scrolls naturally to avoid
+  a browser-specific sticky-header paint artifact found during QA.
+- Passed `npm run check` and `npm run build`. Live local Chrome interaction QA
+  and exact 100%-scale captures at 1440×900 and 1920×1080 found no page-level
+  horizontal overflow or unexpected layout shift. The existing non-blocking
+  ECharts chunk-size advisory remains.
+- Updated the design, user-guide, reproducibility and project-status documents;
+  added the final report and four exact-size QA captures. No source data,
+  DuckDB object, KPI formula, Batch 19 export, remote, upload, deployment or
+  publication changed.
+
 ## 2026-11-04 — Batch 24 web visual refinement
 
 - Applied the approved green visual system across the local React dashboard:

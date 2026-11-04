@@ -53,6 +53,7 @@ export function NationalSummary({ data }: NationalSummaryProps) {
     textStyle: chartTextStyle,
     tooltip: {
       trigger: 'item',
+      confine: true,
       backgroundColor: colors.deepForest,
       borderWidth: 0,
       textStyle: { color: '#FFFFFF' },
@@ -101,6 +102,7 @@ export function NationalSummary({ data }: NationalSummaryProps) {
     color: [colors.deepForest, colors.olive],
     tooltip: {
       trigger: 'axis',
+      confine: true,
       axisPointer: { type: 'line', lineStyle: { color: colors.axis, type: 'dashed' } },
       backgroundColor: colors.deepForest,
       borderWidth: 0,
@@ -154,6 +156,7 @@ export function NationalSummary({ data }: NationalSummaryProps) {
     textStyle: chartTextStyle,
     tooltip: {
       trigger: 'axis',
+      confine: true,
       axisPointer: { type: 'shadow' },
       backgroundColor: colors.deepForest,
       borderWidth: 0,
@@ -185,6 +188,7 @@ export function NationalSummary({ data }: NationalSummaryProps) {
     textStyle: chartTextStyle,
     tooltip: {
       trigger: 'axis',
+      confine: true,
       axisPointer: { type: 'shadow' },
       backgroundColor: colors.deepForest,
       borderWidth: 0,

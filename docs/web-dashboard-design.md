@@ -51,10 +51,12 @@ subtle green borders, restrained shadows and compact 11 px corners.
   one columns; analytical grids collapse to one column before content becomes
   cramped. Vertical scrolling is allowed; page-level horizontal overflow is
   suppressed.
-- The comparison table is dense and bounded with its own scroll region. Its
-  sticky header, 16 accessible state rows, visible data bars and compact sort
-  controls keep the audit surface usable without making the whole page
-  excessively tall.
+- The comparison table is dense and bounded with its own native scroll region.
+  A compact `16 states · Scroll to view all 16 states` cue makes the full
+  scope explicit; all 16 accessible rows, visible data bars and compact sort
+  controls remain available without making the whole page excessively tall.
+  The table header scrolls naturally with the bounded region so no browser-
+  specific sticky-header paint artifact can obscure values.
 
 ## Page 1 — National Summary
 
@@ -112,7 +114,11 @@ penetration by state using the same state key as the map, ranking and table.
 - Selected state rows are keyboard-focusable; Enter/Space activates them.
 - Mouse clicks do not leave a persistent focus outline. Keyboard focus uses a
   visible lime-yellow `:focus-visible` treatment.
-- Tooltips include the relevant date and metric grain where applicable.
+- Chart tooltip rows use a separated label/value layout, preserve the existing
+  number/date formatting, and are confined to the chart region so they remain
+  inside the visible viewport and below the fixed navigation where possible.
+- The external band legend and exact-value state table remain the keyboard-
+  accessible alternatives to canvas-only chart hover tooltips.
 
 ## Methodology and accessibility
 

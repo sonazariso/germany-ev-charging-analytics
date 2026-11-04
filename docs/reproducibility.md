@@ -510,3 +510,14 @@ versioned local asset `web/public/data/germany-states.geo.json`; its source and
 license metadata are in `web/public/data/geo-attribution.md`. `web/node_modules`
 and `web/dist` are ignored. The dashboard preparation script does not write
 DuckDB, raw workbooks, reference data, Batch 19 exports or Tableau assets.
+
+### Batch 24.1 interaction verification
+
+The Batch 24.1 presentation-only polish was verified against the same
+deterministic artifact. `npm run check` and `npm run build` passed; local Chrome
+QA used 100% display interaction checks plus exact `1440x900` and `1920x1080`
+captures at device scale factor 1 for both hash routes. The checks covered
+tooltip hover/click display, hash navigation, mouse and keyboard focus, state
+selection/clearing, sorting, native table scrolling and all 16 state rows.
+No source, reference, export, DuckDB or KPI-definition file is written by
+these UI changes.
