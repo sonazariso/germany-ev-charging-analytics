@@ -1,6 +1,6 @@
 # Publication readiness
 
-## Current classification (Batch 28 audit — 2026-11-04)
+## Current classification (Batch 29 remediation — 2026-11-04)
 
 - `LOCAL_SUBPATH_BUILD_VERIFIED`: Batch 28 reproduced the root and
   `/germany-ev-charging-analytics/` builds in a disposable clean clone and
@@ -16,13 +16,15 @@
 - `GITHUB_DOCS_PARTIAL`: the public documentation kit and manual-only Pages
   workflow are present. Batch 28 removed the stale generated-file assertion
   for the hero asset removed in Batch 25.1, but the local correction has not
-  been pushed or dispatched; owner/legal approvals, the two dependency
-  advisory decisions, CI execution and deployment evidence remain open.
+  been pushed or dispatched; owner/legal approvals, the remaining ECharts
+  advisory decision, CI execution and deployment evidence remain open.
 - `NPM_VALIDATION_PARTIAL`: Node.js `22.23.4` and npm `10.9.9` are available.
-  A clean clone passed `npm ci`, `npm run check`, the root build and the
-  Pages-base build. `npm audit --json` reports one moderate direct
-  `echarts@5.6.0` advisory and one high direct `vite@7.1.7` advisory; no
-  dependency change or forced remediation was made.
+  Batch 29 updated Vite `7.1.7` to `7.3.7` and the required locked `esbuild`
+  `0.25.12` to `0.28.2`. `npm ci`, `npm run check`, the root build and the
+  Pages-base build passed. Full and production-only audits report only one
+  moderate direct production `echarts@5.6.0` advisory; the patched `6.1.0`
+  release is a major upgrade and remains an owner-approval decision. No
+  forced remediation was used.
 - `WEB_DASHBOARD_VERIFIED`: the exact 1440×900, 1920×1080, and 2560×1600
   captures, native 100% scroll captures, live Chrome routes, hash navigation,
   donut selection, geographic sorting, and state highlighting were verified
@@ -131,20 +133,22 @@ history cleanup with a separately verified backup, review of all reachable
 refs and coordinated force-push is required before publication. No rewrite or
 force-push was attempted.
 
-## Dependency audit status
+## Dependency audit status (Batch 29)
 
-The lockfile still pins `echarts@5.6.0` and `vite@7.1.7`. Batch 28 ran
-`npm audit --json` in a Node.js 22 clean clone and received one moderate direct
-ECharts advisory and one high direct Vite advisory. ECharts is a production
-dependency with a safe fix offered at `6.1.0` as a major-version change; Vite
-is a development dependency with a safe fix offered at `7.3.7`. No upgrade was
-performed. The production-only audit contains only the moderate ECharts
-advisory; the full audit also includes the high Vite development advisory. The
-owner must choose a reviewed remediation or explicit risk acceptance before
-calling the release public-ready.
+The lockfile pins `echarts@5.6.0` and `vite@7.3.7`. Batch 29 ran a clean
+`npm ci`, full audit, production-only audit, check, root build and Pages-base
+build. The Vite development advisories affecting 7.1.7 are resolved by the
+non-major `7.3.7` update. The remaining direct production advisory is
+[GHSA-fgmj-fm8m-jvvx / CVE-2026-45249](https://github.com/advisories/GHSA-fgmj-fm8m-jvvx)
+for ECharts `<6.1.0`; its fix is `6.1.0`, a major release with compatibility
+and visual-QA implications. The owner must approve that reviewed upgrade or an
+explicit risk decision before calling the release public-ready.
 
 The complete Batch 28 history, license, workflow and environment evidence is
 in [`reports/batch28_publication_readiness.md`](../reports/batch28_publication_readiness.md).
 
 See the [release checklist](release-checklist.md), [attribution notice](attribution.md),
 [license decision](license-choice.md), and [GitHub Pages boundary](github-pages.md).
+The exact dependency inventory is in [docs/dependency-inventory.md](dependency-inventory.md),
+and the Batch 29 evidence is in
+[`reports/batch29_dependency_security_validation.md`](../reports/batch29_dependency_security_validation.md).

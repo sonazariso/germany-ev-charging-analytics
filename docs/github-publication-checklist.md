@@ -18,6 +18,19 @@ and the current classification is recorded in
 [`docs/publication-readiness.md`](publication-readiness.md). Nothing in Batch
 28 publishes or synchronizes the project.
 
+## Batch 29 dependency status — 2026-11-04
+
+- Vite `7.1.7` was updated to `7.3.7`; the required locked `esbuild` version is
+  `0.28.2`. Full and production-only audits no longer report Vite findings.
+- `echarts@5.6.0` remains the one moderate production advisory
+  ([GHSA-fgmj-fm8m-jvvx](https://github.com/advisories/GHSA-fgmj-fm8m-jvvx));
+  its patched `6.1.0` release is a major upgrade and needs owner approval plus
+  separate visual compatibility QA.
+- Root and Pages-base builds, four-route browser QA at 100% zoom, HTTP asset
+  probes and deterministic data fingerprints passed. The release remains
+  blocked by the ECharts decision and the independent history, licensing, Pages
+  settings, workflow approval and deployment gates.
+
 ## Documentation and analytical review
 
 - [ ] README and all English documentation reviewed for accuracy and clarity.

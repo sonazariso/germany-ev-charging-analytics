@@ -98,9 +98,15 @@ npm run build
 Node.js `22.23.4` and npm `10.9.9` were available at `/usr/local/bin` for the
 recovery pass. In a disposable clean clone of the local Batch 27 commit,
 `npm ci`, `npm run check`, the root build, and the Pages-base build all passed.
-`npm audit --json` completed with two unresolved direct advisories: one
-moderate `echarts@5.6.0` advisory and one high `vite@7.1.7` advisory. No
-dependency was upgraded and `npm audit fix --force` was not run.
+Batch 29 updated the development-only Vite dependency from `7.1.7` to `7.3.7`
+and its required locked `esbuild` dependency from `0.25.12` to `0.28.2`.
+`npm audit --json` and `npm audit --omit=dev --json` now complete with one
+unresolved moderate direct production advisory for `echarts@5.6.0`
+([GHSA-fgmj-fm8m-jvvx](https://github.com/advisories/GHSA-fgmj-fm8m-jvvx)).
+The patched `echarts@6.1.0` is a major release with compatibility implications,
+so it was not applied without owner approval. `npm audit fix --force` was not
+run. Exact versions and the full audit record are in the
+[dependency inventory](dependency-inventory.md) and [Batch 29 report](../reports/batch29_dependency_security_validation.md).
 
 The root and Pages-base production previews returned HTTP 200 for all four hash
 URLs and for `dashboard.json`, the 16-state GeoJSON, favicon, and icon assets.

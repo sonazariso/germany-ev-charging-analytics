@@ -2,19 +2,16 @@
 
 ## Current Batch
 
-Batch 27.1 is the current Report 04 status-only redesign. It supersedes the
-Batch 27 simulator and has passed its local check/build, browser QA and
-documentation review; its local commit is the next handoff step. Batch 28 remains the current GitHub
-publication-readiness and blocker-resolution audit with result
-`BATCH28_PARTIAL`; its workflow/documentation changes are preserved as
-unrelated shared-worktree changes. Batch 27 is already committed locally as
-`b2eed1d`; its implementation and browser evidence remain historical Batch 27
-handoff evidence. Node.js `22.23.4` and npm `10.9.9` are now available at
-`/usr/local/bin`. Batch 28 reproduced `npm ci`, `npm run check`, the root build,
-and the `/germany-ev-charging-analytics/` Pages-base build in a disposable
-clean clone. `npm audit --json` reports one moderate direct `echarts@5.6.0`
-advisory and one high direct `vite@7.1.7` advisory. Remaining work is the
-dependency risk/remediation decision, publication approval and Pages activation.
+Batch 29 is the current dependency security remediation and validation pass.
+It is `BATCH29_PARTIAL`: Vite was safely updated from `7.1.7` to `7.3.7` and
+its required locked `esbuild` dependency from `0.25.12` to `0.28.2`; the only
+remaining audit finding is the moderate direct production ECharts advisory on
+`5.6.0`. Its fix, `6.1.0`, is a major release with compatibility and visual-QA
+implications, so owner approval is required before that upgrade. Batch 27.1's
+status-only Report 04 implementation remains complete and unchanged. Node.js
+`22.23.4` and npm `10.9.9` are available at `/usr/local/bin`; Batch 29 passed
+clean install, check, root/Pages-base builds, browser QA, HTTP probes and data
+fingerprint comparison. No push, dispatch, upload or deployment occurred.
 
 The current implementation contains four routes:
 `#national`, `#geographic`, `#urban-rural`, and `#fleet-charging`. The first
@@ -37,10 +34,10 @@ so no live dashboard or sharing URL is claimed. No push, dispatch, upload or
 deployment occurred.
 
 Other open gates are owner-approved history remediation, source-derived and
-map/brand redistribution licensing, the two dependency advisory decisions,
-Pages settings, and explicit owner approval before pushing or dispatching the
-manual workflow. The workflow-only stale hero-file guard was corrected locally
-by Batch 28 and has not been pushed or dispatched.
+map/brand redistribution licensing, the ECharts dependency decision, Pages
+settings, and explicit owner approval before pushing or dispatching the manual
+workflow. The workflow-only stale hero-file guard was corrected locally by
+Batch 28 and has not been pushed or dispatched.
 
 The private Persian KPI reference was updated outside this repository and
 must remain outside Git. At the start of the Batch 28 audit, the uncommitted
@@ -62,6 +59,22 @@ state. Detailed Batch 27 implementation evidence is in
 [`reports/batch27_fleet_charging_dashboard_validation.md`](reports/batch27_fleet_charging_dashboard_validation.md).
 Detailed Batch 28 audit evidence is in
 [`reports/batch28_publication_readiness.md`](reports/batch28_publication_readiness.md).
+
+Detailed Batch 29 dependency evidence is in
+[`reports/batch29_dependency_security_validation.md`](reports/batch29_dependency_security_validation.md),
+with exact manifest versions in
+[`docs/dependency-inventory.md`](docs/dependency-inventory.md).
+
+## Batch 29 dependency security remediation
+
+The direct development dependency `vite` moved to `7.3.7`; the
+`@vitejs/plugin-react` peer range accepts Vite 7, and the Vite advisories no
+longer appear in either audit. `echarts` remains `5.6.0` because the audited
+fix is the major `6.1.0` release. Both full and production-only audits
+therefore remain non-zero with exactly one moderate ECharts finding. The
+generated dashboard JSON fingerprint and aggregate validated-export fingerprint
+are unchanged. No `web/src/**`, CSS, asset, workflow, script, source data,
+DuckDB object or KPI calculation was changed.
 
 ## Batch 27.1 status-only implementation
 

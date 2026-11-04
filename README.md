@@ -80,12 +80,15 @@ limitation guidance is in the [dashboard user guide](docs/web-user-guide.md).
 - **Deployed dashboard:** none verified. The candidate project URL `https://sonazariso.github.io/germany-ev-charging-analytics/` returned HTTP 404, so it is not a sharing URL. The unverified route candidates would be `.../#national`, `.../#geographic`, `.../#urban-rural`, and `.../#fleet-charging` only after deployment and browser verification.
 - **Pages setup:** `.github/workflows/deploy-pages.yml` is `workflow_dispatch`-only. Batch 28 removed the stale generated-file assertion for the removed `dist/assets/ev-charging-hero.png`; the local workflow now checks the current data, map and branding artifact set. It has not been pushed or dispatched.
 - **Dependency validation:** Node.js `22.23.4` and npm `10.9.9` are available.
-  A disposable clean clone passed `npm ci`, `npm run check`, the root build, and
-  the `/germany-ev-charging-analytics/` Pages-base build. `npm audit --json`
-  reports one moderate direct `echarts@5.6.0` advisory and one high direct
-  `vite@7.1.7` advisory; no dependency was changed and `npm audit fix --force`
-  was not run. Root and project-subpath preview smoke checks returned HTTP 200
-  for all four hash URLs and the local data/map/branding assets.
+  Batch 29 updated the development-only Vite dependency from `7.1.7` to
+  `7.3.7` and its required locked `esbuild` from `0.25.12` to `0.28.2`.
+  `npm audit --json` and `npm audit --omit=dev --json` now report only one
+  moderate direct production `echarts@5.6.0` advisory
+  ([GHSA-fgmj-fm8m-jvvx](https://github.com/advisories/GHSA-fgmj-fm8m-jvvx));
+  the patched `echarts@6.1.0` is a major upgrade and remains an owner-approval
+  decision. `npm ci`, check/build, root/Pages HTTP smoke tests and browser QA
+  passed; `npm audit fix --force` was not run. See the
+  [dependency inventory](docs/dependency-inventory.md) and [Batch 29 report](reports/batch29_dependency_security_validation.md).
 - **GitHub Desktop:** the owner-controlled push, Pages settings, manual dispatch, and post-deployment URL verification are documented in [the deployment guide](docs/deployment-github-pages.md). No push, dispatch, upload, or deployment was performed.
 
 ## Architecture and data flow
@@ -271,6 +274,7 @@ The local DuckDB database, virtual environment, raw workbooks, temporary files, 
 - [Data quality](docs/data-quality.md)
 - [Analysis findings](docs/analysis-findings.md)
 - [Reproducibility](docs/reproducibility.md)
+- [Web dependency inventory](docs/dependency-inventory.md)
 - [Roadmap](docs/roadmap.md)
 - [Decision log](docs/decisions.md)
 - [Batch 18 analytics readiness review](reports/batch18_analytics_readiness_review.md)
@@ -300,6 +304,7 @@ The local DuckDB database, virtual environment, raw workbooks, temporary files, 
 - [Batch 27 Report 04 dashboard validation](reports/batch27_fleet_charging_dashboard_validation.md)
 - [Batch 27.1 Report 04 status-only validation](reports/batch27_1_fleet_charging_status_only_validation.md)
 - [Batch 28 GitHub publication-readiness audit](reports/batch28_publication_readiness.md)
+- [Batch 29 dependency security validation](reports/batch29_dependency_security_validation.md)
 - [Publication readiness](docs/publication-readiness.md)
 - [GitHub Pages deployment boundary](docs/github-pages.md)
 - [Release checklist](docs/release-checklist.md)

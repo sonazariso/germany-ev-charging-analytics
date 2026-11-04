@@ -2,6 +2,27 @@
 
 This changelog records project milestones and local repository changes. Historical Batch 01–03 entries describe work evidenced by local reports; they do not imply historical Git commits or inferred dates.
 
+## 2026-11-04 — Batch 29 dependency security remediation and validation
+
+- Reproduced the dependency security baseline with Node.js `22.23.4`, npm
+  `10.9.9`, `npm ci`, full and production-only JSON audits, `npm ls`, registry
+  metadata and upstream advisory/release evidence.
+- Updated only the direct development dependency Vite from `7.1.7` to `7.3.7`
+  and its required locked `esbuild` transitive dependency from `0.25.12` to
+  `0.28.2`. The Vite findings no longer appear in `npm audit`.
+- Kept production `echarts@5.6.0` unchanged because its only audited fix is
+  `6.1.0`, a major release with breaking visual/option behavior. The remaining
+  `GHSA-fgmj-fm8m-jvvx` / `CVE-2026-45249` moderate finding is recorded for
+  owner approval and a separate compatibility/visual-QA pass.
+- `npm run check`, root build, Pages-base build, four-route browser QA at 100%
+  zoom, root/Pages HTTP asset probes and deterministic dashboard/export
+  fingerprints passed. The full and production-only audits remain non-zero
+  with exactly one moderate ECharts finding; result: `BATCH29_PARTIAL`.
+- Updated the dependency inventory, active setup/reproducibility/publication
+  documents, roadmap, status, changelog, the Batch 29 report and the private
+  Persian reference outside Git. No dashboard code, design, CSS, assets, data,
+  workflow, remote, push, upload or deployment changed.
+
 ## 2026-11-04 — Batch 27.1 Report 04 status-only redesign
 
 - Superseded the active Batch 27 expansion simulator and changed Report 04 to

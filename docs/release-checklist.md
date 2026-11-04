@@ -59,9 +59,9 @@ file merely exists.
   redistribution terms.
 - [ ] `npm audit --json` and `npm audit --omit=dev` have no unresolved
   dependency advisory, or the owner has recorded an explicit risk decision and
-  upgrade plan. Batch 28's clean-clone check/build and root/Pages-base builds
-  passed, but the full audit still reports one moderate ECharts and one high
-  Vite advisory.
+  upgrade plan. Batch 29 resolved the Vite 7.1.7 advisories with Vite 7.3.7;
+  the full and production-only audits still report the moderate ECharts
+  advisory, whose 6.1.0 fix is a major upgrade requiring owner approval.
 - [ ] GitHub Pages repository/environment configuration is approved.
 - [ ] Owner explicitly approves the manual workflow dispatch.
 

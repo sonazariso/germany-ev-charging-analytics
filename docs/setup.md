@@ -30,11 +30,13 @@ The local preview uses the root base path. Open:
 - `http://127.0.0.1:4173/#urban-rural`
 - `http://127.0.0.1:4173/#fleet-charging`
 
-Batch 28 reproduced `npm ci`, `npm run check`, the root build, and the
-`/germany-ev-charging-analytics/` Pages-base build in a disposable clean clone
-with Node.js 22.23.4 and npm 10.9.9. `npm audit --json` reported one moderate
-direct `echarts@5.6.0` advisory and one high direct `vite@7.1.7` advisory; the
-owner risk/remediation decision and publication gates remain separate.
+Batch 29 reproduced `npm ci`, `npm run check`, the root build, and the
+`/germany-ev-charging-analytics/` Pages-base build with Node.js `22.23.4` and
+npm `10.9.9`. Vite was updated from `7.1.7` to `7.3.7` with locked `esbuild`
+`0.28.2`. The full and production-only audits now report only the moderate
+direct production `echarts@5.6.0` advisory; its `6.1.0` fix is a major upgrade
+requiring owner approval. See the [dependency inventory](dependency-inventory.md)
+and [Batch 29 validation report](../reports/batch29_dependency_security_validation.md).
 
 For development with hot reload, use `npm run dev -- --host 127.0.0.1`.
 

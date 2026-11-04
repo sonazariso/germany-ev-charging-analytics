@@ -2,6 +2,25 @@
 
 This roadmap distinguishes established work from planned work. A planned item is not presented as complete.
 
+## Batch 29 dependency security remediation and validation
+
+- [x] Reproduce the dependency baseline with Node.js `22.23.4`, npm `10.9.9`,
+  `npm ci`, full/production-only `npm audit`, `npm ls`, and registry/upstream
+  compatibility evidence.
+- [x] Update only the non-major Vite security remediation from `7.1.7` to
+  `7.3.7` and its required locked `esbuild` dependency from `0.25.12` to
+  `0.28.2`.
+- [x] Validate TypeScript/data checks, root and Pages-base builds, four routes,
+  key interactions at 100% browser zoom, HTTP assets and deterministic data
+  fingerprints without changing dashboard code, design or data.
+- [x] Update the dependency inventory, reproducibility/setup, publication,
+  release, status, changelog and private Persian references.
+- [ ] Obtain owner approval for the ECharts `5.6.0` production advisory. The
+  only patched version is `6.1.0`, a major release requiring a separate
+  compatibility and visual-QA pass.
+- [ ] Obtain the separate history/privacy, source/asset licensing, Pages
+  settings, workflow correction, push and manual dispatch approvals.
+
 ## Batch 28 publication readiness and blocker resolution
 
 - [x] Establish the baseline and identify the current four local routes and

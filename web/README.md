@@ -98,10 +98,14 @@ Pages address `https://sonazariso.github.io/germany-ev-charging-analytics/`
 returned HTTP 404. No live dashboard or sharing URL is claimed. The Pages
 workflow is manual-only; Batch 28 removed the obsolete
 `dist/assets/ev-charging-hero.png` assertion locally, but the workflow was not
-pushed or dispatched. Batch 28 reproduced `npm ci`, `npm run check`, the root
-build, and the `/germany-ev-charging-analytics/` Pages-base build in a clean
-clone with Node.js 22.23.4 and npm 10.9.9. `npm audit --json` reports one
-moderate direct `echarts@5.6.0` advisory and one high direct `vite@7.1.7`
-advisory; no dependency change or forced remediation was made. Root and
-project-subpath preview smoke checks returned HTTP 200 for all four hash URLs
-and the local data, map, favicon, and icon assets. No deployment is claimed.
+pushed or dispatched. Batch 29 updated development-only Vite from `7.1.7` to
+`7.3.7`; its required locked `esbuild` moved from `0.25.12` to `0.28.2`.
+`npm audit --json` and `npm audit --omit=dev --json` now report only the
+moderate direct production `echarts@5.6.0` advisory
+([GHSA-fgmj-fm8m-jvvx](https://github.com/advisories/GHSA-fgmj-fm8m-jvvx)).
+The patched `echarts@6.1.0` is a major upgrade with compatibility and visual
+QA implications, so it remains an owner-approval decision. Root and
+project-subpath previews returned HTTP 200 for all four hash URLs and the local
+data, map, favicon, and icon assets; browser QA passed at 100% zoom. No
+deployment is claimed. Exact versions are listed in the
+[dependency inventory](../docs/dependency-inventory.md).
