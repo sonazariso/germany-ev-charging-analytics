@@ -53,6 +53,14 @@ jobs:
           test -s dist/index.html
           test -s dist/data/dashboard.json
           test -s dist/data/germany-states.geo.json
+          test -s dist/assets/ev-charging-hero.png
+          test -s dist/branding/favicon.ico
+          test -s dist/branding/icon-32.png
+          test -s dist/branding/icon-64.png
+          test -s dist/branding/icon-180.png
+          test -s dist/branding/icon-192.png
+          test -s dist/branding/icon-512.png
+          test -s dist/branding/icon-1024.png
           if grep -E 'src="/assets/|href="/assets/|href="/favicon' dist/index.html; then
             echo 'ERROR: Found a root-relative asset URL incompatible with GitHub Pages.'
             exit 1

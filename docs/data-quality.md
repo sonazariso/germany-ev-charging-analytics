@@ -575,6 +575,6 @@ opening DuckDB read-only:
 | Second execution | CSVs, manifest and validation report byte-identical | PASS |
 
 The detailed measured report is
-[`reports/batch19_tableau_data_validation.md`](../reports/batch19_tableau_data_validation.md).
+[`reports/batch19_dashboard_data_validation.md`](../reports/batch19_dashboard_data_validation.md).
 NULL handling, field units, natural keys and relationship prohibitions are in
 [`reports/batch19_tableau_export_contracts.md`](../reports/batch19_tableau_export_contracts.md).

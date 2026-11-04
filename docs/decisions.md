@@ -4,14 +4,22 @@ This log separates approved decisions, implementation details, and pending propo
 
 ## Approved decisions
 
-### Python + DuckDB + Tableau Public stack
+### Batch 25 web-only presentation stack (2026-11-04)
+
+- Decision: The supported current presentation product is a static React/TypeScript/Vite/ECharts dashboard backed by validated tracked exports under `data/exports/dashboard/` and deployable as a GitHub Pages static artifact. Tableau design and diagnostic material remains historical archive evidence, not a current runtime dependency.
+- Reason: The active deliverable is reproducible in a browser without a workbook authoring session, while historical Tableau work is retained for auditability and lineage.
+- Consequences: The browser reads generated JSON only; the preparation pipeline and export contract use neutral dashboard paths; publication remains approval-gated.
+- Status: Approved and implemented locally. No remote, upload, deployment or history rewrite was performed.
+- Evidence: `web/`, `data/exports/dashboard/`, `docs/web-dashboard-architecture.md`, `reports/batch25_web_only_migration_validation.md`.
+
+### Historical: Python + DuckDB + Tableau Public stack
 
 - Decision: Use Python for ingestion/profiling, DuckDB for local analytical storage, and Tableau Public as the planned reporting layer.
 - Reason: The stack is reproducible on the local macOS workflow and supports a compact dashboard extract without a continuously running database.
 - Alternatives, if known: Pandas-first processing, a server database, or a cloud warehouse.
 - Consequences: The repository must document Python commands, DuckDB read-only analysis, and Tableau extract constraints.
-- Status: Approved and implemented as the current stack; Tableau is planned, not complete.
-- Evidence: README, requirements-phase03.txt, current scripts, and tableau/README.md.
+- Status: Historical approved decision; superseded as the active presentation runtime by the Batch 25 web-only decision above. Tableau was planned but not completed.
+- Evidence: historical README sections, requirements-phase03.txt, current preparation scripts, `docs/tableau-*`, and `reports/batch21_tableau_overview_validation.md`.
 
 ### Full Germany coverage
 

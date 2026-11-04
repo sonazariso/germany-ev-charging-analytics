@@ -15,15 +15,16 @@ that a public site exists.
   paths for that project-site path.
 - Artifact verification: the workflow checks that the HTML and both data files
   exist and rejects incompatible root-relative asset references.
-- Navigation: the app uses `#national` and `#geographic`, so it does not need
-  server-side history fallback.
+- Navigation: the app uses `#national`, `#geographic` and `#urban-rural`, so it
+  does not need server-side history fallback.
 - Artifact: `web/dist/` is uploaded to the Pages artifact service and deployed
   only by the explicit manual workflow.
 
-The project icon and hero visual are served from `web/public/assets/`. The
-header mark, favicon and hero URL are all derived from Vite's base URL. The
-hero is used only as a cropped decorative banner; the analytical pages do not
-depend on it.
+The exact recolored icon sizes and favicon are served from
+`web/public/branding/`; the existing approved hero visual remains under
+`web/public/assets/`. The header mark, favicon and hero URL are all derived from
+Vite's base URL. The hero is used only as a cropped decorative banner; the
+analytical pages do not depend on it.
 
 ## Owner steps before dispatch
 
@@ -34,8 +35,8 @@ depend on it.
    any), and attribution are approved for publication.
 4. Dispatch the workflow manually only after the owner has approved the
    checklist, history remediation and attribution/licensing decisions.
-5. Inspect both hash pages at the resulting project URL and record the URL and
-   verification evidence in the release handoff.
+5. Inspect all three hash pages at the resulting project URL and record the URL
+   and verification evidence in the release handoff.
 
 No deployment is run by local validation, `npm run build`, or a normal Git
 push. The current repository has no live URL claimed in its documentation.

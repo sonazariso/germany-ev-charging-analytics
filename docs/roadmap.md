@@ -36,6 +36,15 @@ This roadmap distinguishes established work from planned work. A planned item is
   the public KPI/source/limitation documentation, and added privacy/licensing
   review gates. Publication remains blocked pending owner-approved code/data
   licensing, final attribution review, and explicit deployment approval.
+- Batch 25: completed the third local dashboard page for the historical BBSR
+  urban/rural charging comparison, including deterministic exclusive-band
+  derivation, interaction/accessibility QA, documentation and a local visual
+  validation report. No KBA join, database/source mutation or publication was
+  performed.
+- Batch 25 migration: finalized the active web-only stack, moved validated
+  exports to `data/exports/dashboard/` without changing bytes, installed the
+  approved exact-recolor branding, and recorded publication blockers without
+  pushing or dispatching Pages.
 
 These are project milestones supported by local artifacts. They are not historical Git commits unless a local commit is explicitly identified in the handoff.
 
@@ -123,11 +132,11 @@ These are project milestones supported by local artifacts. They are not historic
 - [x] Document the distinction between published cross-snapshot comparison, retrospective September-survivor cohort and unavailable true historical infrastructure snapshots.
 - [x] Decide that BEVs per point is secondary `CONTEXT_ONLY`, power-normalized/share/ranking/correlation measures are `EXPLORATORY_SENSITIVITY`, and adequacy/shortage/surplus is `NOT_SUPPORTED`.
 - [ ] Approve a dated BBSR/KBA compatibility bridge before any KBA-level BBSR classification or vehicle-stock ratio.
-- [ ] Decide whether a post-2026 BBSR vintage, a product-specific KBA bridge, historical KBA snapshots, or future Tableau work is required; no universal prefix rule or Trier allocation is approved.
-- [x] Review Batch 15 findings and complete the Batch 16 state-level denominator/date review before any Tableau implementation.
+- [ ] Decide whether a post-2026 BBSR vintage, a product-specific KBA bridge, or historical KBA snapshots are required; no universal prefix rule or Trier allocation is approved. The current product remains web-only; Tableau work is not on the active roadmap.
+- [x] Review Batch 15 findings and complete the Batch 16 state-level denominator/date review before the web dashboard implementation.
 - [ ] Approve whether a contemporaneous infrastructure panel or product-specific geographic bridge is needed for future cross-source trends.
-- [ ] Prepare compact Tableau extracts and source-date metadata.
-- [ ] Develop a Germany-wide overview and selected drill-down dashboard.
+- [x] Prepare compact neutral dashboard exports and source-date metadata.
+- [x] Develop a Germany-wide overview, state view and historical BBSR urban/rural dashboard.
 - [ ] Complete code, dependency, data, licensing, and screenshot review.
 - [ ] Obtain explicit user approval for any remote or GitHub publication.
 
@@ -137,9 +146,9 @@ These are project milestones supported by local artifacts. They are not historic
 - [x] Separate headline-ready, date-labelled, context-only, exploratory and unsupported measures.
 - [x] Confirm the supported state, KBA registration-region, BNetzA source-grain and historical BBSR charging-only geographies.
 - [x] Decide that genuine historical infrastructure-panel development is `BLOCKED` with the current single BNetzA snapshot.
-- [x] Identify Tableau-ready source outputs, grain relationships, dates and join risks without creating Tableau assets.
-- [x] Recommend a question-led Tableau narrative while keeping dashboard implementation owner-approval gated.
-- [ ] Obtain explicit owner approval before implementing any Batch 19 extract or dashboard work.
+- [x] Identify source outputs, grain relationships, dates and join risks without creating a backend or live dashboard query.
+- [x] Define the web dashboard narrative while keeping publication owner-approval gated.
+- [x] Complete the Batch 19/21 export and dashboard implementation under the neutral web-only path.
 
 ## Batch 19 completion
 

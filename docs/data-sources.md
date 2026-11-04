@@ -82,7 +82,7 @@ The download script validates the XLSX container and writes the hash inventory. 
 
 ## Licensing and publication considerations
 
-The source licenses and required attributions are metadata in the local manifest, not a blanket permission to publish every source-derived export. Before GitHub or Tableau publication:
+The source licenses and required attributions are metadata in the local manifest, not a blanket permission to publish every source-derived export. Before any external publication:
 
 - Preserve the required BNetzA and KBA attribution.
 - Preserve the BBSR attribution and identify the tracked CSV as a changed/derived reference under Datenlizenz Deutschland – Namensnennung – Version 2.0.
@@ -268,7 +268,7 @@ snapshots dated `2026-01-01`, `2026-04-01` and `2026-07-01`, the BBSR reference
 at geographic stand `2025-12-31`, the deployed Batch 13.2 harmonized views, and
 the validated Batch 16/17 CSV outputs. The exporter records all input hashes
 and output hashes in
-[`data/exports/tableau/export_manifest.json`](../data/exports/tableau/export_manifest.json).
+[`data/exports/dashboard/export_manifest.json`](../data/exports/dashboard/export_manifest.json).
 
 The nine outputs retain source dates and provenance in their columns or
 manifest. BBSR outputs are charging-only historical-geography extracts formed
@@ -286,4 +286,4 @@ exclusive power bands derived from the national BNetzA counts, and a two-row
 equipment-status breakdown read from `core.charging_equipment.status` with a
 read-only DuckDB query. Both retain the BNetzA reference date and are
 documented in [`docs/tableau-executive-overview.md`](tableau-executive-overview.md)
-and [`reports/batch21_tableau_overview_validation.md`](../reports/batch21_tableau_overview_validation.md).
+and [`reports/batch21_dashboard_overview_validation.md`](../reports/batch21_dashboard_overview_validation.md).

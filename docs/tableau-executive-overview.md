@@ -1,5 +1,8 @@
 # Batch 21 — Tableau executive overview implementation specification
 
+> Historical archive. This document preserves the Batch 21 Tableau design
+> evidence; Tableau is not part of the current supported web-only product.
+
 **Scope:** exactly two Tableau dashboards: `01 — National Summary` and
 `02 — Geographic View`.
 
@@ -40,12 +43,12 @@ subject sources.
 
 | Tableau source name | Repository file | Grain | Worksheets |
 |---|---|---|---|
-| `DS_NationalCharging` | `data/exports/tableau/national_charging_2026_09_30.csv` | one Germany row | national KPI cards |
-| `DS_PowerBands` | `data/exports/tableau/preparation/power_band_distribution_2026_09_30.csv` | one mutually exclusive band | charging donut; power-band bars |
-| `DS_NationalKBAHistory` | `data/exports/tableau/kba_national_stock_history.csv` | one actual national stock date | EV stock history; PHEV supplementary label |
-| `DS_EquipmentStatus` | `data/exports/tableau/preparation/equipment_status_breakdown_2026_09_30.csv` | one published status | equipment status |
-| `DS_StateCharging` | `data/exports/tableau/state_charging_2026_09_30.csv` | one Bundesland | map; top-state ranking; fast-share highlight |
-| `DS_StateComparison` | `data/exports/tableau/state_ev_charging_comparison_2026.csv` | one state at fixed KBA July / BNetzA September dates | state table; BEV penetration; BEV highlight |
+| `DS_NationalCharging` | `data/exports/dashboard/national_charging_2026_09_30.csv` | one Germany row | national KPI cards |
+| `DS_PowerBands` | `data/exports/dashboard/preparation/power_band_distribution_2026_09_30.csv` | one mutually exclusive band | charging donut; power-band bars |
+| `DS_NationalKBAHistory` | `data/exports/dashboard/kba_national_stock_history.csv` | one actual national stock date | EV stock history; PHEV supplementary label |
+| `DS_EquipmentStatus` | `data/exports/dashboard/preparation/equipment_status_breakdown_2026_09_30.csv` | one published status | equipment status |
+| `DS_StateCharging` | `data/exports/dashboard/state_charging_2026_09_30.csv` | one Bundesland | map; top-state ranking; fast-share highlight |
+| `DS_StateComparison` | `data/exports/dashboard/state_ev_charging_comparison_2026.csv` | one state at fixed KBA July / BNetzA September dates | state table; BEV penetration; BEV highlight |
 
 The Batch 19 manifest and the Batch 21 validation report are the source
 contracts. The state comparison is already pre-combined at one row per state;
@@ -333,7 +336,7 @@ activation method. No workbook authoring was attempted.
    exactly four segments totalling 211,253, the equipment-status sheet labels
    20 `In Wartung` records, the state table has exactly 16 rows, and all four
    geographic highlights match
-   `reports/batch21_tableau_overview_validation.md`.
+   `reports/batch21_dashboard_overview_validation.md`.
 8. Check the dashboard images at approximately 1600 × 900 and at the actual
    monitor size. Confirm no title, source date, label, legend, table column,
    or map mark is clipped. Fine typography, gridlines, card styling and table
@@ -361,7 +364,7 @@ security settings, or creating unverified workbook XML.
 The deterministic preparation command is:
 
 ```text
-./.venv/bin/python scripts/21_prepare_tableau_overview.py
+./.venv/bin/python scripts/21_prepare_dashboard_overview.py
 ```
 
 It reads the Batch 19 manifest and all nine CSV headers/checksums, validates
@@ -369,7 +372,7 @@ the listed raw/reference fingerprints, opens DuckDB with `read_only=True`,
 validates the national and 16-state scopes, derives the four power bands and
 status rows, and checks the DuckDB hash before and after. Results and derived
 hashes are recorded in
-[`reports/batch21_tableau_overview_validation.md`](../reports/batch21_tableau_overview_validation.md).
+[`reports/batch21_dashboard_overview_validation.md`](../reports/batch21_dashboard_overview_validation.md).
 
 Current status:
 

@@ -1,5 +1,8 @@
 # Tableau Relationship Design — Batch 20
 
+> Historical archive. This document preserves the Batch 20 relationship
+> evidence; no Tableau relationship is an active runtime dependency.
+
 This document defines safe logical relationships for the recommended
 domain-specific model. It does not create Tableau relationships or physical
 Fact/Dimension tables.

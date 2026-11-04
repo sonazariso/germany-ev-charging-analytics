@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url'
 const scriptDir = dirname(fileURLToPath(import.meta.url))
 const webRoot = resolve(scriptDir, '..')
 const repoRoot = resolve(webRoot, '..')
-const exportRoot = join(repoRoot, 'data', 'exports', 'tableau')
+const exportRoot = join(repoRoot, 'data', 'exports', 'dashboard')
 const preparationRoot = join(exportRoot, 'preparation')
 const manifestPath = join(exportRoot, 'export_manifest.json')
 const geoJsonPath = join(webRoot, 'public', 'data', 'germany-states.geo.json')

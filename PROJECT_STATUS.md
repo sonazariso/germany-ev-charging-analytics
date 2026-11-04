@@ -2,7 +2,8 @@
 
 ## Current Batch
 
-Batch 25 — urban/rural dashboard completed with `BATCH_25_PASS`; Batch 24.1
+Batch 25 — web-only migration and urban/rural dashboard completed with
+`WEB_ONLY_MIGRATION_PASS`; Batch 24.1
 executive UI polish remains `BATCH_24_1_PASS`; the prior
 Batch 24 web visual refinement remains `VISUAL_REFINEMENT_PASS`;
 publication-readiness statuses are `GITHUB_DOCS_PARTIAL`,
@@ -14,8 +15,11 @@ table. Batch 24.1 adds separated/confined chart tooltips, mouse-safe
 `:focus-visible` behavior and an explicit all-16-states scroll cue. Exact-size
 local Chrome captures were reviewed at 1440×900 and 1920×1080, with native
 100% display captures covering scrolled states and keyboard focus. `npm run
-check` and `npm run build` passed. No DuckDB object, raw/reference file, Batch
-19 export, Tableau asset, remote or publication changed.
+check` and `npm run build` passed. Batch 25 also moved the active export path to
+`data/exports/dashboard/` without changing CSV bytes, installed the exact
+recolored icon set under `web/public/branding/`, and preserved the existing
+hero hash. No DuckDB object, raw/reference file, historical report, remote or
+publication changed.
 
 ## Batch 25 urban/rural dashboard
 
@@ -42,19 +46,23 @@ captures were reviewed at 1440×900 and 1920×1080. The production build retains
 only the existing non-blocking ECharts chunk-size advisory. No KBA join,
 Report 04, remote action, upload, deployment or publication was performed.
 
-The detailed evidence is in
+The dashboard evidence is in
 [`reports/batch25_urban_rural_dashboard_validation.md`](reports/batch25_urban_rural_dashboard_validation.md).
+The migration evidence is in
+[`reports/batch25_web_only_migration_validation.md`](reports/batch25_web_only_migration_validation.md).
 
 ## Batch 24 publication preparation
 
 The local publication-prep pass is `LOCAL_PAGES_READY` but remains
-`PUBLICATION_NOT_READY`. The owner-supplied `ev-charging-hero.png` and
-`ev-charging-icon.png` are tracked under `web/public/assets/`; the icon is the
-base-aware header mark/favicon and the hero is a cropped decorative banner.
+`PUBLICATION_NOT_READY`. The owner-supplied `ev-charging-hero.png` is tracked
+under `web/public/assets/`, while the exact recolored icon sizes/favicon are
+tracked under `web/public/branding/`; the icon is the base-aware header
+mark/favicon and the hero is a cropped decorative banner.
 Both root and `/germany-ev-charging-analytics/` production builds passed. A
 matching local subpath server returned the HTML, dashboard JSON, map GeoJSON
-and brand assets; Chrome loaded both hash routes and verified geographic state
-selection/clear and sorting without changing any KPI.
+and brand assets; Chrome loaded all three hash routes and verified geographic
+state selection/clear/sorting plus urban/rural category selection/clear without
+changing any KPI.
 
 The supplied Pages workflow is manual-only (`workflow_dispatch`) and includes
 the locked install, data/type check, repository-subpath build and generated
@@ -350,33 +358,28 @@ The deployed maximum-per-point parser classifies 156,155 points at or below 22 k
 
 ## Next planned work
 
-Do not retry the preference write or use an alternate flag, binary edit or
-security-bypass/UI route. Batch 22.6 found that the current local GUI capture
-route cannot expose the Tableau window body, so screenshot-based interaction is
-not safely groundable and is `NO-GO`. Obtain either an owner-approved
-supported paid Desktop configuration/support answer or a separately approved
-host with verified window capture before reconsidering GUI automation. Only
-after `list-instances` and the read-only live workbook handshake pass, or after
-a new approved GUI host verifies worksheet controls and native save/reopen,
-should the two specified dashboards be authored. Official recognition of all
-16 state geometries, visual review and source licensing remain mandatory. Keep
-historical infrastructure-panel development, KBA-to-BBSR vehicle integration,
-external publication and GitHub publication deferred until their prerequisites
-exist.
+The supported current product is web-only. Do not retry the historical Tableau
+preference/MCP/GUI route or treat it as a release dependency. Remaining work is
+owner-controlled publication review: resolve the five historical personal-path
+commits, complete source/GeoJSON/brand redistribution review, triage the npm
+audit findings, confirm Pages settings, reproduce the clean-checkout checks and
+approve a manual workflow dispatch. Keep historical infrastructure-panel
+development and KBA-to-BBSR vehicle integration deferred until their evidence
+prerequisites exist.
 Keep the official Batch 13 baseline, Batch 13.1 scenario and Batch 13.2
 historical layer separate from any future KBA vehicle-stock integration.
 
 ## Last local Git commit reference
 
 Local handoff commits are kept on `main`; an existing `origin` remote is
-configured, but no remote action was taken in Batch 24.
+configured, but no remote action was taken in Batch 25.
 
 ## Batch 19 completed outputs
 
-The exporter `scripts/19_prepare_tableau_data.py` opens DuckDB with
+The exporter `scripts/19_prepare_dashboard_data.py` opens DuckDB with
 `read_only=True`, validates the source object contract and prior fingerprints,
 aggregates equipment and point grains separately, and writes nine CSVs under
-`data/exports/tableau/`. The extracts contain 1, 16, 400, 4, 48, 1,200, 16,
+`data/exports/dashboard/`. The extracts contain 1, 16, 400, 4, 48, 1,200, 16,
 16 and 33 rows respectively. The national BNetzA totals are 117,662 equipment,
 211,253 point slots, 156,155 normal points, 55,098 fast points, 40,950 points
 >=150 kW, 6,950 points >=350 kW and 9,215.4173 MW declared equipment nominal
@@ -391,9 +394,9 @@ outputs are reused with their existing publication statuses; no KPI status was
 promoted or downgraded.
 
 Measured validation is recorded in
-[`reports/batch19_tableau_data_validation.md`](reports/batch19_tableau_data_validation.md)
+[`reports/batch19_dashboard_data_validation.md`](reports/batch19_dashboard_data_validation.md)
 and file provenance/checksums in
-[`data/exports/tableau/export_manifest.json`](data/exports/tableau/export_manifest.json).
+[`data/exports/dashboard/export_manifest.json`](data/exports/dashboard/export_manifest.json).
 
 ## Batch 20 completed outputs
 

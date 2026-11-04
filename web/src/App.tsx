@@ -8,7 +8,7 @@ import { UrbanRuralView } from './pages/UrbanRuralView'
 
 type Page = 'national' | 'geographic' | 'urban-rural'
 
-const publicAsset = (filename: string) => `${import.meta.env.BASE_URL}assets/${filename}`
+const publicAsset = (path: string) => `${import.meta.env.BASE_URL}${path}`
 
 function pageFromHash() : Page {
   if (window.location.hash === '#geographic') return 'geographic'
@@ -53,7 +53,7 @@ export default function App() {
       <header className="topbar">
         <div className="topbar__inner">
           <button type="button" className="brand" onClick={() => navigate('national')} aria-label="Go to National Summary">
-            <span className="brand__mark"><img src={publicAsset('ev-charging-icon.png')} alt="" /></span>
+            <span className="brand__mark"><img src={publicAsset('branding/icon-64.png')} alt="Germany EV Charging Analytics" /></span>
             <span className="brand__copy"><strong>Germany EV</strong><small>Charging Analytics</small></span>
           </button>
           <nav className="primary-nav" aria-label="Dashboard pages">
@@ -72,7 +72,7 @@ export default function App() {
             <h2 id="hero-banner-title">Germany’s charging network in context</h2>
             <p>Published public-charging infrastructure and registered electric-vehicle stock across national and state scopes.</p>
           </div>
-          <div className="hero-banner__visual" aria-hidden="true" style={{ backgroundImage: `url("${publicAsset('ev-charging-hero.png')}")` }} />
+          <div className="hero-banner__visual" aria-hidden="true" style={{ backgroundImage: `url("${publicAsset('assets/ev-charging-hero.png')}")` }} />
         </section>
         {error ? (
           <section className="load-error" role="alert">

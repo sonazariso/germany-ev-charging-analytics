@@ -1,5 +1,8 @@
 # Tableau Semantic Model — Batch 20
 
+> Historical archive. This document preserves the Batch 20 semantic-model
+> evidence; the current reporting product is web-only.
+
 **Status:** design and validation specification only; no Tableau workbook, extract,
 DuckDB table, view, schema, or ETL object is created by Batch 20.
 
@@ -236,5 +239,5 @@ aggregated numerators and denominators. It retains the canonical KPI statuses;
 `NOT_SUPPORTED` KPI is promoted. See
 [`docs/tableau-executive-overview.md`](tableau-executive-overview.md) for
 worksheet-level instructions and
-[`reports/batch21_tableau_overview_validation.md`](../reports/batch21_tableau_overview_validation.md)
+[`reports/batch21_dashboard_overview_validation.md`](../reports/batch21_dashboard_overview_validation.md)
 for measured checks.

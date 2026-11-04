@@ -28,24 +28,32 @@ flowchart LR
     N --> O[data/reference/bnetza_kba_district_crosswalk_2026.csv]
     L --> P[scripts/batch_analysis.py]
     O --> P
-    M -. planned extract .-> Q[Tableau Public]
     O --> R[Deployed geographic analytics layer]
     L --> R
     E --> S[scripts/10_build_bbsr_reference.py]
     S --> T[data/reference/bbsr_settlement_types_2025.csv]
     S --> U[data/reference/bbsr_source_manifest.json]
+    R --> V[scripts/19_prepare_dashboard_data.py]
+    V --> W[data/exports/dashboard]
+    W --> X[scripts/21_prepare_dashboard_overview.py]
+    X --> Y[web/scripts/prepare-data.mjs]
+    Y --> Z[React + TypeScript + ECharts]
+    Z --> AA[GitHub Pages static artifact]
 ~~~
 
-The Tableau path is historical design/exploration, not the current output: no
-native Tableau workbook or public Tableau view is claimed. Batch 06 deployed
-the approved geographic reference table and analytics views to the local
-DuckDB file; the crosswalk mappings remain partly provisional and are not an
-official boundary gazetteer.
+The supported current path is Python/DuckDB → validated dashboard CSV exports →
+deterministic JSON → React/TypeScript/Vite/ECharts → a manually dispatched
+GitHub Pages artifact. The browser never queries DuckDB. Batch 06 deployed the
+approved geographic reference table and analytics views to the local DuckDB
+file; the crosswalk mappings remain partly provisional and are not an official
+boundary gazetteer. Tableau design/diagnostic work from Batches 20–22 is
+historical archival evidence only and is not a current dependency.
 
-Batch 24 maintains a separate static web presentation path. It starts from the
-validated Batch 19/21 CSV contracts, validates and normalizes them with
+Batch 25 maintains the static web presentation path. It starts from the
+validated Batch 19/21 CSV contracts under `data/exports/dashboard/`, validates
+and normalizes them with
 `web/scripts/prepare-data.mjs`, writes `web/public/data/dashboard.json`, and
-serves two React/ECharts pages through Vite. The browser never connects to
+serves three React/ECharts pages through Vite. The browser never connects to
 DuckDB or an external API. The page-two map uses a locally verified 16-state
 GeoJSON asset with attribution and checksum metadata. See
 [`web-dashboard-architecture.md`](web-dashboard-architecture.md) and
@@ -350,7 +358,7 @@ contracts are implemented in a separately approved batch.
 Batch 21 adds only a presentation layer over the Batch 19 contracts. The
 preparation script reads the manifest-listed exports and opens DuckDB
 read-only for the equipment-status counts. It writes two small CSVs under
-`data/exports/tableau/preparation/`: one four-row mutually exclusive power-band
+`data/exports/dashboard/preparation/`: one four-row mutually exclusive power-band
 file and one two-row equipment-status file. It does not add a DuckDB relation,
 alter an export, or create a Fact-to-Fact join.
 
@@ -361,7 +369,7 @@ Tableau's official Bundesland geographic recognition; fabricated boundaries or
 image-derived state values are prohibited. The full worksheet/source contract
 is in [`docs/tableau-executive-overview.md`](tableau-executive-overview.md),
 and validation is in
-[`reports/batch21_tableau_overview_validation.md`](../reports/batch21_tableau_overview_validation.md).
+[`reports/batch21_dashboard_overview_validation.md`](../reports/batch21_dashboard_overview_validation.md).
 
 Batch 22.1 identified the official Tableau Desktop Authoring MCP as a
 conditional native authoring bridge. It drives a running Desktop instance

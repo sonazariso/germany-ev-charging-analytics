@@ -47,17 +47,19 @@ bundle-redistribution review.
 
 ## Project brand assets
 
-`web/public/assets/ev-charging-hero.png` (2688 × 1536) and
-`web/public/assets/ev-charging-icon.png` (1024 × 1024) were supplied by the
-owner from the Adobe-generated project previews on 2026-11-04. They are
-decorative project identity assets, not source-data evidence or geographic
-content. The hero is cropped to its charging-scene portion and its generated
-lettering is not used as dashboard copy. Confirm the applicable Adobe/account
-terms and owner redistribution approval before public publication.
+`web/public/assets/ev-charging-hero.png` (2688 × 1536) was supplied by the
+owner from the Adobe-generated project previews on 2026-11-04. The exact
+color-only recoloring of the original icon is installed as the size set under
+`web/public/branding/` with `icon-1024.png` as the canonical file and
+`favicon.ico` as the browser icon. They are decorative project identity assets,
+not source-data evidence or geographic content. The hero is cropped to its
+charging-scene portion and its generated lettering is not used as dashboard
+copy. Confirm the applicable Adobe/account terms and owner redistribution
+approval before public publication.
 
 ## Publication rule
 
 These notices record the repository’s current provenance. They are not a
 blanket legal opinion that every source-derived extract, identifier,
-coordinate, screenshot, or future Tableau artifact may be redistributed.
+coordinate, screenshot, or historical workbook artifact may be redistributed.
 Complete the owner/legal review before enabling the Pages workflow.

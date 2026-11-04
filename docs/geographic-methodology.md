@@ -524,7 +524,7 @@ classification and not a KBA bridge.
 
 The contracts and measured validation are in
 [`reports/batch19_tableau_export_contracts.md`](../reports/batch19_tableau_export_contracts.md)
-and [`reports/batch19_tableau_data_validation.md`](../reports/batch19_tableau_data_validation.md).
+and [`reports/batch19_dashboard_data_validation.md`](../reports/batch19_dashboard_data_validation.md).
 
 ## Batch 23 web-dashboard state map
 

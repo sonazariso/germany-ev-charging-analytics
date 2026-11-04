@@ -397,9 +397,9 @@ component count/name and both source dates and contain no KBA vehicle measure.
 The repeated infrastructure values in the existing combined KBA view must not
 be summed across its three KBA dates.
 
-## Batch 19 Tableau export schemas
+## Batch 19 dashboard export schemas
 
-Batch 19 writes the machine-readable extracts described in
+Batch 19 writes the machine-readable dashboard extracts described in
 [`reports/batch19_tableau_export_contracts.md`](../reports/batch19_tableau_export_contracts.md).
 The CSVs are outputs, not new DuckDB relations. They retain explicit dates and
 grains:
@@ -424,9 +424,9 @@ include historical BBSR identifiers, source-component provenance and both
 geographic/infrastructure dates; they contain no KBA vehicle fields. Blank
 cells are NULLs, not zeros.
 
-## Batch 20 semantic fact and dimension contracts
+## Historical Batch 20 semantic fact and dimension contracts
 
-Batch 20 adds no DuckDB schema. It documents logical Tableau facts and
+Batch 20 adds no DuckDB schema. It documents logical historical facts and
 dimensions over the existing exports. The current fact grains are Germany ×
 BNetzA snapshot, state × BNetzA snapshot, historical BBSR target × BNetzA
 snapshot × BBSR vintage, BBSR type × the same date roles, KBA state or
@@ -447,10 +447,10 @@ for actual DuckDB types, attributes, vintage semantics, null rules and related
 facts. See the [relationship design](tableau-relationship-design.md) for
 cardinality, filter behavior, expected unmatched records and prohibited paths.
 
-## Batch 21 Tableau presentation contracts
+## Batch 21 dashboard presentation contracts
 
 Batch 21 adds two derived CSV contracts under
-`data/exports/tableau/preparation/`. They are presentation shapes, not DuckDB
+`data/exports/dashboard/preparation/`. They are presentation shapes, not DuckDB
 tables and not replacements for the Batch 19 exports.
 
 | File | Grain / key | Fields and units | Derivation |
@@ -461,5 +461,5 @@ tables and not replacements for the Batch 19 exports.
 The four power bands total exactly 211,253 and do not treat nested threshold
 counts as independent categories. The status file contains `In Betrieb`
 117,642 and `In Wartung` 20. The script and measured validation are in
-[`scripts/21_prepare_tableau_overview.py`](../scripts/21_prepare_tableau_overview.py)
-and [`reports/batch21_tableau_overview_validation.md`](../reports/batch21_tableau_overview_validation.md).
+[`scripts/21_prepare_dashboard_overview.py`](../scripts/21_prepare_dashboard_overview.py)
+and [`reports/batch21_dashboard_overview_validation.md`](../reports/batch21_dashboard_overview_validation.md).

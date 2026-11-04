@@ -2,7 +2,7 @@
 
 ## Product intent
 
-The Batch 24 dashboard is a compact two-page executive surface for the
+The Batch 25 dashboard is a compact three-page analytical surface for the
 validated local evidence. It answers two questions in sequence:
 
 1. What is the national charging-register picture and how does registered EV
@@ -14,9 +14,10 @@ validated local evidence. It answers two questions in sequence:
 
 The design keeps exact values, dates, source grain and caveats close to the
 visuals. It is deliberately descriptive and does not imply infrastructure
-adequacy or utilization. Batch 24 changes presentation and interaction only;
-the data preparation contract and KPI formulas remain those validated in Batch
-23.
+adequacy or utilization. Batch 25 changes the web presentation and export path
+only; the data preparation contract and KPI formulas remain those validated in
+Batches 19–24. No browser query reaches DuckDB, and no Tableau artifact is
+required by the current product.
 
 ## Visual system
 
@@ -43,9 +44,10 @@ subtle green borders, restrained shadows and compact 11 px corners.
 The project identity layer is deliberately separate from analytical content. A
 short forest-green banner uses the owner-supplied charging-scene hero as a
 right-side crop, with verified HTML copy on the left. The square owner-supplied
-icon is used in the fixed header and favicon. The image is decorative, does
-not appear behind dense charts, and does not replace source dates, KPI labels
-or methodology notes.
+exact-recolor icon is used in the fixed header and favicon from
+`web/public/branding/`. The existing hero image remains unchanged under
+`web/public/assets/`. Both are decorative, do not appear behind dense charts,
+and do not replace source dates, KPI labels or methodology notes.
 
 ## Responsive composition
 

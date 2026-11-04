@@ -46,7 +46,7 @@ file merely exists.
 - [ ] MIT code-license intent is confirmed.
 - [ ] BNetzA, KBA, BBSR, and map-geometry attribution/reuse review is approved.
 - [ ] Redistribution of tracked derived extracts, identifiers, coordinates,
-  screenshots, and any Tableau artifacts is approved.
+  screenshots, and any historical workbook artifacts is approved.
 - [ ] Owner approval covers the Adobe-supplied decorative hero/icon assets and
   their redistribution terms.
 - [ ] `npm audit --omit=dev` has no unresolved production dependency advisory,

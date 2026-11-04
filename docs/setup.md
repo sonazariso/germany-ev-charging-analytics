@@ -9,7 +9,7 @@
 
 Raw XLSX workbooks and the DuckDB database are local, ignored artifacts. They
 are not required by the browser at runtime; the web build consumes the
-validated, tracked Batch 19/21 exports.
+validated, tracked dashboard exports under `data/exports/dashboard/`.
 
 ## Run the dashboard locally
 
@@ -37,14 +37,15 @@ raw workbooks, source exports, or reference files.
 
 ## Inputs and contracts
 
-`web/scripts/prepare-data.mjs` reads these six approved exports:
+`web/scripts/prepare-data.mjs` reads these approved exports:
 
-- `data/exports/tableau/national_charging_2026_09_30.csv`;
-- `data/exports/tableau/state_charging_2026_09_30.csv`;
-- `data/exports/tableau/state_ev_charging_comparison_2026.csv`;
-- `data/exports/tableau/kba_national_stock_history.csv`;
-- `data/exports/tableau/preparation/power_band_distribution_2026_09_30.csv`;
-- `data/exports/tableau/preparation/equipment_status_breakdown_2026_09_30.csv`.
+- `data/exports/dashboard/national_charging_2026_09_30.csv`;
+- `data/exports/dashboard/state_charging_2026_09_30.csv`;
+- `data/exports/dashboard/state_ev_charging_comparison_2026.csv`;
+- `data/exports/dashboard/kba_national_stock_history.csv`;
+- `data/exports/dashboard/bbsr_type_charging_2025_geography.csv`;
+- `data/exports/dashboard/preparation/power_band_distribution_2026_09_30.csv`;
+- `data/exports/dashboard/preparation/equipment_status_breakdown_2026_09_30.csv`.
 
 It verifies manifest hashes, row/column counts, dates, 16-state membership,
 national/state/history reconciliations, four mutually exclusive power bands,

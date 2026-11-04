@@ -1,10 +1,10 @@
 # Publication readiness
 
-## Current classification
+## Current classification (Batch 25)
 
 - `LOCAL_PAGES_READY`: the local root build and the real repository-subpath
   build passed; the subpath server returned the HTML, data and brand assets,
-  and Chrome loaded both hash routes and the tested interactions.
+  and Chrome loaded all three hash routes and the tested interactions.
 - `GITHUB_DOCS_PARTIAL`: the public documentation kit and manual-only Pages
   workflow are present, but final owner/legal approvals, dependency review and
   clean-checkout release evidence remain open.
@@ -16,10 +16,16 @@
 - `PUBLICATION_NOT_READY`: no remote, live URL, deployment, or public release
   is claimed.
 
+Batch 25 finalized the active stack as Python/DuckDB → validated dashboard CSV
+exports → deterministic JSON → React/TypeScript/Vite/ECharts → manual GitHub
+Pages. The neutral export directory is `data/exports/dashboard/`; historical
+Tableau design and diagnostic records remain archived evidence only.
+
 ## Validated boundary
 
 The current web layer is a static React/TypeScript/Vite/ECharts presentation
-over six validated Batch 19/21 CSV exports and a local 16-state GeoJSON. It
+over the validated Batch 19/21 dashboard exports, the historical BBSR type
+export and a local 16-state GeoJSON. It
 does not connect to DuckDB or raw workbooks. The canonical 59-row KPI register
 remains the source of readiness statuses; the web surface does not promote
 unsupported measures.
@@ -45,19 +51,20 @@ The analytical facts retain these dates and scopes:
 The tracked/staged-tree privacy scan found no credentials, raw workbooks,
 DuckDB/WAL files, unapproved source binaries or real personal paths. Expected
 ignored source workbooks and analysis databases remain local and outside the
-publication artifact. The only newly added binaries are the two owner-supplied
-brand PNGs documented in the attribution notice. The reachable Git history still
+publication artifact. The current brand binaries are the supplied hero plus
+exact-recolor icon size set documented in the attribution notice. The reachable Git history still
 contains personal absolute paths in five commits from earlier operational
 reports. Do not publish until the owner approves a history-cleanup plan with a
-separately verified backup; no history rewrite was performed in Batch 24.
+separately verified backup; no history rewrite was performed in Batch 25.
 
-An existing `origin` remote is configured, but Batch 24 did not add, change,
+An existing `origin` remote is configured, but Batch 25 did not add, change,
 fetch, push, upload, or publish through it.
 
-## Batch 24 publication-prep evidence
+## Batch 25 publication-prep evidence
 
-- Brand assets are tracked under `web/public/assets/` with stable filenames and
-  are used only by the header mark, favicon and restrained top-page banner.
+- The existing approved hero remains under `web/public/assets/`; the exact
+  recolored icon size set and favicon are tracked under `web/public/branding/`
+  and are used only by the header mark and browser identity.
 - `web/vite.config.ts`, `web/src/data/loadData.ts` and `web/index.html` use the
   Vite base URL for project-site assets and JSON requests.
 - The installed workflow is manual-only (`workflow_dispatch`); it runs the
@@ -65,8 +72,8 @@ fetch, push, upload, or publish through it.
   guard before uploading the artifact. It was not dispatched.
 - The real local test URL was
   `http://127.0.0.1:4174/germany-ev-charging-analytics/`. National and
-  geographic hash routes loaded; the geographic map, 16-state table, state
-  selection/clear and sort control were exercised.
+  geographic and urban/rural hash routes loaded; map/state selection, table
+  sorting, and urban/rural category selection/clear were exercised.
 
 ## Historical path exposure
 

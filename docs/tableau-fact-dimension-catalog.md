@@ -1,5 +1,8 @@
 # Tableau Fact and Dimension Catalog — Batch 20
 
+> Historical archive. This catalog preserves the Batch 20 semantic-model
+> evidence; the current supported product is the static React/ECharts dashboard.
+
 This catalog defines logical Tableau facts and dimensions. Names beginning with
 `Dim` or `Fact` are semantic names, not newly created DuckDB objects. The
 current implementation uses the validated Batch 19 CSV files and existing
@@ -130,7 +133,7 @@ initial subject models.
 | Contract item | Specification |
 |---|---|
 | Grain | One Germany aggregate × one BNetzA snapshot; current export has one row |
-| Current source | `data/exports/tableau/national_charging_2026_09_30.csv`; source objects `core.charging_equipment` and `core.charging_point` |
+| Current source | `data/exports/dashboard/national_charging_2026_09_30.csv`; source objects `core.charging_equipment` and `core.charging_point` |
 | Natural key | Current contract: `geography_name`; future versioned key: `(geography_name, bnetza_reference_date)` |
 | Candidate PK | `national_charging_fact_key` `[CONCEPTUAL]`; unnecessary for the current singleton export |
 | Foreign keys | `charging_snapshot_key` `[CONCEPTUAL]`; no `state_key` |
@@ -144,7 +147,7 @@ initial subject models.
 | Contract item | Specification |
 |---|---|
 | Grain | One German Bundesland × one BNetzA snapshot |
-| Current source | `data/exports/tableau/state_charging_2026_09_30.csv`; state view is source-aware and independently reconciled |
+| Current source | `data/exports/dashboard/state_charging_2026_09_30.csv`; state view is source-aware and independently reconciled |
 | Natural key | `(state_name, bnetza_reference_date)`; current one-snapshot contract key is `state_name` |
 | Candidate PK | `state_charging_fact_key` `[CONCEPTUAL]` |
 | Foreign keys | `state_key`, `charging_snapshot_key` `[CONCEPTUAL]` |
@@ -158,7 +161,7 @@ initial subject models.
 | Contract item | Specification |
 |---|---|
 | Grain | One harmonized historical BBSR target unit × one BNetzA snapshot × one BBSR vintage |
-| Current source | `data/exports/tableau/bbsr_district_charging_2025_geography.csv`; `analytics.charging_by_bbsr_district_2025_harmonized` |
+| Current source | `data/exports/dashboard/bbsr_district_charging_2025_geography.csv`; `analytics.charging_by_bbsr_district_2025_harmonized` |
 | Natural key | `(historical_bbsr_administrative_district_code, bbsr_reference_date, bnetza_reference_date, harmonization_version)`; current export key is the target code |
 | Candidate PK | `bbsr_charging_fact_key` `[CONCEPTUAL]` |
 | Foreign keys | `bbsr_region_key`, `bbsr_settlement_type_key`, `charging_snapshot_key` `[CONCEPTUAL]` |
@@ -172,7 +175,7 @@ initial subject models.
 | Contract item | Specification |
 |---|---|
 | Grain | One harmonized BBSR settlement type × one BNetzA snapshot × one BBSR vintage |
-| Current source | `data/exports/tableau/bbsr_type_charging_2025_geography.csv`; `analytics.charging_by_bbsr_type_2025_harmonized` |
+| Current source | `data/exports/dashboard/bbsr_type_charging_2025_geography.csv`; `analytics.charging_by_bbsr_type_2025_harmonized` |
 | Natural key | `(bbsr_settlement_type_code, bbsr_reference_date, bnetza_reference_date, harmonization_version)` |
 | Candidate PK | `bbsr_type_charging_fact_key` `[CONCEPTUAL]` |
 | Foreign keys | `bbsr_settlement_type_key`, `charging_snapshot_key` `[CONCEPTUAL]` |
@@ -198,7 +201,7 @@ initial subject models.
 | Contract item | Specification |
 |---|---|
 | Grain | One Bundesland × one KBA stock reference date |
-| Current source | `data/exports/tableau/kba_state_ev_stock_2026.csv`; `core.kba_state_fuel_stock` |
+| Current source | `data/exports/dashboard/kba_state_ev_stock_2026.csv`; `core.kba_state_fuel_stock` |
 | Natural key | `(state_name, kba_reference_date)` |
 | Candidate PK | `kba_state_stock_fact_key` `[CONCEPTUAL]` |
 | Foreign keys | `state_key`, `kba_stock_date_key` `[CONCEPTUAL]` |
@@ -213,7 +216,7 @@ initial subject models.
 | Contract item | Specification |
 |---|---|
 | Grain | One KBA registration region × one KBA stock reference date |
-| Current source | `data/exports/tableau/kba_registration_region_ev_stock_2026.csv`; `core.kba_district_ev_stock` |
+| Current source | `data/exports/dashboard/kba_registration_region_ev_stock_2026.csv`; `core.kba_district_ev_stock` |
 | Natural key | `(kba_registration_region_code, kba_reference_date)` |
 | Candidate PK | `kba_registration_region_stock_fact_key` `[CONCEPTUAL]` |
 | Foreign keys | `kba_registration_region_key`, `kba_stock_date_key`, optional explicit `state_key` `[CONCEPTUAL]` |
@@ -228,7 +231,7 @@ initial subject models.
 | Contract item | Specification |
 |---|---|
 | Grain | One deduplicated national KBA stock date |
-| Current source | `data/exports/tableau/kba_national_stock_history.csv`; `analytics.kba_national_quarterly_stock` |
+| Current source | `data/exports/dashboard/kba_national_stock_history.csv`; `analytics.kba_national_quarterly_stock` |
 | Natural key | `stock_date` |
 | Candidate PK | `kba_national_history_fact_key` `[CONCEPTUAL]` |
 | Foreign keys | `kba_stock_date_key` in the national-history role |
@@ -243,7 +246,7 @@ initial subject models.
 | Contract item | Specification |
 |---|---|
 | Grain | One Bundesland × fixed KBA `2026-07-01` / BNetzA `2026-09-30` comparison context |
-| Current source | `data/exports/tableau/state_ev_charging_comparison_2026.csv`; validated Batch 16 source |
+| Current source | `data/exports/dashboard/state_ev_charging_comparison_2026.csv`; validated Batch 16 source |
 | Natural key | `state_name` for the current fixed context; future versioned key includes both source dates and comparison scope |
 | Candidate PK | `state_ev_charging_comparison_fact_key` `[CONCEPTUAL]` |
 | Foreign keys | `state_key`, `kba_stock_date_key`, `charging_snapshot_key` `[CONCEPTUAL]` |
@@ -257,7 +260,7 @@ initial subject models.
 | Contract item | Specification |
 |---|---|
 | Grain | One Bundesland × fixed KBA date × BNetzA date × survivor cutoff and two explicitly labelled perspectives |
-| Current source | `data/exports/tableau/state_temporal_sensitivity_2026.csv`; validated Batch 17 source |
+| Current source | `data/exports/dashboard/state_temporal_sensitivity_2026.csv`; validated Batch 17 source |
 | Natural key | `(state_name, kba_reference_date, bnetza_reference_date, survivor_cutoff_date)` for the current one-row-per-state context |
 | Candidate PK | `temporal_sensitivity_fact_key` `[CONCEPTUAL]` |
 | Foreign keys | `state_key`, `kba_stock_date_key`, `charging_snapshot_key` `[CONCEPTUAL]` |

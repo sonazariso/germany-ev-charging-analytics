@@ -2,8 +2,10 @@
 
 ## Status and boundary
 
-Batch 24 maintains a local, static web dashboard for the validated Batch 19 Tableau
-export contracts and Batch 21 presentation preparation. It is a presentation
+Batch 25 maintains a local, static web dashboard for the validated Batch 19
+dashboard export contracts and Batch 21 presentation preparation. The export
+version retains its historical Batch 19 identifier for lineage, but the active
+storage path and browser contract are neutral and web-only. It is a presentation
 layer, not a replacement for the DuckDB model and not a new analytical source.
 The browser does not connect to DuckDB, the official workbooks, or an external
 API.
@@ -66,11 +68,14 @@ in a global legend.
 
 ## Project identity assets
 
-The shell serves the owner-supplied `ev-charging-icon.png` as the header mark
-and favicon and uses `ev-charging-hero.png` as a right-side, cropped banner
-visual. Both URLs are derived from `import.meta.env.BASE_URL` so they work at
-`/` during local development and at the GitHub Pages project path. The hero is
-decorative and does not sit behind charts or supply dashboard text.
+The shell serves the exact approved recolored icon from
+`web/public/branding/icon-64.png` as the header mark and
+`web/public/branding/favicon.ico` as the favicon. The existing approved hero
+photograph remains `web/public/assets/ev-charging-hero.png` as a right-side,
+cropped banner visual. All URLs are derived from `import.meta.env.BASE_URL` or
+`%BASE_URL%` so they work at `/` during local development and at the GitHub
+Pages project path. The hero is decorative and does not sit behind charts or
+supply dashboard text.
 
 ## Data and relationship rules
 
@@ -88,7 +93,7 @@ The dashboard preserves the existing contracts:
 - no BEVs-per-point, adequacy, utilization, demand, shortage, or causal KPI is
   introduced.
 
-No database, raw workbook, reference crosswalk, or Batch 19 export is written
+No database, raw workbook, reference crosswalk, or dashboard export is written
 by the web preparation script.
 
 ## Geographic asset

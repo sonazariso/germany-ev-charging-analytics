@@ -2,6 +2,28 @@
 
 This changelog records project milestones and local repository changes. Historical Batch 01–03 entries describe work evidenced by local reports; they do not imply historical Git commits or inferred dates.
 
+## 2026-11-04 — Batch 25 web-only architecture and branding migration
+
+- Finalized the active stack as Python/DuckDB → validated dashboard CSV exports
+  → deterministic JSON → React/TypeScript/Vite/Apache ECharts → manual
+  GitHub Pages. The browser does not query DuckDB and Tableau is retained only
+  as explicitly labeled historical evidence.
+- Migrated the nine Batch 19 export contracts and two Batch 21 presentation
+  files from `data/exports/tableau/` to `data/exports/dashboard/`; all copied
+  files matched their source-relative SHA-256 values and the historical export
+  version identifier was preserved.
+- Renamed the active generators to
+  `scripts/19_prepare_dashboard_data.py` and
+  `scripts/21_prepare_dashboard_overview.py`, updated the web preparation path,
+  and added neutral validation reports without changing source values.
+- Installed the supplied exact color-only icon recoloring under
+  `web/public/branding/` and kept the approved hero photograph unchanged.
+  Updated base-aware favicon/header references and the manual Pages artifact
+  guard for the full branding set.
+- Added the GitHub Desktop/Pages deployment guide and recorded remaining
+  history, licensing, dependency-audit, Pages-settings and owner-approval
+  blockers. No push, force-push, dispatch, deployment or upload occurred.
+
 ## 2026-11-04 — Batch 25 urban/rural charging dashboard
 
 - Added the hash-routed `#urban-rural` React page, “Urban vs. Rural Charging

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Batch 19: prepare validated, date-labelled Tableau CSV extracts.
+"""Batch 19: prepare validated, date-labelled dashboard CSV exports.
 
 This script is deliberately an export layer, not a DuckDB deployment.  It
 opens the existing database with ``read_only=True``, validates the source
@@ -11,7 +11,7 @@ join KBA vehicle stock.
 
 Run from the repository root::
 
-    .venv/bin/python scripts/19_prepare_tableau_data.py
+    .venv/bin/python scripts/19_prepare_dashboard_data.py
 
 No execution timestamp is written to an artifact so that a second execution
 can be compared byte-for-byte.
@@ -34,8 +34,8 @@ import duckdb
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DATABASE = ROOT / "data/analytics/ev_charging.duckdb"
-DEFAULT_EXPORT_DIR = ROOT / "data/exports/tableau"
-DEFAULT_VALIDATION_REPORT = ROOT / "reports/batch19_tableau_data_validation.md"
+DEFAULT_EXPORT_DIR = ROOT / "data/exports/dashboard"
+DEFAULT_VALIDATION_REPORT = ROOT / "reports/batch19_dashboard_data_validation.md"
 
 EXPORT_VERSION = "batch19-tableau-exports-2026-11-03-v1"
 INFRASTRUCTURE_SOURCE_ID = "bnetza_charging_2026_09_30"
@@ -1279,15 +1279,15 @@ def render_validation_report(
     history_checks: Mapping[str, Any],
 ) -> str:
     lines: List[str] = [
-        "# Batch 19 — Tableau data export validation",
+        "# Batch 19 — dashboard data export validation",
         "",
         "**Batch status: PASS**",
         "",
-        "This report records measured validation of deterministic CSV extracts prepared from the existing local analytical data. The phase creates Tableau-ready files only; it does not build a Tableau workbook, modify DuckDB, alter source workbooks, or join KBA stock to BBSR geography.",
+        "This report records measured validation of deterministic CSV exports prepared from the existing local analytical data. The phase creates neutral dashboard inputs; it does not modify DuckDB, alter source workbooks, or join KBA stock to BBSR geography.",
         "",
         "## 1. Executive summary",
         "",
-        f"Nine CSV extracts were generated under `data/exports/tableau/`. The BNetzA source reconciles to {EXPECTED_INFRASTRUCTURE['equipment_count']:,} equipment records, {EXPECTED_INFRASTRUCTURE['charging_point_count']:,} populated point slots, {EXPECTED_INFRASTRUCTURE['normal_charging_point_count']:,} normal points, {EXPECTED_INFRASTRUCTURE['fast_charging_point_count']:,} fast points, {EXPECTED_INFRASTRUCTURE['points_ge_150_kw']:,} points at or above 150 kW, {EXPECTED_INFRASTRUCTURE['points_ge_350_kw']:,} points at or above 350 kW, and {EXPECTED_INFRASTRUCTURE['equipment_nominal_power_mw']:.4f} MW of declared equipment nominal power.",
+        f"Nine CSV exports were generated under `data/exports/dashboard/`. The BNetzA source reconciles to {EXPECTED_INFRASTRUCTURE['equipment_count']:,} equipment records, {EXPECTED_INFRASTRUCTURE['charging_point_count']:,} populated point slots, {EXPECTED_INFRASTRUCTURE['normal_charging_point_count']:,} normal points, {EXPECTED_INFRASTRUCTURE['fast_charging_point_count']:,} fast points, {EXPECTED_INFRASTRUCTURE['points_ge_150_kw']:,} points at or above 150 kW, {EXPECTED_INFRASTRUCTURE['points_ge_350_kw']:,} points at or above 350 kW, and {EXPECTED_INFRASTRUCTURE['equipment_nominal_power_mw']:.4f} MW of declared equipment nominal power.",
         "",
         "The BBSR district export contains 400 historical 2025 target units formed from 401 BNetzA source components. Hanau and the remaining Main-Kinzig-Kreis component aggregate to historical BBSR `06435000` type 2; Kassel city is `06611000` type 1; Trier city and Trier-Saarburg remain separate charging components. No KBA vehicle stock is joined to these rows.",
         "",
@@ -1300,7 +1300,7 @@ def render_validation_report(
     ]
     for item in inventory:
         filename = str(item["filename"])
-        lines.append(f"| [`{filename}`](../data/exports/tableau/{filename}) | {item['row_count']} | {item['column_count']} | `{item['primary_key']}` | `{item['sha256']}` |")
+        lines.append(f"| [`{filename}`](../data/exports/dashboard/{filename}) | {item['row_count']} | {item['column_count']} | `{item['primary_key']}` | `{item['sha256']}` |")
     lines += [
         "",
         "## 3. Source object and schema inspection",
@@ -1404,13 +1404,13 @@ def render_validation_report(
         "- BBSR historical harmonization is charging-only; the owner-approved Hanau scenario was not used as the official baseline.",
         "- No historical infrastructure panel is available from the current sources.",
         "",
-        "## 14. Remaining Tableau preparation risks",
+        "## 14. Remaining dashboard preparation risks",
         "",
         "Keep national, state, BBSR historical and KBA registration-region extracts as separate logical sources unless a specific relationship has been validated. Do not sum a state charging row after relating it to multiple KBA dates, sum national and state aggregates together, sum percentages, or treat the 400 BBSR historical units as the 400 KBA registration regions.",
         "",
         "## 15. Recommended next step",
         "",
-        "Review the contracts and export manifest with the owner, then approve a separate Tableau implementation batch if desired. Batch 20 and dashboard construction were not started by this batch.",
+        "Review the contracts and export manifest with the owner before changing the dashboard contract. The web application consumes these exports through a deterministic JSON preparation step.",
         "",
         "## Input fingerprints",
         "",
@@ -1474,7 +1474,7 @@ def write_json(path: Path, value: Mapping[str, Any]) -> None:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Prepare validated Batch 19 Tableau CSV exports")
+    parser = argparse.ArgumentParser(description="Prepare validated Batch 19 dashboard CSV exports")
     parser.add_argument("--database", type=Path, default=DEFAULT_DATABASE)
     parser.add_argument("--export-dir", type=Path, default=DEFAULT_EXPORT_DIR)
     parser.add_argument("--validation-report", type=Path, default=DEFAULT_VALIDATION_REPORT)

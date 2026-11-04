@@ -6,7 +6,7 @@ This portfolio project builds a reproducible, Germany-wide analytical foundation
 
 The analytical core is a validated local DuckDB model with a still-provisional KBA geographic layer, separate source-grain BBSR charging-only layers, the Batch 18 KPI readiness register, and validated Batch 19/21 export contracts. Batch 13.2 corrects the Kassel city/county join only in its new layer and aggregates Hanau with the remaining Main-Kinzig source row; the official baseline, Trier treatment, and source dates remain preserved.
 
-The current runnable presentation layer is a static React/TypeScript/Vite/ECharts dashboard with `#national` and `#geographic` views. It reads only validated tracked exports plus a locally attributed 16-state GeoJSON asset. The dashboard also includes owner-supplied decorative brand assets under `web/public/assets/`; they are not analytical evidence. Tableau remains a historical design/exploration path: no native workbook or public Tableau view is claimed. The current GitHub/Pages status is documented in [publication readiness](docs/publication-readiness.md); no live URL, deployment, or publication is claimed, and the existing `origin` remote was not changed.
+The current runnable presentation layer is a static React/TypeScript/Vite/ECharts dashboard with `#national`, `#geographic`, and `#urban-rural` views. It reads only validated tracked exports plus a locally attributed 16-state GeoJSON asset. The dashboard includes the existing owner-approved hero photograph and the exact recolored icon under `web/public/`; these brand assets are decorative, not analytical evidence. Tableau design and diagnostic records remain explicitly historical; Tableau is not part of the supported current stack. The current GitHub/Pages status is documented in [publication readiness](docs/publication-readiness.md); no live URL, deployment, or publication is claimed, and the existing `origin` remote was not changed.
 
 ## Why this matters
 
@@ -52,10 +52,9 @@ The state-level KBA FZ 27.2 total labelled Deutschland is 2,365,047 BEVs for Jul
 
 - Python 3 standard-library ingestion and profiling scripts
 - DuckDB 1.4.5 in the current local environment
-- Tableau Desktop 2026.3 for local workbook authoring; Tableau Public remains a future reporting target
-- React, TypeScript, Vite, Apache ECharts, and Lucide for the Batch 24 local dashboard
-- Git for local version control
-- GitHub as a future publication target, subject to final review and explicit approval
+- Deterministic CSV exports and generated JSON for read-only browser consumption
+- React, TypeScript, Vite, Apache ECharts, and Lucide for the Batch 25 local dashboard
+- Git/GitHub for source control and a manual GitHub Actions/GitHub Pages deployment path
 
 ## Architecture and data flow
 
@@ -75,10 +74,13 @@ flowchart LR
     L --> M[Versioned BBSR reference CSV and provenance]
     M --> N[Batch 13 BNetzA-to-BBSR bridge]
     N --> O[Charging-only BBSR views]
-    P[Batch 19/21 validated CSV exports] --> Q[web/scripts/prepare-data.mjs]
-    Q --> R[web/public/data/dashboard.json]
-    R --> S[React + ECharts local dashboard]
-    J -. planned .-> K[Tableau Public extracts and dashboard]
+    O --> P[Python export validators]
+    P --> Q[Validated dashboard CSV exports]
+    Q --> R[web/scripts/prepare-data.mjs]
+    R --> S[web/public/data/dashboard.json]
+    F --> T[React + TypeScript + ECharts]
+    S --> T
+    T --> U[GitHub Pages static artifact]
 ~~~
 
 The current architecture is described in [docs/architecture.md](docs/architecture.md). Batch 06 deployed the approved geographic layer to the local DuckDB file; the crosswalk itself remains provisional.
@@ -113,9 +115,13 @@ Batch 17 adds a read-only temporal-validity and sensitivity analysis for those c
 
 Batch 18 finalizes the publication-readiness boundary without implementing the next analytical phase. It adds a deterministic 59-row KPI readiness register, a historical-infrastructure feasibility decision (`BLOCKED` with current data), Tableau candidate/source-grain documentation, a question-led narrative recommendation and a decision register. The canonical statuses are `HEADLINE_READY`, `HEADLINE_READY_WITH_DATES`, `CONTEXT_ONLY`, `EXPLORATORY` and `NOT_SUPPORTED`. No DuckDB object, raw/reference file, source fingerprint, dependency, Tableau asset, remote, upload or publication changed.
 
-Batch 23 established the local web dashboard described in [docs/web-dashboard-design.md](docs/web-dashboard-design.md). Batch 24 carries that implementation through the approved green visual system, Pages project-path compatibility, documentation, privacy review and publication-readiness gates. It reads only the validated Batch 19/21 CSV exports through a deterministic preparation script, renders `#national` and `#geographic` views with React/TypeScript/Vite/ECharts, includes the locally attributed 16-state GeoJSON, and preserves source dates, state scope, methodology notes and selection interactions. It does not modify DuckDB, raw sources, reference data or Tableau assets.
+Batch 23 established the local web dashboard described in [docs/web-dashboard-design.md](docs/web-dashboard-design.md). Batch 24 carries that implementation through the approved green visual system, Pages project-path compatibility, documentation, privacy review and publication-readiness gates. Batch 25 completes the current web-only architecture and adds the `#urban-rural` view. The app reads only the validated Batch 19/21 exports from `data/exports/dashboard/` through a deterministic preparation script, renders all three views with React/TypeScript/Vite/ECharts, includes the locally attributed 16-state GeoJSON, and preserves source dates, state scope, methodology notes and selection interactions. It does not modify DuckDB, raw sources or reference data.
 
-Not complete: a dated BBSR/KBA compatibility bridge, KBA-level BBSR classification, native Tableau workbook assembly and screenshot verification, genuine historical infrastructure-panel development, final license review, and GitHub publication. Batch 12 Path B remains at zero strict verified KBA regions; Batch 18 explicitly marks historical infrastructure-panel development blocked until multiple dated snapshots and identity/change evidence exist. The Batch 23 dashboard remains a local static presentation layer until separate publication approval.
+Batch 25 adds the third local web view, `#urban-rural`, titled “Urban vs. Rural Charging Infrastructure.” It uses the authoritative historical BBSR 2025 target-unit harmonization with the BNetzA 2026-09-30 charging register, preserves the 400-unit/401-source-component reconciliation, derives four mutually exclusive point-power bands in the frontend preparation contract, and keeps the Hanau/Main-Kinzig, Kassel and Trier boundary notes visible. The page is a descriptive charging-only comparison; it does not join KBA stock, claim adequacy, or change DuckDB, raw workbooks, reference exports or the existing executive pages.
+
+The current neutral-path preparation records are [`reports/batch19_dashboard_data_validation.md`](reports/batch19_dashboard_data_validation.md) and [`reports/batch21_dashboard_overview_validation.md`](reports/batch21_dashboard_overview_validation.md). The immutable export-version string retains its historical Batch 19 lineage for reproducibility.
+
+Not complete: a dated BBSR/KBA compatibility bridge, KBA-level BBSR classification, genuine historical infrastructure-panel development, final license review, and GitHub publication. Batch 12 Path B remains at zero strict verified KBA regions; Batch 18 explicitly marks historical infrastructure-panel development blocked until multiple dated snapshots and identity/change evidence exist. The historical Tableau experiments remain archived evidence, not a current implementation target. The Batch 25 dashboard remains a local static presentation layer until separate publication approval.
 
 ## Reproducibility
 
@@ -166,6 +172,10 @@ python3 scripts/10_build_bbsr_reference.py
 # Batch 17 read-only temporal KPI validity and cohort sensitivity analysis
 .venv/bin/python scripts/17_analyze_temporal_kpi_validity.py --json
 
+# Validated dashboard export contracts (read-only DuckDB access)
+.venv/bin/python scripts/19_prepare_dashboard_data.py
+.venv/bin/python scripts/21_prepare_dashboard_overview.py
+
 # Local web dashboard (run from web/)
 cd web
 npm ci
@@ -185,14 +195,16 @@ config/       Official source manifest
 data/raw/     Local original XLSX files; ignored by Git
 data/reference/
               Curated BNetzA-to-KBA and BNetzA-to-BBSR bridge/reference CSVs
+data/exports/dashboard/
+              Validated neutral CSV exports and their manifest
 data/profiles/
               Source inventories and validation JSON artifacts
 docs/         English project documentation
 reports/      Human-readable validation reports
 scripts/      Download, profile, ingest, crosswalk, deployment, validation, and analysis code
 sql/          DuckDB settings and reproducible deployment SQL
-tableau/      Planned Tableau reporting notes
-web/          Batch 24 React/TypeScript dashboard and deterministic data prep
+web/          Batch 25 React/TypeScript dashboard and deterministic data prep
+              (including public/data and public/branding assets)
 ~~~
 
 The local DuckDB database, virtual environment, raw workbooks, temporary files, and uncontrolled CSV exports are excluded from version control. See [.gitignore](.gitignore), [the security policy](SECURITY.md), and [the release checklist](docs/release-checklist.md).
@@ -206,6 +218,7 @@ The local DuckDB database, virtual environment, raw workbooks, temporary files, 
 - [Web setup and reproducibility](docs/setup.md)
 - [Web user guide](docs/web-user-guide.md)
 - [GitHub Pages boundary](docs/github-pages.md)
+- [GitHub Pages deployment guide](docs/deployment-github-pages.md)
 - [Publication readiness](docs/publication-readiness.md)
 - [Release checklist](docs/release-checklist.md)
 - [Contributing](CONTRIBUTING.md)
@@ -244,6 +257,8 @@ The local DuckDB database, virtual environment, raw workbooks, temporary files, 
 - [Batch 23 web dashboard validation](reports/batch23_web_dashboard_validation.md)
 - [Batch 24 visual refinement/readiness](reports/batch24_web_visual_refinement.md)
 - [Batch 24 publication prep and Pages subpath validation](reports/batch24_codex_publish_prep.md)
+- [Batch 25 web-only migration validation](reports/batch25_web_only_migration_validation.md)
+- [Batch 25 urban/rural dashboard validation](reports/batch25_urban_rural_dashboard_validation.md)
 - [Publication readiness](docs/publication-readiness.md)
 - [GitHub Pages deployment boundary](docs/github-pages.md)
 - [Release checklist](docs/release-checklist.md)
@@ -269,21 +284,28 @@ The local DuckDB database, virtual environment, raw workbooks, temporary files, 
 
 ## Roadmap
 
-Batch 20 completed the design and validation of separate, source-date-labelled
-Tableau subject sources over the existing exports. The next decision-gated
-stage is implementation of those sources and quality gates after owner review.
-A dated KBA-to-BBSR bridge, genuine historical infrastructure panel, dashboard
-publication, final quality and licensing review, and GitHub publication remain
-separate future decisions.
+The current roadmap is web-only: maintain the validated Python/DuckDB pipeline,
+neutral dashboard exports, deterministic JSON preparation, React/ECharts QA and
+the manual GitHub Pages release path. A dated KBA-to-BBSR bridge, a genuine
+historical infrastructure panel, final quality/licensing review and GitHub
+publication remain separate future decisions. Batch 20–22 Tableau work is
+retained as historical design and diagnostic evidence; it is not a supported
+current reporting product.
 The current BBSR layer remains source-grain and must not be reinterpreted as
 KBA integration.
 
 Project code is covered by the existing [MIT license](LICENSE). Official source data retain the licenses and attribution requirements declared in the source manifest; redistribution of derived extracts, identifiers, coordinates, screenshots, and final publication rights require the separate review in [license-choice.md](docs/license-choice.md) and [attribution.md](docs/attribution.md).
 
-## Batch 19 Tableau-ready exports
+The following Batch 19–22 sections are retained as historical evidence. Their
+original batch names and decisions remain factual, but the current product uses
+the neutral dashboard export path and the web-only stack above.
+
+## Batch 19 validated dashboard exports
 
 Batch 19 prepared and independently validated nine deterministic CSV extracts
-under `data/exports/tableau/`, plus the export manifest and validation report:
+under `data/exports/dashboard/`, plus the export manifest and validation report.
+Batch 25 moved these files from the historical `data/exports/tableau/` path
+without changing any CSV bytes or SHA-256 values:
 
 - National and 16-state BNetzA infrastructure at `2026-09-30`.
 - Charging-only BBSR historical district/type extracts using the `2025-12-31`
@@ -297,14 +319,14 @@ under `data/exports/tableau/`, plus the export manifest and validation report:
 The export contracts are in
 [`reports/batch19_tableau_export_contracts.md`](reports/batch19_tableau_export_contracts.md),
 the deterministic inventory is in
-[`data/exports/tableau/export_manifest.json`](data/exports/tableau/export_manifest.json),
+[`data/exports/dashboard/export_manifest.json`](data/exports/dashboard/export_manifest.json),
 and measured checks are in
 [`reports/batch19_tableau_data_validation.md`](reports/batch19_tableau_data_validation.md).
-This batch did not create Tableau assets. State cross-source ratios remain
+This batch did not create a workbook or browser backend. State cross-source ratios remain
 contextual or exploratory, BBSR remains charging-only, and the 2025 BBSR
 geography must not be narrated as 2025 infrastructure.
 
-## Batch 20 Tableau semantic model
+## Historical Batch 20 semantic model
 
 Batch 20 designs the Tableau semantic layer without implementing it. The
 recommended initial architecture uses separate subject data sources backed by
@@ -324,20 +346,20 @@ records the 1,734-row manifest checks, required baseline reconciliations,
 DuckDB/source fingerprints. No Tableau workbook, extract, physical mart,
 schema change, export change, remote, or publication was created.
 
-## Batch 21 Tableau executive overview
+## Historical Batch 21 executive-overview preparation
 
 Batch 21 prepared the owner-approved two-page executive overview without
 modifying the nine Batch 19 exports, DuckDB, raw workbooks, references or
 crosswalks. It adds two deterministic presentation contracts:
 
-- [`scripts/21_prepare_tableau_overview.py`](scripts/21_prepare_tableau_overview.py)
+- [`scripts/21_prepare_dashboard_overview.py`](scripts/21_prepare_dashboard_overview.py)
   validates the manifest, all listed source/reference fingerprints, national
   and 16-state scopes, the 33 actual national KBA observations, state ranks,
   equipment statuses and DuckDB immutability.
-- [`data/exports/tableau/preparation/power_band_distribution_2026_09_30.csv`](data/exports/tableau/preparation/power_band_distribution_2026_09_30.csv)
+- [`data/exports/dashboard/preparation/power_band_distribution_2026_09_30.csv`](data/exports/dashboard/preparation/power_band_distribution_2026_09_30.csv)
   contains the four mutually exclusive bands 156,155 / 14,148 / 34,000 /
   6,950, totalling 211,253 points.
-- [`data/exports/tableau/preparation/equipment_status_breakdown_2026_09_30.csv`](data/exports/tableau/preparation/equipment_status_breakdown_2026_09_30.csv)
+- [`data/exports/dashboard/preparation/equipment_status_breakdown_2026_09_30.csv`](data/exports/dashboard/preparation/equipment_status_breakdown_2026_09_30.csv)
   contains `In Betrieb` 117,642 and `In Wartung` 20.
 - [`docs/tableau-executive-overview.md`](docs/tableau-executive-overview.md)
   contains exact worksheet mappings, design tokens, dashboard assembly and
@@ -346,9 +368,9 @@ crosswalks. It adds two deterministic presentation contracts:
   records `DATA_PREPARATION_PASS`, all input hashes and the unchanged DuckDB
   hash.
 
-The workbook remains `TABLEAU_WORKBOOK_NOT_YET_CREATED`: Tableau Desktop is
-installed, but no approved authoring bridge was available in this session. No
-`.twb`, `.twbx`, screenshot, remote, upload or publication is claimed.
+The historical workbook remains `TABLEAU_WORKBOOK_NOT_YET_CREATED`; no
+`.twb`, `.twbx`, screenshot, remote, upload or publication is claimed. This is
+archival evidence and not a current product blocker.
 
 ## Batch 22.1 Tableau Desktop Authoring MCP feasibility
 
