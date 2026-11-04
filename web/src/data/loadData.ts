@@ -1,9 +1,10 @@
 import type { DashboardData, GeoJsonFeatureCollection } from './types'
 
 export async function loadDashboardData() {
+  const assetUrl = (filename: string) => `${import.meta.env.BASE_URL}data/${filename}`
   const [dashboardResponse, geoResponse] = await Promise.all([
-    fetch('/data/dashboard.json'),
-    fetch('/data/germany-states.geo.json'),
+    fetch(assetUrl('dashboard.json')),
+    fetch(assetUrl('germany-states.geo.json')),
   ])
 
   if (!dashboardResponse.ok) throw new Error(`Could not load dashboard data (${dashboardResponse.status})`)

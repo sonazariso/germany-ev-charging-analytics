@@ -14,10 +14,10 @@ modified.
 ## Installed source and runtime
 
 - Official source only: `https://github.com/tableau/tableau-mcp.git`
-- Isolated checkout: `/Users/admin/dev/tools/tableau-mcp`
+- Isolated checkout: `<local-tools-root>/tableau-mcp`
 - Selected stable tag: `v5.3.0`
 - Selected source revision: `8c0ac37a336cd6c3dcf57f9a3dfc86b6541281f0`
-- Local Node runtime: `/Users/admin/dev/tools/node-v22.23.4-darwin-x64`
+- Local Node runtime: `<local-tools-root>/node-v22.23.4-darwin-x64`
 - Node version: `v22.23.4`; npm version: `10.9.9`
 - Download SHA-256: `efcc2b0db6f94bf53eddb038fe2b370277a042bd29e4f19b8f8e23598795b819`
 - `npm ci`: passed; only a transitive `glob` deprecation warning was emitted.
@@ -34,8 +34,8 @@ supported CLI:
 
 ```toml
 [mcp_servers.tableau-desktop]
-command = "/Users/admin/dev/tools/node-v22.23.4-darwin-x64/bin/node"
-args = ["/Users/admin/dev/tools/tableau-mcp/build/index.desktop.js"]
+command = "<local-tools-root>/node-v22.23.4-darwin-x64/bin/node"
+args = ["<local-tools-root>/tableau-mcp/build/index.desktop.js"]
 
 [mcp_servers.tableau-desktop.env]
 PRODUCT_TELEMETRY_ENABLED = "false"
@@ -65,8 +65,8 @@ The official MCP checks these macOS discovery directories, and neither exists
 with an External API discovery file:
 
 ```text
-/Users/admin/Library/Application Support/Tableau/Tableau/ExternalApi
-/Users/admin/Library/Application Support/Tableau/ExternalApi
+<user-library>/Application Support/Tableau/Tableau/ExternalApi
+<user-library>/Application Support/Tableau/ExternalApi
 ```
 
 The read-only preference probe found:

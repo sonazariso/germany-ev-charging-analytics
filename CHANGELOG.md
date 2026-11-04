@@ -25,6 +25,16 @@ This changelog records project milestones and local repository changes. Historic
   local Chrome interaction/visual QA. No raw/reference data, Batch 19 export,
   DuckDB object, KPI formula, Tableau asset, remote, upload or publication
   changed.
+- Added the public setup, user-guide, KPI-summary, limitations, attribution,
+  license-choice, GitHub Pages, release-checklist, publication-readiness,
+  contribution and security documents, plus a manual-only Pages workflow.
+- Recorded `GITHUB_DOCS_PARTIAL`, `WEB_DASHBOARD_VERIFIED`, and
+  `PUBLICATION_NOT_READY`. The current-tree privacy scan found no credentials,
+  raw workbooks, DuckDB/WAL files, large binaries or real personal paths; five
+  reachable historical commits retain personal-path strings and require an
+  owner-approved cleanup plan with a separately verified backup before
+  publication. The existing `origin` remote was not changed; no fetch, push,
+  upload, deployment or publication occurred.
 
 ## 2026-11-03 — Batch 23 local web dashboard
 

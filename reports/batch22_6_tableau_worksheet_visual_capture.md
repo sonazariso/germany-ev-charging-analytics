@@ -58,7 +58,7 @@ workbook:
 
 ## Capture methods and results
 
-All temporary images were written under `/tmp/tableau-22-6.*`, outside the
+All temporary images were written under a temporary capture directory outside the
 tracked project directories, and were not added to Git.
 
 ### Full visible display
@@ -66,7 +66,7 @@ tracked project directories, and were not added to Git.
 The native command was:
 
 ```bash
-/usr/sbin/screencapture -x /tmp/tableau-22-6.*/full-screen.png
+/usr/sbin/screencapture -x <temporary-capture-dir>/full-screen.png
 ```
 
 The command produced a valid 2560 × 1600 PNG. Its visible content was the
@@ -79,7 +79,7 @@ desktop wallpaper. No Tableau window body or worksheet pixels were visible.
 The supported window-ID form was attempted with window ID `8660`:
 
 ```bash
-/usr/sbin/screencapture -x -l 8660 /tmp/tableau-22-6.*/tableau-window.png
+/usr/sbin/screencapture -x -l 8660 <temporary-capture-dir>/tableau-window.png
 ```
 
 It failed immediately with:
@@ -98,7 +98,7 @@ The known window rectangle was captured separately:
 
 ```bash
 /usr/sbin/screencapture -x -R 188,76,960,628 \
-  /tmp/tableau-22-6.*/tableau-window-rectangle.png
+  <temporary-capture-dir>/tableau-window-rectangle.png
 ```
 
 This produced a 1920 × 1256 Retina PNG, but the image contained only the

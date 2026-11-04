@@ -460,8 +460,8 @@ The following decisions are the concise project-log form:
 ## Batch 22.2 — Tableau Desktop MCP setup (2026-11-03)
 
 - Decision: Use the official Tableau MCP source build at pinned tag `v5.3.0`
-  (`8c0ac37a336cd6c3dcf57f9a3dfc86b6541281f0`) under
-  `/Users/admin/dev/tools/tableau-mcp`; do not use the Web-only npm package or
+  (`8c0ac37a336cd6c3dcf57f9a3dfc86b6541281f0`) in an isolated local source
+  checkout; do not use the Web-only npm package or
   modify the MCP source.
 - Decision: Use a local Node.js `v22.23.4` runtime and the supported Codex CLI
   stdio registration named `tableau-desktop`, with

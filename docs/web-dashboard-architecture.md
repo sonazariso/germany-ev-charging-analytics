@@ -2,7 +2,7 @@
 
 ## Status and boundary
 
-Batch 23 adds a local, static web dashboard for the validated Batch 19 Tableau
+Batch 24 maintains a local, static web dashboard for the validated Batch 19 Tableau
 export contracts and Batch 21 presentation preparation. It is a presentation
 layer, not a replacement for the DuckDB model and not a new analytical source.
 The browser does not connect to DuckDB, the official workbooks, or an external
@@ -19,6 +19,12 @@ The build is deterministic:
    validation results, and map provenance.
 4. Vite serves the React application and the browser reads only that JSON and
    the local GeoJSON asset.
+
+The Vite base is `/` for local development and is supplied as
+`VITE_BASE_PATH=/<repository-name>/` by the manual-only Pages workflow. Runtime
+data and geometry URLs use `import.meta.env.BASE_URL`, so the same build works
+at a GitHub Pages project-site path. Navigation remains hash-based; no server
+rewrite is required for `#national` and `#geographic`.
 
 ```mermaid
 flowchart LR
@@ -44,9 +50,10 @@ flowchart LR
   comparison table, BEV-penetration chart and cross-panel selection state.
 - `web/src/components/EChart.tsx` owns ECharts registration, resize handling,
   disposal and option updates; chart components receive no raw CSV input.
-- `web/src/theme.ts` and `web/src/styles.css` define the dark navy canvas,
-  white cards, cyan/blue infrastructure palette, amber fast-power accent and
-  restrained typography/spacing tokens.
+- `web/src/data/theme.ts` and `web/src/styles.css` define the approved Batch 24
+  palette: forest `#41653E`, sage `#85AC75`, light sage `#A8C99D`, warm cream
+  `#F1EDC6`, and the stronger chart colors deep forest `#183A0B`, medium forest
+  `#37601F`, olive `#98B638`, and lime yellow `#E2E049`.
 
 The pages intentionally use separate semantic components for KPI cards, chart
 cards, date/source labels and selection banners. This keeps source dates and

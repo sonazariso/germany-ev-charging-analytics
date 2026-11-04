@@ -2,7 +2,9 @@
 
 ## Current Batch
 
-Batch 24 — web visual refinement completed with `VISUAL_REFINEMENT_PASS`.
+Batch 24 — web visual refinement completed with `VISUAL_REFINEMENT_PASS`;
+publication-readiness statuses are `GITHUB_DOCS_PARTIAL`,
+`WEB_DASHBOARD_VERIFIED`, and `PUBLICATION_NOT_READY`.
 The dashboard keeps the validated Batch 23 data contract while applying the
 approved green palette, compact responsive layout, fixed navigation, readable
 zero-based charts, accessible band/state selection and a dense bounded state
@@ -23,6 +25,13 @@ file, Batch 19 export, Tableau asset, remote or publication changed.
   browser QA handoff.
 - `reports/batch24_visual_qa/` — exact-size local browser captures plus native
   100% scrolled-state evidence.
+- `docs/setup.md`, `docs/web-user-guide.md`, `docs/kpi-summary.md`,
+  `docs/limitations.md`, `docs/attribution.md`, `docs/license-choice.md`,
+  `docs/github-pages.md`, `docs/release-checklist.md`, and
+  `docs/publication-readiness.md` — public setup, usage, analytical,
+  attribution, licensing and release boundaries.
+- `CONTRIBUTING.md`, `SECURITY.md`, and `.github/workflows/deploy-pages.yml` —
+  contribution/security policy and manual-only Pages workflow draft.
 
 ## Batch 23 deliverables
 
@@ -249,7 +258,7 @@ The deployed maximum-per-point parser classifies 156,155 points at or below 22 k
 - Batch 22.2 completed the isolated official build and Codex registration, but the live handshake stopped at `list-instances`: Tableau Desktop 2026.3.0 was running with `Settings.ExternalApiEnabled=0`, so no External Client API discovery file or session was available. Enabling that existing preference requires explicit owner approval; no authoring call is authorized until the read-only handshake passes.
 - Batch 22.3 used the verified user domain `com.tableau.Tableau-2026.3` and key `Settings.ExternalApiEnabled`; the exact plist backup passed byte/hash validation, the integer write `0 → 1` initially passed, and Tableau reverted it to `0` during startup. Batch 22.4 confirmed that the same startup records `FreeEditionActive` and that the installed External Client API libraries are present. The report treats the startup edition/licensing gate as the confirmed immediate reset mechanism while leaving the undocumented internal product rule explicitly qualified. Both discovery locations remained absent, `list-instances` still failed, and no live fields/workbook metadata were read.
 - Batch 22.4 found no matching system, ByHost, managed-preference or MDM setting, no MCP configuration cause, and no official Tableau documentation promising External Client API availability for the current Free Edition state. The supported next step is an owner decision about a paid supported Desktop configuration/support inquiry or an isolated GUI fallback; no further preference retry is authorized.
-- Batch 22.5 verified that the actual local automation host is the VS Code OpenAI Codex extension's `/Users/admin/.vscode/extensions/openai.chatgpt-26.1021.22027-darwin-x64/bin/macos-x86_64/codex` process. Effective System Events/Accessibility and Screen Recording tests passed, but the blank Tableau `Book1` start pane exposed no worksheet tabs or field pane; the result is `LOCAL_AUTOMATION_PARTIAL`, not an authoring pass. The TCC database itself remained unreadable, no permission was changed, and no tab selection, field interaction, workbook save or dashboard edit was attempted.
+- Batch 22.5 verified the VS Code OpenAI Codex extension's local automation host. Effective System Events/Accessibility and Screen Recording tests passed, but the blank Tableau `Book1` start pane exposed no worksheet tabs or field pane; the result is `LOCAL_AUTOMATION_PARTIAL`, not an authoring pass. The TCC database itself remained unreadable, no permission was changed, and no tab selection, field interaction, workbook save or dashboard edit was attempted.
 - Batch 22.6 established that the current local screen capture route cannot see the Tableau window body: `/usr/sbin/screencapture` captured a valid display PNG, while `screencapture -l` failed for the on-screen window with CoreGraphics sharing state `0`; the exact-bounds control capture showed only wallpaper. Menu metadata indicates `Sheet 1` and a listed charging data source, but the worksheet canvas, Rows/Columns shelves, Marks card, Data pane, fields and tabs remain unavailable. The visual route is `NO-GO` under the current host; no permission change, workbook edit or API retry was made.
 - CSV attachment, official 16-state map recognition, exact dashboard styling and native save/readback remain verification gates. `apply-datasource` does not import new datasource files; the approved path must validate `open-file` attachment and the resulting workbook state before real dashboard authoring.
 - The preserved ignored `.venv` has historical absolute paths in its activation scripts and `pip` entry-point shebangs; `.venv/bin/python` and `.venv/bin/python -m pip` work, but the environment requires explicit repair or recreation in a future approved task.
@@ -291,7 +300,8 @@ historical layer separate from any future KBA vehicle-stock integration.
 
 ## Last local Git commit reference
 
-Local handoff commits are kept on `main`; no remote is configured.
+Local handoff commits are kept on `main`; an existing `origin` remote is
+configured, but no remote action was taken in Batch 24.
 
 ## Batch 19 completed outputs
 
@@ -376,8 +386,8 @@ object, export, workbook, screenshot, remote, upload or publication changed.
 
 ## Batch 22.2 setup outputs
 
-Batch 22.2 installed the official Tableau MCP source at the isolated path
-`/Users/admin/dev/tools/tableau-mcp` at tag `v5.3.0`, revision
+Batch 22.2 installed the official Tableau MCP source in an isolated local
+checkout at tag `v5.3.0`, revision
 `8c0ac37a336cd6c3dcf57f9a3dfc86b6541281f0`, using local Node.js `v22.23.4`.
 `npm ci` and `npm run build:desktop` passed and produced
 `build/index.desktop.js` plus `build/desktop/data/`. Codex CLI `0.163.0`
@@ -399,7 +409,7 @@ Full evidence is in
 Batch 22.3 performed the owner-approved, read-only/controlled validation in
 [`reports/batch22_3_tableau_external_api_validation.md`](reports/batch22_3_tableau_external_api_validation.md).
 The exact preference domain was `com.tableau.Tableau-2026.3`, the physical
-plist was `/Users/admin/Library/Preferences/com.tableau.Tableau-2026.3.plist`,
+plist was the user preference file for Tableau Desktop 2026.3,
 and the key was `Settings.ExternalApiEnabled`. A timestamped backup outside
 Git passed byte comparison, plist parsing and SHA-256 validation.
 

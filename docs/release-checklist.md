@@ -1,0 +1,56 @@
+# Release checklist
+
+Use this checklist for a future public GitHub/Pages release. A checked item
+must be supported by current evidence; do not mark a gate complete because a
+file merely exists.
+
+## Documentation and analytical integrity
+
+- [ ] Root README, architecture, setup, user guide, KPI summary, limitations,
+  methodology, and source links reviewed together.
+- [ ] All 59 KPI IDs and readiness statuses reconcile to the canonical register.
+- [ ] The 24 provisional geographic qualifications, BBSR 2025 vintage,
+  Trier `07211` treatment, and Hanau/Main-Kinzig decision are visible.
+- [ ] Baseline totals reconcile: 117,662 equipment, 211,253 points,
+  9,215.4173 MW, 156,155 / 14,148 / 34,000 / 6,950 power bands, and the
+  national versus 16-state KBA distinction.
+
+## Web verification
+
+- [ ] `npm ci`, `npm run check`, and `npm run build` pass in a clean checkout.
+- [ ] Both local hash pages load from the production preview.
+- [ ] National and geographic pages are inspected at 1440×900, 1920×1080,
+  and 2560×1600 at 100% zoom where the host supports those viewports.
+- [ ] No horizontal overflow, unintended nested scroll, clipped header,
+  overlapping legend, or unreadable chart label is present.
+- [ ] Donut selection, map hover/selection, 16-state table, keyboard sorting,
+  focus-visible outlines, tooltips, and hash navigation are verified.
+- [ ] Actual screenshots, if retained, have informative filenames, alt text,
+  source dates, and owner approval. No mock/AI image is used as evidence.
+
+## Privacy and repository hygiene
+
+- [ ] Tracked files and all Git history were audited for secrets, credentials,
+  personal paths, private notes, raw XLSX, DuckDB/WAL/backups, logs, binaries,
+  and uncontrolled exports.
+- [ ] `git check-ignore` behavior and the staged file list were reviewed.
+- [ ] `web/public/` and `web/dist/` contain no raw source records, credentials,
+  or private paths.
+- [ ] Source/reference/DuckDB checksums are unchanged by documentation and web
+  work.
+
+## Licensing and approval
+
+- [ ] MIT code-license intent is confirmed.
+- [ ] BNetzA, KBA, BBSR, and map-geometry attribution/reuse review is approved.
+- [ ] Redistribution of tracked derived extracts, identifiers, coordinates,
+  screenshots, and any Tableau artifacts is approved.
+- [ ] GitHub Pages repository/environment configuration is approved.
+- [ ] Owner explicitly approves the manual workflow dispatch.
+
+## Handoff
+
+- [ ] Record the local commit SHA, build/check results, checksums, screenshots
+  (if any), final status codes, and the live URL only after deployment.
+- [ ] Confirm that no remote, push, upload, or deployment occurred before that
+  approval.

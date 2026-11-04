@@ -39,9 +39,9 @@ The active shell for this batch reported the following parent chain:
 | macOS | 15.8.1, build 24H32 |
 | VS Code application | `/Applications/Visual Studio Code.app` |
 | VS Code OpenAI extension host | `Code Helper (Plugin)` under the VS Code application |
-| Codex app-server | `/Users/admin/.vscode/extensions/openai.chatgpt-26.1021.22027-darwin-x64/bin/macos-x86_64/codex` |
+| Codex app-server | `<local-codex-extension>/bin/macos-x86_64/codex` |
 | Codex PID during the probe | `63398` |
-| Codex code-mode child | `/Users/admin/.vscode/extensions/openai.chatgpt-26.1021.22027-darwin-x64/bin/macos-x86_64/codex-code-mode-host`, PID `63556` |
+| Codex code-mode child | `<local-codex-extension>/bin/macos-x86_64/codex-code-mode-host`, PID `63556` |
 | Probe shell relationship | The shell running the checks had PPID `63398` |
 
 The separate ChatGPT application and its computer-use service were visible in

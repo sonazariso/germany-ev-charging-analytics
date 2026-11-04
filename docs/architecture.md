@@ -2,7 +2,12 @@
 
 ## Current architecture
 
-The project is a local, file-based analytical workflow. The current DuckDB database is a built artifact under data/analytics and is inspected read-only during analysis. Original workbooks remain under data/raw and are not changed by the ingestion scripts.
+The project has two separate local layers. The analytical layer is a
+file-based Python/DuckDB workflow whose database is inspected read-only during
+analysis. The current runnable presentation layer is a deterministic,
+static React/TypeScript/Vite application built from validated CSV exports; it
+does not connect to DuckDB, raw workbooks, or an external API. Original
+workbooks remain under `data/raw` and are not changed by ingestion scripts.
 
 ~~~mermaid
 flowchart LR
@@ -31,9 +36,13 @@ flowchart LR
     S --> U[data/reference/bbsr_source_manifest.json]
 ~~~
 
-The Tableau path remains planned. Batch 06 deployed the approved geographic reference table and analytics views to the local DuckDB file; the crosswalk mappings remain partly provisional and are not an official boundary gazetteer.
+The Tableau path is historical design/exploration, not the current output: no
+native Tableau workbook or public Tableau view is claimed. Batch 06 deployed
+the approved geographic reference table and analytics views to the local
+DuckDB file; the crosswalk mappings remain partly provisional and are not an
+official boundary gazetteer.
 
-Batch 23 adds a separate static web presentation path. It starts from the
+Batch 24 maintains a separate static web presentation path. It starts from the
 validated Batch 19/21 CSV contracts, validates and normalizes them with
 `web/scripts/prepare-data.mjs`, writes `web/public/data/dashboard.json`, and
 serves two React/ECharts pages through Vite. The browser never connects to

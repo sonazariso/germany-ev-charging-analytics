@@ -28,7 +28,7 @@ Read-only inspection identified:
 | Tableau application | `/Applications/Tableau Desktop 2026.3.app` |
 | Application version/build | `2026.3.0` / `20263.26.1022.1645` |
 | Preference domain | `com.tableau.Tableau-2026.3` |
-| Physical preference file | `/Users/admin/Library/Preferences/com.tableau.Tableau-2026.3.plist` |
+| Physical preference file | `<user-library>/Preferences/com.tableau.Tableau-2026.3.plist` |
 | Preference key | `Settings.ExternalApiEnabled` |
 | Original value/type | `0`, integer / `CFNumber` |
 | Managed-preference evidence | No matching user or system managed-preference file found |
@@ -51,7 +51,7 @@ process was closed through a graceful quit request after validation failed.
 The exact verified plist was copied outside Git before editing:
 
 ```text
-/Users/admin/dev/germany-ev-charging-analytics-private/tableau-settings-backups/20261103_210231/com.tableau.Tableau-2026.3.plist
+<private-backup>/tableau-settings-backups/20261103_210231/com.tableau.Tableau-2026.3.plist
 ```
 
 - Backup timestamp: `2026-11-03 21:02:31 Europe/Berlin`
@@ -104,8 +104,8 @@ over the top of Tableau's own startup write.
 Neither documented location contained a discovery file after startup:
 
 ```text
-/Users/admin/Library/Application Support/Tableau/Tableau/ExternalApi/
-/Users/admin/Library/Application Support/Tableau/ExternalApi/
+<user-library>/Application Support/Tableau/Tableau/ExternalApi/
+<user-library>/Application Support/Tableau/ExternalApi/
 ```
 
 No discovery file was created manually, read credentials were not printed, and
@@ -116,8 +116,8 @@ no discovery file was modified.
 The existing Codex registration remained enabled and local:
 
 - Server: `tableau-desktop`
-- Entry point: `/Users/admin/dev/tools/tableau-mcp/build/index.desktop.js`
-- Node runtime: `/Users/admin/dev/tools/node-v22.23.4-darwin-x64/bin/node`
+- Entry point: `<local-tools-root>/tableau-mcp/build/index.desktop.js`
+- Node runtime: `<local-tools-root>/node-v22.23.4-darwin-x64/bin/node`
 - `PRODUCT_TELEMETRY_ENABLED=false`
 - No Tableau Cloud/Server URL, PAT, OAuth secret or remote endpoint added
 

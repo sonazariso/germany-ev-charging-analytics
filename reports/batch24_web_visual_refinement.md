@@ -108,10 +108,8 @@ Run from `web/` with the repository's explicit Node 22 runtime because the
 shell `npm` command is not globally installed:
 
 ```text
-PATH="/Users/admin/dev/tools/node-v22.23.4-darwin-x64/bin:$PATH" \
-/Users/admin/dev/tools/node-v22.23.4-darwin-x64/bin/npm run check
-PATH="/Users/admin/dev/tools/node-v22.23.4-darwin-x64/bin:$PATH" \
-/Users/admin/dev/tools/node-v22.23.4-darwin-x64/bin/npm run build
+PATH="<local-node-bin>:$PATH" <local-node-bin>/npm run check
+PATH="<local-node-bin>:$PATH" <local-node-bin>/npm run build
 ```
 
 Both commands passed. The check regenerated the deterministic dashboard artifact
@@ -121,3 +119,21 @@ chunk-size advisory.
 
 No raw/reference file, Batch 19 export, DuckDB object, Tableau asset, KPI
 formula, remote, upload or publication changed.
+
+## Publication-readiness addendum
+
+- `WEB_DASHBOARD_VERIFIED`: the exact-size screenshots and native 100% scroll
+  captures listed above exist and were visually inspected; live Chrome also
+  confirmed both hash routes, donut selection, geographic sorting, and
+  cross-panel state highlighting.
+- `GITHUB_DOCS_PARTIAL`: the public documentation kit and manual-only Pages
+  workflow are present, but owner/legal license and attribution approvals plus
+  clean-checkout release evidence remain open.
+- `PUBLICATION_NOT_READY`: no live URL, deployment, upload, or public release
+  is claimed. The workflow was not dispatched.
+- The current-tree privacy scan found no credentials, raw workbooks,
+  DuckDB/WAL files, large binaries, or real personal paths. Five reachable
+  historical commits retain personal-path strings in earlier operational
+  reports; owner-approved history cleanup with a separately verified backup is
+  required before publication. No history rewrite was attempted.
+- An existing `origin` remote is configured, but no remote action was taken.

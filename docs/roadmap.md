@@ -31,6 +31,11 @@ This roadmap distinguishes established work from planned work. A planned item is
   preparation, local 16-state map integration, responsive two-page design and
   browser validation. No database objects, source files, Tableau assets or
   remote publication were changed.
+- Batch 24: completed the documentation and publication-readiness pass for the
+  local dashboard, added a manual-only GitHub Pages workflow draft, reconciled
+  the public KPI/source/limitation documentation, and added privacy/licensing
+  review gates. Publication remains blocked pending owner-approved code/data
+  licensing, final attribution review, and explicit deployment approval.
 
 These are project milestones supported by local artifacts. They are not historical Git commits unless a local commit is explicitly identified in the handoff.
 
@@ -59,6 +64,22 @@ These are project milestones supported by local artifacts. They are not historic
 - [x] Document unresolved code-system and historical-vintage gaps for owner review.
 
 ## Planned next stages
+
+### Batch 24 publication-readiness boundary
+
+- [x] Document the current React/Vite/ECharts output and keep Tableau as past
+  exploration rather than claiming a workbook or live URL.
+- [x] Add reproducible web setup, user-guide, KPI-summary, limitations,
+  attribution, contribution, security, and release-checklist documents.
+- [x] Add a manual-only Pages workflow draft using `web/package-lock.json` and
+  the real `npm run build` script.
+- [x] Make the build and local asset loading compatible with a Pages project
+  subpath.
+- [ ] Obtain the owner’s code-license confirmation and source-derived data
+  redistribution approval; do not change licenses by assumption.
+- [ ] Complete the final browser/viewport/accessibility evidence and run the
+  release checklist from a clean checkout.
+- [ ] Obtain explicit owner approval before any manual Pages dispatch.
 
 - [ ] Decision on the final treatment and display of shared Trier/Trier-Saarburg registration code 07211.
 - [ ] Decide whether a historical boundary-vintage note and additional pre-2026 KBA snapshots are required before older or cross-product regional trends.

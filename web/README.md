@@ -1,6 +1,6 @@
 # Germany EV Charging Analytics — web dashboard
 
-This is the Batch 23 React/TypeScript/Vite implementation of the approved two-page executive overview:
+This is the Batch 24 React/TypeScript/Vite implementation of the approved two-page executive overview:
 
 - `#national` — National Summary
 - `#geographic` — Geographic View
@@ -45,6 +45,10 @@ No DuckDB object, raw source workbook, or source export is modified.
 - The four charging power bands are derived as mutually exclusive rows from the validated nested thresholds: normal, fast below 150 kW, high power below 350 kW, and ultra-fast.
 - State selection highlights the map, ranking, table, and penetration chart. Sorting changes table order only; it never changes totals.
 - The map geometry is local and attribution is in [`public/data/geo-attribution.md`](public/data/geo-attribution.md).
+
+For the project-level publication boundary, source licenses, reproducibility
+notes, and the manual-only GitHub Pages workflow, see the [root README](../README.md)
+and its linked publication documents.
 
 The dashboard is descriptive. It does not present charger adequacy, demand,
 utilization, availability, historical infrastructure stock, or causality.

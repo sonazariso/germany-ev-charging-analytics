@@ -9,6 +9,7 @@ const repoRoot = resolve(webRoot, '..')
 const exportRoot = join(repoRoot, 'data', 'exports', 'tableau')
 const preparationRoot = join(exportRoot, 'preparation')
 const manifestPath = join(exportRoot, 'export_manifest.json')
+const geoJsonPath = join(webRoot, 'public', 'data', 'germany-states.geo.json')
 
 const expectedStates = [
   'Baden-Württemberg',
@@ -134,6 +135,7 @@ const stateComparisonFile = await readValidatedCsv('state_ev_charging_comparison
 const historyFile = await readValidatedCsv('kba_national_stock_history.csv', 33, manifestByFilename.get('kba_national_stock_history.csv'))
 const powerBandFile = await readValidatedCsv('preparation/power_band_distribution_2026_09_30.csv', 4)
 const statusFile = await readValidatedCsv('preparation/equipment_status_breakdown_2026_09_30.csv', 2)
+const geoJson = JSON.parse(await readFile(geoJsonPath, 'utf8'))
 
 const nationalSource = nationalFile.rows[0]
 const national = {
@@ -242,6 +244,9 @@ assertEqual(history.length, 33, 'Historical KBA observation count')
 assertEqual(new Set(history.map((row) => row.stockDate)).size, 33, 'Historical KBA date uniqueness')
 assertEqual(new Set(stateComparison.map((row) => row.stateName)).size, 16, 'Comparison federal-state count')
 assertEqual(stateComparison[0].kbaReferenceDate, '2026-07-01', 'Comparison KBA date')
+assertEqual(geoJson.type, 'FeatureCollection', 'Map GeoJSON type')
+assertEqual(geoJson.features.length, 16, 'Map feature count')
+assertEqual(new Set(geoJson.features.map((feature) => feature.properties?.id)).size, 16, 'Map feature-id uniqueness')
 
 const sourceFiles = [
   { filename: 'national_charging_2026_09_30.csv', sha256: nationalFile.sha256, role: 'Batch 19 national charging fact' },
@@ -255,7 +260,7 @@ const sourceFiles = [
 const dashboard = {
   meta: {
     exportVersion: manifest.export_version,
-    preparationVersion: 'batch23-web-dashboard-2026-11-03-v1',
+    preparationVersion: 'batch24-web-dashboard-2026-11-04-v1',
     sourceFiles,
     sourceDates: {
       bnetza: '2026-09-30',
@@ -277,7 +282,7 @@ const dashboard = {
       powerBandsMutuallyExclusive: true,
     },
     map: {
-      featureCount: 16,
+      featureCount: geoJson.features.length,
       source: 'DeutschlandGeoJSON / GIS-DATA (DIVA-GIS)',
       license: 'Unlicense (source repository); attribution retained in web/public/data/geo-attribution.md',
       sourceUrl: 'https://github.com/isellsoap/deutschlandGeoJSON',

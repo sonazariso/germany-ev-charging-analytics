@@ -1,0 +1,60 @@
+# Local setup and reproducibility
+
+## Prerequisites
+
+- Python 3 and the project environment for the analytical scripts;
+- Node.js 22.23.4 (the locally validated runtime) and npm;
+- the approved local source/reference inputs described in
+  [`docs/data-sources.md`](data-sources.md).
+
+Raw XLSX workbooks and the DuckDB database are local, ignored artifacts. They
+are not required by the browser at runtime; the web build consumes the
+validated, tracked Batch 19/21 exports.
+
+## Run the dashboard locally
+
+From the repository root:
+
+```bash
+cd web
+npm ci
+npm run check
+npm run build
+npm run preview -- --host 127.0.0.1
+```
+
+The local preview uses the root base path. Open:
+
+- `http://127.0.0.1:4173/#national`
+- `http://127.0.0.1:4173/#geographic`
+
+For development with hot reload, use `npm run dev -- --host 127.0.0.1`.
+
+`npm run check` runs `prepare:data` and TypeScript validation. `npm run build`
+repeats those checks and creates `web/dist/`. The preparation step writes only
+the deterministic `web/public/data/dashboard.json`; it does not write DuckDB,
+raw workbooks, source exports, or reference files.
+
+## Inputs and contracts
+
+`web/scripts/prepare-data.mjs` reads these six approved exports:
+
+- `data/exports/tableau/national_charging_2026_09_30.csv`;
+- `data/exports/tableau/state_charging_2026_09_30.csv`;
+- `data/exports/tableau/state_ev_charging_comparison_2026.csv`;
+- `data/exports/tableau/kba_national_stock_history.csv`;
+- `data/exports/tableau/preparation/power_band_distribution_2026_09_30.csv`;
+- `data/exports/tableau/preparation/equipment_status_breakdown_2026_09_30.csv`.
+
+It verifies manifest hashes, row/column counts, dates, 16-state membership,
+national/state/history reconciliations, four mutually exclusive power bands,
+and the 16-feature local GeoJSON. The normalized artifact records source
+hashes, source dates, validation values, and map provenance.
+
+## Clean-checkout review
+
+For a release review, run `npm ci` rather than `npm install`, then capture the
+output of `npm run check` and `npm run build`. Review the resulting Git diff:
+the generated JSON should change only when its deterministic inputs or
+preparation version changes. Run the commands in
+[`docs/release-checklist.md`](release-checklist.md) before any publication.

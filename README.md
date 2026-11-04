@@ -4,7 +4,9 @@
 
 This portfolio project builds a reproducible, Germany-wide analytical foundation for comparing the published public-charging register with registered passenger-car stock. It preserves the original BNetzA, KBA, and separately versioned BBSR reference workbooks, separates charging equipment from charging points, and keeps snapshot dates visible throughout the workflow.
 
-The current implementation is a validated local DuckDB model, a deployed still-provisional KBA geographic layer, the separate Batch 13 charging-only BNetzA-source-grain BBSR layer, a separate Batch 13.1 owner-approved 2026 analytical scenario, a separate Batch 13.2 historical BBSR 2025 boundary harmonization, the Batch 14 read-only statistical analysis of that harmonized layer, the Batch 15 read-only KBA FZ 27 stock analysis, the Batch 17 read-only temporal-validity analysis of Batch 16 cross-source KPIs, the Batch 18 analytics-readiness and KPI-finalization review, the Batch 19 validated Tableau export contracts, the Batch 20 Tableau semantic-model design, Batch 21's validated two-page Tableau presentation preparation, Batch 22.1's read-only official Tableau Desktop Authoring MCP feasibility investigation, Batch 22.2's partial official MCP setup, Batch 22.3's partial External Client API validation, Batch 22.4's read-only startup-reset diagnosis, Batch 22.5's partial local GUI automation capability check and Batch 22.6's no-canvas visual-capture diagnosis. Batch 13.2 corrects the Kassel city/county join only in its new layer and aggregates Hanau with the remaining Main-Kinzig source row; Batches 14–22.6 do not change the official baseline, assign BBSR categories to KBA registration regions, integrate charging with BBSR vehicle stock, create a historical infrastructure panel, or allocate Trier stock. Tableau workbook authoring and public reporting remain incomplete.
+The analytical core is a validated local DuckDB model with a still-provisional KBA geographic layer, separate source-grain BBSR charging-only layers, the Batch 18 KPI readiness register, and validated Batch 19/21 export contracts. Batch 13.2 corrects the Kassel city/county join only in its new layer and aggregates Hanau with the remaining Main-Kinzig source row; the official baseline, Trier treatment, and source dates remain preserved.
+
+The current runnable presentation layer is a static React/TypeScript/Vite/ECharts dashboard with `#national` and `#geographic` views. It reads only validated tracked exports plus a locally attributed 16-state GeoJSON asset. Tableau remains a historical design/exploration path: no native workbook or public Tableau view is claimed. The current GitHub/Pages status is documented in [publication readiness](docs/publication-readiness.md); no live URL, deployment, or publication is claimed, and the existing `origin` remote was not changed.
 
 ## Why this matters
 
@@ -51,7 +53,7 @@ The state-level KBA FZ 27.2 total labelled Deutschland is 2,365,047 BEVs for Jul
 - Python 3 standard-library ingestion and profiling scripts
 - DuckDB 1.4.5 in the current local environment
 - Tableau Desktop 2026.3 for local workbook authoring; Tableau Public remains a future reporting target
-- React, TypeScript, Vite, Apache ECharts, and Lucide for the Batch 23 local dashboard
+- React, TypeScript, Vite, Apache ECharts, and Lucide for the Batch 24 local dashboard
 - Git for local version control
 - GitHub as a future publication target, subject to final review and explicit approval
 
@@ -111,7 +113,7 @@ Batch 17 adds a read-only temporal-validity and sensitivity analysis for those c
 
 Batch 18 finalizes the publication-readiness boundary without implementing the next analytical phase. It adds a deterministic 59-row KPI readiness register, a historical-infrastructure feasibility decision (`BLOCKED` with current data), Tableau candidate/source-grain documentation, a question-led narrative recommendation and a decision register. The canonical statuses are `HEADLINE_READY`, `HEADLINE_READY_WITH_DATES`, `CONTEXT_ONLY`, `EXPLORATORY` and `NOT_SUPPORTED`. No DuckDB object, raw/reference file, source fingerprint, dependency, Tableau asset, remote, upload or publication changed.
 
-Batch 23 adds the local web dashboard described in [docs/web-dashboard-design.md](docs/web-dashboard-design.md). It reads only the validated Batch 19/21 CSV exports through a deterministic preparation script, renders `#national` and `#geographic` views with React/TypeScript/Vite/ECharts, includes the locally verified 16-state GeoJSON, and preserves source dates, state scope, methodology notes and selection interactions. The dashboard passed data preparation, TypeScript, production build and local browser checks. It does not modify DuckDB, raw sources, reference data or Tableau assets.
+Batch 23 established the local web dashboard described in [docs/web-dashboard-design.md](docs/web-dashboard-design.md). Batch 24 carries that implementation through the approved green visual system, Pages project-path compatibility, documentation, privacy review and publication-readiness gates. It reads only the validated Batch 19/21 CSV exports through a deterministic preparation script, renders `#national` and `#geographic` views with React/TypeScript/Vite/ECharts, includes the locally attributed 16-state GeoJSON, and preserves source dates, state scope, methodology notes and selection interactions. It does not modify DuckDB, raw sources, reference data or Tableau assets.
 
 Not complete: a dated BBSR/KBA compatibility bridge, KBA-level BBSR classification, native Tableau workbook assembly and screenshot verification, genuine historical infrastructure-panel development, final license review, and GitHub publication. Batch 12 Path B remains at zero strict verified KBA regions; Batch 18 explicitly marks historical infrastructure-panel development blocked until multiple dated snapshots and identity/change evidence exist. The Batch 23 dashboard remains a local static presentation layer until separate publication approval.
 
@@ -164,9 +166,9 @@ python3 scripts/10_build_bbsr_reference.py
 # Batch 17 read-only temporal KPI validity and cohort sensitivity analysis
 .venv/bin/python scripts/17_analyze_temporal_kpi_validity.py --json
 
-# Batch 23 local web dashboard (run from web/)
+# Local web dashboard (run from web/)
 cd web
-npm install
+npm ci
 npm run check
 npm run build
 # Choose one local server:
@@ -190,10 +192,10 @@ reports/      Human-readable validation reports
 scripts/      Download, profile, ingest, crosswalk, deployment, validation, and analysis code
 sql/          DuckDB settings and reproducible deployment SQL
 tableau/      Planned Tableau reporting notes
-web/          Batch 23 React/TypeScript dashboard and deterministic data prep
+web/          Batch 24 React/TypeScript dashboard and deterministic data prep
 ~~~
 
-The local DuckDB database, virtual environment, raw workbooks, temporary files, and uncontrolled CSV exports are excluded from version control. See [.gitignore](.gitignore) and [docs/github-publication-checklist.md](docs/github-publication-checklist.md).
+The local DuckDB database, virtual environment, raw workbooks, temporary files, and uncontrolled CSV exports are excluded from version control. See [.gitignore](.gitignore), [the security policy](SECURITY.md), and [the release checklist](docs/release-checklist.md).
 
 ## Documentation index
 
@@ -201,7 +203,18 @@ The local DuckDB database, virtual environment, raw workbooks, temporary files, 
 - [Architecture](docs/architecture.md)
 - [Web dashboard architecture](docs/web-dashboard-architecture.md)
 - [Web dashboard design](docs/web-dashboard-design.md)
+- [Web setup and reproducibility](docs/setup.md)
+- [Web user guide](docs/web-user-guide.md)
+- [GitHub Pages boundary](docs/github-pages.md)
+- [Publication readiness](docs/publication-readiness.md)
+- [Release checklist](docs/release-checklist.md)
+- [Contributing](CONTRIBUTING.md)
+- [Security](SECURITY.md)
+- [KPI summary and readiness boundary](docs/kpi-summary.md)
+- [Limitations](docs/limitations.md)
 - [Data sources](docs/data-sources.md)
+- [Attribution](docs/attribution.md)
+- [License and reuse decision](docs/license-choice.md)
 - [Data dictionary](docs/data-dictionary.md)
 - [KPI catalog](docs/kpi-catalog.md)
 - [Geographic methodology](docs/geographic-methodology.md)
@@ -229,6 +242,10 @@ The local DuckDB database, virtual environment, raw workbooks, temporary files, 
 - [Batch 22.5 local Tableau GUI automation capability check](reports/batch22_5_local_automation_capability_check.md)
 - [Batch 22.6 Tableau worksheet visual capture](reports/batch22_6_tableau_worksheet_visual_capture.md)
 - [Batch 23 web dashboard validation](reports/batch23_web_dashboard_validation.md)
+- [Batch 24 visual refinement/readiness](reports/batch24_web_visual_refinement.md)
+- [Publication readiness](docs/publication-readiness.md)
+- [GitHub Pages deployment boundary](docs/github-pages.md)
+- [Release checklist](docs/release-checklist.md)
 - [GitHub publication checklist](docs/github-publication-checklist.md)
 - [Phase validation reports](reports/phase01_data_profile.md), [Phase 02 schema inspection](reports/phase02_schema_inspection.md), [Phase 03 DuckDB validation](reports/phase03_duckdb_validation.md), [Batch 03 crosswalk validation](reports/batch03_crosswalk_validation.md), [Batch 06 geographic deployment](reports/batch06_geographic_deployment.md), [Batch 06.1 KPI documentation audit](reports/batch06-1_kpi_documentation_audit.md), [Batch 09 BBSR feasibility](reports/batch09_bbsr_feasibility.md), [Batch 10 BBSR reference validation](reports/batch10_bbsr_reference_validation.md), [Batch 11 BBSR/KBA compatibility audit](reports/batch11_bbsr_kba_compatibility.md), [Batch 12 two-path BBSR investigation](reports/batch12_bbsr_integration_paths.md), [Batch 13 BBSR charging-only deployment](reports/batch13_bbsr_charging_deployment.md), [Batch 13.1 owner-approved scenario](reports/batch13_1_bbsr_scenario_classification.md), [Batch 13.2 historical harmonization](reports/batch13_2_hanau_geographic_harmonization.md), [Batch 14 BBSR charging analysis](reports/batch14_bbsr_charging_analysis.md), [Batch 15 KBA EV stock analysis](reports/batch15_kba_ev_stock_analysis.md), [Batch 16 state EV/charging alignment](reports/batch16_state_ev_charging_alignment.md), and [Batch 17 temporal KPI validity](reports/batch17_temporal_kpi_validity.md)
 
@@ -260,7 +277,7 @@ separate future decisions.
 The current BBSR layer remains source-grain and must not be reinterpreted as
 KBA integration.
 
-Code is covered by the existing MIT LICENSE. Official source data retain the licenses and attribution requirements declared in the source manifest; redistribution and final publication rights require a separate review.
+Project code is covered by the existing [MIT license](LICENSE). Official source data retain the licenses and attribution requirements declared in the source manifest; redistribution of derived extracts, identifiers, coordinates, screenshots, and final publication rights require the separate review in [license-choice.md](docs/license-choice.md) and [attribution.md](docs/attribution.md).
 
 ## Batch 19 Tableau-ready exports
 
@@ -349,9 +366,9 @@ data, workbook, screenshot, remote, upload or publication changed.
 ## Batch 22.2 Tableau Desktop Authoring MCP setup
 
 Batch 22.2 completed the approved isolated official source build and Codex
-registration. Node.js `v22.23.4` is installed under
-`/Users/admin/dev/tools`, the pinned Tableau MCP `v5.3.0` source build is at
-`/Users/admin/dev/tools/tableau-mcp`, and `tableau-desktop` is registered as a
+registration. Node.js `v22.23.4` is installed under the local tools root, the
+pinned Tableau MCP `v5.3.0` source build is in an isolated local checkout, and
+`tableau-desktop` is registered as a
 local stdio server with telemetry disabled. The MCP initialized and exposed 85
 tools; headless template discovery passed.
 

@@ -1,6 +1,10 @@
 # GitHub publication checklist
 
-This checklist prepares a future publication review. Nothing in Batch 04 publishes or synchronizes the project.
+This supplemental checklist preserves the earlier publication gates. The
+current release handoff is [`docs/release-checklist.md`](release-checklist.md),
+and the current classification is recorded in
+[`docs/publication-readiness.md`](publication-readiness.md). Nothing in Batch
+24 publishes or synchronizes the project.
 
 ## Documentation and analytical review
 
@@ -46,3 +50,14 @@ This checklist prepares a future publication review. Nothing in Batch 04 publish
 - [ ] Git status and staged paths are clean and intentional.
 - [ ] No remote was added by an automated or local workflow.
 - [ ] Final user approval obtained before creating a remote, pushing, uploading, or publishing.
+
+## Batch 24 implementation references
+
+- [ ] Review [`docs/setup.md`](setup.md) and the actual `web/package-lock.json`.
+- [ ] Review [`docs/web-user-guide.md`](web-user-guide.md) and
+  [`docs/kpi-summary.md`](kpi-summary.md).
+- [ ] Review [`docs/attribution.md`](attribution.md) and
+  [`docs/license-choice.md`](license-choice.md).
+- [ ] Review the manual-only [`docs/github-pages.md`](github-pages.md) boundary;
+  do not dispatch `.github/workflows/deploy-pages.yml` without explicit owner
+  approval.
