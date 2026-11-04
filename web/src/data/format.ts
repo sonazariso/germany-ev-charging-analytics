@@ -4,6 +4,12 @@ export const formatCount = (value: number | null | undefined) =>
 export const formatOneDecimal = (value: number | null | undefined) =>
   value === null || value === undefined ? '—' : new Intl.NumberFormat('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(value)
 
+export const formatRatio = (value: number | null | undefined) =>
+  value === null || value === undefined ? '—' : new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value)
+
+export const formatRatioExact = (value: number | null | undefined) =>
+  value === null || value === undefined ? '—' : new Intl.NumberFormat('en-US', { minimumFractionDigits: 6, maximumFractionDigits: 6 }).format(value)
+
 export const formatPercent = (value: number | null | undefined, digits = 2) =>
   value === null || value === undefined
     ? '—'

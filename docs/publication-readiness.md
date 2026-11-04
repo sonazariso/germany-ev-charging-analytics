@@ -1,11 +1,11 @@
 # Publication readiness
 
-## Current classification (Batch 26 audit — 2026-11-04)
+## Current classification (Batch 28 audit — 2026-11-04)
 
-- `LOCAL_SUBPATH_BUILD_VERIFIED`: the local root build and the real repository-
-  subpath build passed in Batch 25.1; the subpath server returned the HTML,
-  data and brand assets, and Chrome loaded all three hash routes and the tested
-  interactions. This is local evidence, not a deployment claim.
+- `LOCAL_SUBPATH_BUILD_VERIFIED`: Batch 25.1 and the separate Batch 27 handoff
+  report record local root/subpath build and browser evidence. Batch 27 also
+  reran the current root build and browser checks with Node.js 22.23.4. This is
+  local evidence, not a deployment claim.
 - `PUBLIC_REPOSITORY_VERIFIED`: the public repository URL is
   `https://github.com/sonazariso/germany-ev-charging-analytics`; the accessible
   remote `main` was `1d63919` when checked. The local documentation audit was
@@ -14,9 +14,13 @@
   `https://sonazariso.github.io/germany-ev-charging-analytics/` returned HTTP
   404 on 2026-11-04. No exact sharing URL is verified.
 - `GITHUB_DOCS_PARTIAL`: the public documentation kit and manual-only Pages
-  workflow are present, but final owner/legal approvals, dependency review and
-  clean-checkout release evidence remain open. The workflow's generated-file
-  guard also still requires the hero asset removed in Batch 25.1.
+  workflow are present. Batch 28 removed the stale generated-file assertion
+  for the hero asset removed in Batch 25.1, but the local correction has not
+  been pushed or dispatched; owner/legal approvals, dependency review and
+  clean-checkout release evidence remain open.
+- `NPM_VALIDATION_PARTIAL`: Batch 27 ran `npm run check` and `npm run build`
+  with Node.js 22.23.4. `npm ci`, `npm audit --json`, clean-checkout
+  reproduction and owner/legal approvals remain open.
 - `WEB_DASHBOARD_VERIFIED`: the exact 1440×900, 1920×1080, and 2560×1600
   captures, native 100% scroll captures, live Chrome routes, hash navigation,
   donut selection, geographic sorting, and state highlighting were verified
@@ -28,7 +32,9 @@
 Batch 25.1 finalized the active stack as Python/DuckDB → validated dashboard CSV
 exports → deterministic JSON → React/TypeScript/Vite/ECharts → manual GitHub
 Pages. The neutral export directory is `data/exports/dashboard/`; historical
-Tableau design and diagnostic records remain archived evidence only.
+Tableau design and diagnostic records remain archived evidence only. Batch 27
+extends the local baseline to four routes, including `#fleet-charging`; this is
+still local evidence and is not a deployment claim.
 
 ## Validated boundary
 
@@ -55,9 +61,9 @@ The analytical facts retain these dates and scopes:
 2. Complete tracked/history privacy and published-asset review.
 3. Confirm source-derived extract, coordinate, screenshot, and map reuse terms.
 4. Confirm MIT code-license intent and repository Pages/environment settings.
-5. Update the stale hero-file guard in the workflow through a separately
-   approved change, then obtain explicit owner approval before any manual Pages
-   dispatch.
+5. Review and approve the local workflow-only guard correction, complete the
+   remaining dependency/audit checks, and obtain explicit owner approval before
+   any push or manual Pages dispatch.
 
 The tracked/staged-tree privacy scan found no credentials, raw workbooks,
 DuckDB/WAL files, unapproved source binaries or real personal paths. Expected
@@ -82,8 +88,8 @@ it.
   Vite base URL for project-site assets and JSON requests.
 - The installed workflow is manual-only (`workflow_dispatch`); it is intended
   to run the lockfile install, data/type check, Pages-base-path build and
-  generated-file guard before uploading the artifact. It was not dispatched,
-  and its hero-file guard is stale for the current artifact.
+  generated-file guard before uploading the artifact. Batch 28 removed the
+  obsolete hero assertion locally. It was not dispatched or pushed.
 - The real local test URL was
   `http://127.0.0.1:4174/germany-ev-charging-analytics/`. National and
   geographic and urban/rural hash routes loaded; map/state selection, table
@@ -110,14 +116,18 @@ history cleanup with a separately verified backup, review of all reachable
 refs and coordinated force-push is required before publication. No rewrite or
 force-push was attempted.
 
-## Additional release blocker
+## Dependency audit status
 
-`npm audit --omit=dev` reports one moderate direct-production `echarts`
-advisory for the locked 5.6.0 range; the full audit also reports a high Vite
-development-server advisory for the locked 7.1.7 range. The static Pages
-artifact does not run the Vite dev server, but the dependency review and an
-owner-approved upgrade/test decision remain open before calling the release
+The lockfile still pins `echarts@5.6.0` and `vite@7.1.7`. Batch 26 recorded a
+moderate production `echarts` advisory and a high development-server `vite`
+advisory, but Batch 28 could not rerun `npm audit --json` because npm is absent
+from the current environment. Treat those findings as unrefreshed historical
+evidence, not as a current audit result. The required audit and an
+owner-approved upgrade/risk decision remain open before calling the release
 public-ready.
+
+The complete Batch 28 history, license, workflow and environment evidence is
+in [`reports/batch28_publication_readiness.md`](../reports/batch28_publication_readiness.md).
 
 See the [release checklist](release-checklist.md), [attribution notice](attribution.md),
 [license decision](license-choice.md), and [GitHub Pages boundary](github-pages.md).

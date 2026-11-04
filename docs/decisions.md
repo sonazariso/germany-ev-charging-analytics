@@ -4,6 +4,33 @@ This log separates approved decisions, implementation details, and pending propo
 
 ## Approved decisions
 
+### Batch 27 Report 04 web implementation (2026-11-04)
+
+- Decision: Implement Report 04 as one hash-routed `#fleet-charging` page with
+  a 16-state regional ranking/table and a directly adjacent user-selected
+  infrastructure expansion simulator. Do not add a map, hero image, oversized
+  banner, BBSR vehicle join or KBA registration-region selector.
+- Decision: Reuse the validated `stateComparison` and `stateCharging` arrays
+  from `dashboard.json`. Derive the 16-state totals 2,362,218 BEVs and
+  211,253 charging-point slots in the frontend; keep the 2,829 `Sonstige` BEVs
+  outside the state scope.
+- Decision: Publish BEVs per charging point only as `CONTEXT_ONLY`, retaining
+  KBA `2026-07-01`, BNetzA `2026-09-30` and the 91-day gap. Do not label a
+  state adequate, inadequate, underserved, in shortage or in surplus.
+- Decision: Start the simulator without a target. After a valid positive input,
+  calculate `CEIL(BEV stock / target)` independently for every state and
+  `MAX(0, target - existing)` for additional points; sum those state results
+  for the all-state scope. Invalid, empty, zero, negative, non-finite and
+  numerically unsafe inputs produce no scenario output.
+- Reason: The validated data supports a transparent cross-snapshot comparison
+  and arithmetic scenario, but not an official infrastructure adequacy
+  threshold, demand model or investment recommendation.
+- Status: Approved and implemented locally. No export, DuckDB object,
+  dependency, remote, upload, deployment or publication changed.
+- Evidence: `web/src/pages/FleetChargingView.tsx`,
+  `web/public/data/dashboard.json`,
+  `reports/batch27_fleet_charging_dashboard_validation.md`.
+
 ### Batch 25.1 compact shell and Report 04 boundary (2026-11-04)
 
 - Decision: Remove the shared photographic hero/banner from the active web

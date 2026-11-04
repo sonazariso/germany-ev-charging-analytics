@@ -49,21 +49,22 @@ file; the crosswalk mappings remain partly provisional and are not an official
 boundary gazetteer. Tableau design/diagnostic work from Batches 20–22 is
 historical archival evidence only and is not a current dependency.
 
-Batch 25 maintains the static web presentation path. It starts from the
+Batch 27 maintains the static web presentation path. It starts from the
 validated Batch 19/21 CSV contracts under `data/exports/dashboard/`, validates
 and normalizes them with
 `web/scripts/prepare-data.mjs`, writes `web/public/data/dashboard.json`, and
-serves three React/ECharts pages through Vite. The browser never connects to
+serves four React/ECharts pages through Vite. The browser never connects to
 DuckDB or an external API. The page-two map uses a locally verified 16-state
 GeoJSON asset with attribution and checksum metadata. See
 [`web-dashboard-architecture.md`](web-dashboard-architecture.md) and
 [`web-dashboard-design.md`](web-dashboard-design.md).
 
 The active browser reports are `/#national` (National Summary), `/#geographic`
-(Geographic View), and `/#urban-rural` (Urban vs. Rural Charging
-Infrastructure). Their input contracts, KPI formulas, dates, and limitations
-are documented in [`web-user-guide.md`](web-user-guide.md). No report connects
-to DuckDB at runtime or presents a Tableau workbook.
+(Geographic View), `/#urban-rural` (Urban vs. Rural Charging Infrastructure),
+and `/#fleet-charging` (EV Fleet & Charging Infrastructure Alignment). Their
+input contracts, KPI formulas, dates, and limitations are documented in
+[`web-user-guide.md`](web-user-guide.md). No report connects to DuckDB at
+runtime or presents a Tableau workbook.
 
 ## Source and ingestion stages
 

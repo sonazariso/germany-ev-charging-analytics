@@ -18,9 +18,10 @@ file merely exists.
 ## Web verification
 
 - [ ] `npm ci`, `npm run check`, and `npm run build` pass in a clean checkout.
-- [ ] All three local hash pages load from the production preview.
-- [ ] National, geographic and urban/rural pages are inspected at 1440×900, 1920×1080,
-  and 2560×1600 at 100% zoom where the host supports those viewports.
+- [ ] All four local hash pages load from the production preview.
+- [ ] National, geographic, urban/rural and fleet-alignment pages are inspected
+  at 1440×900, 1920×1080, and 2560×1600 at 100% zoom where the host supports
+  those viewports.
 - [ ] No horizontal overflow, unintended nested scroll, clipped header,
   overlapping legend, or unreadable chart label is present.
 - [ ] Donut selection, map hover/selection, 16-state table, keyboard sorting,
@@ -28,8 +29,10 @@ file merely exists.
 - [ ] The Pages-subpath build is rehearsed with the real repository slug;
   favicon, header icon and JSON requests load below that path, with no
   unexpected image hero/banner request.
-- [ ] The Pages workflow's generated-file guard matches the current artifact;
-  it does not require the hero asset removed in Batch 25.1.
+- [ ] The owner-approved Pages workflow commit is tested in CI; its generated-
+  file guard matches the current artifact and does not require the hero asset
+  removed in Batch 25.1. Batch 28 verified this condition statically in the
+  local workflow file but did not push or dispatch it.
 - [ ] Actual screenshots, if retained, have informative filenames, alt text,
   source dates, and owner approval. No mock/AI image is used as evidence.
 
@@ -52,8 +55,10 @@ file merely exists.
   screenshots, and any historical workbook artifacts is approved.
 - [ ] Owner approval covers the Adobe-supplied decorative icon assets and their
   redistribution terms.
-- [ ] `npm audit --omit=dev` has no unresolved production dependency advisory,
-  or the owner has recorded an explicit risk decision and upgrade plan.
+- [ ] `npm audit --json` and `npm audit --omit=dev` have no unresolved
+  dependency advisory, or the owner has recorded an explicit risk decision and
+  upgrade plan. Batch 27's check/build validation passed; the audit remains a
+  separate release gate.
 - [ ] GitHub Pages repository/environment configuration is approved.
 - [ ] Owner explicitly approves the manual workflow dispatch.
 
@@ -61,8 +66,8 @@ file merely exists.
 
 - [ ] Record the local commit SHA, build/check results, checksums, screenshots
   (if any), final status codes, and the live URL only after deployment.
-- [ ] Record exact verified URLs for `/#national`, `/#geographic`, and
-  `/#urban-rural`; an expected project URL or HTTP 404 is not deployment
-  evidence.
+- [ ] Record exact verified URLs for `/#national`, `/#geographic`,
+  `/#urban-rural`, and `/#fleet-charging`; an expected project URL or HTTP 404
+  is not deployment evidence.
 - [ ] Confirm that no remote, push, upload, or deployment occurred before that
   approval.

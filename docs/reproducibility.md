@@ -76,10 +76,26 @@ byte-identical SHA-256 values.
 
 The active reports are `/#national` (BNetzA national counts, power bands,
 equipment status, and KBA national history), `/#geographic` (16-state BNetzA/
-KBA comparison and local map), and `/#urban-rural` (four historical BBSR
-charging-only types). Their exact input files, KPI definitions, and limitations
-are in the [web dashboard user guide](web-user-guide.md). No deployed Pages URL
-is verified; the candidate URL returned HTTP 404 on 2026-11-04.
+KBA comparison and local map), `/#urban-rural` (four historical BBSR
+charging-only types), and `/#fleet-charging` (16-state BEV/point comparison
+and a user-selected arithmetic scenario). Their exact input files, KPI
+definitions, and limitations are in the [web dashboard user guide](web-user-guide.md).
+No deployed Pages URL is verified; the candidate URL returned HTTP 404 on
+2026-11-04.
+
+Batch 28 audited the Pages workflow and removed its obsolete hero-file guard
+locally. The required web validation commands remain exactly:
+
+~~~bash
+cd web
+npm ci
+npm audit --json
+npm run check
+npm run build
+~~~
+
+They were not executable in the Batch 28 shell because Node.js and npm were not
+available; no installation or system configuration change was made.
 
 From the repository root, the two read-only export validators are:
 
@@ -539,7 +555,8 @@ four mutually exclusive power bands; then writes the deterministic
 `web/public/data/dashboard.json` artifact. It records source checksums, roles,
 dates and map provenance in that artifact.
 
-The browser routes are `/#national`, `/#geographic` and `/#urban-rural`. The map uses the
+The browser routes are `/#national`, `/#geographic`, `/#urban-rural` and
+`/#fleet-charging`. The map uses the
 versioned local asset `web/public/data/germany-states.geo.json`; its source and
 license metadata are in `web/public/data/geo-attribution.md`. `web/node_modules`
 and `web/dist` are ignored. The dashboard preparation script does not write
@@ -566,6 +583,6 @@ site contained the dashboard JSON, 16-state GeoJSON and icon PNG. The older
 Batch 24 rehearsal also checked the then-present hero PNG; Batch 25.1 removed
 that decorative asset from the active artifact. Serving `dist/` under the
 matching project directory returned HTTP 200 for the HTML, JSON files, map and
-remaining brand assets. The current browser has three hash routes; geographic
-selection, clearing, sorting, the 16-state table cue and urban/rural category
-selection remain available.
+remaining brand assets. The current browser has four hash routes; geographic
+selection, clearing, sorting, the 16-state table cue, urban/rural category
+selection, and Report 04 scenario input/scope/reset checks remain available.

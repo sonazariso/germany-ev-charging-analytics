@@ -1,15 +1,22 @@
 # Report 04 — Fleet and Charging Infrastructure Alignment
 
-**Status: DESIGN PROPOSAL — NOT IMPLEMENTED**
+**Status: IMPLEMENTED IN THE LOCAL WEB DASHBOARD — Batch 27**
 
-This document defines a possible fourth dashboard report. It does not add a
-route, data export, DuckDB view, simulator, threshold, API, or production
-calculation to the current application. The existing three routes remain
-unchanged by this proposal.
+This document records the approved Report 04 contract and its Batch 27
+implementation as one interactive page at `#fleet-charging`. It reuses the
+validated dashboard JSON contract; it does not add a DuckDB view, raw-data
+join, API, or new export. The page contains the two sections defined below and
+does not add a map, hero image, or oversized banner.
+
+Batch 27 intentionally narrows the earlier design concept: the regional
+section uses the ranking chart and exact-value table, and the simulator offers
+the validated 16-state scope only. The `BEVs per charging point` ratio remains
+`CONTEXT_ONLY`, and the simulator has no default or official sufficiency
+threshold.
 
 ## Purpose and boundary
 
-Report 04 would put registered battery-electric vehicle stock and the
+Report 04 puts registered battery-electric vehicle stock and the
 published public-charging register into one explicitly date-labelled planning
 surface. The comparison is descriptive and scenario-oriented. It must not be
 presented as a measure of charger sufficiency, utilization, demand, queueing,
@@ -49,13 +56,16 @@ measure set is:
 4. optional descriptive point-power shares from the existing mutually
    exclusive bands, retaining the BNetzA date.
 
-The state-level comparison would provide three coordinated surfaces:
+The implemented state-level comparison provides two coordinated surfaces:
 
-- a 16-state map for one selected measure at a time;
-- a ranking view for BEV stock, charging points, or the
-  `CONTEXT_ONLY` ratio; and
-- an exact-value comparison table with both source dates, denominators,
-  point counts, BEV counts, and the context-only status.
+- a horizontal ranking view for the `CONTEXT_ONLY` ratio across all 16 states;
+  and
+- an exact-value comparison table with sortable columns, linked state
+  highlighting, keyboard interaction, both source dates, denominators, point
+  counts, BEV counts, and the context-only status.
+
+No geographic map is used in Report 04. The existing `#geographic` report
+retains the project-wide state map.
 
 The ratio must not receive an “adequate/insufficient”, target, shortage, or
 performance interpretation. A national row may be shown only when its scope
@@ -82,12 +92,13 @@ infrastructure need.
 
 ### Proposed controls and calculation
 
-The user could select one scope:
+The user can select one scope:
 
-- Germany / the validated 16-state total;
-- one of the 16 federal states; or
-- an optional KBA registration-region scope, only where the existing
-  registration-region aggregation and mapping rules support it.
+- all 16 named federal states; or
+- one of the 16 federal states.
+
+The implementation does not expose a KBA registration-region selector and does
+not use a BBSR geography join.
 
 The user would enter a hypothetical positive target in **BEVs per charging
 point**. There is deliberately **no default established sufficiency
@@ -120,19 +131,22 @@ The simulator must preserve the established grain rules:
 - do not silently convert the provisional BBSR mappings into KBA mappings; and
 - keep the BBSR 2025 target geography as a separate charging-only layer.
 
-An unsupported or provisional mapping must be shown as such or excluded from
-the optional KBA selector. It must never be duplicated to make a scenario
-total appear complete.
+The 16-state selector excludes the optional registration-region and BBSR
+mapping paths. No unsupported or provisional mapping is duplicated or used to
+make a scenario total appear complete.
 
-## Proposed implementation contract
+## Implemented web contract
 
-If approved later, implementation should reuse the existing validated
-state/KBA exports and metadata, add a separate Report 04 preparation contract,
-and add tests for date labels, scope reconciliation, `ceil` behavior, zero and
-non-positive results, and unsupported mappings. It should not alter the
-current national, geographic, or urban/rural calculations.
+The page reuses the existing validated `stateComparison` and `stateCharging`
+arrays in `web/public/data/dashboard.json`. It derives the 16-state BEV total,
+charging-point total, weighted ratio, state ranking and table values in the
+frontend without hardcoding live KPI values. The simulator calculates each
+state independently with `ceil`, applies `max(0, target - existing)`, and sums
+the state-level results for the all-state scope. Empty, zero, negative,
+non-finite and numerically unsafe inputs produce no scenario output.
 
-Implementation approval should also resolve the intended KBA registration
-region coverage, treatment of missing/provisional mappings, input bounds and
-formatting, and the wording of the scenario disclaimer. Until those decisions
-are approved, Report 04 remains design-only.
+The page does not alter the national, geographic, or urban/rural calculations.
+The visible methodology note carries the required scenario disclaimer, source
+date gap, register-coverage limitation, private/workplace charging limitation,
+unmodeled utilization/accessibility/reliability/energy/grid constraints, and
+the absence of an official adequacy threshold.

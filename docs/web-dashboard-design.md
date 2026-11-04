@@ -2,7 +2,7 @@
 
 ## Product intent
 
-The Batch 25 dashboard is a compact three-page analytical surface for the
+The Batch 27 dashboard is a compact four-page analytical surface for the
 validated local evidence. It answers two questions in sequence:
 
 1. What is the national charging-register picture and how does registered EV
@@ -11,6 +11,9 @@ validated local evidence. It answers two questions in sequence:
    federal states?
 3. How do charging-point totals and declared-power composition differ across
    historical BBSR urban/rural categories?
+4. How do registered BEV stock and published point slots align across the 16
+   states, and what does a user-selected arithmetic target imply at the state
+   level?
 
 The design keeps exact values, dates, source grain and caveats close to the
 visuals. It is deliberately descriptive and does not imply infrastructure
@@ -30,7 +33,7 @@ The interface uses the approved Batch 24 palette exactly:
 - Neutral support: a very light sage canvas, white panels, muted green-gray
   copy and pale green grid/border lines.
 
-Color roles are stable across all three pages. Deep forest and medium forest carry
+Color roles are stable across all four pages. Deep forest and medium forest carry
 headline text, selected states and the strongest series; sage and light sage
 carry infrastructure context; olive distinguishes fast/penetration measures;
 lime yellow is reserved for ultra-fast power and the small maintenance status.
@@ -131,9 +134,9 @@ penetration by state using the same state key as the map, ranking and table.
 
 ## Interaction rules
 
-- Header navigation switches between `#national`, `#geographic` and
-  `#urban-rural` without a server-side route and keeps an active underline plus
-  `aria-current`.
+- Header navigation switches between `#national`, `#geographic`,
+  `#urban-rural` and `#fleet-charging` without a server-side route and keeps an
+  active underline plus `aria-current`.
 - Donut segments and the external power-band legend highlight a selected band;
   a clear action restores the all-visible default.
 - Map states, ranking rows, table rows and BEV-penetration bars select a state.
@@ -189,3 +192,28 @@ consolidated to the historical target, Kassel uses the corrected city
 classification, and Trier/Trier-Saarburg remain separate. It explicitly says
 that no KBA ratio, demand, adequacy, accessibility, utilization, availability
 or causal conclusion is supported.
+
+## Page 4 — EV Fleet & Charging Infrastructure Alignment
+
+Batch 27 adds a single `#fleet-charging` page with two vertically ordered
+sections. The first section shows three derived 16-state KPIs (BEV stock,
+charging points and `CONTEXT_ONLY` BEVs per point), a zero-baseline horizontal
+ranking across all 16 named states, and a compact exact-value table. The table
+sorts every displayed column, links row selection to chart highlighting,
+provides a clear-selection control, and supports Enter/Space keyboard
+activation. `Deutschland` and `Sonstige` remain outside this state comparison.
+
+The second section is an intentionally empty-by-default simulator. A native
+scope selector offers all 16 states or one state, a positive numeric field has
+an example placeholder of `10`, and reset clears both controls. Valid input
+calculates target points independently for each state using `CEIL(BEV stock /
+target ratio)`, clamps additional points at zero, and sums state-level results
+for the all-state scope. The scenario chart ranks calculated additional point
+slots and the detail table exposes the state-level arithmetic.
+
+The simulator is labelled user-selected and hypothetical. Its methodology note
+states that outputs are not verified infrastructure shortages or investment
+recommendations and lists the registered-stock, private/workplace charging,
+register coverage, date-gap, utilization/accessibility/reliability/energy/grid
+and no-official-threshold limitations. No map, hero image or oversized banner
+is used on this page.

@@ -2,9 +2,26 @@
 
 This roadmap distinguishes established work from planned work. A planned item is not presented as complete.
 
+## Batch 28 publication readiness and blocker resolution
+
+- [x] Establish the baseline and identify the current four local routes and
+  their publication boundary.
+- [x] Audit reachable Git history for the five known personal-path exposure
+  points without printing secrets or rewriting history.
+- [x] Review authoritative source/license evidence and keep unresolved
+  redistribution and owner-supplied asset approvals explicit.
+- [x] Audit the manual Pages workflow and remove the stale hero-file assertion
+  with the smallest workflow-only correction.
+- [x] Update the release/status/publication documentation and private Persian
+  reference outside Git.
+- [x] Run `npm run check` and `npm run build` with the locally available Node.js
+  22.23.4 runtime; retain `npm ci`/audit as separate clean-checkout gates.
+- [ ] Obtain owner approval for history remediation, source/asset licensing,
+  dependency risk, Pages settings, push and manual workflow dispatch.
+
 ## Batch 26 documentation-only audit
 
-- [x] Reconcile the active English documentation with the three real web
+- [x] Reconcile the active English documentation with the four real web
   reports, their hash routes, source inputs, KPI definitions, and limitations.
 - [x] Set the active stack to Python/DuckDB → React/TypeScript → Vite/Apache
   ECharts → GitHub Pages, with Pages explicitly marked as not deployed.
@@ -62,10 +79,10 @@ This roadmap distinguishes established work from planned work. A planned item is
   approved exact-recolor branding, and recorded publication blockers without
   pushing or dispatching Pages.
 - Batch 25.1: removed the shared photographic hero/banner and unused asset,
-  tightened the three-page desktop layout while preserving the validated data
+  tightened the compact desktop layout while preserving the validated data
   contract and interactions, and recorded exact before/after visual QA. Added
-  the design-only Report 04 proposal; no simulator, threshold, route or new
-  data contract was implemented.
+  the design-only Report 04 proposal; its implementation was deferred to
+  Batch 27.
 
 These are project milestones supported by local artifacts. They are not historical Git commits unless a local commit is explicitly identified in the handoff.
 
@@ -93,12 +110,29 @@ These are project milestones supported by local artifacts. They are not historic
 - [x] Tighten shared spacing for 100% desktop viewing without fixed-height
   content hiding, horizontal overflow, or changes to KPI/data logic.
 - [x] Capture before/after screenshots and page-height measurements at
-  1440×900, 1920×1080 and 2560×1600 for all three routes.
+  1440×900, 1920×1080 and 2560×1600 for the active routes.
 - [x] Add the Report 04 regional-alignment and expansion-scenario design
   proposal with explicit dates, `CONTEXT_ONLY` ratio language, no default
   sufficiency threshold, and preserved Trier/provisional mapping rules.
-- [ ] Implement Report 04 only after scope, KBA coverage, input bounds,
-  disclaimer language and owner approval are resolved.
+- [x] Carry the Report 04 scope, KBA coverage, input bounds and disclaimer
+  boundary into the Batch 27 implementation.
+
+### Batch 27 Report 04 fleet and charging dashboard
+
+- [x] Add the `#fleet-charging` route and the
+  “EV Fleet & Charging Infrastructure Alignment” page using the validated
+  state comparison and charging extracts.
+- [x] Show all 16 federal states in a sortable, keyboard-accessible regional
+  ranking/table with the 91-day source-date context and `CONTEXT_ONLY` ratio
+  labeling.
+- [x] Add the blank-by-default, positive-number-only expansion simulator with
+  all-state and one-state scope, `CEIL`/`MAX(0, …)` derivation, and explicit
+  no-official-threshold wording.
+- [x] Validate the page with `npm run check`, `npm run build`, and native
+  Chrome interaction checks for target 10, Saarland scope, reset, invalid
+  input, sorting, and keyboard selection.
+- [x] Record the implementation and validation evidence in
+  `reports/batch27_fleet_charging_dashboard_validation.md`.
 
 ## Batch 06 completion
 

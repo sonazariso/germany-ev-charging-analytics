@@ -1,18 +1,20 @@
 import { useEffect, useState } from 'react'
-import { BarChart3, Building2, ChevronRight, CircleAlert, Database, MapPinned } from 'lucide-react'
+import { BarChart3, Building2, ChevronRight, CircleAlert, Database, Gauge, MapPinned } from 'lucide-react'
 import { loadDashboardData } from './data/loadData'
 import type { DashboardData, GeoJsonFeatureCollection } from './data/types'
 import { GeographicView } from './pages/GeographicView'
+import { FleetChargingView } from './pages/FleetChargingView'
 import { NationalSummary } from './pages/NationalSummary'
 import { UrbanRuralView } from './pages/UrbanRuralView'
 
-type Page = 'national' | 'geographic' | 'urban-rural'
+type Page = 'national' | 'geographic' | 'urban-rural' | 'fleet-charging'
 
 const publicAsset = (path: string) => `${import.meta.env.BASE_URL}${path}`
 
 function pageFromHash() : Page {
   if (window.location.hash === '#geographic') return 'geographic'
   if (window.location.hash === '#urban-rural') return 'urban-rural'
+  if (window.location.hash === '#fleet-charging') return 'fleet-charging'
   return 'national'
 }
 
@@ -57,9 +59,10 @@ export default function App() {
             <span className="brand__copy"><strong>Germany EV</strong><small>Charging Analytics</small></span>
           </button>
           <nav className="primary-nav" aria-label="Dashboard pages">
-            <button type="button" className={`nav-button ${page === 'national' ? 'is-active' : ''}`} onClick={() => navigate('national')} aria-current={page === 'national' ? 'page' : undefined}><BarChart3 size={16} aria-hidden="true" /> National Summary</button>
-            <button type="button" className={`nav-button ${page === 'geographic' ? 'is-active' : ''}`} onClick={() => navigate('geographic')} aria-current={page === 'geographic' ? 'page' : undefined}><MapPinned size={16} aria-hidden="true" /> Geographic View</button>
-            <button type="button" className={`nav-button ${page === 'urban-rural' ? 'is-active' : ''}`} onClick={() => navigate('urban-rural')} aria-current={page === 'urban-rural' ? 'page' : undefined}><Building2 size={16} aria-hidden="true" /> Urban vs. Rural</button>
+            <button type="button" className={`nav-button ${page === 'national' ? 'is-active' : ''}`} onClick={() => navigate('national')} aria-label="National Summary" aria-current={page === 'national' ? 'page' : undefined}><BarChart3 size={16} aria-hidden="true" /><span className="nav-button__label">National Summary</span></button>
+            <button type="button" className={`nav-button ${page === 'geographic' ? 'is-active' : ''}`} onClick={() => navigate('geographic')} aria-label="Geographic View" aria-current={page === 'geographic' ? 'page' : undefined}><MapPinned size={16} aria-hidden="true" /><span className="nav-button__label">Geographic View</span></button>
+            <button type="button" className={`nav-button ${page === 'urban-rural' ? 'is-active' : ''}`} onClick={() => navigate('urban-rural')} aria-label="Urban vs. Rural" aria-current={page === 'urban-rural' ? 'page' : undefined}><Building2 size={16} aria-hidden="true" /><span className="nav-button__label">Urban vs. Rural</span></button>
+            <button type="button" className={`nav-button ${page === 'fleet-charging' ? 'is-active' : ''}`} onClick={() => navigate('fleet-charging')} aria-label="Fleet Alignment" aria-current={page === 'fleet-charging' ? 'page' : undefined}><Gauge size={16} aria-hidden="true" /><span className="nav-button__label">Fleet Alignment</span></button>
           </nav>
           <div className="topbar__status"><Database size={14} aria-hidden="true" /> Validated local extracts <ChevronRight size={13} aria-hidden="true" /></div>
         </div>
@@ -75,8 +78,12 @@ export default function App() {
           <div className="loading-state" role="status"><span className="loading-state__spinner" /> Loading validated dashboard data…</div>
         ) : page === 'national' ? (
           <NationalSummary data={dashboard} />
+        ) : page === 'geographic' ? (
+          <GeographicView data={dashboard} geoJson={geoJson} />
+        ) : page === 'urban-rural' ? (
+          <UrbanRuralView data={dashboard} />
         ) : (
-          page === 'geographic' ? <GeographicView data={dashboard} geoJson={geoJson} /> : <UrbanRuralView data={dashboard} />
+          <FleetChargingView data={dashboard} />
         )}
       </main>
 

@@ -3,15 +3,17 @@
 This guide describes the owner-controlled publication path. The public
 repository is `https://github.com/sonazariso/germany-ev-charging-analytics`, but
 the candidate Pages URL returned HTTP 404 on 2026-11-04. No live dashboard URL
-is verified. Batch 26 did not push, dispatch, deploy, or change the workflow.
+is verified. Batch 28 corrected the stale hero-file guard locally; it did not
+push, dispatch, deploy, or upload.
 
 ## Before Push
 
 1. Review `reports/batch25_web_only_migration_validation.md` and resolve every
    `PUBLICATION_NOT_READY` blocker.
-2. Resolve the stale `dist/assets/ev-charging-hero.png` generated-file check in
-   `.github/workflows/deploy-pages.yml` in a separately approved workflow
-   change; Batch 25.1 removed that asset and Batch 26 is documentation-only.
+2. Review and approve the smallest workflow-only correction in
+   `.github/workflows/deploy-pages.yml`: the removed
+   `dist/assets/ev-charging-hero.png` is no longer asserted. Batch 25.1 removed
+   that asset; the correction has not been pushed.
 3. Review the five historical commits containing personal absolute paths and
    decide whether an owner-approved history cleanup is required. Do not rewrite
    history from GitHub Desktop alone and do not force-push without an approved
@@ -42,15 +44,14 @@ is verified. Batch 26 did not push, dispatch, deploy, or change the workflow.
    run `Publish EV dashboard to GitHub Pages` manually on `main`.
 3. Confirm the workflow's `npm ci`, `npm run check`, project-path build and
    generated-file guard all pass before accepting the deployment. A local build
-   is insufficient while the stale hero-file guard remains.
-4. Test `#national`, `#geographic` and `#urban-rural` at the resulting project
-   URL. Check the JSON, GeoJSON, exact recolored icon and favicon requests
-   in the browser network panel; no request should use a root-absolute path or
-   mixed-content HTTP URL.
+   is insufficient evidence of deployment, even after the local guard fix.
+4. Test `#national`, `#geographic`, `#urban-rural` and `#fleet-charging` at
+   the resulting project URL. Check the JSON, GeoJSON, exact recolored icon and
+   favicon requests in the browser network panel; no request should use a
+   root-absolute path or mixed-content HTTP URL.
 5. Record the exact verified URLs only after deployment, for example the base
-   URL plus `#national`, `#geographic`, and `#urban-rural`. Add a live URL to
-   `README.md` only after the deployed pages and owner/legal review are
-   confirmed.
+   URL plus all four hash routes. Add a live URL to `README.md` only after the
+   deployed pages and owner/legal review are confirmed.
 
 The workflow is intentionally manual-only. A local build, a GitHub Desktop push,
 or the existence of `.github/workflows/deploy-pages.yml` is not proof that a

@@ -1,11 +1,12 @@
 # Germany EV Charging Analytics — web dashboard
 
-This is the Batch 25 React/TypeScript/Vite implementation of the approved
-three-page executive overview:
+This is the Batch 27 React/TypeScript/Vite implementation of the approved
+four-page executive overview:
 
 - `#national` — National Summary
 - `#geographic` — Geographic View
 - `#urban-rural` — Urban vs. Rural Charging Infrastructure
+- `#fleet-charging` — EV Fleet & Charging Infrastructure Alignment
 
 ## Run locally
 
@@ -57,6 +58,14 @@ No DuckDB object, raw source workbook, or source export is modified.
 - Urban/rural category selection highlights both charts and the comparison
   table without filtering or changing totals; clear-selection restores the
   default and route navigation resets transient selection state.
+- Fleet Alignment derives its 16-state BEV stock, charging-point total and
+  `CONTEXT_ONLY` BEVs-per-point ratio from the validated state contracts. Its
+  ranking/table use all named states only; `Deutschland` and `Sonstige` are
+  not added to the state scope.
+- The fleet simulator starts without a target. After a valid positive input,
+  it calculates `CEIL(BEV stock / target)` and `MAX(0, target - existing)`
+  independently by state, then sums those results for the all-state scope.
+  The target is hypothetical and is not an official adequacy standard.
 - The urban/rural page remains charging-only and descriptive. It uses BBSR
   historical target geography and does not join KBA stock or claim adequacy,
   demand, accessibility, utilization or availability.
@@ -76,7 +85,8 @@ and its linked publication documents.
 The dashboard is descriptive. It does not present charger adequacy, demand,
 utilization, availability, historical infrastructure stock, or causality. The
 urban/rural page presents historical BBSR target geography, not a dated
-infrastructure time series.
+infrastructure time series. Fleet scenario outputs are arithmetic only and do
+not establish verified infrastructure shortages or investment recommendations.
 
 ## Publication status checked on 2026-11-04
 
@@ -84,7 +94,8 @@ The public repository is reachable at
 `https://github.com/sonazariso/germany-ev-charging-analytics`, but the candidate
 Pages address `https://sonazariso.github.io/germany-ev-charging-analytics/`
 returned HTTP 404. No live dashboard or sharing URL is claimed. The Pages
-workflow is manual-only and its current generated-file guard still names the
-removed `dist/assets/ev-charging-hero.png`; this is a separate owner-approved
-workflow blocker. Batch 26 makes no workflow, application, asset, data or
-deployment change.
+workflow is manual-only; Batch 28 removed the obsolete
+`dist/assets/ev-charging-hero.png` assertion locally, but the workflow was not
+pushed or dispatched. Batch 27's `npm run check` and `npm run build` passed with
+Node.js 22.23.4; dependency audit and fresh deployment evidence remain open.
+No dependency, asset, data or deployment change was made.

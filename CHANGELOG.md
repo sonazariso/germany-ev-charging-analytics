@@ -2,6 +2,52 @@
 
 This changelog records project milestones and local repository changes. Historical Batch 01–03 entries describe work evidenced by local reports; they do not imply historical Git commits or inferred dates.
 
+## 2026-11-04 — Batch 28 publication-readiness and blocker resolution
+
+- Audited the current Batch 27 working tree, verified that local commit
+  `9d86cea4` is present, and preserved the four-route local implementation;
+  the three previously validated routes remain the publication baseline.
+- Audited all reachable Git history and the five previously identified
+  personal-path exposure points. No credential, API token, private key, raw
+  workbook, DuckDB/WAL or private-project file was found in reachable objects;
+  history cleanup remains an owner-approved, backup-first decision.
+- Reviewed authoritative source/license evidence for BNetzA, KBA, BBSR and
+  the local GeoJSON, while keeping derived-extract, coordinate, screenshot and
+  owner-supplied icon redistribution approval open. MIT remains distinct from
+  source-data terms.
+- Removed only the stale
+  `dist/assets/ev-charging-hero.png` assertion from the manual Pages workflow;
+  permissions, Node 22 setup, repository base path, source-data inputs and
+  current branding guards remain unchanged.
+- The current shell had no Node.js/npm runtime, so `npm ci`, `npm audit
+  --json`, `npm run check` and `npm run build` remain pending. No dependency,
+  React/TypeScript/CSS, asset, data, remote, push, upload or deployment change
+  was made.
+- Updated the active publication documents and the private Persian reference
+  outside Git. Result: `BATCH28_PARTIAL`; no live Pages URL is claimed.
+
+## 2026-11-04 — Batch 27 Report 04 fleet and charging dashboard
+
+- Added the hash-routed `#fleet-charging` page, “EV Fleet & Charging
+  Infrastructure Alignment,” as one compact page with Regional Infrastructure
+  Comparison and Hypothetical Infrastructure Expansion Simulator sections.
+- Reused the validated `stateComparison` and `stateCharging` contracts to
+  derive the 16-state totals 2,362,218 BEVs, 211,253 charging-point slots and
+  the approximately 11.18 `CONTEXT_ONLY` BEVs-per-point ratio. `Deutschland`
+  and `Sonstige` remain outside the state scope.
+- Added a zero-baseline all-state ratio ranking, exact tooltip labels, linked
+  sortable/keyboard-accessible comparison table and clear-selection behavior.
+- Added an empty-by-default simulator with all-state/one-state scope, positive
+  target validation, reset, independently calculated `CEIL`/`MAX(0, ...)`
+  state arithmetic, scenario ranking and detail table. No official adequacy
+  threshold, map, BBSR vehicle join, raw export, DuckDB object or investment
+  claim was added.
+- Updated the active Report 04 design contract, dashboard architecture, user
+  guide, reproducibility/publication routes, KPI/decision records, README,
+  project status and this changelog. `npm run check`, `npm run build`, local
+  Chrome interaction QA and `git diff --check` passed. No remote, upload,
+  deployment or publication occurred.
+
 ## 2026-11-04 — Batch 26 documentation-only audit
 
 - Audited the active three-report React/TypeScript/Vite/Apache ECharts product

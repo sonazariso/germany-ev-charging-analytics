@@ -27,11 +27,11 @@ The Vite base is `/` for local development and is supplied as
 `VITE_BASE_PATH=/<repository-name>/` by the manual-only Pages workflow. Runtime
 data and geometry URLs use `import.meta.env.BASE_URL`, so the same build works
 at a GitHub Pages project-site path. Navigation remains hash-based; no server
-rewrite is required for `#national`, `#geographic` and `#urban-rural`. The
-candidate Pages URL returned HTTP 404 on 2026-11-04, and the local workflow's
-generated-file guard still requires the removed hero asset; therefore no live
-Pages artifact is claimed. The workflow is outside the documentation-only
-scope of Batch 26.
+rewrite is required for `#national`, `#geographic`, `#urban-rural` and
+`#fleet-charging`. The candidate Pages URL returned HTTP 404 on 2026-11-04,
+and no live Pages artifact is claimed. The local implementation now contains
+all four routes, including the Batch 27 fleet route; publication still
+requires the owner-controlled Pages gates.
 
 ```mermaid
 flowchart LR
@@ -44,6 +44,7 @@ flowchart LR
     D --> G[National Summary]
     D --> H[Geographic View]
     D --> H2[Urban vs. Rural]
+    D --> H3[Fleet Alignment]
     F --> H
     G --> I[Local Vite build]
     H --> I
@@ -51,13 +52,16 @@ flowchart LR
 
 ## Runtime structure
 
-- `web/src/App.tsx` provides the hash-based three-page shell, header navigation,
+- `web/src/App.tsx` provides the hash-based four-page shell, header navigation,
   loading/error states, base-aware brand mark, source-date footer and page
   routing. The active shell has no image hero/banner.
 - `web/src/pages/NationalSummary.tsx` renders the national cards, interactive
   power-band mix, KBA stock history, and equipment status view.
 - `web/src/pages/GeographicView.tsx` renders the local 16-state map, ranking,
   comparison table, BEV-penetration chart and cross-panel selection state.
+- `web/src/pages/FleetChargingView.tsx` joins the validated state contracts in
+  memory, derives the 16-state comparison, and owns the user-selected
+  state-level expansion scenario. It does not add a map or a new export.
 - `web/src/components/EChart.tsx` owns ECharts registration, resize handling,
   disposal and option updates; chart components receive no raw CSV input.
 - `web/src/data/theme.ts` and `web/src/styles.css` define the approved Batch 24
@@ -79,8 +83,9 @@ The runtime routes and their validated inputs are:
 | National Summary | `/#national` | `national_charging_2026_09_30.csv`, `kba_national_stock_history.csv`, and the two preparation CSVs | BNetzA equipment/point counts, declared equipment MW, mutually exclusive maximum-per-point power bands, status, and national KBA history. |
 | Geographic View | `/#geographic` | `state_charging_2026_09_30.csv`, `state_ev_charging_comparison_2026.csv`, and the local 16-feature GeoJSON | Sixteen-state charging counts and declared-power shares, KBA passenger-car/BEV/PHEV stock, and BEV penetration. The comparison is KBA `2026-07-01` versus BNetzA `2026-09-30`. |
 | Urban vs. Rural Charging Infrastructure | `/#urban-rural` | `bbsr_type_charging_2025_geography.csv` and its provenance metadata | Four historical BBSR types, 400 target units from 401 source components, charging points, fast share, and `>=150`/`>=350 kW` composition. No KBA join. |
+| EV Fleet & Charging Infrastructure Alignment | `/#fleet-charging` | `state_charging_2026_09_30.csv` and `state_ev_charging_comparison_2026.csv` through `dashboard.json` | Sixteen-state BEV stock, published point slots, `CONTEXT_ONLY` BEVs per point, sortable comparison, and a user-selected state-level `CEIL`/`MAX(0, ...)` scenario. No KBA registration-region or BBSR join. |
 
-All three reports are descriptive. Equipment rows and point slots remain
+All four reports are descriptive. Equipment rows and point slots remain
 separate; the state report keeps `Deutschland`/`Sonstige` outside the 16-state
 sum; and the BBSR report keeps its 2025 geographic vintage visible. No report
 measures adequacy, demand, utilization, availability, queueing, or causality.
@@ -107,8 +112,8 @@ The dashboard preserves the existing contracts:
   BNetzA 2026-09-30;
 - the urban/rural page uses historical BBSR 2025 target units and BNetzA
   2026-09-30 charging-only source components; it does not join KBA;
-- no BEVs-per-point, adequacy, utilization, demand, shortage, or causal KPI is
-  introduced.
+- the fleet page labels BEVs per point `CONTEXT_ONLY`; it does not introduce an
+  adequacy, utilization, demand, shortage, or causal KPI.
 
 No database, raw workbook, reference crosswalk, or dashboard export is written
 by the web preparation script.
@@ -138,7 +143,8 @@ npm run preview
 npm run dev -- --host 127.0.0.1
 ```
 
-The local routes are `/#national`, `/#geographic` and `/#urban-rural`.
+The local routes are `/#national`, `/#geographic`, `/#urban-rural` and
+`/#fleet-charging`.
 `npm run check` rebuilds
 the JSON artifact and runs TypeScript validation. `npm run build` performs the
 production Vite build, and `npm run preview` serves that built bundle locally.
@@ -168,9 +174,11 @@ rewritten by this step. The metadata records the BBSR and BNetzA dates,
 historical unit/source-component counts, the source hash and the validation
 totals.
 
-Report 04 is documented separately as a design proposal only. It is not part
-of the browser contract, and the current app does not implement a BEV/point
-simulator or a sufficiency threshold.
+Report 04 is implemented at `/#fleet-charging` as a single page. It reuses the
+validated state arrays in `dashboard.json`, starts without a target, and
+calculates hypothetical outputs only after a valid positive user input. No
+official sufficiency threshold, map, registration-region selector or BBSR/KBA
+join is exposed.
 
 `web/src/pages/UrbanRuralView.tsx` owns the page-level selection state and
 renders the KPI cards, both charts, exact comparison table, findings and

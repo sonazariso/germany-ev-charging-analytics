@@ -2,36 +2,73 @@
 
 ## Current Batch
 
-Batch 26 is a documentation-only audit of the active web dashboard and its
-publication records, completed with `DOCS_ONLY_PASS`. The active
-product remains the three-report React/TypeScript/Vite/Apache ECharts dashboard:
-`#national`, `#geographic` and `#urban-rural`. Tableau is historical archive
-evidence, not the current delivery path.
+Batch 28 is the current GitHub publication-readiness and blocker-resolution
+audit with result `BATCH28_PARTIAL`. The prior Batch 27 implementation handoff
+was reproduced locally with Node.js 22.23.4: `npm run check` and `npm run build`
+both pass. Remaining Batch 28 work is publication evidence, dependency audit
+and owner approval.
+
+The actual local implementation contains four routes:
+`#national`, `#geographic`, `#urban-rural`, and `#fleet-charging`. The first
+three routes retain their validated contracts, while the fourth route uses the
+existing state comparison and charging extracts without adding a map, BBSR
+join, registration-region selector or official adequacy threshold. Tableau is
+historical archive evidence, not the current delivery path.
 
 Current publication statuses are `PUBLIC_REPOSITORY_VERIFIED`,
-`LOCAL_SUBPATH_BUILD_VERIFIED`, `PAGES_NOT_DEPLOYED`, `GITHUB_DOCS_PARTIAL`,
-`WEB_DASHBOARD_VERIFIED` and `PUBLICATION_NOT_READY`. The public repository
+`LOCAL_BUILD_VERIFIED`, `WORKFLOW_GUARD_CORRECTED_LOCALLY`,
+`NPM_VALIDATION_VERIFIED`,
+`PAGES_NOT_DEPLOYED`, `GITHUB_DOCS_PARTIAL`, `WEB_DASHBOARD_VERIFIED` and
+`PUBLICATION_NOT_READY`. The public repository
 `https://github.com/sonazariso/germany-ev-charging-analytics` was reachable
-anonymously on 2026-11-04; remote `main` was at
-`1d63919bcf0abba381449a126d7c7974d4e9c8c1`. The candidate Pages URL
-`https://sonazariso.github.io/germany-ev-charging-analytics/` returned HTTP
-404, so no live dashboard or sharing URL is claimed. The local Batch 26 work
-has not been pushed.
+anonymously on 2026-11-04; the candidate Pages URL
+`https://sonazariso.github.io/germany-ev-charging-analytics/` returned HTTP 404,
+so no live dashboard or sharing URL is claimed. No push, dispatch, upload or
+deployment occurred.
 
-The Pages workflow remains owner-controlled and manual-only
-(`workflow_dispatch`). Its current generated-file guard still requires the
-removed `dist/assets/ev-charging-hero.png`, so a separate owner-approved
-workflow fix is a publication blocker; Batch 26 does not modify workflow or
-application files. Other open gates are personal-path history review,
-source/map/brand redistribution licensing, dependency-audit review, Pages
-settings and clean-checkout approval.
+Other open gates are owner-approved history remediation, source-derived and
+map/brand redistribution licensing, a fresh dependency audit and clean-checkout
+reproduction, Pages settings, and explicit owner approval before pushing or
+dispatching the manual workflow. The workflow-only stale hero-file guard was
+corrected locally by Batch 28 and has not been pushed or dispatched.
 
-The documentation now records the exact report routes, source inputs, dates,
-KPI definitions, interactions, limits, reproducibility path, GitHub Desktop
-review flow and publication evidence. The private Persian KPI reference was
-updated outside this repository and remains unstaged. No application code,
-styles, assets, dependencies, workflow, source data, KPI value or remote state
-was changed by Batch 26.
+The private Persian KPI reference was updated outside this repository and
+remains unstaged. Batch 28 did not modify application code, styles, assets,
+dependencies, source data, DuckDB, KPI values or remote state. Detailed Batch
+27 implementation evidence is in
+[`reports/batch27_fleet_charging_dashboard_validation.md`](reports/batch27_fleet_charging_dashboard_validation.md).
+Detailed Batch 28 audit evidence is in
+[`reports/batch28_publication_readiness.md`](reports/batch28_publication_readiness.md).
+
+## Batch 27 implementation
+
+Report 04 is implemented as one page at `#fleet-charging` with the approved
+title “EV Fleet & Charging Infrastructure Alignment.” The upper section derives
+the 16-state totals 2,362,218 BEVs and 211,253 BNetzA charging-point slots,
+shows the weighted 11.18 BEVs-per-point ratio as `CONTEXT_ONLY`, ranks all 16
+states from a zero baseline, and provides a sortable exact-value table with
+linked state highlighting and keyboard-accessible selection/clearing.
+
+The lower section provides an all-state or one-state selector, an empty-by-
+default positive target input with example placeholder `10`, and reset control.
+For valid input it calculates `CEIL(BEVStock / TargetRatio)` independently for
+each state, clamps additional points with `MAX(0, ...)`, retains existing
+points, and sums state-level results for the all-state scope. Invalid, empty,
+zero, negative, non-finite and numerically unsafe inputs do not produce
+scenario outputs. The page adds no map, hero, BBSR vehicle join, KBA
+registration-region selector or official adequacy threshold.
+
+The Batch 27 validation report records the exact data totals, formulas,
+commands, browser checks, changed files and publication limitations. The
+remaining publication gates are external approvals and deployment evidence,
+not missing implementation validation.
+
+## Batch 26 documentation-only audit (historical)
+
+Batch 26 audited the active web dashboard and its publication records with
+`DOCS_ONLY_PASS`. The four-report status above supersedes its former
+three-report description; the publication blockers and the local Pages status
+remain unchanged.
 
 ## Batch 25.1 implementation handoff (historical)
 
@@ -60,14 +97,15 @@ measurements are in
 object, raw/reference file, source CSV/JSON contract, remote or publication
 changed.
 
-## Batch 25.1 design boundary
+## Batch 25.1 design boundary (historical; superseded by Batch 27)
 
 [`docs/report04_fleet_charging_design.md`](docs/report04_fleet_charging_design.md)
-is a design proposal only. It specifies a future 04A 16-state regional
-alignment and 04B user-selected hypothetical expansion scenario, with explicit
-KBA July 2026 / BNetzA September 2026 dates, `CONTEXT_ONLY` ratio labelling,
-no default sufficiency threshold, and preserved Trier/provisional mapping
-rules. No Report 04 route, simulator, new export or data join was implemented.
+was the design proposal that preceded the Batch 27 implementation. It specifies
+the future 04A 16-state regional alignment and 04B user-selected hypothetical
+expansion scenario, with explicit KBA July 2026 / BNetzA September 2026 dates,
+`CONTEXT_ONLY` ratio labelling, no default sufficiency threshold, and preserved
+Trier/provisional mapping rules. The implemented page is documented above and
+in the updated design contract; no new export or data join was required.
 
 ## Batch 25 urban/rural dashboard
 

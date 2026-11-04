@@ -3,7 +3,7 @@
 ## Prerequisites
 
 - Python 3 and the project environment for the analytical scripts;
-- Node.js 22.23.4 (the locally validated runtime) and npm;
+- Node.js 22 (the Pages workflow runtime) and npm;
 - the approved local source/reference inputs described in
   [`docs/data-sources.md`](data-sources.md).
 
@@ -28,6 +28,11 @@ The local preview uses the root base path. Open:
 - `http://127.0.0.1:4173/#national`
 - `http://127.0.0.1:4173/#geographic`
 - `http://127.0.0.1:4173/#urban-rural`
+- `http://127.0.0.1:4173/#fleet-charging`
+
+Batch 27 ran `npm run check` and `npm run build` with Node.js 22.23.4. A clean
+checkout install/audit and the owner-controlled publication gates remain
+separate release checks.
 
 For development with hot reload, use `npm run dev -- --host 127.0.0.1`.
 
@@ -53,7 +58,7 @@ national/state/history reconciliations, four mutually exclusive power bands,
 and the 16-feature local GeoJSON. The normalized artifact records source
 hashes, source dates, validation values, and map provenance.
 
-The three reports are documented in the [web dashboard user guide](web-user-guide.md).
+The four reports are documented in the [web dashboard user guide](web-user-guide.md).
 The browser does not connect to DuckDB or the raw workbooks after the JSON
 artifact has been prepared.
 
