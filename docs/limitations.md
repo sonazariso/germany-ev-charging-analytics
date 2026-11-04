@@ -23,7 +23,14 @@
 - Current data do not support historical infrastructure stock, utilization,
   energy delivered, sessions, queue times, reliability, adequacy, shortage,
   surplus, causality, or a KBA-to-BBSR vehicle-stock join.
+- The Urban vs. Rural report is a historical BBSR 2025 target-unit comparison
+  applied to the BNetzA 2026-09-30 register. It is not a current administrative
+  classification, a KBA geography, or a vehicle-stock comparison.
 - The local map geometry is used for visual recognition only; metrics come from
   validated exports and are not inferred from geometry.
-- The dashboard is currently a local verified build. No live URL, remote
-  deployment, or public screenshot is claimed until the release gates pass.
+- The public repository is reachable at
+  `https://github.com/sonazariso/germany-ev-charging-analytics`, but the
+  candidate Pages URL returned HTTP 404 on 2026-11-04. The dashboard is a
+  locally verified build; no live URL, deployment, or public screenshot is
+  claimed. The manual workflow also has a stale guard for the removed hero
+  asset and requires an owner-approved workflow fix before dispatch.

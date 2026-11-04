@@ -85,8 +85,8 @@ The small `In Wartung` category remains visible as a labelled row; any Tableau b
 
 | File | SHA-256 |
 |---|---|
-| `data/exports/tableau/preparation/equipment_status_breakdown_2026_09_30.csv` | `35c58ab18e1c7e1e04c3893bf22f75633f26a6b186f48c9deb589f29eae1a0ff` |
-| `data/exports/tableau/preparation/power_band_distribution_2026_09_30.csv` | `95df11bca202a77ff4fc092f8d6f2588c5f5bf821837ae976a7fb75d9a437016` |
+| `data/exports/dashboard/preparation/equipment_status_breakdown_2026_09_30.csv` | `35c58ab18e1c7e1e04c3893bf22f75633f26a6b186f48c9deb589f29eae1a0ff` |
+| `data/exports/dashboard/preparation/power_band_distribution_2026_09_30.csv` | `95df11bca202a77ff4fc092f8d6f2588c5f5bf821837ae976a7fb75d9a437016` |
 
 ## Remaining verification
 

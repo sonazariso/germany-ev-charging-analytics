@@ -41,7 +41,7 @@ averaging stored percentages.
 ## 3. Actual DuckDB schema evidence
 
 The following actual objects and key types were inspected. The full object
-contract remains in `data/exports/tableau/export_manifest.json` and the
+contract remains in `data/exports/dashboard/export_manifest.json` and the
 Batch 19 validation report.
 
 | Object | Actual type | Actual key/date/measure fields inspected |

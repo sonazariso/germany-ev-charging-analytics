@@ -6,7 +6,11 @@ This report records measured validation of deterministic CSV extracts prepared f
 
 ## 1. Executive summary
 
-Nine CSV extracts were generated under `data/exports/tableau/`. The BNetzA source reconciles to 117,662 equipment records, 211,253 populated point slots, 156,155 normal points, 55,098 fast points, 40,950 points at or above 150 kW, 6,950 points at or above 350 kW, and 9215.4173 MW of declared equipment nominal power.
+Nine historical Tableau-era CSV contracts are retained under the active neutral
+directory `data/exports/dashboard/`. The BNetzA source reconciles to 117,662
+equipment records, 211,253 populated point slots, 156,155 normal points,
+55,098 fast points, 40,950 points at or above 150 kW, 6,950 points at or above
+350 kW, and 9215.4173 MW of declared equipment nominal power.
 
 The BBSR district export contains 400 historical 2025 target units formed from 401 BNetzA source components. Hanau and the remaining Main-Kinzig-Kreis component aggregate to historical BBSR `06435000` type 2; Kassel city is `06611000` type 1; Trier city and Trier-Saarburg remain separate charging components. No KBA vehicle stock is joined to these rows.
 
@@ -16,15 +20,15 @@ The KBA state and registration-region exports preserve the three validated stock
 
 | File | Rows | Columns | Primary key | SHA-256 |
 |---|---:|---:|---|---|
-| [`national_charging_2026_09_30.csv`](../data/exports/tableau/national_charging_2026_09_30.csv) | 1 | 14 | `geography_name` | `df9cd80325ec8faa7829aeb46ad3a755ff50d60c5872d97842a517af7508bf41` |
-| [`state_charging_2026_09_30.csv`](../data/exports/tableau/state_charging_2026_09_30.csv) | 16 | 15 | `state_name` | `df36137c44e61b0da8fb9c20e80ff6ce59abb6d2cd0891e5da9ed6daefd202e5` |
-| [`bbsr_district_charging_2025_geography.csv`](../data/exports/tableau/bbsr_district_charging_2025_geography.csv) | 400 | 27 | `historical_bbsr_administrative_district_code` | `ae1f80513f071afdde2ac1fc3b885881cef296a22180769ecd09a62eb66288bc` |
-| [`bbsr_type_charging_2025_geography.csv`](../data/exports/tableau/bbsr_type_charging_2025_geography.csv) | 4 | 23 | `bbsr_settlement_type_code` | `0f61f86cccbeb254027b8aed7ae5a29ad12a64d8cc91b6be7ee843d32d54b589` |
-| [`kba_state_ev_stock_2026.csv`](../data/exports/tableau/kba_state_ev_stock_2026.csv) | 48 | 13 | `state_name, kba_reference_date` | `d41bf606ff2aaeb82580555879a009d9aca0bab70167afe6db526e299609122b` |
-| [`kba_registration_region_ev_stock_2026.csv`](../data/exports/tableau/kba_registration_region_ev_stock_2026.csv) | 1200 | 15 | `kba_registration_region_code, kba_reference_date` | `3a9fc7f3a77390d2dfec98702812c344805af0ba7b821a031373e6803715e6c6` |
-| [`state_ev_charging_comparison_2026.csv`](../data/exports/tableau/state_ev_charging_comparison_2026.csv) | 16 | 28 | `state_name` | `8c2102cc3f32221f06f8f21eebe93039a4b42070cf65eda6f18e35187f9b9d62` |
-| [`state_temporal_sensitivity_2026.csv`](../data/exports/tableau/state_temporal_sensitivity_2026.csv) | 16 | 80 | `state_name` | `9ba06577ccf84c8e9465b6b87866f4b592c4671208371b53d6e59353b4f60aa0` |
-| [`kba_national_stock_history.csv`](../data/exports/tableau/kba_national_stock_history.csv) | 33 | 10 | `stock_date` | `48bc403b70954366eec1977a7e3c025b54cf69b601cd0902e4630978ff0dd024` |
+| [`national_charging_2026_09_30.csv`](../data/exports/dashboard/national_charging_2026_09_30.csv) | 1 | 14 | `geography_name` | `df9cd80325ec8faa7829aeb46ad3a755ff50d60c5872d97842a517af7508bf41` |
+| [`state_charging_2026_09_30.csv`](../data/exports/dashboard/state_charging_2026_09_30.csv) | 16 | 15 | `state_name` | `df36137c44e61b0da8fb9c20e80ff6ce59abb6d2cd0891e5da9ed6daefd202e5` |
+| [`bbsr_district_charging_2025_geography.csv`](../data/exports/dashboard/bbsr_district_charging_2025_geography.csv) | 400 | 27 | `historical_bbsr_administrative_district_code` | `ae1f80513f071afdde2ac1fc3b885881cef296a22180769ecd09a62eb66288bc` |
+| [`bbsr_type_charging_2025_geography.csv`](../data/exports/dashboard/bbsr_type_charging_2025_geography.csv) | 4 | 23 | `bbsr_settlement_type_code` | `0f61f86cccbeb254027b8aed7ae5a29ad12a64d8cc91b6be7ee843d32d54b589` |
+| [`kba_state_ev_stock_2026.csv`](../data/exports/dashboard/kba_state_ev_stock_2026.csv) | 48 | 13 | `state_name, kba_reference_date` | `d41bf606ff2aaeb82580555879a009d9aca0bab70167afe6db526e299609122b` |
+| [`kba_registration_region_ev_stock_2026.csv`](../data/exports/dashboard/kba_registration_region_ev_stock_2026.csv) | 1200 | 15 | `kba_registration_region_code, kba_reference_date` | `3a9fc7f3a77390d2dfec98702812c344805af0ba7b821a031373e6803715e6c6` |
+| [`state_ev_charging_comparison_2026.csv`](../data/exports/dashboard/state_ev_charging_comparison_2026.csv) | 16 | 28 | `state_name` | `8c2102cc3f32221f06f8f21eebe93039a4b42070cf65eda6f18e35187f9b9d62` |
+| [`state_temporal_sensitivity_2026.csv`](../data/exports/dashboard/state_temporal_sensitivity_2026.csv) | 16 | 80 | `state_name` | `9ba06577ccf84c8e9465b6b87866f4b592c4671208371b53d6e59353b4f60aa0` |
+| [`kba_national_stock_history.csv`](../data/exports/dashboard/kba_national_stock_history.csv) | 33 | 10 | `stock_date` | `48bc403b70954366eec1977a7e3c025b54cf69b601cd0902e4630978ff0dd024` |
 
 ## 3. Source object and schema inspection
 

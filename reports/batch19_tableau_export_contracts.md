@@ -2,7 +2,10 @@
 
 **Export version:** `batch19-tableau-exports-2026-11-03-v1`
 **Validation status:** `PASS`
-**Export directory:** `data/exports/tableau/`
+**Active export directory:** `data/exports/dashboard/`
+
+**Historical lineage:** the contracts were originally prepared for a Tableau
+presentation experiment; Tableau is not the current delivery path.
 
 These contracts define the CSV interfaces prepared from the existing local
 analytical data. They do not implement a Tableau workbook or prescribe a
@@ -354,7 +357,8 @@ Prohibited or unsafe relationships:
 - Using any cross-source ratio as infrastructure adequacy, shortage, surplus,
   utilization, accessibility, demand or causal evidence.
 
-The complete file-level checksums and source-object inventory are in
-[`data/exports/tableau/export_manifest.json`](../data/exports/tableau/export_manifest.json).
+The complete file-level checksums and source-object inventory are in the active
+neutral manifest
+[`data/exports/dashboard/export_manifest.json`](../data/exports/dashboard/export_manifest.json).
 Measured validation is in
 [`batch19_tableau_data_validation.md`](batch19_tableau_data_validation.md).

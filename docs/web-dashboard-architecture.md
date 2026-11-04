@@ -27,7 +27,11 @@ The Vite base is `/` for local development and is supplied as
 `VITE_BASE_PATH=/<repository-name>/` by the manual-only Pages workflow. Runtime
 data and geometry URLs use `import.meta.env.BASE_URL`, so the same build works
 at a GitHub Pages project-site path. Navigation remains hash-based; no server
-rewrite is required for `#national`, `#geographic` and `#urban-rural`.
+rewrite is required for `#national`, `#geographic` and `#urban-rural`. The
+candidate Pages URL returned HTTP 404 on 2026-11-04, and the local workflow's
+generated-file guard still requires the removed hero asset; therefore no live
+Pages artifact is claimed. The workflow is outside the documentation-only
+scope of Batch 26.
 
 ```mermaid
 flowchart LR
@@ -65,6 +69,21 @@ The pages intentionally use separate semantic components for KPI cards, chart
 cards, date/source labels and selection banners. This keeps source dates and
 methodology notes attached to the views that need them rather than hiding them
 in a global legend.
+
+## Active report contract
+
+The runtime routes and their validated inputs are:
+
+| Report | Hash route | Inputs | KPI boundary |
+|---|---|---|---|
+| National Summary | `/#national` | `national_charging_2026_09_30.csv`, `kba_national_stock_history.csv`, and the two preparation CSVs | BNetzA equipment/point counts, declared equipment MW, mutually exclusive maximum-per-point power bands, status, and national KBA history. |
+| Geographic View | `/#geographic` | `state_charging_2026_09_30.csv`, `state_ev_charging_comparison_2026.csv`, and the local 16-feature GeoJSON | Sixteen-state charging counts and declared-power shares, KBA passenger-car/BEV/PHEV stock, and BEV penetration. The comparison is KBA `2026-07-01` versus BNetzA `2026-09-30`. |
+| Urban vs. Rural Charging Infrastructure | `/#urban-rural` | `bbsr_type_charging_2025_geography.csv` and its provenance metadata | Four historical BBSR types, 400 target units from 401 source components, charging points, fast share, and `>=150`/`>=350 kW` composition. No KBA join. |
+
+All three reports are descriptive. Equipment rows and point slots remain
+separate; the state report keeps `Deutschland`/`Sonstige` outside the 16-state
+sum; and the BBSR report keeps its 2025 geographic vintage visible. No report
+measures adequacy, demand, utilization, availability, queueing, or causality.
 
 ## Project identity assets
 
@@ -111,7 +130,8 @@ contract in the prepared JSON; values are never inferred from geometry.
 From `web/`:
 
 ```bash
-npm install
+npm ci
+npm run prepare:data
 npm run check
 npm run build
 npm run preview

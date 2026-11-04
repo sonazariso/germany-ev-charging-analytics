@@ -25,7 +25,7 @@ The analytical value is a traceable bridge from official workbooks to validated 
 - Validate row counts, keys, point-power parsing, and alternate KBA breakdowns.
 - Build a state-aware, administrative-type-aware geographic crosswalk.
 - Design KPIs with explicit grains, denominators, dates, and limitations.
-- Prepare a professional, reproducible repository for a later dashboard and publication review.
+- Maintain a professional, reproducible repository for the current static dashboard and publication review.
 
 ## Approved scope
 
@@ -38,7 +38,7 @@ The analytical value is a traceable bridge from official workbooks to validated 
 - A versioned BNetzA-to-KBA district crosswalk in CSV form.
 - A separately versioned BBSR four-category administrative/Kreisregion reference, without direct KBA assignment.
 - Read-only batch analysis and documentation.
-- Static React/ECharts dashboard reporting through the validated export contract and GitHub Pages after the model, KPIs and licensing are approved.
+- Static React/TypeScript/Vite/Apache ECharts reporting through the validated export contract; GitHub Pages remains an owner-approved hosting target, not a verified deployment.
 
 ## Explicit exclusions
 
@@ -82,4 +82,4 @@ The analytical value is a traceable bridge from official workbooks to validated 
 
 Batch 04 is the documentation and local-Git phase. The current database and crosswalk are read-only inputs to the documentation; no permanent geographic DuckDB objects are created here.
 
-Planned features are approval of a dated BBSR/KBA compatibility layer, further KPI validation, web dashboard QA, final licensing review, and eventual GitHub Pages publication after explicit approval. Batch 10 completed the separate BBSR reference build; Batch 13 completed the official source-grain charging-only layer; Batch 13.1 completed the separate owner scenario. Direct KBA enrichment remains excluded pending approval. Tableau design/diagnostic material is historical archive only.
+Planned features are approval of a dated BBSR/KBA compatibility layer, further KPI validation, web dashboard QA, final licensing review, and eventual GitHub Pages publication after explicit approval. Batch 10 completed the separate BBSR reference build; Batch 13 completed the official source-grain charging-only layer; Batch 13.1 completed the separate owner scenario. Direct KBA enrichment remains excluded pending approval. Tableau design/diagnostic material is historical archive only and is not a future delivery target.

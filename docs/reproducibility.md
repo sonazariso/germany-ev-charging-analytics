@@ -74,6 +74,13 @@ backend. The active export directory is `data/exports/dashboard/`; its files
 were migrated from the historical `data/exports/tableau/` path in Batch 25 with
 byte-identical SHA-256 values.
 
+The active reports are `/#national` (BNetzA national counts, power bands,
+equipment status, and KBA national history), `/#geographic` (16-state BNetzA/
+KBA comparison and local map), and `/#urban-rural` (four historical BBSR
+charging-only types). Their exact input files, KPI definitions, and limitations
+are in the [web dashboard user guide](web-user-guide.md). No deployed Pages URL
+is verified; the candidate URL returned HTTP 404 on 2026-11-04.
+
 From the repository root, the two read-only export validators are:
 
 ~~~bash
@@ -275,9 +282,13 @@ Do not kill processes to clear a lock. If a read-only connection fails because a
 
 DBeaver is optional. If used, create a DuckDB connection to data/analytics/ev_charging.duckdb and inspect raw, core, reference, and analytics schemas. Keep the Python build and analysis processes closed when DBeaver needs exclusive access. Prefer a read-only connection for inspection and do not run DDL from the client unless the database change has been separately approved.
 
-## Tableau Public
+## Historical Tableau archive
 
-Tableau Public cannot query a local DuckDB file as a live published source. The planned workflow is to create a compact, validated extract from approved analytics relations, record both source dates and the extract generation time, and keep detailed point data available locally where performance and licensing permit. No Tableau dashboard or public extract has been completed.
+Tableau Public and the Desktop authoring experiments are historical project
+records only. They are not required for current reproduction, are not an
+active delivery path, and produced no current workbook or public extract. The
+Batch 20–22 specifications and diagnostics remain linked from the README for
+lineage and audit history.
 
 ## Batch 14 read-only BBSR statistical analysis
 
@@ -511,7 +522,7 @@ runtime from the `web/` directory:
 
 ~~~bash
 cd web
-npm install
+npm ci
 npm run check
 npm run build
 # Choose one local server:
@@ -532,7 +543,8 @@ The browser routes are `/#national`, `/#geographic` and `/#urban-rural`. The map
 versioned local asset `web/public/data/germany-states.geo.json`; its source and
 license metadata are in `web/public/data/geo-attribution.md`. `web/node_modules`
 and `web/dist` are ignored. The dashboard preparation script does not write
-DuckDB, raw workbooks, reference data, Batch 19 exports or Tableau assets.
+DuckDB, raw workbooks, reference data, Batch 19 exports, or historical Tableau
+assets.
 
 ### Batch 24.1 interaction verification
 

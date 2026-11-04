@@ -6,7 +6,7 @@ This portfolio project builds a reproducible, Germany-wide analytical foundation
 
 The analytical core is a validated local DuckDB model with a still-provisional KBA geographic layer, separate source-grain BBSR charging-only layers, the Batch 18 KPI readiness register, and validated Batch 19/21 export contracts. Batch 13.2 corrects the Kassel city/county join only in its new layer and aggregates Hanau with the remaining Main-Kinzig source row; the official baseline, Trier treatment, and source dates remain preserved.
 
-The current runnable presentation layer is a static React/TypeScript/Vite/ECharts dashboard with `#national`, `#geographic`, and `#urban-rural` views. It reads only validated tracked exports plus a locally attributed 16-state GeoJSON asset. The shell uses the exact recolored icon under `web/public/` as its project mark; there is no image hero/banner in the active runtime. Tableau design and diagnostic records remain explicitly historical; Tableau is not part of the supported current stack. The current GitHub/Pages status is documented in [publication readiness](docs/publication-readiness.md); no live URL, deployment, or publication is claimed, and the existing `origin` remote was not changed.
+The current runnable presentation layer is a static React/TypeScript/Vite/ECharts dashboard with `#national`, `#geographic`, and `#urban-rural` views. It reads only validated tracked exports plus a locally attributed 16-state GeoJSON asset. The shell uses the exact recolored icon under `web/public/` as its project mark; there is no image hero/banner in the active runtime. Tableau design and diagnostic records remain historical archive evidence and are not part of the supported current stack. The current GitHub/Pages status is documented in [publication readiness](docs/publication-readiness.md); no deployed dashboard URL is claimed.
 
 ## Why this matters
 
@@ -50,11 +50,35 @@ The state-level KBA FZ 27.2 total labelled Deutschland is 2,365,047 BEVs for Jul
 
 ## Technology stack
 
-- Python 3 standard-library ingestion and profiling scripts
-- DuckDB 1.4.5 in the current local environment
-- Deterministic CSV exports and generated JSON for read-only browser consumption
-- React, TypeScript, Vite, Apache ECharts, and Lucide for the Batch 25 local dashboard
-- Git/GitHub for source control and a manual GitHub Actions/GitHub Pages deployment path
+- Python and DuckDB for ingestion, validation, local analytical storage, and
+  deterministic export preparation.
+- React and TypeScript for the browser application.
+- Vite and Apache ECharts for the static build and interactive charts.
+- GitHub Pages as the owner-controlled static-hosting target; the workflow is
+  manual-only and no deployment is currently verified.
+
+## Current reports and routes
+
+The active application contains exactly three reports. Navigation is hash-based,
+so each route works at the local root and, after a verified Pages deployment, at
+the repository project path.
+
+| Report | Route | Runtime inputs | Measures and definitions | Limits |
+|---|---|---|---|---|
+| National Summary | `/#national` | `national_charging_2026_09_30.csv`, `kba_national_stock_history.csv`, and the two `preparation/` contracts | BNetzA equipment records, populated point slots, declared equipment MW, mutually exclusive maximum-per-point power bands, equipment status, and 33-observation national BEV/PHEV stock history | BNetzA is a published register, status is a snapshot label rather than uptime, and KBA stock is registered stock rather than sales. |
+| Geographic View | `/#geographic` | `state_charging_2026_09_30.csv`, `state_ev_charging_comparison_2026.csv`, and `web/public/data/germany-states.geo.json` | Sixteen-state equipment/point counts, fast share, power thresholds, passenger-car/BEV/PHEV stock, and BEV penetration (`BEV stock / passenger-car stock`) | KBA `2026-07-01` and BNetzA `2026-09-30` are 91 days apart; the map is visual geometry only; national `Deutschland` and `Sonstige` are outside the 16-state sum. |
+| Urban vs. Rural Charging Infrastructure | `/#urban-rural` | `bbsr_type_charging_2025_geography.csv` plus the BBSR 2025 harmonization provenance | Four BBSR settlement-structural types, historical unit/source-component counts, charging points, fast share, and `>=150`/`>=350 kW` composition | This is charging-only historical BBSR geography paired with the BNetzA 2026-09-30 register. It does not join KBA stock or measure adequacy, demand, accessibility, utilization, availability, or causality. |
+
+The browser reads the generated `web/public/data/dashboard.json`; it does not
+connect to DuckDB, raw workbooks, or an external API. Full interaction and
+limitation guidance is in the [dashboard user guide](docs/web-user-guide.md).
+
+## Publication status checked on 2026-11-04
+
+- **Public repository:** [github.com/sonazariso/germany-ev-charging-analytics](https://github.com/sonazariso/germany-ev-charging-analytics) is anonymously reachable. The accessible `origin/main` was `1d63919` when checked; the local Batch 26 work is not pushed.
+- **Deployed dashboard:** none verified. The candidate project URL `https://sonazariso.github.io/germany-ev-charging-analytics/` returned HTTP 404, so it is not a sharing URL. The unverified route candidates would be `.../#national`, `.../#geographic`, and `.../#urban-rural` only after deployment and browser verification.
+- **Pages setup:** `.github/workflows/deploy-pages.yml` is `workflow_dispatch`-only. Its current generated-file guard still requires the removed `dist/assets/ev-charging-hero.png`, so the local workflow is not release-clean for the current app. Batch 26 deliberately does not modify the workflow.
+- **GitHub Desktop:** the owner-controlled push, Pages settings, manual dispatch, and post-deployment URL verification are documented in [the deployment guide](docs/deployment-github-pages.md). No push, dispatch, upload, or deployment was performed.
 
 ## Architecture and data flow
 
@@ -80,7 +104,7 @@ flowchart LR
     R --> S[web/public/data/dashboard.json]
     F --> T[React + TypeScript + ECharts]
     S --> T
-    T --> U[GitHub Pages static artifact]
+    T --> U[Manual GitHub Pages artifact<br/>not currently verified]
 ~~~
 
 The current architecture is described in [docs/architecture.md](docs/architecture.md). Batch 06 deployed the approved geographic layer to the local DuckDB file; the crosswalk itself remains provisional.
@@ -105,15 +129,15 @@ Batch 13.1 added a separate two-row owner-override reference, a 401-row scenario
 
 Batch 13.2 independently explained the 68-versus-67 discrepancy, corrected the preserved Kassel city/county join only in a new historical layer, and deployed a versioned mapping of 401 current source components to 400 BBSR 2025 target units. Hanau and remaining Main-Kinzig are aggregated to historical BBSR `06435000` type 2; the layer reconciles to 117,662 equipment, 211,253 points, and 9,215.4173 MW. The official baseline and owner scenario remain deployed for comparison.
 
-Batch 14 adds a read-only statistical analysis of the harmonized BBSR layer. It compares absolute infrastructure totals with within-category shares, reports unit-level distributions and weighted versus unweighted measures, identifies descriptive concentration/outlier patterns, evaluates evidence-supported versus untested explanations, and recommends a small future Tableau KPI set. It does not change DuckDB objects, add a BBSR/KBA vehicle-stock ratio, or claim that any share is accessibility, demand, utilization, or quality.
+Batch 14 adds a read-only statistical analysis of the harmonized BBSR layer. It compares absolute infrastructure totals with within-category shares, reports unit-level distributions and weighted versus unweighted measures, identifies descriptive concentration/outlier patterns, evaluates evidence-supported versus untested explanations, and records a historical presentation-candidate review. It does not change DuckDB objects, add a BBSR/KBA vehicle-stock ratio, or claim that any share is accessibility, demand, utilization, or quality.
 
 Batch 15 adds a read-only statistical analysis of the three local KBA FZ 27 releases dated 2026-01-01, 2026-04-01, and 2026-07-01. It reconciles national, 16-state, `Sonstige`, and 400-code registration-region stock; calculates BEV/PHEV growth and same-grain penetration; inspects FZ 27.5 ownership structure; evaluates postcode/municipality capabilities; deduplicates the national quarterly history; and produces a complete worksheet inventory. It uses no BBSR integration, no charging join, no new DuckDB KPI object, and no Trier allocation. January–July national stock growth is +16.26% for BEVs and +9.25% for PHEVs; the 400-region table contains 400 codes per snapshot.
 
-Batch 16 adds a read-only state-level comparison of the July 2026 KBA passenger-car stock and the September 2026 BNetzA charging register. It pre-aggregates one validated vehicle row and one validated infrastructure row per federal state, reconciles all 16 states with `Deutschland`, `Sonstige`, and the 400 KBA registration-region scope, calculates date-labelled cross-source indicators, evaluates descriptive associations with a large-state sensitivity check, and produces deterministic CSV/report outputs. It does not modify DuckDB, raw workbooks, the geographic Crosswalk, BBSR layers, or Tableau assets. The primary comparable benchmark is 2,362,218 16-state BEVs / 211,253 registered points = 11.18 BEVs per point; the published-national benchmark is kept separate because `Deutschland` includes 2,829 `Sonstige` BEVs.
+Batch 16 adds a read-only state-level comparison of the July 2026 KBA passenger-car stock and the September 2026 BNetzA charging register. It pre-aggregates one validated vehicle row and one validated infrastructure row per federal state, reconciles all 16 states with `Deutschland`, `Sonstige`, and the 400 KBA registration-region scope, calculates date-labelled cross-source indicators, evaluates descriptive associations with a large-state sensitivity check, and produces deterministic CSV/report outputs. It does not modify DuckDB, raw workbooks, the geographic Crosswalk, or BBSR layers. The primary comparable benchmark is 2,362,218 16-state BEVs / 211,253 registered points = 11.18 BEVs per point; the published-national benchmark is kept separate because `Deutschland` includes 2,829 `Sonstige` BEVs.
 
-Batch 17 adds a read-only temporal-validity and sensitivity analysis for those cross-source measures. It audits the real equipment-level commissioning-date field, compares the full September publication with a retrospective September-survivor cohort commissioned on or before 2026-07-01, preserves the distinction between observed and reconstructed infrastructure, evaluates state rankings/outliers and January/April fixed-denominator illustrations, and records Tableau publication decisions. All 117,662 commissioning values parse successfully; 2,762 equipment records and 4,888 associated point rows are post-cutoff; the survivor cohort contains 114,900 equipment records and 206,365 point rows. BEVs per point is recommended as `CONTEXT_ONLY`/secondary context, not a headline adequacy KPI. No DuckDB object, raw/reference file, Crosswalk, dependency, remote, upload, or Tableau asset changed.
+Batch 17 adds a read-only temporal-validity and sensitivity analysis for those cross-source measures. It audits the real equipment-level commissioning-date field, compares the full September publication with a retrospective September-survivor cohort commissioned on or before 2026-07-01, preserves the distinction between observed and reconstructed infrastructure, evaluates state rankings/outliers and January/April fixed-denominator illustrations, and records historical publication decisions. All 117,662 commissioning values parse successfully; 2,762 equipment records and 4,888 associated point rows are post-cutoff; the survivor cohort contains 114,900 equipment records and 206,365 point rows. BEVs per point is recommended as `CONTEXT_ONLY`/secondary context, not a headline adequacy KPI. No DuckDB object, raw/reference file, Crosswalk, dependency, remote, or upload changed.
 
-Batch 18 finalizes the publication-readiness boundary without implementing the next analytical phase. It adds a deterministic 59-row KPI readiness register, a historical-infrastructure feasibility decision (`BLOCKED` with current data), Tableau candidate/source-grain documentation, a question-led narrative recommendation and a decision register. The canonical statuses are `HEADLINE_READY`, `HEADLINE_READY_WITH_DATES`, `CONTEXT_ONLY`, `EXPLORATORY` and `NOT_SUPPORTED`. No DuckDB object, raw/reference file, source fingerprint, dependency, Tableau asset, remote, upload or publication changed.
+Batch 18 finalizes the publication-readiness boundary without implementing the next analytical phase. It adds a deterministic 59-row KPI readiness register, a historical-infrastructure feasibility decision (`BLOCKED` with current data), historical presentation/source-grain documentation, a question-led narrative recommendation and a decision register. The canonical statuses are `HEADLINE_READY`, `HEADLINE_READY_WITH_DATES`, `CONTEXT_ONLY`, `EXPLORATORY` and `NOT_SUPPORTED`. No DuckDB object, raw/reference file, source fingerprint, dependency, remote, upload or publication changed.
 
 Batch 23 established the local web dashboard described in [docs/web-dashboard-design.md](docs/web-dashboard-design.md). Batch 24 carries that implementation through the approved green visual system, Pages project-path compatibility, documentation, privacy review and publication-readiness gates. Batch 25 completes the current web-only architecture and adds the `#urban-rural` view. The app reads only the validated Batch 19/21 exports from `data/exports/dashboard/` through a deterministic preparation script, renders all three views with React/TypeScript/Vite/ECharts, includes the locally attributed 16-state GeoJSON, and preserves source dates, state scope, methodology notes and selection interactions. It does not modify DuckDB, raw sources or reference data.
 

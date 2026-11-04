@@ -1,5 +1,15 @@
 # GitHub publication checklist
 
+## Batch 26 status snapshot — 2026-11-04
+
+- Public repository: `https://github.com/sonazariso/germany-ev-charging-analytics`.
+- Candidate Pages URL: `https://sonazariso.github.io/germany-ev-charging-analytics/`
+  returned HTTP 404; no dashboard sharing URL is verified.
+- The workflow is manual-only (`workflow_dispatch`) and was not dispatched.
+- The current workflow guard still requires the removed
+  `dist/assets/ev-charging-hero.png`; an owner-approved workflow update is a
+  publication blocker and is outside this documentation-only batch.
+
 This supplemental checklist preserves the earlier publication gates. The
 current release handoff is [`docs/release-checklist.md`](release-checklist.md),
 and the current classification is recorded in
@@ -15,6 +25,8 @@ and the current classification is recorded in
 - [ ] Provisional geographic mappings clearly marked.
 - [ ] BBSR is described accurately as a separate reference only; no unapproved KBA enrichment or KPI is presented as complete.
 - [ ] Dashboard and screenshot review completed.
+- [ ] All three real reports and their routes, inputs, KPI definitions, and
+  limitations are reviewed: `/#national`, `/#geographic`, and `/#urban-rural`.
 
 ## Security and repository hygiene
 
@@ -43,6 +55,8 @@ and the current classification is recorded in
 - [ ] Source-aware joins and multi-snapshot behavior are reviewed.
 - [ ] No memory, thread, or disk limits were introduced without approval.
 - [ ] No destructive database operation is triggered by a standard analysis command.
+- [ ] The Pages generated-file guard matches the current artifact and does not
+  require the removed hero asset.
 
 ## History and publication approval
 
@@ -61,3 +75,6 @@ and the current classification is recorded in
 - [ ] Review the manual-only [`docs/github-pages.md`](github-pages.md) boundary;
   do not dispatch `.github/workflows/deploy-pages.yml` without explicit owner
   approval.
+- [ ] Record exact verified URLs for `/#national`, `/#geographic`, and
+  `/#urban-rural` only after deployment; do not record the unverified candidate
+  URL as live.

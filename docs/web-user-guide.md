@@ -1,58 +1,100 @@
 # Web dashboard user guide
 
-The dashboard has three hash-addressed pages:
+The active application has three hash-addressed reports. The browser loads the
+generated `web/public/data/dashboard.json` and local state geometry; it does not
+connect to DuckDB, raw workbooks, or an external API.
 
-- `#national` — the national charging-register snapshot and KBA stock history;
-- `#geographic` — the 16-state infrastructure and registered-BEV comparison.
-- `#urban-rural` — the historical BBSR urban/rural charging-only comparison.
+## Report map
+
+| Report | Route | Source inputs | Visible KPIs and definitions | Main limitations |
+|---|---|---|---|---|
+| National Summary | `/#national` | `national_charging_2026_09_30.csv`; `kba_national_stock_history.csv`; both `preparation/` contracts | Equipment records; populated point slots; declared equipment MW; four mutually exclusive maximum-per-point power bands; equipment status; 33 dated national BEV/PHEV stock observations | BNetzA is a published register rather than a complete census. Equipment and points are different grains. KBA values are registered stock, not sales. Status is a snapshot label, not uptime. |
+| Geographic View | `/#geographic` | `state_charging_2026_09_30.csv`; `state_ev_charging_comparison_2026.csv`; `web/public/data/germany-states.geo.json` | Sixteen-state equipment/point totals; fast-point share; `>=150 kW` and `>=350 kW` shares; passenger-car, BEV, and PHEV stock; BEV penetration (`BEV stock / passenger-car stock`) | KBA `2026-07-01` and BNetzA `2026-09-30` are 91 days apart. National `Deutschland` and `Sonstige` are not part of the 16-state sum. Geometry is visual recognition only. |
+| Urban vs. Rural Charging Infrastructure | `/#urban-rural` | `bbsr_type_charging_2025_geography.csv`; BBSR 2025 harmonization provenance in the prepared metadata | Four historical BBSR settlement-structural types; historical target-unit and BNetzA source-component counts; charging points; fast share; `>=150 kW` and `>=350 kW` shares; national point share | BBSR stand `2025-12-31` is paired with BNetzA `2026-09-30` charging data. It is charging-only, does not join KBA stock, and does not support adequacy, demand, accessibility, utilization, availability, or causal claims. |
+
+The preparation script validates hashes, row counts, dates, state membership,
+and national reconciliations before writing the JSON artifact from the seven
+listed CSV inputs.
 
 ## National Summary
 
-The KPI cards state the source dates and distinguish equipment from charging
-points. The charging-power donut and horizontal bars use the four mutually
-exclusive bands. Select a donut segment or legend button to highlight a band;
-the tooltip supplies the exact count and share. The KBA history has 33 dated
-observations, separate BEV/PHEV series, and fixed million-scale ticks. The
-equipment-status view retains the small `In Wartung` category instead of
-visually exaggerating it.
+The KPI cards state the source dates and distinguish equipment records from
+populated charging-point slots. Power is classified from the maximum parsed
+declared power in each point:
+
+- normal: `<=22 kW`;
+- fast: `>22 and <150 kW`;
+- high power: `>=150 and <350 kW`;
+- ultra-fast: `>=350 kW`.
+
+The four bands total exactly 211,253 point slots. Select a donut segment, bar,
+or legend button to highlight a band; selection changes emphasis only and does
+not filter or change totals. The KBA history contains 33 dated observations of
+registered BEV/PHEV passenger-car stock. The equipment-status chart keeps the
+small `In Wartung` category visible; it is not a live availability measure.
 
 ## Geographic View
 
-The map shows all 16 federal states using the local attributed GeoJSON. Hover
-or select a state to connect the map, ranking, table, and BEV-penetration
-chart. The compact legend below the map describes the sequential point-count
-scale; it is not a geographic boundary source.
+The map shows all 16 federal states using the local attributed GeoJSON. Its
+colors represent charging-point count from the validated state CSV; values are
+not calculated from geometry. Selecting a state links the map, top-ten point
+ranking, exact-value table, and BEV-penetration chart. Sorting changes table
+order only.
 
-The table is the exact-value alternative to the map. Its compact header states
-that all 16 states are available and that the bounded region can be scrolled;
-use the native table scroll to reach the lower rows. Use the sort control to
-change row order, use the row buttons/keyboard focus to select a state, and
-use the visible data bars as a quick comparison cue. Sorting does not change
-the underlying totals.
+The table is the exact-value alternative to the map. It has a bounded native
+scroll region, a visible 16-state cue, data bars for scale, keyboard-reachable
+rows, and a sort control for BEV penetration, BEV stock, charging points, or
+fast-point share. State selection is a highlight state, not a data filter.
 
-Chart tooltips keep labels and values in separate columns and stay confined to
-their chart region. The band legend and state table provide exact keyboard-
-accessible alternatives when a canvas tooltip is not available.
-
-## Keyboard and navigation
-
-The header buttons navigate between all three hash pages. Native buttons and
-select controls are keyboard reachable. State rows and urban/rural category
-rows can be focused and activated with Enter or Space. `:focus-visible`
-outlines are shown for keyboard navigation; mouse-only focus does not add a
-permanent outline.
+The displayed comparison is descriptive. It keeps BNetzA `2026-09-30` and KBA
+`2026-07-01` visible and does not label any state adequate, underserved, or
+short of infrastructure.
 
 ## Urban vs. Rural Charging Infrastructure
 
-This page compares the four historical BBSR 2025 target-unit categories with
-the BNetzA 2026-09-30 charging-only register. Category selection highlights
-both charts and the exact-value table without filtering totals. The page does
-not join KBA stock or claim adequacy, demand, utilization, accessibility or
-availability.
+The report uses the four historical BBSR categories exactly as labelled in the
+prepared data:
 
-## Reading the caveats
+1. Type 1 — Independent urban districts;
+2. Type 2 — Urban districts;
+3. Type 3 — Rural districts with concentration approaches;
+4. Type 4 — Sparsely populated rural districts.
 
-Keep the BNetzA 2026-09-30 and KBA 2026-07-01 dates in view. The cross-source
-comparison is descriptive and date-labelled, not an adequacy measure. For
-definitions and unsupported interpretations, see the [KPI summary](kpi-summary.md)
-and [limitations](limitations.md).
+The absolute chart answers “how many points are present?” while the 100%
+stacked chart answers “what is the within-category power composition?” Category
+selection highlights both charts and the exact comparison table without
+filtering totals. The 400 historical BBSR target units come from 401 BNetzA
+source components; source-component count is provenance, not a second
+denominator.
+
+The historical harmonization retains the Hanau/Main-Kinzig, Kassel, and
+Trier/Trier-Saarburg boundary notes. It must not be read as an official 2026
+Hanau classification or as a KBA registration-region classification.
+
+## Keyboard and navigation
+
+The header buttons navigate between all three hash routes. Native buttons,
+select controls, table rows, and clear controls are keyboard reachable. State
+rows and BBSR category rows can be focused and activated with Enter or Space.
+Visible `:focus-visible` indicators identify keyboard focus. Chart legends and
+exact-value tables provide non-canvas alternatives for users who cannot use
+hover interactions.
+
+## Sharing and publication
+
+The public repository is
+`https://github.com/sonazariso/germany-ev-charging-analytics`. No deployed
+dashboard URL has been verified: the candidate project URL
+`https://sonazariso.github.io/germany-ev-charging-analytics/` returned HTTP 404
+on 2026-11-04. Do not share the candidate hash URLs as live links until the
+owner-approved workflow is dispatched and all three routes are checked.
+
+The local Pages workflow is manual-only and currently has a stale generated-file
+guard for the removed hero asset. That workflow issue is recorded in
+[`docs/github-pages.md`](github-pages.md) and remains outside this
+documentation-only batch.
+
+For canonical KPI statuses, formulas, denominators, source dates, and
+unsupported interpretations, see the [KPI summary](kpi-summary.md),
+[geographic methodology](geographic-methodology.md), and
+[limitations](limitations.md).

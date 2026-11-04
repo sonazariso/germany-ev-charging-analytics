@@ -1,20 +1,29 @@
 # Publication readiness
 
-## Current classification (Batch 25.1)
+## Current classification (Batch 26 audit — 2026-11-04)
 
-- `LOCAL_PAGES_READY`: the local root build and the real repository-subpath
-  build passed; the subpath server returned the HTML, data and brand assets,
-  and Chrome loaded all three hash routes and the tested interactions.
+- `LOCAL_SUBPATH_BUILD_VERIFIED`: the local root build and the real repository-
+  subpath build passed in Batch 25.1; the subpath server returned the HTML,
+  data and brand assets, and Chrome loaded all three hash routes and the tested
+  interactions. This is local evidence, not a deployment claim.
+- `PUBLIC_REPOSITORY_VERIFIED`: the public repository URL is
+  `https://github.com/sonazariso/germany-ev-charging-analytics`; the accessible
+  remote `main` was `1d63919` when checked. The local documentation audit was
+  not pushed.
+- `PAGES_NOT_DEPLOYED`: the candidate URL
+  `https://sonazariso.github.io/germany-ev-charging-analytics/` returned HTTP
+  404 on 2026-11-04. No exact sharing URL is verified.
 - `GITHUB_DOCS_PARTIAL`: the public documentation kit and manual-only Pages
   workflow are present, but final owner/legal approvals, dependency review and
-  clean-checkout release evidence remain open.
+  clean-checkout release evidence remain open. The workflow's generated-file
+  guard also still requires the hero asset removed in Batch 25.1.
 - `WEB_DASHBOARD_VERIFIED`: the exact 1440×900, 1920×1080, and 2560×1600
   captures, native 100% scroll captures, live Chrome routes, hash navigation,
   donut selection, geographic sorting, and state highlighting were verified
   locally on 2026-11-04. The Batch 25.1 visual report records the compact
   layout measurements, interaction checks and before/after screenshot links.
-- `PUBLICATION_NOT_READY`: no remote, live URL, deployment, or public release
-  is claimed.
+- `PUBLICATION_NOT_READY`: no deployed dashboard, live URL, or public release
+  of the current local state is claimed.
 
 Batch 25.1 finalized the active stack as Python/DuckDB → validated dashboard CSV
 exports → deterministic JSON → React/TypeScript/Vite/ECharts → manual GitHub
@@ -46,7 +55,9 @@ The analytical facts retain these dates and scopes:
 2. Complete tracked/history privacy and published-asset review.
 3. Confirm source-derived extract, coordinate, screenshot, and map reuse terms.
 4. Confirm MIT code-license intent and repository Pages/environment settings.
-5. Obtain explicit owner approval before any manual Pages dispatch.
+5. Update the stale hero-file guard in the workflow through a separately
+   approved change, then obtain explicit owner approval before any manual Pages
+   dispatch.
 
 The tracked/staged-tree privacy scan found no credentials, raw workbooks,
 DuckDB/WAL files, unapproved source binaries or real personal paths. Expected
@@ -58,8 +69,9 @@ contains personal absolute paths in five commits from earlier operational
 reports. Do not publish until the owner approves a history-cleanup plan with a
 separately verified backup; no history rewrite was performed in Batch 25.
 
-An existing `origin` remote is configured, but Batch 25.1 did not add, change,
-fetch, push, upload, or publish through it.
+An existing `origin` remote is configured. Batch 26 performed read-only remote
+and HTTP checks but did not add, change, fetch, push, upload, or publish through
+it.
 
 ## Batch 25.1 publication-prep evidence
 
@@ -68,9 +80,10 @@ fetch, push, upload, or publish through it.
   identity. No hero/banner asset is in the active artifact.
 - `web/vite.config.ts`, `web/src/data/loadData.ts` and `web/index.html` use the
   Vite base URL for project-site assets and JSON requests.
-- The installed workflow is manual-only (`workflow_dispatch`); it runs the
-  lockfile install, data/type check, Pages-base-path build and generated-file
-  guard before uploading the artifact. It was not dispatched.
+- The installed workflow is manual-only (`workflow_dispatch`); it is intended
+  to run the lockfile install, data/type check, Pages-base-path build and
+  generated-file guard before uploading the artifact. It was not dispatched,
+  and its hero-file guard is stale for the current artifact.
 - The real local test URL was
   `http://127.0.0.1:4174/germany-ev-charging-analytics/`. National and
   geographic and urban/rural hash routes loaded; map/state selection, table

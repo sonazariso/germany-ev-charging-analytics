@@ -100,7 +100,7 @@ The correct exploratory workflow aggregates charging measures to KBA code before
 4. Should maximum-per-point power parsing become a reusable approved view or core field?
 5. How should the 2,829 Sonstige BEVs and the different national passenger-car totals be presented in the final dashboard?
 6. Which BBSR settlement typology, if any, would add value without replacing administrative geography?
-7. Which compact Tableau extract can be published while respecting source licensing and field-level disclosure review?
+7. Which compact dashboard export can be released while respecting source licensing and field-level disclosure review?
 
 ## Batch 13 BBSR charging-only findings
 
@@ -248,7 +248,7 @@ accessibility bands.
   delivered energy, and accessibility cannot explain these results without
   additional same-grain evidence. No KBA vehicle-stock data were used.
 
-The recommended future Tableau set is small: category point counts/shares,
+The historical presentation candidate set is small: category point counts/shares,
 fast counts/shares, nested >=150 and >=350 kW counts/shares, and unit-level
 P10/median/P90 distributions. Nominal power and top-k concentration are useful
 context measures. BBSR-based BEV-to-charger ratios remain unsupported because
@@ -397,7 +397,7 @@ interpretation.
   infrastructure effects.
 
 The full report contains the validation matrix, source fingerprints, formulas,
-Tableau suitability assessment and reproducibility command.
+historical presentation suitability assessment and reproducibility command.
 
 ## Batch 17 temporal validity and cross-source KPI sensitivity
 
@@ -532,7 +532,7 @@ represents 401 source components; and the KBA 400-region July 2026 total is
 2,362,218 BEVs, separate from the published national `Deutschland` total of
 2,365,047.
 
-The export inventory is suitable for a future Tableau review because every file
+The export inventory is suitable for the current web-dashboard review because every file
 has one explicit grain, a natural key, source dates, numeric measures and
 deterministic checksums. It is not a dashboard implementation. The state
 comparison retains the 91-day KBA/BNetzA mismatch and status flags; the

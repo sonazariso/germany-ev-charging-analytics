@@ -4,6 +4,25 @@
 
 The geographic layer aligns BNetzA charging records with KBA district stock without changing the source geography. It is a local-snapshot crosswalk, not an official boundary gazetteer. The current version is crosswalk_version 2026-07-01: it uses the BNetzA 2026-09-30 geography and the KBA 2026-07-01 district release for label matching. The KBA stock layer also contains 2026-01-01 and 2026-04-01; those dates remain separate observations in the combined model.
 
+## Active web-report use
+
+The current browser report is `/#geographic`, **Geographic View**. It does not
+render the 400-code district crosswalk. It reads the validated
+`data/exports/dashboard/state_charging_2026_09_30.csv` and
+`state_ev_charging_comparison_2026.csv` contracts plus the local 16-feature
+`web/public/data/germany-states.geo.json`. Its displayed BEV penetration is
+`bev_passenger_car_stock / passenger_car_stock` at the 16-state grain; fast
+share is `fast_point_count / charging_point_count`. The map is visual
+recognition only, and selection/sorting changes emphasis or row order rather
+than filtering or changing measures.
+
+The other active reports are `/#national` (**National Summary**) and
+`/#urban-rural` (**Urban vs. Rural Charging Infrastructure**). The national
+report uses the Germany-level BNetzA and national KBA-history contracts. The
+BBSR report uses the four-type historical BBSR contract and BNetzA charging
+data only; it does not join KBA stock. The complete route/input/KPI/limitation
+matrix is in the [web dashboard user guide](web-user-guide.md).
+
 ## Observed geography
 
 - BNetzA contains 401 distinct state/district combinations in the current charging snapshot.
@@ -501,12 +520,12 @@ Batch 18 fixes the geographic meaning of the candidate portfolio:
 - No KBA-to-BBSR vehicle-stock ratio, BBSR BEV category or BBSR adequacy map is
   supported. The strict verified KBA-to-BBSR coverage remains zero.
 
-The source-date, grain and join-risk matrix is in
+The source-date, grain and join-risk matrix is in the historical
 [`reports/batch18_tableau_analysis_candidates.md`](../reports/batch18_tableau_analysis_candidates.md).
 
 ## Batch 19 export geography rules
 
-The Tableau preparation keeps the project geographies as separate source
+The dashboard export preparation keeps the project geographies as separate source
 grains. State charging has 16 validated BNetzA state names. KBA stock has 16
 named states plus separate `Deutschland`, `Sonstige` and 400 registration-region
 reconciliation scopes. The KBA registration-region code `07211` remains the
@@ -522,7 +541,7 @@ component count/name fields make the 401-to-400 operation visible. This is a
 charging-only historical target reconstruction, not an official 2026 Hanau
 classification and not a KBA bridge.
 
-The contracts and measured validation are in
+The active contracts and measured validation are in
 [`reports/batch19_tableau_export_contracts.md`](../reports/batch19_tableau_export_contracts.md)
 and [`reports/batch19_dashboard_data_validation.md`](../reports/batch19_dashboard_data_validation.md).
 

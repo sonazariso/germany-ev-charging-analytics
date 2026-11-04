@@ -226,12 +226,12 @@ This log separates approved decisions, implementation details, and pending propo
 - Decide whether a dated historical-boundary compatibility note and additional pre-2026 KBA snapshots are required before publishing any historical or cross-product regional trend.
 - Keep the deployed source-aware `analytics.charging_by_state` definition before any multi-snapshot loading.
 - Approve a reusable point-power parser/view.
-- Keep the Batch 13 source-grain BBSR category KPIs descriptive; approve any future BBSR-to-KBA bridge or Tableau use separately.
+- Keep the Batch 13 source-grain BBSR category KPIs descriptive; approve any future BBSR-to-KBA bridge or reuse of archived presentation specifications separately.
 - Decide whether a post-2026 BBSR reference is required before any Hanau/Main-Kinzig category comparison; do not inherit Main-Kinzig type 2 for Hanau without authoritative evidence.
 - Decide whether to commission a product-specific, dated KBA-to-AGS/ARS/KRS bridge investigation; do not approve a universal five-digit prefix rule.
 - Reaffirm that KBA `07211` remains the combined Trier/Trier-Saarburg display region and that its 7,869 July BEVs are not allocated between BBSR rows.
 - Decide whether historical KBA snapshots are required before publishing pre-2026 or cross-vintage regional trends.
-- Approve any new source download, future KBA-level DuckDB object, or Tableau enrichment separately; no KBA–BBSR integration is authorized by Batch 13.
+- Approve any new source download, future KBA-level DuckDB object, or new presentation technology separately; no KBA–BBSR integration is authorized by Batch 13.
 - Complete source-data redistribution and final public-extract licensing review.
 
 ## Batch 14 decision: use the harmonized layer for descriptive BBSR analysis
@@ -378,11 +378,12 @@ The following decisions are the concise project-log form:
 - Decision: Mark genuine historical infrastructure-panel development
   `BLOCKED` with current data. Commissioning dates support a cohort profile and
   sensitivity only; they do not reconstruct observed historical stock.
-- Recommendation: If separately approved, implement a five-page Tableau
-  narrative around the published register, geographic composition, registered
-  EV stock, cross-source context and methods/limitations. Keep ownership
-  optional and defer historical evolution, BBSR vehicle ratios and adequacy
-  scorecards.
+- Historical recommendation: a five-page presentation narrative was outlined
+  around the published register, geographic composition, registered EV stock,
+  cross-source context, and methods/limitations. Batch 25 superseded that
+  delivery concept with the active three-report web dashboard; ownership,
+  historical evolution, BBSR vehicle ratios, and adequacy scorecards remain
+  outside the current product.
 - Consequence: Batch 18 adds readiness reports and documentation only. It does
   not create dashboards, extracts, DuckDB objects, source files, new datasets,
   remotes or publication outputs.

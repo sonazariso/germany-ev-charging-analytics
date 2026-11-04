@@ -382,7 +382,7 @@ assessment is:
 
 | Output | Grain | Rule |
 |---|---|---|
-| `reports/batch18_kpi_readiness_register.csv` | One row per stable KPI/candidate ID | 59 rows; 19 fields; canonical publication status, exact formula, numerator/denominator, source scope, grain, dates and Tableau treatment. |
+| `reports/batch18_kpi_readiness_register.csv` | One row per stable KPI/candidate ID | 59 rows; 19 fields; canonical publication status, exact formula, numerator/denominator, source scope, grain, dates and historical presentation treatment. |
 | `reports/batch14_bbsr_district_metrics.csv` | One historical BBSR target unit | 400 rows; charging-only; BNetzA `2026-09-30` applied to BBSR stand `2025-12-31`. |
 | `reports/batch14_bbsr_type_metrics.csv` | One historical BBSR type | Four rows; category totals and within-category declared-power shares. |
 | `reports/batch16_state_comparison.csv` | One federal state | 16 state rows; KBA `2026-07-01` and BNetzA `2026-09-30` carried together. |
@@ -399,7 +399,7 @@ be summed across its three KBA dates.
 
 ## Batch 19 dashboard export schemas
 
-Batch 19 writes the machine-readable dashboard extracts described in
+Batch 19 writes the machine-readable dashboard extracts described in the historical
 [`reports/batch19_tableau_export_contracts.md`](../reports/batch19_tableau_export_contracts.md).
 The CSVs are outputs, not new DuckDB relations. They retain explicit dates and
 grains:

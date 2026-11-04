@@ -27,6 +27,7 @@ The local preview uses the root base path. Open:
 
 - `http://127.0.0.1:4173/#national`
 - `http://127.0.0.1:4173/#geographic`
+- `http://127.0.0.1:4173/#urban-rural`
 
 For development with hot reload, use `npm run dev -- --host 127.0.0.1`.
 
@@ -51,6 +52,10 @@ It verifies manifest hashes, row/column counts, dates, 16-state membership,
 national/state/history reconciliations, four mutually exclusive power bands,
 and the 16-feature local GeoJSON. The normalized artifact records source
 hashes, source dates, validation values, and map provenance.
+
+The three reports are documented in the [web dashboard user guide](web-user-guide.md).
+The browser does not connect to DuckDB or the raw workbooks after the JSON
+artifact has been prepared.
 
 ## Clean-checkout review
 

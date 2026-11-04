@@ -256,7 +256,7 @@ The source roles are now fixed for publication planning:
   a retrospective survivor sensitivity only. They do not create historical
   infrastructure snapshots.
 
-The detailed readiness matrix and source-date/join rules are in
+The detailed readiness matrix and source-date/join rules are in the historical
 [`reports/batch18_tableau_analysis_candidates.md`](../reports/batch18_tableau_analysis_candidates.md).
 The historical-panel decision is in
 [`reports/batch18_historical_data_feasibility.md`](../reports/batch18_historical_data_feasibility.md).
@@ -285,5 +285,5 @@ new data files are deterministic presentation contracts: four mutually
 exclusive power bands derived from the national BNetzA counts, and a two-row
 equipment-status breakdown read from `core.charging_equipment.status` with a
 read-only DuckDB query. Both retain the BNetzA reference date and are
-documented in [`docs/tableau-executive-overview.md`](tableau-executive-overview.md)
+documented in the historical [`docs/tableau-executive-overview.md`](tableau-executive-overview.md)
 and [`reports/batch21_dashboard_overview_validation.md`](../reports/batch21_dashboard_overview_validation.md).

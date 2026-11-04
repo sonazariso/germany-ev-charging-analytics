@@ -2,6 +2,22 @@
 
 This changelog records project milestones and local repository changes. Historical Batch 01–03 entries describe work evidenced by local reports; they do not imply historical Git commits or inferred dates.
 
+## 2026-11-04 — Batch 26 documentation-only audit
+
+- Audited the active three-report React/TypeScript/Vite/Apache ECharts product
+  against the implementation: `#national`, `#geographic` and `#urban-rural`,
+  with exact source inputs, snapshot dates, KPI definitions, interactions and
+  limitations recorded in the active documentation.
+- Reconciled README, architecture, methodology, reproducibility, user-guide,
+  roadmap, status, release and publication documents with the current web-only
+  delivery path; retained Tableau material only as labeled historical evidence.
+- Recorded the public repository check, candidate Pages HTTP 404, manual-only
+  workflow, stale hero-file guard, GitHub Desktop review flow and the absence of
+  a verified live sharing URL. No push, dispatch or deployment occurred.
+- Updated the private Persian KPI reference outside Git. No application code,
+  styles, assets, dependencies, workflow, source data, KPI value or remote
+  state changed.
+
 ## 2026-11-04 — Batch 25.1 hero removal, layout optimization and Report 04 design
 
 - Removed the shared photographic hero/banner from the React shell and deleted

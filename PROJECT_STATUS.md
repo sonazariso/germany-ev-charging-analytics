@@ -2,29 +2,60 @@
 
 ## Current Batch
 
+Batch 26 is a documentation-only audit of the active web dashboard and its
+publication records, completed with `DOCS_ONLY_PASS`. The active
+product remains the three-report React/TypeScript/Vite/Apache ECharts dashboard:
+`#national`, `#geographic` and `#urban-rural`. Tableau is historical archive
+evidence, not the current delivery path.
+
+Current publication statuses are `PUBLIC_REPOSITORY_VERIFIED`,
+`LOCAL_SUBPATH_BUILD_VERIFIED`, `PAGES_NOT_DEPLOYED`, `GITHUB_DOCS_PARTIAL`,
+`WEB_DASHBOARD_VERIFIED` and `PUBLICATION_NOT_READY`. The public repository
+`https://github.com/sonazariso/germany-ev-charging-analytics` was reachable
+anonymously on 2026-11-04; remote `main` was at
+`1d63919bcf0abba381449a126d7c7974d4e9c8c1`. The candidate Pages URL
+`https://sonazariso.github.io/germany-ev-charging-analytics/` returned HTTP
+404, so no live dashboard or sharing URL is claimed. The local Batch 26 work
+has not been pushed.
+
+The Pages workflow remains owner-controlled and manual-only
+(`workflow_dispatch`). Its current generated-file guard still requires the
+removed `dist/assets/ev-charging-hero.png`, so a separate owner-approved
+workflow fix is a publication blocker; Batch 26 does not modify workflow or
+application files. Other open gates are personal-path history review,
+source/map/brand redistribution licensing, dependency-audit review, Pages
+settings and clean-checkout approval.
+
+The documentation now records the exact report routes, source inputs, dates,
+KPI definitions, interactions, limits, reproducibility path, GitHub Desktop
+review flow and publication evidence. The private Persian KPI reference was
+updated outside this repository and remains unstaged. No application code,
+styles, assets, dependencies, workflow, source data, KPI value or remote state
+was changed by Batch 26.
+
+## Batch 25.1 implementation handoff (historical)
+
 Batch 25.1 — hero removal, compact desktop layout optimization and Report 04
 design proposal completed with `BATCH_25_1_PASS`. Batch 25 web-only migration
 and urban/rural dashboard completed with
-`WEB_ONLY_MIGRATION_PASS`; Batch 24.1
-executive UI polish remains `BATCH_24_1_PASS`; the prior
-Batch 24 web visual refinement remains `VISUAL_REFINEMENT_PASS`;
-publication-readiness statuses are `GITHUB_DOCS_PARTIAL`,
-`WEB_DASHBOARD_VERIFIED`, and `PUBLICATION_NOT_READY`.
-The dashboard keeps the validated Batch 23 data contract while applying the
-approved green palette, compact responsive layout, fixed navigation, readable
-zero-based charts, accessible band/state selection and a dense bounded state
-table. Batch 24.1 adds separated/confined chart tooltips, mouse-safe
-`:focus-visible` behavior and an explicit all-16-states scroll cue. Exact-size
-local Chrome captures were reviewed at 1440×900 and 1920×1080, with native
-100% display captures covering scrolled states and keyboard focus. `npm run
-check` and `npm run build` passed. Batch 25 also moved the active export path to
-`data/exports/dashboard/` without changing CSV bytes, installed the exact
-recolored icon set under `web/public/branding/`. Batch 25.1 removed the shared
-hero/banner component and `web/public/assets/ev-charging-hero.png`, retained
-the compact title/source-date treatment, and reduced shared vertical spacing.
-At 100% scale, the first KPI/chart regions move up about 156–161 px; content
-footprints reduce by 184–191 px depending on route and viewport. The before /
-after captures and exact measurements are in
+`WEB_ONLY_MIGRATION_PASS`; Batch 24.1 executive UI polish remains
+`BATCH_24_1_PASS`; the prior Batch 24 web visual refinement remains
+`VISUAL_REFINEMENT_PASS`. The dashboard keeps the validated Batch 23 data
+contract while applying the approved green palette, compact responsive layout,
+fixed navigation, readable zero-based charts, accessible band/state selection
+and a dense bounded state table. Batch 24.1 adds separated/confined chart
+tooltips, mouse-safe `:focus-visible` behavior and an explicit all-16-states
+scroll cue. Exact-size local Chrome captures were reviewed at 1440×900 and
+1920×1080, with native 100% display captures covering scrolled states and
+keyboard focus. `npm run check` and `npm run build` passed. Batch 25 also moved
+the active export path to `data/exports/dashboard/` without changing CSV bytes
+and installed the exact recolored icon set under `web/public/branding/`.
+Batch 25.1 removed the shared hero/banner component and
+`web/public/assets/ev-charging-hero.png`, retained the compact title/source-date
+treatment, and reduced shared vertical spacing. At 100% scale, the first
+KPI/chart regions move up about 156–161 px; content footprints reduce by
+184–191 px depending on route and viewport. The before/after captures and exact
+measurements are in
 [`reports/batch25_1_visual_qa.md`](reports/batch25_1_visual_qa.md). No DuckDB
 object, raw/reference file, source CSV/JSON contract, remote or publication
 changed.
@@ -83,12 +114,15 @@ changing any KPI.
 
 The supplied Pages workflow is manual-only (`workflow_dispatch`) and includes
 the locked install, data/type check, repository-subpath build and generated
-file guard. It was not dispatched. The current working tree has no absolute
-local paths after redacting the Batch 24.1 report reference, but five
-historical path-change commits remain in reachable history. Owner-approved
-history cleanup with a verified backup, source/data/map/brand licensing
-approval, Pages settings approval and dependency audit review remain required.
-No remote, push, upload or deployment occurred.
+file guard. The guard still names the removed
+`dist/assets/ev-charging-hero.png`, so it is a publication blocker until an
+owner-approved workflow update. It was not dispatched. The current working
+tree has no absolute local paths after redacting the Batch 24.1 report
+reference, but five historical path-change commits remain in reachable
+history. Owner-approved history cleanup with a verified backup,
+source/data/map/brand licensing approval, Pages settings approval and
+dependency audit review remain required. No remote, push, upload or deployment
+occurred.
 
 ## Batch 24.1 deliverables
 
@@ -327,7 +361,7 @@ The deployed maximum-per-point parser classifies 156,155 points at or below 22 k
 - Batch 17 safeguards: commissioning date remains equipment-level with raw value preserved; no point activation field exists; all September statuses remain in scope; point rows use source-aware keys and maximum-per-point power classification; published and survivor perspectives remain separate.
 - Batch 17 validation: 0 commissioning parsing failures, 0 future dates, 0 duplicate/orphan/mismatched points, exact KBA January/April/July and July national/16-state/`Sonstige`/400-region reconciliation, 6 source fingerprints matched, unchanged DuckDB hash, and deterministic outputs.
 - Batch 17 interpretation: the full September comparison is cross-snapshot descriptive; the survivor cohort is not actual July infrastructure. BEVs per point is secondary context only, not a headline adequacy metric.
-- Batch 18 readiness review: canonical statuses are `HEADLINE_READY`, `HEADLINE_READY_WITH_DATES`, `CONTEXT_ONLY`, `EXPLORATORY` and `NOT_SUPPORTED`; historical infrastructure-panel development is blocked; BBSR vehicle-stock integration remains blocked; Tableau implementation remains approval-gated.
+- Batch 18 readiness review: canonical statuses are `HEADLINE_READY`, `HEADLINE_READY_WITH_DATES`, `CONTEXT_ONLY`, `EXPLORATORY` and `NOT_SUPPORTED`; historical infrastructure-panel development is blocked; BBSR vehicle-stock integration remains blocked; the historical Tableau implementation remains archived and approval-gated rather than a current delivery path.
 - Batch 18 artifacts: `reports/batch18_analytics_readiness_review.md`, `reports/batch18_kpi_readiness_register.csv`, `reports/batch18_historical_data_feasibility.md`, `reports/batch18_tableau_analysis_candidates.md` and `reports/batch18_readiness_decisions.md`.
 
 ## Open issues
@@ -346,8 +380,8 @@ The deployed maximum-per-point parser classifies 156,155 points at or below 22 k
 - Batch 18 confirms that genuine historical infrastructure analysis is `BLOCKED` until multiple independently dated infrastructure snapshots, stable identity/change evidence and completeness metadata are available. The canonical register is the current publication control.
 - Batch 15 validates PHEV change/growth and PHEV passenger-car penetration as descriptive source-grain measures; they remain unsuitable for sales, utilization, demand, or causal interpretation.
 - Operator, city/county, payment/opening/connector, and KBA ownership/postcode/municipality analyses remain proposed pending denominator, grain, and normalization decisions.
-- Tableau reporting, production BBSR/KBA compatibility, final license review, and GitHub publication are incomplete. The Batch 11 and Batch 12 audit CSVs remain non-operational; Batch 13 official category KPIs and Batch 13.1 scenario KPIs are limited to separate BNetzA source-grain charging paths.
-- Tableau Desktop native authoring remains `CONDITIONAL_GO` only: Node.js/npm >=22.7.5, an isolated official source build, a local `tableau-desktop` stdio entry, a running Tableau Desktop External Client API session and a live capability/readback smoke test are still required. The official Desktop MCP does not need Accessibility or Screen Recording permissions, but its exact Tableau Desktop 2026.3 compatibility is not proven until that handshake succeeds.
+- Historical Tableau reporting, production BBSR/KBA compatibility, final license review, and GitHub publication remain incomplete or gated. Tableau is not an active delivery path. The Batch 11 and Batch 12 audit CSVs remain non-operational; Batch 13 official category KPIs and Batch 13.1 scenario KPIs are limited to separate BNetzA source-grain charging paths.
+- Historical Tableau Desktop native-authoring experiments remain `CONDITIONAL_GO` only and are closed as a release path: Node.js/npm >=22.7.5, an isolated official source build, a local `tableau-desktop` stdio entry, a running Tableau Desktop External Client API session and a live capability/readback smoke test would still be required for any separately approved archival investigation. The official Desktop MCP does not need Accessibility or Screen Recording permissions, but its exact Tableau Desktop 2026.3 compatibility was never proven.
 - Batch 22.2 completed the isolated official build and Codex registration, but the live handshake stopped at `list-instances`: Tableau Desktop 2026.3.0 was running with `Settings.ExternalApiEnabled=0`, so no External Client API discovery file or session was available. Enabling that existing preference requires explicit owner approval; no authoring call is authorized until the read-only handshake passes.
 - Batch 22.3 used the verified user domain `com.tableau.Tableau-2026.3` and key `Settings.ExternalApiEnabled`; the exact plist backup passed byte/hash validation, the integer write `0 → 1` initially passed, and Tableau reverted it to `0` during startup. Batch 22.4 confirmed that the same startup records `FreeEditionActive` and that the installed External Client API libraries are present. The report treats the startup edition/licensing gate as the confirmed immediate reset mechanism while leaving the undocumented internal product rule explicitly qualified. Both discovery locations remained absent, `list-instances` still failed, and no live fields/workbook metadata were read.
 - Batch 22.4 found no matching system, ByHost, managed-preference or MDM setting, no MCP configuration cause, and no official Tableau documentation promising External Client API availability for the current Free Edition state. The supported next step is an owner decision about a paid supported Desktop configuration/support inquiry or an isolated GUI fallback; no further preference retry is authorized.
@@ -363,13 +397,13 @@ The deployed maximum-per-point parser classifies 156,155 points at or below 22 k
 - Decide whether to require a dated historical-boundary compatibility note and additional pre-2026 KBA snapshots before publishing historical or cross-product regional trends.
 - Decide whether point-power parsing becomes a reusable core field rather than remaining in the deployed geographic view.
 - Approve or defer the candidate KPI domains recorded in the Batch 06.1 audit, including PHEV change/growth, city/county, operator, descriptive source fields, and KBA ownership/postcode/municipality analyses.
-- Approve a dated BBSR/KBA compatibility bridge, the `mixed_or_unresolved` and `vintage_mismatch` statuses, Hanau treatment, and any future KBA-level BBSR/Tableau use before integration.
+- Approve a dated BBSR/KBA compatibility bridge, the `mixed_or_unresolved` and `vintage_mismatch` statuses, Hanau treatment, and any future KBA-level BBSR or historical-presentation reuse before integration.
 - Approve whether new authoritative evidence can promote any Batch 11 audit rows to `EXACT` or `HOMOGENEOUS_COMPOSITE`; preserve the no-allocation rule for Trier and the vintage-conflict rule for Hanau/Main-Kinzig.
 - Preserve the deployed labelled source-grain charging-only view and review whether a later BBSR vintage is needed for Main-Kinzig/Hanau category comparisons.
 - Decide whether a post-2026 BBSR reference is required for an official current-boundary classification or public Hanau/Main-Kinzig comparison; the deployed Batch 13.2 historical comparison remains explicitly vintage-labelled. Separately decide whether to commission a product-specific dated KBA-to-AGS/ARS/KRS bridge; do not approve a universal prefix rule.
 - Reaffirm that KBA `07211` remains the combined Trier/Trier-Saarburg display region and that its 7,869 July BEVs are not allocated between BBSR rows.
 - Decide whether historical KBA snapshots are required before publishing pre-2026 or cross-vintage regional trends.
-- Approve any new source download, future DuckDB object, Tableau enrichment, or BBSR KPI separately; none is authorized by Batch 12.
+- Approve any new source download, future DuckDB object, new presentation technology or BBSR KPI separately; none is authorized by Batch 12.
 - Complete source-derived extract and publication licensing review.
 - Keep the owner-approved scenario visibly separate from the official BBSR 2025 baseline in every downstream report; do not relabel Hanau as an official BBSR 2026 type.
 

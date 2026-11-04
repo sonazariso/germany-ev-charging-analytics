@@ -10,7 +10,7 @@ three-page executive overview:
 ## Run locally
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
@@ -48,6 +48,11 @@ No DuckDB object, raw source workbook, or source export is modified.
 
 - National and state sources remain separate facts; the pre-combined state comparison is used for the fixed KBA July 2026 / BNetzA September 2026 table and penetration chart.
 - The four charging power bands are derived as mutually exclusive rows from the validated nested thresholds: normal, fast below 150 kW, high power below 350 kW, and ultra-fast.
+- The National Summary uses BNetzA `2026-09-30` charging totals and KBA
+  `2026-07-01` national stock; the Geographic View uses the same BNetzA date
+  plus the fixed 16-state KBA comparison. BEV penetration is
+  `bevPassengerCarStock / passengerCarStock`, and fast share is fast points
+  divided by charging points.
 - State selection highlights the map, ranking, table, and penetration chart. Sorting changes table order only; it never changes totals.
 - Urban/rural category selection highlights both charts and the comparison
   table without filtering or changing totals; clear-selection restores the
@@ -72,3 +77,14 @@ The dashboard is descriptive. It does not present charger adequacy, demand,
 utilization, availability, historical infrastructure stock, or causality. The
 urban/rural page presents historical BBSR target geography, not a dated
 infrastructure time series.
+
+## Publication status checked on 2026-11-04
+
+The public repository is reachable at
+`https://github.com/sonazariso/germany-ev-charging-analytics`, but the candidate
+Pages address `https://sonazariso.github.io/germany-ev-charging-analytics/`
+returned HTTP 404. No live dashboard or sharing URL is claimed. The Pages
+workflow is manual-only and its current generated-file guard still names the
+removed `dist/assets/ev-charging-hero.png`; this is a separate owner-approved
+workflow blocker. Batch 26 makes no workflow, application, asset, data or
+deployment change.

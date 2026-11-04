@@ -28,6 +28,8 @@ file merely exists.
 - [ ] The Pages-subpath build is rehearsed with the real repository slug;
   favicon, header icon and JSON requests load below that path, with no
   unexpected image hero/banner request.
+- [ ] The Pages workflow's generated-file guard matches the current artifact;
+  it does not require the hero asset removed in Batch 25.1.
 - [ ] Actual screenshots, if retained, have informative filenames, alt text,
   source dates, and owner approval. No mock/AI image is used as evidence.
 
@@ -59,5 +61,8 @@ file merely exists.
 
 - [ ] Record the local commit SHA, build/check results, checksums, screenshots
   (if any), final status codes, and the live URL only after deployment.
+- [ ] Record exact verified URLs for `/#national`, `/#geographic`, and
+  `/#urban-rural`; an expected project URL or HTTP 404 is not deployment
+  evidence.
 - [ ] Confirm that no remote, push, upload, or deployment occurred before that
   approval.
