@@ -667,29 +667,35 @@ The BEVs-per-point measure may therefore appear only as a dated secondary
 context measure. It must not be framed as a contemporaneous adequacy or
 accessibility KPI, regardless of ranking stability.
 
-## Batch 27 Report 04 web presentation contract
+## Batch 27.1 Report 04 web presentation contract
 
-Report 04 exposes the existing validated state KPI family in the browser at
-`/#fleet-charging` without adding a database object or export. Its regional
-grain is exactly one row per named German federal state, with KBA stock dated
-`2026-07-01` and BNetzA point slots dated `2026-09-30`. The 16-state totals are
-2,362,218 BEVs and 211,253 charging-point slots; the published-national KBA
-`Deutschland` total and residual `Sonstige` are not included.
+Report 04 exposes observed state distribution at `/#fleet-charging` without
+adding a database object or export. Its grain is exactly one row per named
+German federal state, with KBA stock dated `2026-07-01` and BNetzA point slots
+dated `2026-09-30`. The 16-state totals are 2,362,218 BEVs and 211,253
+charging-point slots; the published-national KBA `Deutschland` total and
+residual `Sonstige` are not included.
 
 | Web measure | Formula | Unit / grain | Status and control |
 |---|---|---|---|
 | Report 04 BEV stock | Sum validated state `bevPassengerCarStock` | Registered BEVs; 16 named states × KBA `2026-07-01` | `VALIDATED`; stock is not demand or sales |
 | Report 04 charging points | Sum validated state `chargingPointCount` | Point slots; 16 named states × BNetzA `2026-09-30` | `VALIDATED`; point slots are not equipment rows, connectors, availability or capacity |
+| Report 04 BEV share | `100 × state BEV stock / 16-state BEV total` | Percent; one named state | `EXPLORATORY`; compositional share, not demand or adequacy |
+| Report 04 charging-point share | `100 × state charging points / 16-state point total` | Percent; one named state | `EXPLORATORY`; published-register composition, not coverage quality |
+| Report 04 share difference | `BEV share − charging-point share` | Percentage points; one named state | `EXPLORATORY`; descriptive gap, not shortage or surplus |
 | Report 04 BEVs per point | `state BEV stock / state charging points`; 16-state total uses summed numerators/denominators | BEVs/point; state and 16-state total | `CONTEXT_ONLY`; keep both dates and the 91-day gap visible; never use as adequacy |
-| Hypothetical target points | `CEIL(BEV stock / user-selected positive target ratio)` per state | Point slots; selected state or independently summed 16-state scope | `SCENARIO_ONLY`; user-selected arithmetic, no official threshold |
-| Hypothetical additional points | `MAX(0, target points - existing charging points)` per state | Point slots; selected state or sum of state rows | `SCENARIO_ONLY`; existing points are never removed; not a verified shortage or investment recommendation |
 
-The simulator does not create a national requirement and distribute it, does
-not use BBSR or KBA registration-region joins, and returns no output for empty,
-zero, negative, non-finite or numerically unsafe targets. The implementation
-and visible limitations are recorded in
+The main chart defaults to the signed share difference and offers a metric
+toggle to the dated BEVs-per-point context ratio. The table preserves the
+existing counts, ratio, fast-point share, and BEV penetration and adds the two
+shares and percentage-point difference. The visible limitation and collapsible
+methodology are recorded in
 [`docs/report04_fleet_charging_design.md`](report04_fleet_charging_design.md)
-and [`reports/batch27_fleet_charging_dashboard_validation.md`](../reports/batch27_fleet_charging_dashboard_validation.md).
+and [`reports/batch27_1_fleet_charging_status_only_validation.md`](../reports/batch27_1_fleet_charging_status_only_validation.md).
+
+The Batch 27 target/additional-point simulator is superseded. Its formulas and
+validation remain in the historical Batch 27 report and decision entry for
+traceability; they are not active Report 04 KPIs or runtime calculations.
 
 ## Batch 18 final publication readiness
 

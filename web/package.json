@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "prepare:data": "node scripts/prepare-data.mjs",
-    "check": "npm run prepare:data && tsc --noEmit",
+    "test:report04": "node scripts/test-report04.mjs",
+    "check": "npm run prepare:data && npm run test:report04 && tsc --noEmit",
     "build": "npm run prepare:data && tsc --noEmit && vite build",
     "preview": "vite preview"
   },

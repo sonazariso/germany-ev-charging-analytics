@@ -1,53 +1,43 @@
 import { useMemo, useState, type KeyboardEvent } from 'react'
-import { ArrowDownWideNarrow, ArrowUpWideNarrow, Car, Gauge, Plug, RotateCcw, Table2, Wrench, Zap } from 'lucide-react'
+import { ArrowDownWideNarrow, ArrowUpWideNarrow, Car, Gauge, Info, Plug, RotateCcw, Table2 } from 'lucide-react'
 import { ChartCard } from '../components/ChartCard'
 import { EChart } from '../components/EChart'
 import { KpiCard } from '../components/KpiCard'
 import { SourceDates } from '../components/SourceDates'
 import { StateSelectionBanner } from '../components/StateSelectionBanner'
-import { formatCount, formatExactDate, formatPercent, formatRatio, formatRatioExact } from '../data/format'
+import { formatCount, formatExactDate, formatPercent, formatRatio, formatRatioExact, formatSignedPercentagePoints } from '../data/format'
 import { colors, chartTextStyle } from '../data/theme'
 import type { DashboardData } from '../data/types'
 
 interface FleetChargingViewProps {
   data: DashboardData
 }
+
 interface FleetRow {
   stateName: string
   bevStock: number
   chargingPoints: number
   bevsPerPoint: number
+  bevSharePct: number
+  chargingPointSharePct: number
+  shareDifferencePp: number
   fastPointSharePct: number
   bevPenetrationPct: number
   kbaReferenceDate: string
   bnetzaReferenceDate: string
 }
 
-interface ScenarioRow extends FleetRow {
-  targetPoints: number
-  additionalPoints: number
-  scenarioTotalPoints: number
-  resultingBevsPerPoint: number
-}
-
-interface ScenarioResult {
-  rows: ScenarioRow[]
-  totalBevStock: number
-  currentChargingPoints: number
-  targetPoints: number
-  additionalPoints: number
-  scenarioTotalPoints: number
-  resultingBevsPerPoint: number
-}
-
-type RegionalSortKey = 'stateName' | 'bevStock' | 'chargingPoints' | 'bevsPerPoint' | 'fastPointSharePct' | 'bevPenetrationPct'
+type RegionalSortKey = 'stateName' | 'bevStock' | 'chargingPoints' | 'bevSharePct' | 'chargingPointSharePct' | 'shareDifferencePp' | 'bevsPerPoint' | 'fastPointSharePct' | 'bevPenetrationPct'
 type SortDirection = 'asc' | 'desc'
-type ScenarioScope = 'ALL' | string
+type ChartMetric = 'shareDifference' | 'bevsPerPoint'
 
 const regionalSortLabels: Array<{ key: RegionalSortKey; label: string }> = [
   { key: 'stateName', label: 'Federal State' },
   { key: 'bevStock', label: 'BEV Stock' },
   { key: 'chargingPoints', label: 'Charging Points' },
+  { key: 'bevSharePct', label: 'BEV Share' },
+  { key: 'chargingPointSharePct', label: 'Point Share' },
+  { key: 'shareDifferencePp', label: 'Difference (pp)' },
   { key: 'bevsPerPoint', label: 'BEVs per Point' },
   { key: 'fastPointSharePct', label: 'Fast-point Share' },
   { key: 'bevPenetrationPct', label: 'BEV Penetration' },
@@ -55,7 +45,7 @@ const regionalSortLabels: Array<{ key: RegionalSortKey; label: string }> = [
 
 function buildFleetRows(data: DashboardData): FleetRow[] {
   const chargingByState = new Map(data.stateCharging.map((row) => [row.stateName, row]))
-  return data.stateComparison.map((comparison) => {
+  const baseRows = data.stateComparison.map((comparison) => {
     const charging = chargingByState.get(comparison.stateName)
     const chargingPoints = charging?.chargingPointCount ?? comparison.chargingPointCount
     const fastPointSharePct = charging?.fastPointSharePct ?? comparison.fastPointSharePct
@@ -70,44 +60,20 @@ function buildFleetRows(data: DashboardData): FleetRow[] {
       bnetzaReferenceDate: comparison.bnetzaReferenceDate,
     }
   })
-}
 
-function parseTargetRatio(value: string) {
-  if (!value.trim()) return null
-  const parsed = Number(value)
-  return Number.isFinite(parsed) && parsed > 0 ? parsed : null
-}
+  const totalBevStock = baseRows.reduce((sum, row) => sum + row.bevStock, 0)
+  const totalChargingPoints = baseRows.reduce((sum, row) => sum + row.chargingPoints, 0)
 
-function targetInputError(value: string) {
-  if (!value.trim()) return null
-  const parsed = Number(value)
-  if (!Number.isFinite(parsed)) return 'Enter a finite positive number.'
-  if (parsed <= 0) return 'Enter a target greater than zero.'
-  return null
-}
-
-function calculateScenario(rows: FleetRow[], targetRatio: number): ScenarioResult | null {
-  const scenarioRows: ScenarioRow[] = []
-  for (const row of rows) {
-    const targetPoints = Math.ceil(row.bevStock / targetRatio)
-    if (!Number.isSafeInteger(targetPoints)) return null
-    const additionalPoints = Math.max(0, targetPoints - row.chargingPoints)
-    const scenarioTotalPoints = row.chargingPoints + additionalPoints
-    if (!Number.isSafeInteger(additionalPoints) || !Number.isSafeInteger(scenarioTotalPoints) || scenarioTotalPoints <= 0) return null
-    const resultingBevsPerPoint = row.bevStock / scenarioTotalPoints
-    if (!Number.isFinite(resultingBevsPerPoint)) return null
-    scenarioRows.push({ ...row, targetPoints, additionalPoints, scenarioTotalPoints, resultingBevsPerPoint })
-  }
-
-  const totalBevStock = scenarioRows.reduce((sum, row) => sum + row.bevStock, 0)
-  const currentChargingPoints = scenarioRows.reduce((sum, row) => sum + row.chargingPoints, 0)
-  const targetPoints = scenarioRows.reduce((sum, row) => sum + row.targetPoints, 0)
-  const additionalPoints = scenarioRows.reduce((sum, row) => sum + row.additionalPoints, 0)
-  const scenarioTotalPoints = scenarioRows.reduce((sum, row) => sum + row.scenarioTotalPoints, 0)
-  const resultingBevsPerPoint = totalBevStock / scenarioTotalPoints
-  if (![totalBevStock, currentChargingPoints, targetPoints, additionalPoints, scenarioTotalPoints, resultingBevsPerPoint].every(Number.isFinite)) return null
-
-  return { rows: scenarioRows, totalBevStock, currentChargingPoints, targetPoints, additionalPoints, scenarioTotalPoints, resultingBevsPerPoint }
+  return baseRows.map((row) => {
+    const bevSharePct = (row.bevStock / totalBevStock) * 100
+    const chargingPointSharePct = (row.chargingPoints / totalChargingPoints) * 100
+    return {
+      ...row,
+      bevSharePct,
+      chargingPointSharePct,
+      shareDifferencePp: bevSharePct - chargingPointSharePct,
+    }
+  })
 }
 
 function regionalSortValue(row: FleetRow, key: RegionalSortKey): number | string {
@@ -115,61 +81,16 @@ function regionalSortValue(row: FleetRow, key: RegionalSortKey): number | string
   return row[key]
 }
 
-function buildRegionalRankingOption(rows: FleetRow[], selectedState: string | null) {
-  const rankedRows = [...rows].sort((left, right) => right.bevsPerPoint - left.bevsPerPoint)
-  return {
-    animationDuration: 350,
-    textStyle: chartTextStyle,
-    tooltip: {
-      trigger: 'axis',
-      confine: true,
-      axisPointer: { type: 'shadow' },
-      backgroundColor: colors.deepForest,
-      borderWidth: 0,
-      textStyle: { color: '#FFFFFF' },
-      formatter: (params: unknown) => {
-        const point = Array.isArray(params) ? params[0] as Record<string, unknown> : params as Record<string, unknown>
-        const row = rows.find((item) => item.stateName === String(point?.name ?? ''))
-        return row ? `<div class="tooltip-date">${row.stateName}</div><div class="tooltip-row"><span>BEV stock</span><strong>${formatCount(row.bevStock)}</strong></div><div class="tooltip-row"><span>Charging points</span><strong>${formatCount(row.chargingPoints)}</strong></div><div class="tooltip-row"><span>BEVs per point</span><strong>${formatRatioExact(row.bevsPerPoint)}</strong></div><div class="tooltip-row"><span>KBA date</span><strong>${formatExactDate(row.kbaReferenceDate)}</strong></div><div class="tooltip-row"><span>BNetzA date</span><strong>${formatExactDate(row.bnetzaReferenceDate)}</strong></div>` : ''
-      },
-    },
-    grid: { left: 170, right: 72, top: 8, bottom: 28 },
-    xAxis: {
-      type: 'value',
-      min: 0,
-      axisLine: { lineStyle: { color: colors.grid } },
-      axisTick: { show: false },
-      axisLabel: { color: colors.axis, fontSize: 10, formatter: (value: number) => formatRatio(value) },
-      splitLine: { lineStyle: { color: colors.grid } },
-    },
-    yAxis: {
-      type: 'category',
-      inverse: true,
-      data: rankedRows.map((row) => row.stateName),
-      axisLine: { show: false },
-      axisTick: { show: false },
-      axisLabel: { color: colors.muted, fontSize: 10, width: 160, overflow: 'truncate' },
-    },
-    series: [{
-      type: 'bar',
-      barWidth: 13,
-      data: rankedRows.map((row) => ({
-        name: row.stateName,
-        value: row.bevsPerPoint,
-        itemStyle: {
-          color: row.stateName === selectedState ? colors.deepForest : colors.sage,
-          opacity: selectedState === null || row.stateName === selectedState ? 1 : 0.3,
-          borderRadius: [0, 4, 4, 0],
-        },
-      })),
-      label: { show: true, position: 'right', distance: 7, color: colors.deepForest, fontSize: 10, fontWeight: 750, formatter: (params: Record<string, unknown>) => formatRatio(Number(params.value)) },
-      emphasis: { focus: 'self' },
-    }],
-  }
+function chartValue(row: FleetRow, metric: ChartMetric) {
+  return metric === 'shareDifference' ? row.shareDifferencePp : row.bevsPerPoint
 }
 
-function buildScenarioRankingOption(rows: ScenarioRow[]) {
-  const rankedRows = [...rows].sort((left, right) => right.additionalPoints - left.additionalPoints || right.resultingBevsPerPoint - left.resultingBevsPerPoint)
+function buildRegionalRankingOption(rows: FleetRow[], selectedState: string | null, metric: ChartMetric) {
+  const isShareDifference = metric === 'shareDifference'
+  const rankedRows = [...rows].sort((left, right) => chartValue(right, metric) - chartValue(left, metric) || left.stateName.localeCompare(right.stateName))
+  const maxAbsValue = Math.max(...rows.map((row) => Math.abs(chartValue(row, metric))), 0)
+  const shareAxisExtent = Math.max(0.5, Math.ceil(maxAbsValue * 1.2 * 10) / 10)
+
   return {
     animationDuration: 350,
     textStyle: chartTextStyle,
@@ -183,16 +104,22 @@ function buildScenarioRankingOption(rows: ScenarioRow[]) {
       formatter: (params: unknown) => {
         const point = Array.isArray(params) ? params[0] as Record<string, unknown> : params as Record<string, unknown>
         const row = rows.find((item) => item.stateName === String(point?.name ?? ''))
-        return row ? `<div class="tooltip-date">${row.stateName} · scenario</div><div class="tooltip-row"><span>Target points</span><strong>${formatCount(row.targetPoints)}</strong></div><div class="tooltip-row"><span>Additional points</span><strong>${formatCount(row.additionalPoints)}</strong></div><div class="tooltip-row"><span>Resulting BEVs/point</span><strong>${formatRatioExact(row.resultingBevsPerPoint)}</strong></div>` : ''
+        if (!row) return ''
+        const metricValue = isShareDifference
+          ? formatSignedPercentagePoints(row.shareDifferencePp)
+          : formatRatioExact(row.bevsPerPoint)
+        const metricName = isShareDifference ? 'Share difference' : 'BEVs per point'
+        return `<div class="tooltip-date">${row.stateName}</div><div class="tooltip-row"><span>BEV stock</span><strong>${formatCount(row.bevStock)}</strong></div><div class="tooltip-row"><span>Charging points</span><strong>${formatCount(row.chargingPoints)}</strong></div><div class="tooltip-row"><span>BEV share</span><strong>${formatPercent(row.bevSharePct, 4)}</strong></div><div class="tooltip-row"><span>Point share</span><strong>${formatPercent(row.chargingPointSharePct, 4)}</strong></div><div class="tooltip-row"><span>${metricName}</span><strong>${metricValue}</strong></div><div class="tooltip-row"><span>KBA date</span><strong>${formatExactDate(row.kbaReferenceDate)}</strong></div><div class="tooltip-row"><span>BNetzA date</span><strong>${formatExactDate(row.bnetzaReferenceDate)}</strong></div>`
       },
     },
-    grid: { left: 170, right: 80, top: 8, bottom: 28 },
+    grid: { left: 170, right: 82, top: 8, bottom: 30 },
     xAxis: {
       type: 'value',
-      min: 0,
+      min: isShareDifference ? -shareAxisExtent : 0,
+      ...(isShareDifference ? { max: shareAxisExtent } : {}),
       axisLine: { lineStyle: { color: colors.grid } },
       axisTick: { show: false },
-      axisLabel: { color: colors.axis, fontSize: 10, formatter: (value: number) => formatCount(value) },
+      axisLabel: { color: colors.axis, fontSize: 10, formatter: (value: number) => isShareDifference ? formatSignedPercentagePoints(value, 1) : formatRatio(value) },
       splitLine: { lineStyle: { color: colors.grid } },
     },
     yAxis: {
@@ -206,13 +133,35 @@ function buildScenarioRankingOption(rows: ScenarioRow[]) {
     series: [{
       type: 'bar',
       barWidth: 13,
-      barMinHeight: 3,
-      data: rankedRows.map((row) => ({
-        name: row.stateName,
-        value: row.additionalPoints,
-        itemStyle: { color: colors.olive, borderRadius: [0, 4, 4, 0] },
-      })),
-      label: { show: true, position: 'right', distance: 7, color: colors.deepForest, fontSize: 10, fontWeight: 750, formatter: (params: Record<string, unknown>) => formatCount(Number(params.value)) },
+      data: rankedRows.map((row) => {
+        const value = chartValue(row, metric)
+        const selected = row.stateName === selectedState
+        const baseColor = isShareDifference
+          ? value >= 0 ? colors.mediumForest : colors.sage
+          : colors.sage
+        return {
+          name: row.stateName,
+          value,
+          itemStyle: {
+            color: selected ? colors.deepForest : baseColor,
+            opacity: selectedState === null || selected ? 1 : 0.3,
+            borderRadius: isShareDifference
+              ? value >= 0 ? [0, 4, 4, 0] : [4, 0, 0, 4]
+              : [0, 4, 4, 0],
+          },
+        }
+      }),
+      label: {
+        show: true,
+        position: (params: Record<string, unknown>) => Number(params.value) < 0 ? 'left' : 'right',
+        distance: 7,
+        color: colors.deepForest,
+        fontSize: 10,
+        fontWeight: 750,
+        formatter: (params: Record<string, unknown>) => isShareDifference
+          ? formatSignedPercentagePoints(Number(params.value))
+          : formatRatio(Number(params.value)),
+      },
       emphasis: { focus: 'self' },
     }],
   }
@@ -229,7 +178,7 @@ function SortHeader({ label, sortKey, activeKey, direction, onSort }: { label: s
 }
 
 function RegionalTable({ rows, selectedState, onSelect, onClear }: { rows: FleetRow[]; selectedState: string | null; onSelect: (stateName: string) => void; onClear: () => void }) {
-  const [sortKey, setSortKey] = useState<RegionalSortKey>('bevsPerPoint')
+  const [sortKey, setSortKey] = useState<RegionalSortKey>('shareDifferencePp')
   const [sortDirection, setSortDirection] = useState<SortDirection>('desc')
 
   const tableRows = useMemo(() => [...rows].sort((left, right) => {
@@ -264,7 +213,7 @@ function RegionalTable({ rows, selectedState, onSelect, onClear }: { rows: Fleet
       subtitle="All 16 federal states · exact values from the validated state contracts"
       className="chart-card--fleet-table"
       actions={selectedState ? <button type="button" className="button button--quiet" onClick={onClear}><RotateCcw size={13} aria-hidden="true" /> Clear selection</button> : undefined}
-      note="BEVs per point is CONTEXT_ONLY: KBA stock and BNetzA points are 91 days apart, and the ratio is not an adequacy or shortage indicator."
+      note="Shares use the 16-state totals. The percentage-point difference is BEV share minus charging-point share; it is descriptive and not a shortage or surplus measure."
     >
       <div className="table-scroll-hint" id="fleet-regional-table-hint">
         <span className="table-scroll-hint__count"><Table2 size={13} aria-hidden="true" /><strong>{rows.length} states</strong></span>
@@ -283,7 +232,10 @@ function RegionalTable({ rows, selectedState, onSelect, onClear }: { rows: Fleet
                 <th scope="row"><span className="state-cell"><span className="state-cell__marker" />{row.stateName}</span></th>
                 <td>{formatCount(row.bevStock)}</td>
                 <td>{formatCount(row.chargingPoints)}</td>
-                <td><span className="metric-emphasis metric-emphasis--navy">{formatRatio(row.bevsPerPoint)}</span></td>
+                <td>{formatPercent(row.bevSharePct, 2)}</td>
+                <td>{formatPercent(row.chargingPointSharePct, 2)}</td>
+                <td><span className="metric-emphasis metric-emphasis--navy">{formatSignedPercentagePoints(row.shareDifferencePp)}</span></td>
+                <td>{formatRatio(row.bevsPerPoint)}</td>
                 <td>{formatPercent(row.fastPointSharePct, 2)}</td>
                 <td><span className="metric-emphasis">{formatPercent(row.bevPenetrationPct, 2)}</span></td>
               </tr>
@@ -295,167 +247,95 @@ function RegionalTable({ rows, selectedState, onSelect, onClear }: { rows: Fleet
   )
 }
 
-function ScenarioTable({ rows }: { rows: ScenarioRow[] }) {
-  const tableRows = [...rows].sort((left, right) => left.stateName.localeCompare(right.stateName))
+function ChartMetricToggle({ metric, onChange }: { metric: ChartMetric; onChange: (metric: ChartMetric) => void }) {
   return (
-    <ChartCard
-      title="Scenario detail table"
-      subtitle="State-level arithmetic · target points use CEIL(BEV stock / target ratio)"
-      className="chart-card--fleet-table"
-      note="Existing points are never removed. Additional points are capped at zero per state, then summed for the selected scope."
-    >
-      <div className="table-scroll-hint" id="fleet-scenario-table-hint">
-        <span className="table-scroll-hint__count"><Table2 size={13} aria-hidden="true" /><strong>{rows.length} {rows.length === 1 ? 'state' : 'states'}</strong></span>
-        <span className="table-scroll-hint__direction">All-state scenarios sum the independently calculated state rows</span>
-      </div>
-      <div className="table-wrap fleet-table-wrap">
-        <table className="comparison-table fleet-scenario-table" aria-describedby="fleet-scenario-table-hint">
-          <thead>
-            <tr><th scope="col">State</th><th scope="col">BEV Stock</th><th scope="col">Existing Points</th><th scope="col">Current BEVs/Point</th><th scope="col">Hypothetical Target Points</th><th scope="col">Additional Points</th><th scope="col">Resulting BEVs/Point</th></tr>
-          </thead>
-          <tbody>
-            {tableRows.map((row) => (
-              <tr key={row.stateName}>
-                <th scope="row"><span className="state-cell"><span className="state-cell__marker" />{row.stateName}</span></th>
-                <td>{formatCount(row.bevStock)}</td>
-                <td>{formatCount(row.chargingPoints)}</td>
-                <td>{formatRatio(row.bevsPerPoint)}</td>
-                <td>{formatCount(row.targetPoints)}</td>
-                <td><span className="metric-emphasis metric-emphasis--navy">{formatCount(row.additionalPoints)}</span></td>
-                <td><span className="metric-emphasis">{formatRatio(row.resultingBevsPerPoint)}</span></td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </ChartCard>
+    <div className="fleet-chart-toggle" role="group" aria-label="Chart metric">
+      <button type="button" className={metric === 'shareDifference' ? 'is-selected' : ''} aria-pressed={metric === 'shareDifference'} onClick={() => onChange('shareDifference')}>BEV share − point share</button>
+      <button type="button" className={metric === 'bevsPerPoint' ? 'is-selected' : ''} aria-pressed={metric === 'bevsPerPoint'} onClick={() => onChange('bevsPerPoint')}>BEVs per point</button>
+    </div>
   )
 }
 
 export function FleetChargingView({ data }: FleetChargingViewProps) {
   const rows = useMemo(() => buildFleetRows(data), [data])
   const [selectedState, setSelectedState] = useState<string | null>(null)
-  const [scope, setScope] = useState<ScenarioScope>('ALL')
-  const [targetInput, setTargetInput] = useState('')
-  const targetRatio = parseTargetRatio(targetInput)
-  const inputError = targetInputError(targetInput)
+  const [chartMetric, setChartMetric] = useState<ChartMetric>('shareDifference')
 
   const totals = useMemo(() => ({
     bevStock: rows.reduce((sum, row) => sum + row.bevStock, 0),
     chargingPoints: rows.reduce((sum, row) => sum + row.chargingPoints, 0),
   }), [rows])
+  const kbaDate = formatExactDate(data.meta.sourceDates.kba)
+  const bnetzaDate = formatExactDate(data.meta.sourceDates.bnetza)
   const weightedBevsPerPoint = totals.bevStock / totals.chargingPoints
-  const regionalRankingOption = useMemo(() => buildRegionalRankingOption(rows, selectedState), [rows, selectedState])
-  const scenarioScopeRows = scope === 'ALL' ? rows : rows.filter((row) => row.stateName === scope)
-  const scenarioResult = useMemo(() => targetRatio === null || scenarioScopeRows.length === 0 ? null : calculateScenario(scenarioScopeRows, targetRatio), [scenarioScopeRows, targetRatio])
-  const scenarioRankingOption = useMemo(() => scenarioResult ? buildScenarioRankingOption(scenarioResult.rows) : null, [scenarioResult])
+  const regionalRankingOption = useMemo(() => buildRegionalRankingOption(rows, selectedState, chartMetric), [rows, selectedState, chartMetric])
 
   const selectStateFromParams = (params: Record<string, unknown>) => {
     const stateName = typeof params.name === 'string' ? params.name : null
     if (stateName && rows.some((row) => row.stateName === stateName)) setSelectedState((current) => current === stateName ? null : stateName)
   }
 
-  const resetScenario = () => {
-    setScope('ALL')
-    setTargetInput('')
-  }
-
-  const scenarioError = targetRatio !== null && scenarioResult === null
-    ? 'This target is too small to calculate safely with the validated counts. Enter a larger positive number.'
-    : null
+  const chartTitle = chartMetric === 'shareDifference'
+    ? 'BEV Share Minus Charging-Point Share by State'
+    : 'BEVs per Charging Point by State'
+  const chartSubtitle = chartMetric === 'shareDifference'
+    ? 'Diverging bars · percentage-point difference · zero baseline'
+    : 'Context ratio · descending ranking · zero baseline'
+  const chartAriaLabel = chartMetric === 'shareDifference'
+    ? 'Diverging bar chart of each state’s BEV share minus its charging-point share in percentage points'
+    : 'Horizontal ranking of BEVs per published charging point across all 16 German federal states'
 
   return (
     <div className="page page--fleet-charging">
       <div className="page-heading">
         <div>
-          <p className="eyebrow">Report 04 · Cross-snapshot planning context</p>
-          <h1>EV Fleet &amp; Charging Infrastructure Alignment</h1>
-          <p className="page-heading__lede">A transparent 16-state comparison and user-selected arithmetic scenario using registered BEV stock and published charging-point slots.</p>
+          <p className="eyebrow">Report 04 · Observed regional distribution</p>
+          <h1>EV Fleet &amp; Charging Regional Distribution</h1>
+          <p className="page-heading__lede">A descriptive 16-state comparison of registered BEV stock and published charging-point slots, with both source dates retained.</p>
         </div>
         <SourceDates bnetza={data.meta.sourceDates.bnetza} kba={data.meta.sourceDates.kba} />
       </div>
 
       <section aria-labelledby="fleet-comparison-title">
         <div className="section-heading fleet-section-heading">
-          <div><p className="eyebrow">04A · Regional view</p><h2 id="fleet-comparison-title">Regional Infrastructure Comparison</h2></div>
-          <span className="section-heading__note">16 named Bundesländer · no Deutschland or Sonstige row</span>
+          <div><p className="eyebrow">04 · Status-only view</p><h2 id="fleet-comparison-title">Observed Regional Distribution</h2></div>
+          <span className="section-heading__note">16 named Bundesländer · descriptive only · no map</span>
         </div>
 
-        <section className="kpi-grid kpi-grid--three fleet-kpi-grid" aria-label="Sixteen-state fleet and charging key performance indicators">
-          <KpiCard label="BEV stock" value={formatCount(totals.bevStock)} detail="KBA registered passenger cars · 1 Jul 2026" icon={Car} tone="navy" supplementary="16-state scope only" />
-          <KpiCard label="Charging points" value={formatCount(totals.chargingPoints)} detail="BNetzA published point slots · 30 Sep 2026" icon={Plug} tone="teal" supplementary="All 16 state rows summed" />
+        <section className="kpi-grid kpi-grid--three fleet-kpi-grid" aria-label="Sixteen-state observed fleet and charging key performance indicators">
+          <KpiCard label="BEV stock" value={formatCount(totals.bevStock)} detail={`KBA registered passenger cars · ${kbaDate}`} icon={Car} tone="navy" supplementary="16-state scope only" />
+          <KpiCard label="Charging points" value={formatCount(totals.chargingPoints)} detail={`BNetzA published point slots · ${bnetzaDate}`} icon={Plug} tone="teal" supplementary="All 16 state rows summed" />
           <KpiCard label="BEVs per point" value={formatRatio(weightedBevsPerPoint)} detail="CONTEXT_ONLY · cross-snapshot descriptive ratio" icon={Gauge} tone="gold" supplementary="91-day source-date gap" />
         </section>
 
         <StateSelectionBanner stateName={selectedState} onClear={() => setSelectedState(null)} />
 
         <div className="dashboard-grid dashboard-grid--fleet-comparison">
-          <ChartCard title="BEVs per Charging Point by State" subtitle="Descending default ranking · zero baseline · two-decimal labels" className="chart-card--fleet-ranking" actions={<span className="chart-inline-label"><span className="legend-dot legend-dot--teal" /> Context only</span>} note="Higher or lower ratios are descriptive cross-snapshot differences, not evidence of infrastructure shortage, surplus or adequacy.">
-            <EChart option={regionalRankingOption} height={394} ariaLabel="Horizontal ranking of BEVs per published charging point across all 16 German federal states" onEvents={{ click: selectStateFromParams }} />
+          <ChartCard title={chartTitle} subtitle={chartSubtitle} className="chart-card--fleet-ranking" actions={<ChartMetricToggle metric={chartMetric} onChange={setChartMetric} />} note={chartMetric === 'shareDifference' ? 'Difference = state BEV share minus state charging-point share. Positive or negative values describe composition only; they do not prove shortages or surpluses.' : 'BEVs per point is CONTEXT_ONLY: KBA stock and BNetzA points are 91 days apart, and the ratio is not an adequacy indicator.'}>
+            <EChart option={regionalRankingOption} height={394} ariaLabel={chartAriaLabel} onEvents={{ click: selectStateFromParams }} />
           </ChartCard>
           <RegionalTable rows={rows} selectedState={selectedState} onSelect={(stateName) => setSelectedState((current) => current === stateName ? null : stateName)} onClear={() => setSelectedState(null)} />
         </div>
       </section>
 
-      <section className="fleet-simulator" aria-labelledby="fleet-simulator-title">
-        <div className="section-heading fleet-section-heading">
-          <div><p className="eyebrow">04B · User-selected scenario</p><h2 id="fleet-simulator-title">Hypothetical Infrastructure Expansion Simulator</h2></div>
-          <span className="section-heading__note">Arithmetic only · no official target assumed</span>
+      <section className="fleet-methodology" aria-labelledby="fleet-methodology-title">
+        <div className="methodology-note fleet-methodology__visible">
+          <Info size={16} aria-hidden="true" />
+          <p><strong>Limitation:</strong> This descriptive cross-snapshot comparison does not measure charging demand or prove infrastructure shortages or surpluses.</p>
         </div>
-
-        <div className="fleet-controls" aria-label="Scenario controls">
-          <div className="fleet-control">
-            <label htmlFor="fleet-scope">Federal State</label>
-            <select id="fleet-scope" value={scope} onChange={(event) => setScope(event.target.value)}>
-              <option value="ALL">All 16 states</option>
-              {rows.map((row) => <option key={row.stateName} value={row.stateName}>{row.stateName}</option>)}
-            </select>
+        <details className="fleet-methodology__details">
+          <summary id="fleet-methodology-title">Methodology &amp; Data Limitations</summary>
+          <div className="fleet-methodology__content">
+            <p>BEV share is each state’s registered BEV stock divided by the validated 16-state total. Charging-point share is each state’s published point slots divided by the validated 16-state point total. The chart difference is BEV share minus charging-point share, expressed in percentage points. The alternative ratio is BEV stock divided by charging-point slots.</p>
+            <ul className="fleet-limitations">
+              <li>The comparison uses KBA registered BEV stock dated 1 July 2026 and BNetzA published charging points dated 30 September 2026, a 91-day gap.</li>
+              <li>Registered BEVs do not equal charging demand; private and workplace charging are not represented adequately by this public-register comparison.</li>
+              <li>The BNetzA register is a published snapshot, not a guaranteed complete inventory. Point slots are not equipment records, connectors, availability, utilization, energy delivered or grid capacity.</li>
+              <li>The share difference and BEVs-per-point ratio are descriptive context measures. Neither supports an adequacy, shortage, surplus, investment or causal claim.</li>
+            </ul>
           </div>
-          <div className="fleet-control fleet-control--ratio">
-            <label htmlFor="fleet-target">Hypothetical target BEVs per charging point</label>
-            <input id="fleet-target" type="number" min="0" step="any" inputMode="decimal" value={targetInput} placeholder="10" aria-describedby={inputError ? 'fleet-target-help fleet-target-error' : 'fleet-target-help'} aria-invalid={inputError ? true : undefined} onChange={(event) => setTargetInput(event.currentTarget.value)} />
-            <small id="fleet-target-help">Optional user input · enter a positive value to calculate.</small>
-          </div>
-          <button type="button" className="button fleet-reset" onClick={resetScenario}><RotateCcw size={14} aria-hidden="true" /> Reset scenario</button>
-        </div>
-        {inputError && <p id="fleet-target-error" className="fleet-input-message fleet-input-message--error" role="alert">{inputError}</p>}
-        {!inputError && !targetInput.trim() && <p className="fleet-input-message">No scenario is calculated until a positive target is entered. The placeholder is an example, not a default threshold.</p>}
-        {scenarioError && <p className="fleet-input-message fleet-input-message--error" role="alert">{scenarioError}</p>}
-
-        {scenarioResult && targetRatio !== null && (
-          <>
-            <section className="kpi-grid kpi-grid--four fleet-scenario-kpis" aria-label="Scenario key performance indicators">
-              <KpiCard label="Current charging points" value={formatCount(scenarioResult.currentChargingPoints)} detail="Selected scope · BNetzA point slots" icon={Plug} tone="teal" />
-              <KpiCard label="Hypothetical target ratio" value={formatRatio(targetRatio)} detail="User-selected BEVs per point" icon={Gauge} tone="gold" supplementary="Not an official standard" />
-              <KpiCard label="Additional points" value={formatCount(scenarioResult.additionalPoints)} detail="Sum of state-level MAX(0, target − existing)" icon={Zap} tone="blue" supplementary="Scenario only" />
-              <KpiCard label="Resulting BEVs per point" value={formatRatio(scenarioResult.resultingBevsPerPoint)} detail="Scenario total points · descriptive" icon={Car} tone="navy" />
-            </section>
-
-            <div className="dashboard-grid dashboard-grid--fleet-scenario">
-              <ChartCard title="Additional Points by State" subtitle={scope === 'ALL' ? 'All 16 states · independently calculated, then summed for the KPI' : `${scope} · independently calculated`} className="chart-card--fleet-ranking" note="Bars show mathematical additional point slots only. Existing points are retained when a state already meets the user-selected ratio.">
-                <EChart option={scenarioRankingOption ?? {}} height={394} ariaLabel="Horizontal ranking of calculated additional charging points by state" />
-              </ChartCard>
-              <ScenarioTable rows={scenarioResult.rows} />
-            </div>
-          </>
-        )}
+        </details>
       </section>
-
-      <section className="methodology-note fleet-methodology" aria-label="Report 04 methodology and limitations">
-        <Wrench size={16} aria-hidden="true" />
-        <div>
-          <p><strong>Scenario outputs represent mathematical changes needed to meet a user-selected BEV-to-point ratio. They are not verified infrastructure shortages or investment recommendations.</strong></p>
-          <ul className="fleet-limitations">
-            <li>BEV registrations are registered stock and do not equal charging demand.</li>
-            <li>Private and workplace charging are not covered adequately by this public-register comparison.</li>
-            <li>Charger utilization, accessibility, reliability, energy delivered and grid constraints are not modeled.</li>
-            <li>BNetzA represents a published register snapshot, not guaranteed complete infrastructure coverage.</li>
-            <li>KBA stock is dated 1 July 2026 and BNetzA points are dated 30 September 2026; the reference dates differ by 91 days.</li>
-            <li>No official adequacy threshold has been established for this simulator. Higher ratios are not labelled as a need or shortage.</li>
-          </ul>
-        </div>
-      </section>
-      <div className="fleet-footer-note"><Zap size={14} aria-hidden="true" /> Charging-point slots are used throughout; equipment records and physical stations are not substituted for the validated point denominator.</div>
     </div>
   )
 }

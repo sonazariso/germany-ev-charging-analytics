@@ -19,13 +19,15 @@ file merely exists.
 
 - [ ] `npm ci`, `npm run check`, and `npm run build` pass in a clean checkout.
 - [ ] All four local hash pages load from the production preview.
-- [ ] National, geographic, urban/rural and fleet-alignment pages are inspected
+- [ ] National, geographic, urban/rural and fleet/charging regional-distribution
+  pages are inspected
   at 1440×900, 1920×1080, and 2560×1600 at 100% zoom where the host supports
   those viewports.
 - [ ] No horizontal overflow, unintended nested scroll, clipped header,
   overlapping legend, or unreadable chart label is present.
-- [ ] Donut selection, map hover/selection, 16-state table, keyboard sorting,
-  focus-visible outlines, tooltips, and hash navigation are verified.
+- [ ] Donut selection, map hover/selection, 16-state fleet share-difference
+  chart and metric toggle, keyboard sorting, focus-visible outlines, tooltips,
+  and hash navigation are verified.
 - [ ] The Pages-subpath build is rehearsed with the real repository slug;
   favicon, header icon and JSON requests load below that path, with no
   unexpected image hero/banner request.

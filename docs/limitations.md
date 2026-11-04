@@ -9,6 +9,11 @@
   is dated 2026-07-01. Cross-source ratios are not contemporaneous.
 - The 16-state KBA scope is distinct from the published national total because
   the latter includes 2,829 `Sonstige` BEVs. Do not combine the denominators.
+- Report 04’s BEV-share minus charging-point-share difference is a descriptive
+  composition measure across the two dated 16-state distributions. Positive
+  and negative values do not establish shortage, surplus, adequacy, demand, or
+  investment need; the alternative BEVs-per-point ratio remains
+  `CONTEXT_ONLY`.
 - The crosswalk has 401 BNetzA source combinations and 400 distinct KBA codes.
   Trier city and Trier-Saarburg share KBA code `07211`; its 7,869 July BEVs
   are joined once and are never allocated between the two source rows.

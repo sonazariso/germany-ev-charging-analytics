@@ -2,21 +2,27 @@
 
 ## Current Batch
 
-Batch 28 is the current GitHub publication-readiness and blocker-resolution
-audit with result `BATCH28_PARTIAL`. Batch 27 is already committed locally as
-`b2eed1d`; its implementation and browser evidence remain the historical Batch
-27 handoff. Node.js `22.23.4` and npm `10.9.9` are now available at
+Batch 27.1 is the current Report 04 status-only redesign. It supersedes the
+Batch 27 simulator and has passed its local check/build, browser QA and
+documentation review; its local commit is the next handoff step. Batch 28 remains the current GitHub
+publication-readiness and blocker-resolution audit with result
+`BATCH28_PARTIAL`; its workflow/documentation changes are preserved as
+unrelated shared-worktree changes. Batch 27 is already committed locally as
+`b2eed1d`; its implementation and browser evidence remain historical Batch 27
+handoff evidence. Node.js `22.23.4` and npm `10.9.9` are now available at
 `/usr/local/bin`. Batch 28 reproduced `npm ci`, `npm run check`, the root build,
 and the `/germany-ev-charging-analytics/` Pages-base build in a disposable
 clean clone. `npm audit --json` reports one moderate direct `echarts@5.6.0`
 advisory and one high direct `vite@7.1.7` advisory. Remaining work is the
 dependency risk/remediation decision, publication approval and Pages activation.
 
-The committed Batch 27 implementation contains four routes:
+The current implementation contains four routes:
 `#national`, `#geographic`, `#urban-rural`, and `#fleet-charging`. The first
-three routes retain their validated contracts, while the fourth route uses the
-existing state comparison and charging extracts without adding a map, BBSR
-join, registration-region selector or official adequacy threshold. Tableau is
+three routes retain their validated contracts. The fourth route now uses the
+existing state comparison and charging extracts to derive state shares and a
+percentage-point difference, with an alternative context-ratio view. It has
+no simulator, target inputs, proposed-addition calculations, map, BBSR join,
+registration-region selector or official adequacy threshold. Tableau is
 historical archive evidence, not the current delivery path.
 
 Current publication statuses are `PUBLIC_REPOSITORY_VERIFIED`,
@@ -47,37 +53,40 @@ appeared in `docs/architecture.md`, `docs/kpi-catalog.md`, `docs/kpi-summary.md`
 `web/package.json`, `web/scripts/prepare-data.mjs`,
 `web/scripts/test-report04.mjs`, `web/src/data/format.ts`,
 `web/src/pages/FleetChargingView.tsx` and `web/src/styles.css`; they are
-owner work, remain unstaged and are excluded from the Batch 28 commit. Batch
-28 did not author or validate those changes; its clean-clone validation used
-the committed `b2eed1d` application state. Batch 28 did not modify application
+owner work, were excluded from the Batch 28 commit, and have now been
+validated locally by Batch 27.1. Batch 28 did not author or validate those
+changes; its clean-clone validation used the committed `b2eed1d` application
+state. Batch 28 did not modify application
 code, styles, assets, dependencies, source data, DuckDB, KPI values or remote
 state. Detailed Batch 27 implementation evidence is in
 [`reports/batch27_fleet_charging_dashboard_validation.md`](reports/batch27_fleet_charging_dashboard_validation.md).
 Detailed Batch 28 audit evidence is in
 [`reports/batch28_publication_readiness.md`](reports/batch28_publication_readiness.md).
 
-## Batch 27 implementation
+## Batch 27.1 status-only implementation
 
-Report 04 is implemented as one page at `#fleet-charging` with the approved
-title “EV Fleet & Charging Infrastructure Alignment.” The upper section derives
-the 16-state totals 2,362,218 BEVs and 211,253 BNetzA charging-point slots,
-shows the weighted 11.18 BEVs-per-point ratio as `CONTEXT_ONLY`, ranks all 16
-states from a zero baseline, and provides a sortable exact-value table with
-linked state highlighting and keyboard-accessible selection/clearing.
+Report 04 is implemented as one page at `#fleet-charging` titled “EV Fleet &
+Charging Regional Distribution.” It derives the exact 16-state totals
+2,362,218 BEVs and 211,253 BNetzA charging-point slots from the validated
+arrays, calculates BEV share, charging-point share, and their signed
+percentage-point difference, and keeps the weighted 11.18 BEVs-per-point ratio
+as `CONTEXT_ONLY`. The main chart defaults to a zero-baseline diverging gap
+view and toggles to the ratio view.
 
-The lower section provides an all-state or one-state selector, an empty-by-
-default positive target input with example placeholder `10`, and reset control.
-For valid input it calculates `CEIL(BEVStock / TargetRatio)` independently for
-each state, clamps additional points with `MAX(0, ...)`, retains existing
-points, and sums state-level results for the all-state scope. Invalid, empty,
-zero, negative, non-finite and numerically unsafe inputs do not produce
-scenario outputs. The page adds no map, hero, BBSR vehicle join, KBA
-registration-region selector or official adequacy threshold.
+The sortable table retains all 16 states, linked highlighting, clear selection,
+and Enter/Space activation while adding the two shares and the percentage-point
+difference. One concise limitation is visible, with the remaining methodology
+and data limitations in a collapsible section. The old Batch 27 simulator is
+removed from the runtime and retained as superseded historical evidence in its
+validation report and decision record. Active validation evidence is in
+[`reports/batch27_1_fleet_charging_status_only_validation.md`](reports/batch27_1_fleet_charging_status_only_validation.md).
 
-The Batch 27 validation report records the exact data totals, formulas,
-commands, browser checks, changed files and publication limitations. The
-remaining publication gates are external approvals and deployment evidence,
-not missing implementation validation.
+## Batch 27 simulator implementation (historical; superseded)
+
+Batch 27 previously implemented the user-selected expansion simulator and
+passed its own validation. Its target/additional-point formulas and browser
+evidence remain in [`reports/batch27_fleet_charging_dashboard_validation.md`](reports/batch27_fleet_charging_dashboard_validation.md)
+for traceability only; they are no longer active Report 04 behavior.
 
 ## Batch 26 documentation-only audit (historical)
 
@@ -113,15 +122,14 @@ measurements are in
 object, raw/reference file, source CSV/JSON contract, remote or publication
 changed.
 
-## Batch 25.1 design boundary (historical; superseded by Batch 27)
+## Batch 25.1 design boundary (historical; superseded by Batch 27.1)
 
 [`docs/report04_fleet_charging_design.md`](docs/report04_fleet_charging_design.md)
-was the design proposal that preceded the Batch 27 implementation. It specifies
-the future 04A 16-state regional alignment and 04B user-selected hypothetical
-expansion scenario, with explicit KBA July 2026 / BNetzA September 2026 dates,
-`CONTEXT_ONLY` ratio labelling, no default sufficiency threshold, and preserved
-Trier/provisional mapping rules. The implemented page is documented above and
-in the updated design contract; no new export or data join was required.
+was the design proposal that preceded the Batch 27 implementation. Its former
+04B expansion-scenario scope is superseded by Batch 27.1. The active page now
+uses the status-only 04A regional distribution contract with explicit KBA July
+2026 / BNetzA September 2026 dates, `CONTEXT_ONLY` ratio labelling, share-gap
+limits, and no new export or data join.
 
 ## Batch 25 urban/rural dashboard
 

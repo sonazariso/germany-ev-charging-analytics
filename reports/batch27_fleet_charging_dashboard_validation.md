@@ -1,6 +1,13 @@
 # Batch 27 — Report 04 Fleet & Charging Dashboard Validation
 
-**Status: `BATCH_27_PASS`**
+**Status: `SUPERSEDED BY BATCH_27_1`**
+
+This report is retained as historical evidence of the Batch 27 simulator
+implementation and its validation. Batch 27.1 changed Report 04 to a
+status-only regional-distribution view and removed the simulator, target
+inputs, scenario charts, and proposed-addition calculations from the runtime.
+See [`reports/batch27_1_fleet_charging_status_only_validation.md`](batch27_1_fleet_charging_status_only_validation.md)
+for the active validation.
 
 ## Objective and scope
 

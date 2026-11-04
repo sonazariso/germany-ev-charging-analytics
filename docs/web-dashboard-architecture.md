@@ -2,7 +2,7 @@
 
 ## Status and boundary
 
-Batch 27 maintains a local, static web dashboard for the validated Batch 19
+Batch 27.1 maintains a local, static web dashboard for the validated Batch 19
 dashboard export contracts and Batch 21 presentation preparation. The export
 version retains its historical Batch 19 identifier for lineage, but the active
 storage path and browser contract are neutral and web-only. It is a presentation
@@ -44,7 +44,7 @@ flowchart LR
     D --> G[National Summary]
     D --> H[Geographic View]
     D --> H2[Urban vs. Rural]
-    D --> H3[Fleet Alignment]
+    D --> H3[Fleet & Charging Distribution]
     F --> H
     G --> I[Local Vite build]
     H --> I
@@ -113,8 +113,10 @@ The dashboard preserves the existing contracts:
   BNetzA 2026-09-30;
 - the urban/rural page uses historical BBSR 2025 target units and BNetzA
   2026-09-30 charging-only source components; it does not join KBA;
-- the fleet page labels BEVs per point `CONTEXT_ONLY`; it does not introduce an
-  adequacy, utilization, demand, shortage, or causal KPI.
+- the fleet page derives BEV share, charging-point share, and their
+  percentage-point difference from the 16-state totals, labels BEVs per point
+  `CONTEXT_ONLY`, and does not introduce an adequacy, utilization, demand,
+  shortage, surplus, or causal KPI.
 
 No database, raw workbook, reference crosswalk, or dashboard export is written
 by the web preparation script.

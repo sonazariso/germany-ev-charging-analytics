@@ -1,6 +1,6 @@
 # Germany EV Charging Analytics — web dashboard
 
-This is the Batch 27 React/TypeScript/Vite implementation of the approved
+This is the Batch 27.1 React/TypeScript/Vite implementation of the approved
 four-page executive overview:
 
 - `#national` — National Summary
@@ -58,7 +58,7 @@ No DuckDB object, raw source workbook, or source export is modified.
 - Urban/rural category selection highlights both charts and the comparison
   table without filtering or changing totals; clear-selection restores the
   default and route navigation resets transient selection state.
-- Fleet Alignment derives its 16-state BEV stock, charging-point total, BEV
+- Fleet & Charging Regional Distribution derives its 16-state BEV stock, charging-point total, BEV
   share, charging-point share, percentage-point difference, and `CONTEXT_ONLY`
   BEVs-per-point ratio from the validated state contracts. Its chart/table use
   all named states only; `Deutschland` and `Sonstige` are not added to the

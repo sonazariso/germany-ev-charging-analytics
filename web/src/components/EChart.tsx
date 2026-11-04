@@ -43,14 +43,12 @@ interface EChartProps {
 
 export function EChart({ option, height = 300, className = '', ariaLabel, onEvents = {} }: EChartProps) {
   const chartRef = useRef<HTMLDivElement>(null)
+  const chartInstanceRef = useRef<ReturnType<typeof echarts.init> | null>(null)
 
   useEffect(() => {
     if (!chartRef.current) return undefined
-    const existingChart = echarts.getInstanceByDom(chartRef.current)
-    existingChart?.dispose()
     const chart = echarts.init(chartRef.current, undefined, { renderer: 'canvas' })
-    chart.setOption(option, true)
-    Object.entries(onEvents).forEach(([eventName, handler]) => chart.on(eventName, handler as unknown as (...args: unknown[]) => boolean | void))
+    chartInstanceRef.current = chart
 
     const resizeObserver = new ResizeObserver(() => chart.resize())
     resizeObserver.observe(chartRef.current)
@@ -58,8 +56,23 @@ export function EChart({ option, height = 300, className = '', ariaLabel, onEven
     return () => {
       resizeObserver.disconnect()
       chart.dispose()
+      chartInstanceRef.current = null
     }
-  }, [onEvents, option])
+  }, [])
+
+  useEffect(() => {
+    chartInstanceRef.current?.setOption(option, true)
+  }, [option])
+
+  useEffect(() => {
+    const chart = chartInstanceRef.current
+    if (!chart) return undefined
+    const entries = Object.entries(onEvents)
+    entries.forEach(([eventName, handler]) => chart.on(eventName, handler as unknown as (...args: unknown[]) => boolean | void))
+    return () => {
+      entries.forEach(([eventName, handler]) => chart.off(eventName, handler as unknown as (...args: unknown[]) => boolean | void))
+    }
+  }, [onEvents])
 
   return <div ref={chartRef} className={`echart ${className}`} style={{ height }} role="img" aria-label={ariaLabel} />
 }

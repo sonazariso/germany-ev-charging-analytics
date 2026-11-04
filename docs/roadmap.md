@@ -138,7 +138,7 @@ These are project milestones supported by local artifacts. They are not historic
 - [x] Add state-share reconciliation assertions and
   `npm run test:report04`; validate 16 states, 2,362,218 BEVs, 211,253 points,
   100% shares, near-zero difference sum, NRW +2.66 pp, and Berlin −1.31 pp.
-- [ ] Complete final 100% browser visual QA, documentation consistency review,
+- [x] Complete final 100% browser visual QA, documentation consistency review,
   and local commit after successful build validation.
 
 The former Batch 27 simulator report and formulas remain in the repository as
@@ -146,9 +146,10 @@ superseded historical evidence.
 
 ### Historical Batch 27 Report 04 fleet and charging dashboard (superseded)
 
-- [x] Add the `#fleet-charging` route and the
+- [x] Add the `#fleet-charging` route and the historical
   “EV Fleet & Charging Infrastructure Alignment” page using the validated
-  state comparison and charging extracts.
+  state comparison and charging extracts; this design is superseded by
+  Batch 27.1.
 - [x] Show all 16 federal states in a sortable, keyboard-accessible regional
   ranking/table with the 91-day source-date context and `CONTEXT_ONLY` ratio
   labeling.

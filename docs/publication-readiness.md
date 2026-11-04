@@ -33,22 +33,19 @@
 - `PUBLICATION_NOT_READY`: no deployed dashboard, live URL, or public release
   of the current local state is claimed.
 
-Batch 27 is already committed locally as `b2eed1d`. At the start of the Batch
-28 audit there were no uncommitted Batch 27 application or documentation
-files. During the handoff, separate concurrent Report 04 implementation,
-design and handoff changes appeared in the shared worktree, including the
-Report 04 docs/reports and `web/` package, preparation, test, formatting, page
-and style paths; they are preserved, excluded from the Batch 28 change set,
-and require their own validation before release.
-The clean-clone validation below is evidence for the committed Batch 27
-baseline, not those concurrent changes.
+Batch 27 is already committed locally as `b2eed1d`. Batch 27.1 is the current
+local Report 04 status-only redesign: it supersedes the simulator and has its
+own passing local check/build, data reconciliation and browser evidence. This
+does not constitute a deployment or release claim. The Batch 28 clean-clone
+validation below remains evidence for the committed Batch 27 baseline and
+publication tooling; it is not evidence for the Batch 27.1 redesign.
 
 Batch 25.1 finalized the active stack as Python/DuckDB → validated dashboard CSV
 exports → deterministic JSON → React/TypeScript/Vite/ECharts → manual GitHub
 Pages. The neutral export directory is `data/exports/dashboard/`; historical
-Tableau design and diagnostic records remain archived evidence only. Batch 27
-extends the local baseline to four routes, including `#fleet-charging`; this is
-still local evidence and is not a deployment claim.
+Tableau design and diagnostic records remain archived evidence only. Batch 27.1
+keeps the four local routes, including the status-only `#fleet-charging` view;
+this is still local evidence and is not a deployment claim.
 
 ## Validated boundary
 

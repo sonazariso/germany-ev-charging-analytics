@@ -2,7 +2,7 @@
 
 ## Product intent
 
-The Batch 27 dashboard is a compact four-page analytical surface for the
+The Batch 27.1 dashboard is a compact four-page analytical surface for the
 validated local evidence. It answers two questions in sequence:
 
 1. What is the national charging-register picture and how does registered EV
@@ -11,13 +11,12 @@ validated local evidence. It answers two questions in sequence:
    federal states?
 3. How do charging-point totals and declared-power composition differ across
    historical BBSR urban/rural categories?
-4. How do registered BEV stock and published point slots align across the 16
-   states, and what does a user-selected arithmetic target imply at the state
-   level?
+4. How are registered BEV stock and published charging-point slots distributed
+   across the 16 states, and how does each state’s share compare compositionally?
 
 The design keeps exact values, dates, source grain and caveats close to the
 visuals. It is deliberately descriptive and does not imply infrastructure
-adequacy or utilization. Batches 25–27 changed the web presentation and export
+adequacy or utilization. Batches 25–27.1 changed the web presentation and export
 path only; the data preparation contract and KPI formulas remain those
 validated in Batches 19–24. No browser query reaches DuckDB, and no Tableau
 artifact is required by the current product.

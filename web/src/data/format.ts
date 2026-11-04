@@ -15,6 +15,12 @@ export const formatPercent = (value: number | null | undefined, digits = 2) =>
     ? '—'
     : `${new Intl.NumberFormat('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(value)}%`
 
+export const formatSignedPercentagePoints = (value: number | null | undefined, digits = 2) => {
+  if (value === null || value === undefined) return '—'
+  const sign = value > 0 ? '+' : value < 0 ? '−' : ''
+  return `${sign}${new Intl.NumberFormat('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(Math.abs(value))} pp`
+}
+
 export const formatDateLabel = (isoDate: string) =>
   new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${isoDate}T00:00:00Z`))
 

@@ -11,7 +11,7 @@ connect to DuckDB, raw workbooks, or an external API.
 | National Summary | `/#national` | `national_charging_2026_09_30.csv`; `kba_national_stock_history.csv`; both `preparation/` contracts | Equipment records; populated point slots; declared equipment MW; four mutually exclusive maximum-per-point power bands; equipment status; 33 dated national BEV/PHEV stock observations | BNetzA is a published register rather than a complete census. Equipment and points are different grains. KBA values are registered stock, not sales. Status is a snapshot label, not uptime. |
 | Geographic View | `/#geographic` | `state_charging_2026_09_30.csv`; `state_ev_charging_comparison_2026.csv`; `web/public/data/germany-states.geo.json` | Sixteen-state equipment/point totals; fast-point share; `>=150 kW` and `>=350 kW` shares; passenger-car, BEV, and PHEV stock; BEV penetration (`BEV stock / passenger-car stock`) | KBA `2026-07-01` and BNetzA `2026-09-30` are 91 days apart. National `Deutschland` and `Sonstige` are not part of the 16-state sum. Geometry is visual recognition only. |
 | Urban vs. Rural Charging Infrastructure | `/#urban-rural` | `bbsr_type_charging_2025_geography.csv`; BBSR 2025 harmonization provenance in the prepared metadata | Four historical BBSR settlement-structural types; historical target-unit and BNetzA source-component counts; charging points; fast share; `>=150 kW` and `>=350 kW` shares; national point share | BBSR stand `2025-12-31` is paired with BNetzA `2026-09-30` charging data. It is charging-only, does not join KBA stock, and does not support adequacy, demand, accessibility, utilization, availability, or causal claims. |
-| EV Fleet & Charging Infrastructure Alignment | `/#fleet-charging` | `state_charging_2026_09_30.csv`; `state_ev_charging_comparison_2026.csv` through `dashboard.json` | Sixteen-state BEV stock `2,362,218`; published point slots `211,253`; derived `CONTEXT_ONLY` BEVs per point; fast-point share; BEV penetration; user-selected state-level expansion arithmetic | KBA `2026-07-01` and BNetzA `2026-09-30` are 91 days apart. The ratio is not adequacy. The simulator is hypothetical, does not model demand or infrastructure coverage, and has no official target. |
+| EV Fleet & Charging Regional Distribution | `/#fleet-charging` | `state_charging_2026_09_30.csv`; `state_ev_charging_comparison_2026.csv` through `dashboard.json` | Sixteen-state BEV stock `2,362,218`; published point slots `211,253`; BEV share; charging-point share; percentage-point difference; `CONTEXT_ONLY` BEVs per point; fast-point share; BEV penetration | KBA `2026-07-01` and BNetzA `2026-09-30` are 91 days apart. The shares and ratio are descriptive and do not establish demand, adequacy, shortage, surplus, or investment need. |
 
 The preparation script validates hashes, row counts, dates, state membership,
 and national reconciliations before writing the JSON artifact from the seven
@@ -72,7 +72,7 @@ The historical harmonization retains the Hanau/Main-Kinzig, Kassel, and
 Trier/Trier-Saarburg boundary notes. It must not be read as an official 2026
 Hanau classification or as a KBA registration-region classification.
 
-## EV Fleet & Charging Infrastructure Alignment
+## EV Fleet & Charging Regional Distribution
 
 The page uses exactly the 16 named federal states. It sums the validated
 `stateComparison`/`stateCharging` rows to derive 2,362,218 BEVs, 211,253
@@ -81,34 +81,34 @@ last ratio is labelled `CONTEXT_ONLY` because KBA stock is dated 1 July 2026
 and BNetzA points are dated 30 September 2026; `Deutschland` and residual
 `Sonstige` are not added to the 16-state comparison.
 
-The ranking defaults to descending BEVs per point with a zero baseline and
-two-decimal labels. Its tooltip exposes the exact six-decimal ratio and source
-counts. The comparison table has all 16 states, the required stock/point/ratio/
-share/penetration columns, sortable headings, linked row highlighting, a clear
-selection control, and Enter/Space row activation.
+The main chart defaults to a zero-baseline diverging bar chart of each state’s
+BEV share minus its charging-point share, in percentage points. A native metric
+toggle switches to the dated `CONTEXT_ONLY` BEVs-per-point ratio. Tooltips
+expose counts, both shares, the selected metric, and both source dates.
 
-The simulator starts with no target. Select all states or one state, enter a
-positive target, or reset the scenario. For every state it calculates:
+The comparison table has all 16 states, the existing stock/point/ratio/
+fast-share/penetration columns, and the added BEV share, point share, and
+percentage-point difference. Every displayed column remains sortable. Linked
+state highlighting, the clear-selection control, and Enter/Space row
+activation are preserved.
 
-```text
-TargetPoints = CEIL(BEVStock / TargetRatio)
-AdditionalPoints = MAX(0, TargetPoints - ExistingChargingPoints)
-ScenarioTotalPoints = ExistingChargingPoints + AdditionalPoints
-```
-
-The all-state result sums these independently calculated state rows; it does
-not calculate a national target and redistribute it. Empty, zero, negative,
-non-finite and numerically unsafe inputs produce no scenario output. The
-scenario results are mathematical changes for a user-selected ratio, not
-verified infrastructure shortages or investment recommendations.
+The share difference is a descriptive composition measure. Positive and
+negative values must not be read as proven infrastructure shortages or
+surpluses. The page shows one concise visible limitation and a collapsible
+**Methodology & Data Limitations** section covering the source-date gap,
+registered stock versus demand, public-register coverage, private/workplace
+charging, point-slot grain, and unmodeled utilization, availability, energy,
+grid, adequacy, shortage, surplus, investment, and causal claims. The former
+Batch 27 expansion simulator is superseded and retained only in the historical
+Batch 27 validation record.
 
 ## Keyboard and navigation
 
 The header buttons navigate between all four hash routes. Native buttons,
 select controls, table rows, and clear controls are keyboard reachable. State
 rows and BBSR category rows can be focused and activated with Enter or Space.
-The Report 04 state rows use the same keyboard behavior; its scope selector,
-numeric target and reset button are native controls.
+The Report 04 state rows use the same keyboard behavior; its metric toggle and
+collapsible methodology use native controls.
 Visible `:focus-visible` indicators identify keyboard focus. Chart legends and
 exact-value tables provide non-canvas alternatives for users who cannot use
 hover interactions.

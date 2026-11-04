@@ -1,152 +1,75 @@
-# Report 04 — Fleet and Charging Infrastructure Alignment
+# Report 04 — Fleet & Charging Regional Distribution
 
-**Status: IMPLEMENTED IN THE LOCAL WEB DASHBOARD — Batch 27**
+**Status: IMPLEMENTED IN THE LOCAL WEB DASHBOARD — Batch 27.1**
 
-This document records the approved Report 04 contract and its Batch 27
-implementation as one interactive page at `#fleet-charging`. It reuses the
-validated dashboard JSON contract; it does not add a DuckDB view, raw-data
-join, API, or new export. The page contains the two sections defined below and
-does not add a map, hero image, or oversized banner.
+Report 04 is the status-only `#fleet-charging` route. It describes the
+currently observed distribution of registered BEVs and published charging-point
+slots across the 16 named German federal states. It does not provide expansion
+scenarios, target inputs, proposed-addition calculations, infrastructure
+recommendations, or a map.
 
-Batch 27 intentionally narrows the earlier design concept: the regional
-section uses the ranking chart and exact-value table, and the simulator offers
-the validated 16-state scope only. The `BEVs per charging point` ratio remains
-`CONTEXT_ONLY`, and the simulator has no default or official sufficiency
-threshold.
+## Active contract
 
-## Purpose and boundary
+The page reuses the validated `stateComparison` and `stateCharging` arrays in
+`web/public/data/dashboard.json`. It derives all displayed state shares and
+totals in the browser; dashboard values are not hardcoded. The scope excludes
+the published-national `Deutschland` row and its residual `Sonstige` BEVs.
 
-Report 04 puts registered battery-electric vehicle stock and the
-published public-charging register into one explicitly date-labelled planning
-surface. The comparison is descriptive and scenario-oriented. It must not be
-presented as a measure of charger sufficiency, utilization, demand, queueing,
-accessibility, or investment need.
+The source dates remain visible on the page:
 
-The current evidence uses different source dates and grains:
+- **KBA FZ 27:** registered BEV passenger-car stock dated `2026-07-01`.
+- **BNetzA Ladesäulenregister:** published charging-point slots dated
+  `2026-09-30`.
 
-- **KBA FZ 27, 2026-07-01:** registered BEV stock, including the 400-code
-  district-registration-region scope and the 16 federal-state scope.
-- **BNetzA Ladesäulenregister, 2026-09-30:** published public charging points
-  and the point-level power-band preparation used by the current dashboard.
-- **BBSR Raumgliederungen, geographic stand 2025-12-31:** historical target
-  geography used by the current charging-only urban/rural view; it is not a
-  KBA compatibility bridge.
+The 16-state reconciliation is exactly 2,362,218 BEVs and 211,253 charging
+points. The cross-source interval is 91 days, so the page is descriptive and
+not contemporaneous.
 
-The cross-source interval is 91 days. Any ratio combining the KBA July
-snapshot with the BNetzA September snapshot must retain both dates in the
-label and metadata.
+## Measures
 
-## 04A — Regional Alignment
-
-### Decision question
-
-How do registered BEV stock and the published charging register vary across
-the 16 federal states, with a transparent context measure for the different
-source dates?
-
-### Proposed scope and measures
-
-The default scope is exactly the 16 German federal states. The proposed
-measure set is:
-
-1. registered BEV stock from KBA FZ 27 dated 2026-07-01;
-2. BNetzA charging-point slots from the 2026-09-30 register;
-3. BEVs per published charging point, calculated as `BEV stock / charging
-   points` and labelled **`CONTEXT_ONLY`** on every view; and
-4. optional descriptive point-power shares from the existing mutually
-   exclusive bands, retaining the BNetzA date.
-
-The implemented state-level comparison provides two coordinated surfaces:
-
-- a horizontal ranking view for the `CONTEXT_ONLY` ratio across all 16 states;
-  and
-- an exact-value comparison table with sortable columns, linked state
-  highlighting, keyboard interaction, both source dates, denominators, point
-  counts, BEV counts, and the context-only status.
-
-No geographic map is used in Report 04. The existing `#geographic` report
-retains the project-wide state map.
-
-The ratio must not receive an “adequate/insufficient”, target, shortage, or
-performance interpretation. A national row may be shown only when its scope
-is explicit: the 16-state total is distinct from the KBA published-national
-`Deutschland` total that includes `Sonstige`.
-
-### Required validation
-
-Before implementation, the 16 state rows must reconcile to the existing
-validated totals: 2,362,218 district-scope BEVs in the 400-region model and
-211,253 BNetzA charging points. State totals, labels, dates, and the existing
-power-band definitions must be reused rather than recomputed from raw browser
-inputs.
-
-## 04B — Infrastructure Expansion Simulator
-
-### Decision question
-
-Given a user-selected hypothetical BEV-per-point target, how many additional
-published charging points would be required by a simple arithmetic scenario?
-
-This is a planning calculator, not a forecast or a claim about real
-infrastructure need.
-
-### Proposed controls and calculation
-
-The user can select one scope:
-
-- all 16 named federal states; or
-- one of the 16 federal states.
-
-The implementation does not expose a KBA registration-region selector and does
-not use a BBSR geography join.
-
-The user would enter a hypothetical positive target in **BEVs per charging
-point**. There is deliberately **no default established sufficiency
-threshold**. The input must be visibly described as user-selected and
-hypothetical.
-
-For a selected scope, the scenario arithmetic would be:
+For each state, using the 16-state totals as denominators:
 
 ```text
-scenario target points = ceil(BEV stock / user-selected target ratio)
-additional scenario points = max(0, scenario target points - existing points)
+BEV share (%) = 100 × state BEV stock / 2,362,218
+Point share (%) = 100 × state charging-point slots / 211,253
+Difference (pp) = BEV share − Point share
+BEVs per point = state BEV stock / state charging-point slots
 ```
 
-The output would show the existing BEV stock, existing published points,
-current `CONTEXT_ONLY` ratio, user-selected target, scenario target points,
-and additional scenario points. Every output would carry a “scenario only —
-not actual infrastructure need” label. It must not imply that the BNetzA
-register is complete, that all points are equally accessible, or that a ratio
-target is policy-approved.
+The three national cards remain BEV stock, charging points, and the weighted
+16-state BEVs-per-point ratio. The main chart defaults to a zero-baseline
+diverging bar chart of the percentage-point difference. A native metric toggle
+offers the dated `CONTEXT_ONLY` BEVs-per-point view. The sortable table keeps
+the existing counts, ratio, fast-point share, and BEV penetration and adds BEV
+share, charging-point share, and the percentage-point difference.
 
-### Geographic and mapping guardrails
+Positive or negative differences describe the composition of the two observed
+state distributions. They do not prove a shortage, surplus, adequacy,
+investment need, demand, utilization, accessibility, reliability, energy
+delivery, grid capacity, or causality.
 
-The simulator must preserve the established grain rules:
+State rows remain linked to chart highlighting. Rows are focusable and can be
+activated with Enter or Space; native sort buttons expose `aria-sort`, and the
+clear-selection control remains available.
 
-- aggregate charging records to the KBA registration region before any KBA
-  stock join;
-- preserve the combined Trier / Trier-Saarburg registration region `07211`
-  and never allocate its stock between the two administrative units;
-- keep the 22 code/name aliases and the two Trier rows visibly provisional;
-- do not silently convert the provisional BBSR mappings into KBA mappings; and
-- keep the BBSR 2025 target geography as a separate charging-only layer.
+## Methodology and data limitations
 
-The 16-state selector excludes the optional registration-region and BBSR
-mapping paths. No unsupported or provisional mapping is duplicated or used to
-make a scenario total appear complete.
+The visible page shows one concise limitation and a collapsible
+**Methodology & Data Limitations** section. The section records the 91-day
+source-date gap, registered stock versus demand, incomplete public-register
+coverage, private/workplace charging, the distinction between point slots and
+equipment/connectors, and the absence of utilization, availability, energy,
+grid, adequacy, shortage, surplus, investment, and causal measures.
 
-## Implemented web contract
+## Superseded Batch 27 simulator design (historical)
 
-The page reuses the existing validated `stateComparison` and `stateCharging`
-arrays in `web/public/data/dashboard.json`. It derives the 16-state BEV total,
-charging-point total, weighted ratio, state ranking and table values in the
-frontend without hardcoding live KPI values. The simulator calculates each
-state independently with `ceil`, applies `max(0, target - existing)`, and sums
-the state-level results for the all-state scope. Empty, zero, negative,
-non-finite and numerically unsafe inputs produce no scenario output.
+Batch 27 previously implemented a user-selected hypothetical expansion
+simulator with a scope selector, target input, `CEIL`/`MAX(0, ...)` arithmetic,
+scenario chart, and scenario table. That design and its validation evidence
+remain in the historical [Batch 27 validation report](../reports/batch27_fleet_charging_dashboard_validation.md)
+and [decision log](decisions.md) for traceability. Batch 27.1 supersedes that
+active design: the simulator, target inputs, scenario charts, proposed-addition
+calculations, and scenario-only page copy have been removed from the runtime.
 
-The page does not alter the national, geographic, or urban/rural calculations.
-The visible methodology note carries the required scenario disclaimer, source
-date gap, register-coverage limitation, private/workplace charging limitation,
-unmodeled utilization/accessibility/reliability/energy/grid constraints, and
-the absence of an official adequacy threshold.
+No database object, raw source workbook, validated export, dependency, map,
+remote, upload, deployment, or other report route changes for this redesign.

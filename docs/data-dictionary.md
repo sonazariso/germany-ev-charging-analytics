@@ -429,13 +429,14 @@ cells are NULLs, not zeros.
 `web/public/data/dashboard.json` is a deterministic presentation artifact
 generated from the seven dashboard CSV inputs. It is not a new DuckDB object,
 source dataset, or independent KPI calculation layer. The browser loads its
-arrays and derives the Report 04 scenario in memory:
+arrays and derives the Report 04 status-only shares and percentage-point
+difference in memory:
 
 | JSON member | Grain / role | Current report use |
 |---|---|---|
 | `national`, `powerBands`, `equipmentStatus`, `history` | Germany snapshot, power-band/status categories, and national stock-date rows | National Summary |
-| `stateCharging` | One named federal state × BNetzA `2026-09-30` snapshot | Geographic View and Fleet Alignment |
-| `stateComparison` | One named federal state with KBA `2026-07-01` and BNetzA `2026-09-30` fields | Geographic View and Fleet Alignment |
+| `stateCharging` | One named federal state × BNetzA `2026-09-30` snapshot | Geographic View and Fleet & Charging Regional Distribution |
+| `stateComparison` | One named federal state with KBA `2026-07-01` and BNetzA `2026-09-30` fields | Geographic View and Fleet & Charging Regional Distribution |
 | `urbanRural` | Four BBSR historical types paired with BNetzA charging metrics | Urban vs. Rural Charging Infrastructure |
 | `meta` | Source hashes, dates, validation totals, and map provenance | All four reports |
 

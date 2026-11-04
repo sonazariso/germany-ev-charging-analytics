@@ -2,6 +2,29 @@
 
 This changelog records project milestones and local repository changes. Historical Batch 01–03 entries describe work evidenced by local reports; they do not imply historical Git commits or inferred dates.
 
+## 2026-11-04 — Batch 27.1 Report 04 status-only redesign
+
+- Superseded the active Batch 27 expansion simulator and changed Report 04 to
+  an observed regional-distribution view only. The simulator, target inputs,
+  scenario charts, proposed-addition calculations, and recommendation copy are
+  removed from the runtime; the old Batch 27 report and decision remain as
+  historical evidence.
+- Kept the three national KPI cards, 16-state scope, linked state highlighting,
+  keyboard-accessible sortable table, source-date badges, compact green design,
+  and no-map boundary. Added BEV share, charging-point share, and signed
+  percentage-point difference to the state table.
+- Replaced the main chart with a zero-baseline diverging share-difference chart
+  and added a toggle to the dated `CONTEXT_ONLY` BEVs-per-point ratio. Replaced
+  the long visible methodology with one concise limitation and a collapsible
+  Methodology & Data Limitations section.
+- Added preparation assertions and `npm run test:report04` for 16 states,
+  2,362,218 BEVs, 211,253 points, 100% shares, near-zero difference sum,
+  Nordrhein-Westfalen `+2.66 pp`, Berlin `−1.31 pp`, and both source dates.
+- Local `npm run check`, `npm run build`, data reconciliation, browser QA at
+  100% zoom, and `git diff --check` passed. No raw source, DuckDB, database
+  schema, dependency, remote, upload, deployment, or unrelated route change was
+  made.
+
 ## 2026-11-04 — Batch 28 publication-readiness and blocker resolution
 
 - Audited the current Batch 27 handoff, verified that local commit `9d86cea4`
@@ -35,7 +58,7 @@ This changelog records project milestones and local repository changes. Historic
 - Updated the active publication documents and the private Persian reference
   outside Git. Result: `BATCH28_PARTIAL`; no live Pages URL is claimed.
 
-## 2026-11-04 — Batch 27 Report 04 fleet and charging dashboard
+## 2026-11-04 — Batch 27 Report 04 fleet and charging dashboard (superseded by Batch 27.1)
 
 - Added the hash-routed `#fleet-charging` page, “EV Fleet & Charging
   Infrastructure Alignment,” as one compact page with Regional Infrastructure

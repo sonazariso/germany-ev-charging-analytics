@@ -77,9 +77,10 @@ byte-identical SHA-256 values.
 The active reports are `/#national` (BNetzA national counts, power bands,
 equipment status, and KBA national history), `/#geographic` (16-state BNetzA/
 KBA comparison and local map), `/#urban-rural` (four historical BBSR
-charging-only types), and `/#fleet-charging` (16-state BEV/point comparison
-and a user-selected arithmetic scenario). Their exact input files, KPI
-definitions, and limitations are in the [web dashboard user guide](web-user-guide.md).
+charging-only types), and `/#fleet-charging` (16-state observed BEV/point
+distribution with a share-difference chart and context-ratio toggle). Their
+exact input files, KPI definitions, and limitations are in the [web dashboard
+user guide](web-user-guide.md).
 No deployed Pages URL is verified; the candidate URL returned HTTP 404 on
 2026-11-04.
 
