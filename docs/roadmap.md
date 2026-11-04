@@ -39,6 +39,23 @@ This roadmap distinguishes established work from planned work. A planned item is
 
 These are project milestones supported by local artifacts. They are not historical Git commits unless a local commit is explicitly identified in the handoff.
 
+### Batch 25 urban/rural dashboard
+
+- [x] Add the `#urban-rural` route and “Urban vs. Rural Charging
+  Infrastructure” page without redesigning the existing executive pages.
+- [x] Validate the four historical BBSR type rows: 400 target units, 401
+  source components, 211,253 points and the exact Type 1–4 counts/shares.
+- [x] Derive and validate mutually exclusive normal, fast-below-150,
+  high-power and ultra-fast bands without changing source exports or DuckDB.
+- [x] Add KPI cards, zero-baseline absolute bars, 100% stacked technology mix,
+  comparison table, findings, limitations, confined tooltips and linked
+  keyboard-accessible category selection.
+- [x] Run `npm run prepare:data`, `npm run check`, `npm run build` and exact
+  local browser QA at 1440×900 and 1920×1080 at 100% scale.
+- [x] Record the result in
+  `reports/batch25_urban_rural_dashboard_validation.md` and update the private
+  Persian KPI reference outside Git.
+
 ## Batch 06 completion
 
 - [x] Document current architecture and data lineage.

@@ -428,3 +428,11 @@ or exposed by Accessibility. The result is `CANVAS_VISIBLE: NO` and `NO-GO`
 for screenshot-based local GUI interaction. No workbook, data, permission,
 preference, MCP configuration, remote, upload or publication changed. See
 [`reports/batch22_6_tableau_worksheet_visual_capture.md`](reports/batch22_6_tableau_worksheet_visual_capture.md).
+
+## Batch 25 urban/rural dashboard
+
+The local dashboard now includes `#urban-rural`, “Urban vs. Rural Charging
+Infrastructure,” with the validated 400-unit/401-source-component BBSR
+charging-only comparison, exclusive power-band derivation, linked selection,
+limitations and exact-size visual evidence in
+[`reports/batch25_urban_rural_dashboard_validation.md`](reports/batch25_urban_rural_dashboard_validation.md).

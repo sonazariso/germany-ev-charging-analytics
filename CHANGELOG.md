@@ -2,6 +2,24 @@
 
 This changelog records project milestones and local repository changes. Historical Batch 01–03 entries describe work evidenced by local reports; they do not imply historical Git commits or inferred dates.
 
+## 2026-11-04 — Batch 25 urban/rural charging dashboard
+
+- Added the hash-routed `#urban-rural` React page, “Urban vs. Rural Charging
+  Infrastructure,” alongside the existing National Summary and Geographic View.
+- Added a deterministic frontend contract for the historical BBSR 2025
+  harmonization: 400 target units, 401 BNetzA source components and 211,253
+  charging points, with exact Type 1–4 counts and fast-share values.
+- Derived the four exclusive point-power bands from the validated nested
+  thresholds and added KPI cards, absolute/100%-stacked charts, comparison
+  table, findings, limitations, confined tooltips and linked keyboard-accessible
+  selection.
+- Passed `npm run prepare:data`, `npm run check`, `npm run build` and local
+  browser/viewport QA at 1440×900 and 1920×1080. No DuckDB, raw source,
+  reference export, KBA join, remote, upload, deployment or publication changed.
+- Added the Batch 25 validation report and updated the project/design/
+  architecture/KPI/roadmap/dashboard documentation. The private Persian KPI
+  reference was updated outside Git and was not staged.
+
 ## 2026-11-04 — Batch 24 Codex publication preparation
 
 - Integrated the owner-supplied charging hero and project icon under

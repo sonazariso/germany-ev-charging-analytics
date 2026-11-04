@@ -2,7 +2,8 @@
 
 ## Current Batch
 
-Batch 24.1 — executive UI polish completed with `BATCH_24_1_PASS`; the prior
+Batch 25 — urban/rural dashboard completed with `BATCH_25_PASS`; Batch 24.1
+executive UI polish remains `BATCH_24_1_PASS`; the prior
 Batch 24 web visual refinement remains `VISUAL_REFINEMENT_PASS`;
 publication-readiness statuses are `GITHUB_DOCS_PARTIAL`,
 `WEB_DASHBOARD_VERIFIED`, and `PUBLICATION_NOT_READY`.
@@ -15,6 +16,34 @@ local Chrome captures were reviewed at 1440×900 and 1920×1080, with native
 100% display captures covering scrolled states and keyboard focus. `npm run
 check` and `npm run build` passed. No DuckDB object, raw/reference file, Batch
 19 export, Tableau asset, remote or publication changed.
+
+## Batch 25 urban/rural dashboard
+
+Batch 25 adds the third React/TypeScript/Vite/ECharts page, `#urban-rural`,
+without redesigning `#national` or `#geographic`. The page is titled “Urban vs.
+Rural Charging Infrastructure” and is built from the authoritative historical
+BBSR 2025 target-unit export joined only to the BNetzA charging-only register
+grain. The validated reconciliation is 400 historical BBSR units, 401 source
+components and 211,253 charging points.
+
+The page includes four KPI cards, a zero-baseline absolute comparison chart, a
+100% stacked mutually exclusive power-band mix, the required comparison table,
+three concise findings, confined tooltips, linked category highlighting,
+keyboard-accessible selection/clear controls and visible source/limitation
+notes. The frontend derives `normal <=22 kW`, `fast >22 and <150 kW`,
+`high power >=150 and <350 kW`, and `ultra-fast >=350 kW` from the validated
+nested BBSR export thresholds; source exports, DuckDB and raw workbooks remain
+unchanged.
+
+`npm run prepare:data`, `npm run check`, and `npm run build` passed using the
+temporary official Node runtime available for this local QA. Native Chrome
+route/selection/state-restoration checks passed, and exact 100%-scale local
+captures were reviewed at 1440×900 and 1920×1080. The production build retains
+only the existing non-blocking ECharts chunk-size advisory. No KBA join,
+Report 04, remote action, upload, deployment or publication was performed.
+
+The detailed evidence is in
+[`reports/batch25_urban_rural_dashboard_validation.md`](reports/batch25_urban_rural_dashboard_validation.md).
 
 ## Batch 24 publication preparation
 

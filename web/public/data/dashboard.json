@@ -1,7 +1,7 @@
 {
   "meta": {
     "exportVersion": "batch19-tableau-exports-2026-11-03-v1",
-    "preparationVersion": "batch24-web-dashboard-2026-11-04-v1",
+    "preparationVersion": "batch25-web-dashboard-2026-11-04-v1",
     "sourceFiles": [
       {
         "filename": "national_charging_2026_09_30.csv",
@@ -22,6 +22,11 @@
         "filename": "kba_national_stock_history.csv",
         "sha256": "48bc403b70954366eec1977a7e3c025b54cf69b601cd0902e4630978ff0dd024",
         "role": "Batch 19 national KBA history fact"
+      },
+      {
+        "filename": "bbsr_type_charging_2025_geography.csv",
+        "sha256": "0f61f86cccbeb254027b8aed7ae5a29ad12a64d8cc91b6be7ee843d32d54b589",
+        "role": "Batch 19 harmonized historical BBSR type charging fact"
       },
       {
         "filename": "preparation/power_band_distribution_2026_09_30.csv",
@@ -51,7 +56,10 @@
       "sixteenStateBevStock": 2362218,
       "historicalKbaObservations": 33,
       "federalStates": 16,
-      "powerBandsMutuallyExclusive": true
+      "powerBandsMutuallyExclusive": true,
+      "historicalBbsrUnits": 400,
+      "bbsrSourceComponents": 401,
+      "urbanRuralChargingPointCount": 211253
     },
     "map": {
       "featureCount": 16,
@@ -104,6 +112,172 @@
       "bnetzaReferenceDate": "2026-09-30",
       "chargingPointCount": 6950,
       "chargingPointSharePct": 3.289894108
+    }
+  ],
+  "urbanRural": [
+    {
+      "typeCode": 1,
+      "shortLabel": "Type 1",
+      "categoryName": "Independent urban districts",
+      "sourceCategoryNameDe": "kreisfreie Großstadt",
+      "bbsrReferenceDate": "2025-12-31",
+      "bnetzaReferenceDate": "2026-09-30",
+      "historicalUnitCount": 68,
+      "sourceComponentCount": 68,
+      "chargingPointCount": 69863,
+      "normalChargingPointCount": 56761,
+      "fastChargingPointCount": 13102,
+      "pointsGe150Kw": 9693,
+      "pointsGe350Kw": 1178,
+      "chargingPointNationalSharePct": 33.0707729594,
+      "fastPointSharePct": 18.7538468145,
+      "pointsGe150SharePct": 13.8742968381,
+      "pointsGe350SharePct": 1.6861571934,
+      "powerBands": [
+        {
+          "name": "Normal ≤22 kW",
+          "chargingPointCount": 56761,
+          "chargingPointSharePct": 81.24615318552023
+        },
+        {
+          "name": "Fast >22 and <150 kW",
+          "chargingPointCount": 3409,
+          "chargingPointSharePct": 4.879549976382348
+        },
+        {
+          "name": "High power ≥150 and <350 kW",
+          "chargingPointCount": 8515,
+          "chargingPointSharePct": 12.188139644733264
+        },
+        {
+          "name": "Ultra-fast ≥350 kW",
+          "chargingPointCount": 1178,
+          "chargingPointSharePct": 1.6861571933641555
+        }
+      ]
+    },
+    {
+      "typeCode": 2,
+      "shortLabel": "Type 2",
+      "categoryName": "Urban districts",
+      "sourceCategoryNameDe": "städtischer Kreis",
+      "bbsrReferenceDate": "2025-12-31",
+      "bnetzaReferenceDate": "2026-09-30",
+      "historicalUnitCount": 131,
+      "sourceComponentCount": 132,
+      "chargingPointCount": 77986,
+      "normalChargingPointCount": 57069,
+      "fastChargingPointCount": 20917,
+      "pointsGe150Kw": 15496,
+      "pointsGe350Kw": 2627,
+      "chargingPointNationalSharePct": 36.9159254543,
+      "fastPointSharePct": 26.8214807786,
+      "pointsGe150SharePct": 19.8702331188,
+      "pointsGe350SharePct": 3.3685533301,
+      "powerBands": [
+        {
+          "name": "Normal ≤22 kW",
+          "chargingPointCount": 57069,
+          "chargingPointSharePct": 73.1785192213987
+        },
+        {
+          "name": "Fast >22 and <150 kW",
+          "chargingPointCount": 5421,
+          "chargingPointSharePct": 6.951247659836381
+        },
+        {
+          "name": "High power ≥150 and <350 kW",
+          "chargingPointCount": 12869,
+          "chargingPointSharePct": 16.50167978868002
+        },
+        {
+          "name": "Ultra-fast ≥350 kW",
+          "chargingPointCount": 2627,
+          "chargingPointSharePct": 3.368553330084887
+        }
+      ]
+    },
+    {
+      "typeCode": 3,
+      "shortLabel": "Type 3",
+      "categoryName": "Rural districts with concentration approaches",
+      "sourceCategoryNameDe": "ländlicher Kreis mit Verdichtungsansätzen",
+      "bbsrReferenceDate": "2025-12-31",
+      "bnetzaReferenceDate": "2026-09-30",
+      "historicalUnitCount": 98,
+      "sourceComponentCount": 98,
+      "chargingPointCount": 32342,
+      "normalChargingPointCount": 21788,
+      "fastChargingPointCount": 10554,
+      "pointsGe150Kw": 7877,
+      "pointsGe350Kw": 1446,
+      "chargingPointNationalSharePct": 15.3096050707,
+      "fastPointSharePct": 32.6324902603,
+      "pointsGe150SharePct": 24.355327438,
+      "pointsGe350SharePct": 4.470966545,
+      "powerBands": [
+        {
+          "name": "Normal ≤22 kW",
+          "chargingPointCount": 21788,
+          "chargingPointSharePct": 67.36750973965742
+        },
+        {
+          "name": "Fast >22 and <150 kW",
+          "chargingPointCount": 2677,
+          "chargingPointSharePct": 8.277162822336281
+        },
+        {
+          "name": "High power ≥150 and <350 kW",
+          "chargingPointCount": 6431,
+          "chargingPointSharePct": 19.884360892956526
+        },
+        {
+          "name": "Ultra-fast ≥350 kW",
+          "chargingPointCount": 1446,
+          "chargingPointSharePct": 4.47096654504978
+        }
+      ]
+    },
+    {
+      "typeCode": 4,
+      "shortLabel": "Type 4",
+      "categoryName": "Sparsely populated rural districts",
+      "sourceCategoryNameDe": "dünn besiedelter ländlicher Kreis",
+      "bbsrReferenceDate": "2025-12-31",
+      "bnetzaReferenceDate": "2026-09-30",
+      "historicalUnitCount": 103,
+      "sourceComponentCount": 103,
+      "chargingPointCount": 31062,
+      "normalChargingPointCount": 20537,
+      "fastChargingPointCount": 10525,
+      "pointsGe150Kw": 7884,
+      "pointsGe350Kw": 1699,
+      "chargingPointNationalSharePct": 14.7036965156,
+      "fastPointSharePct": 33.8838452128,
+      "pointsGe150SharePct": 25.3814950744,
+      "pointsGe350SharePct": 5.4697057498,
+      "powerBands": [
+        {
+          "name": "Normal ≤22 kW",
+          "chargingPointCount": 20537,
+          "chargingPointSharePct": 66.1161547871998
+        },
+        {
+          "name": "Fast >22 and <150 kW",
+          "chargingPointCount": 2641,
+          "chargingPointSharePct": 8.502350138432812
+        },
+        {
+          "name": "High power ≥150 and <350 kW",
+          "chargingPointCount": 6185,
+          "chargingPointSharePct": 19.911789324576652
+        },
+        {
+          "name": "Ultra-fast ≥350 kW",
+          "chargingPointCount": 1699,
+          "chargingPointSharePct": 5.469705749790741
+        }
+      ]
     }
   ],
   "equipmentStatus": [

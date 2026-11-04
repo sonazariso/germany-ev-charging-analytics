@@ -10,7 +10,8 @@ API.
 
 The build is deterministic:
 
-1. `web/scripts/prepare-data.mjs` reads the six approved CSV inputs.
+1. `web/scripts/prepare-data.mjs` reads the six approved CSV inputs plus the
+   validated historical BBSR type export used by the third page.
 2. It verifies Batch 19 manifest hashes, row counts, column counts, dates,
    state membership, national/state reconciliations, the 33-row history, and
    the four mutually exclusive power bands.
@@ -24,17 +25,19 @@ The Vite base is `/` for local development and is supplied as
 `VITE_BASE_PATH=/<repository-name>/` by the manual-only Pages workflow. Runtime
 data and geometry URLs use `import.meta.env.BASE_URL`, so the same build works
 at a GitHub Pages project-site path. Navigation remains hash-based; no server
-rewrite is required for `#national` and `#geographic`.
+rewrite is required for `#national`, `#geographic` and `#urban-rural`.
 
 ```mermaid
 flowchart LR
     A[Batch 19 validated CSV exports] --> B[Batch 21 presentation CSVs]
+    A2[Historical BBSR 2025 type export] --> C
     A --> C[web/scripts/prepare-data.mjs]
     B --> C
     C --> D[web/public/data/dashboard.json]
     E[Local Germany state GeoJSON] --> F[React + ECharts map]
     D --> G[National Summary]
     D --> H[Geographic View]
+    D --> H2[Urban vs. Rural]
     F --> H
     G --> I[Local Vite build]
     H --> I
@@ -42,7 +45,7 @@ flowchart LR
 
 ## Runtime structure
 
-- `web/src/App.tsx` provides the hash-based two-page shell, header navigation,
+- `web/src/App.tsx` provides the hash-based three-page shell, header navigation,
   loading/error states, base-aware brand mark/banner, source-date footer and
   page routing.
 - `web/src/pages/NationalSummary.tsx` renders the national cards, interactive
@@ -80,6 +83,8 @@ The dashboard preserves the existing contracts:
 - the national KBA total and the 16-state KBA total remain visibly distinct;
 - the state comparison is explicitly cross-snapshot: KBA 2026-07-01 versus
   BNetzA 2026-09-30;
+- the urban/rural page uses historical BBSR 2025 target units and BNetzA
+  2026-09-30 charging-only source components; it does not join KBA;
 - no BEVs-per-point, adequacy, utilization, demand, shortage, or causal KPI is
   introduced.
 
@@ -110,9 +115,38 @@ npm run preview
 npm run dev -- --host 127.0.0.1
 ```
 
-The local routes are `/#national` and `/#geographic`. `npm run check` rebuilds
+The local routes are `/#national`, `/#geographic` and `/#urban-rural`.
+`npm run check` rebuilds
 the JSON artifact and runs TypeScript validation. `npm run build` performs the
 production Vite build, and `npm run preview` serves that built bundle locally.
 For a Pages-path rehearsal, run
 `VITE_BASE_PATH=/germany-ev-charging-analytics/ npm run build` and serve
 `dist/` below that same path.
+
+## Batch 25 data contract and state
+
+The preparation script reads
+`data/exports/dashboard/bbsr_type_charging_2025_geography.csv` and verifies its
+manifest row/column contract and expected Type 1–4 values before constructing
+the `urbanRural` array in `dashboard.json`. The source rows contain nested
+normal, fast, `>=150 kW` and `>=350 kW` point counts. The browser contract
+derives the exclusive bands as:
+
+```text
+normal = normal
+fast below 150 kW = fast - >=150 kW
+high power 150–<350 kW = >=150 kW - >=350 kW
+ultra-fast >=350 kW = >=350 kW
+```
+
+The result reconciles to the national 211,253 point total and to each of the
+four historical type totals. No source CSV, raw workbook or DuckDB object is
+rewritten by this step. The metadata records the BBSR and BNetzA dates,
+historical unit/source-component counts, the source hash and the validation
+totals.
+
+`web/src/pages/UrbanRuralView.tsx` owns the page-level selection state and
+renders the KPI cards, both charts, exact comparison table, findings and
+methodology notes. Selection is a highlight state only; it is not a data
+filter. Returning to the route recreates the deterministic default state, so
+navigation does not leak a prior category selection.

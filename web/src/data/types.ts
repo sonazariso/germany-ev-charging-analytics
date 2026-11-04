@@ -30,6 +30,33 @@ export interface EquipmentStatus {
   equipmentSharePct: number
 }
 
+export interface UrbanRuralPowerBand {
+  name: string
+  chargingPointCount: number
+  chargingPointSharePct: number
+}
+
+export interface UrbanRuralType {
+  typeCode: number
+  shortLabel: string
+  categoryName: string
+  sourceCategoryNameDe: string
+  bbsrReferenceDate: string
+  bnetzaReferenceDate: string
+  historicalUnitCount: number
+  sourceComponentCount: number
+  chargingPointCount: number
+  normalChargingPointCount: number
+  fastChargingPointCount: number
+  pointsGe150Kw: number
+  pointsGe350Kw: number
+  chargingPointNationalSharePct: number
+  fastPointSharePct: number
+  pointsGe150SharePct: number
+  pointsGe350SharePct: number
+  powerBands: UrbanRuralPowerBand[]
+}
+
 export interface NationalHistoryRow {
   stockDate: string
   sourceReportSnapshot: string
@@ -94,6 +121,9 @@ export interface DashboardMeta {
     historicalKbaObservations: number
     federalStates: number
     powerBandsMutuallyExclusive: boolean
+    historicalBbsrUnits: number
+    bbsrSourceComponents: number
+    urbanRuralChargingPointCount: number
   }
   map: {
     featureCount: number
@@ -108,6 +138,7 @@ export interface DashboardData {
   meta: DashboardMeta
   national: NationalCharging
   powerBands: PowerBand[]
+  urbanRural: UrbanRuralType[]
   equipmentStatus: EquipmentStatus[]
   history: NationalHistoryRow[]
   stateCharging: StateCharging[]

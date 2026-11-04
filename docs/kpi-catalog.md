@@ -778,3 +778,31 @@ introduce BBSR vehicle KPIs, adequacy, utilization, demand, shortage, surplus
 or causal claims. The full implementation and validation records are in
 [`docs/web-dashboard-architecture.md`](web-dashboard-architecture.md) and
 [`reports/batch23_web_dashboard_validation.md`](../reports/batch23_web_dashboard_validation.md).
+
+## Batch 25 urban/rural charging KPIs
+
+Batch 25 binds the historical BBSR charging-only export to the third web page.
+It does not add a KBA denominator or promote an adequacy interpretation. The
+source scope is BBSR historical target geography at `2025-12-31` combined with
+BNetzA charging-register rows at `2026-09-30`.
+
+| Type | Historical units | Source components | Charging points | Fast share | Normal | Fast <150 kW | High 150–<350 kW | Ultra-fast >=350 kW |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 — Independent urban districts | 68 | 69 | 69,863 | 18.75% | 56,761 | 3,409 | 8,515 | 1,178 |
+| 2 — Urban districts | 131 | 132 | 77,986 | 26.82% | 57,069 | 5,421 | 12,869 | 2,627 |
+| 3 — Rural districts with concentration approaches | 98 | 98 | 32,342 | 32.63% | 21,788 | 2,677 | 6,431 | 1,446 |
+| 4 — Sparsely populated rural districts | 103 | 103 | 31,062 | 33.88% | 20,537 | 2,641 | 6,185 | 1,699 |
+| **National total** | **400** | **401** | **211,253** | **26.08%** | **156,155** | **14,148** | **34,000** | **6,950** |
+
+The exclusive bands are deterministic frontend presentation derivations from
+the nested source counts: `normal`, `fast - >=150`, `>=150 - >=350`, and
+`>=350`. The fast-share column is the validated source `fast / total` value;
+the displayed national percentage is `55,098 / 211,253`. These fields are
+`HEADLINE_READY_WITH_DATES` for descriptive charging counts and shares only.
+
+The category assignment is the historical BBSR 2025 target harmonization, not
+an official 2026 boundary assertion. Hanau and remaining Main-Kinzig are
+consolidated to the historical Main-Kinzig target; the Kassel city correction
+is isolated in that historical layer; Trier and Trier-Saarburg remain separate.
+The page makes no KBA join and does not support claims about adequacy, demand,
+accessibility, utilization, availability or causality.

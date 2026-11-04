@@ -30,6 +30,20 @@ const expectedStates = [
   'Thüringen',
 ]
 
+const urbanRuralCategories = {
+  1: { categoryName: 'Independent urban districts', sourceCategoryNameDe: 'kreisfreie Großstadt' },
+  2: { categoryName: 'Urban districts', sourceCategoryNameDe: 'städtischer Kreis' },
+  3: { categoryName: 'Rural districts with concentration approaches', sourceCategoryNameDe: 'ländlicher Kreis mit Verdichtungsansätzen' },
+  4: { categoryName: 'Sparsely populated rural districts', sourceCategoryNameDe: 'dünn besiedelter ländlicher Kreis' },
+}
+
+const urbanRuralExpected = [
+  { typeCode: 1, historicalUnitCount: 68, sourceComponentCount: 68, chargingPointCount: 69863, fastPointSharePct: 18.7538468145 },
+  { typeCode: 2, historicalUnitCount: 131, sourceComponentCount: 132, chargingPointCount: 77986, fastPointSharePct: 26.8214807786 },
+  { typeCode: 3, historicalUnitCount: 98, sourceComponentCount: 98, chargingPointCount: 32342, fastPointSharePct: 32.6324902603 },
+  { typeCode: 4, historicalUnitCount: 103, sourceComponentCount: 103, chargingPointCount: 31062, fastPointSharePct: 33.8838452128 },
+]
+
 function parseCsv(text) {
   const rows = []
   let row = []
@@ -133,6 +147,7 @@ const nationalFile = await readValidatedCsv('national_charging_2026_09_30.csv', 
 const stateChargingFile = await readValidatedCsv('state_charging_2026_09_30.csv', 16, manifestByFilename.get('state_charging_2026_09_30.csv'))
 const stateComparisonFile = await readValidatedCsv('state_ev_charging_comparison_2026.csv', 16, manifestByFilename.get('state_ev_charging_comparison_2026.csv'))
 const historyFile = await readValidatedCsv('kba_national_stock_history.csv', 33, manifestByFilename.get('kba_national_stock_history.csv'))
+const bbsrTypeFile = await readValidatedCsv('bbsr_type_charging_2025_geography.csv', 4, manifestByFilename.get('bbsr_type_charging_2025_geography.csv'))
 const powerBandFile = await readValidatedCsv('preparation/power_band_distribution_2026_09_30.csv', 4)
 const statusFile = await readValidatedCsv('preparation/equipment_status_breakdown_2026_09_30.csv', 2)
 const geoJson = JSON.parse(await readFile(geoJsonPath, 'utf8'))
@@ -211,6 +226,58 @@ const powerBands = powerBandFile.rows.map((source) => ({
   chargingPointSharePct: asNumber(source.charging_point_share_pct, 'powerBands.charging_point_share_pct'),
 }))
 
+const urbanRural = bbsrTypeFile.rows.map((source) => {
+  const typeCode = asInteger(source.bbsr_settlement_type_code, 'urbanRural.type_code')
+  const category = urbanRuralCategories[typeCode]
+  if (!category) throw new Error(`Unexpected BBSR settlement type code: ${typeCode}`)
+
+  const chargingPointCount = asInteger(source.charging_point_count, `urbanRural.${typeCode}.charging_point_count`)
+  const normalChargingPointCount = asInteger(source.normal_charging_point_count, `urbanRural.${typeCode}.normal_charging_point_count`)
+  const fastChargingPointCount = asInteger(source.fast_charging_point_count, `urbanRural.${typeCode}.fast_charging_point_count`)
+  const pointsGe150Kw = asInteger(source.points_ge_150_kw, `urbanRural.${typeCode}.points_ge_150_kw`)
+  const pointsGe350Kw = asInteger(source.points_ge_350_kw, `urbanRural.${typeCode}.points_ge_350_kw`)
+  const exclusiveCounts = [
+    normalChargingPointCount,
+    fastChargingPointCount - pointsGe150Kw,
+    pointsGe150Kw - pointsGe350Kw,
+    pointsGe350Kw,
+  ]
+  if (exclusiveCounts.some((count) => count < 0)) throw new Error(`Negative exclusive power-band count for BBSR type ${typeCode}`)
+  assertEqual(exclusiveCounts.reduce((total, count) => total + count, 0), chargingPointCount, `BBSR type ${typeCode} power-band total`)
+
+  const bands = [
+    'Normal ≤22 kW',
+    'Fast >22 and <150 kW',
+    'High power ≥150 and <350 kW',
+    'Ultra-fast ≥350 kW',
+  ].map((name, index) => ({
+    name,
+    chargingPointCount: exclusiveCounts[index],
+    chargingPointSharePct: (exclusiveCounts[index] / chargingPointCount) * 100,
+  }))
+
+  return {
+    typeCode,
+    shortLabel: `Type ${typeCode}`,
+    categoryName: category.categoryName,
+    sourceCategoryNameDe: source.bbsr_settlement_type_name_de,
+    bbsrReferenceDate: asDate(source.bbsr_reference_date, `urbanRural.${typeCode}.bbsr_reference_date`),
+    bnetzaReferenceDate: asDate(source.bnetza_reference_date, `urbanRural.${typeCode}.bnetza_reference_date`),
+    historicalUnitCount: asInteger(source.historical_bbsr_unit_count, `urbanRural.${typeCode}.historical_bbsr_unit_count`),
+    sourceComponentCount: asInteger(source.source_component_count, `urbanRural.${typeCode}.source_component_count`),
+    chargingPointCount,
+    normalChargingPointCount,
+    fastChargingPointCount,
+    pointsGe150Kw,
+    pointsGe350Kw,
+    chargingPointNationalSharePct: asNumber(source.charging_point_national_share_pct, `urbanRural.${typeCode}.charging_point_national_share_pct`),
+    fastPointSharePct: asNumber(source.fast_point_share_pct, `urbanRural.${typeCode}.fast_point_share_pct`),
+    pointsGe150SharePct: asNumber(source.points_ge_150_share_pct, `urbanRural.${typeCode}.points_ge_150_share_pct`),
+    pointsGe350SharePct: asNumber(source.points_ge_350_share_pct, `urbanRural.${typeCode}.points_ge_350_share_pct`),
+    powerBands: bands,
+  }
+})
+
 const equipmentStatus = statusFile.rows.map((source) => ({
   order: asInteger(source.status_order, 'equipmentStatus.order'),
   name: source.equipment_status,
@@ -229,6 +296,23 @@ assertEqual(national.pointsGe150Kw, 40950, '>=150 kW reconciliation')
 assertEqual(national.pointsGe350Kw, 6950, '>=350 kW reconciliation')
 assertClose(national.equipmentNominalPowerMw, 9215.4173, 'Nominal-power reconciliation')
 assertEqual(sum(powerBands, 'chargingPointCount'), 211253, 'Mutually exclusive power-band total')
+assertEqual(urbanRural.length, 4, 'BBSR type count')
+for (const expected of urbanRuralExpected) {
+  const actual = urbanRural.find((row) => row.typeCode === expected.typeCode)
+  if (!actual) throw new Error(`Missing BBSR type ${expected.typeCode}`)
+  assertEqual(actual.historicalUnitCount, expected.historicalUnitCount, `BBSR type ${expected.typeCode} historical unit count`)
+  assertEqual(actual.sourceComponentCount, expected.sourceComponentCount, `BBSR type ${expected.typeCode} source component count`)
+  assertEqual(actual.chargingPointCount, expected.chargingPointCount, `BBSR type ${expected.typeCode} charging-point count`)
+  assertClose(actual.fastPointSharePct, expected.fastPointSharePct, `BBSR type ${expected.typeCode} fast share`)
+}
+assertEqual(sum(urbanRural, 'historicalUnitCount'), 400, 'Historical BBSR unit reconciliation')
+assertEqual(sum(urbanRural, 'sourceComponentCount'), 401, 'BBSR source-component reconciliation')
+assertEqual(sum(urbanRural, 'chargingPointCount'), 211253, 'BBSR national charging-point reconciliation')
+assertEqual(sum(urbanRural, 'normalChargingPointCount'), 156155, 'BBSR normal-point reconciliation')
+assertEqual(sum(urbanRural, 'fastChargingPointCount'), 55098, 'BBSR fast-point reconciliation')
+assertEqual(sum(urbanRural, 'pointsGe150Kw'), 40950, 'BBSR >=150 kW reconciliation')
+assertEqual(sum(urbanRural, 'pointsGe350Kw'), 6950, 'BBSR >=350 kW reconciliation')
+assertEqual(sum(urbanRural.flatMap((row) => row.powerBands), 'chargingPointCount'), 211253, 'BBSR exclusive power-band reconciliation')
 assertEqual(sum(equipmentStatus, 'equipmentCount'), 117662, 'Equipment-status total')
 assertEqual(sum(stateCharging, 'equipmentCount'), 117662, 'State equipment total')
 assertEqual(sum(stateCharging, 'chargingPointCount'), 211253, 'State charging-point total')
@@ -253,6 +337,7 @@ const sourceFiles = [
   { filename: 'state_charging_2026_09_30.csv', sha256: stateChargingFile.sha256, role: 'Batch 19 state charging fact' },
   { filename: 'state_ev_charging_comparison_2026.csv', sha256: stateComparisonFile.sha256, role: 'Batch 19 pre-combined state comparison fact' },
   { filename: 'kba_national_stock_history.csv', sha256: historyFile.sha256, role: 'Batch 19 national KBA history fact' },
+  { filename: 'bbsr_type_charging_2025_geography.csv', sha256: bbsrTypeFile.sha256, role: 'Batch 19 harmonized historical BBSR type charging fact' },
   { filename: 'preparation/power_band_distribution_2026_09_30.csv', sha256: powerBandFile.sha256, role: 'Batch 21 mutually exclusive presentation fact' },
   { filename: 'preparation/equipment_status_breakdown_2026_09_30.csv', sha256: statusFile.sha256, role: 'Batch 21 equipment-status presentation fact' },
 ]
@@ -260,7 +345,7 @@ const sourceFiles = [
 const dashboard = {
   meta: {
     exportVersion: manifest.export_version,
-    preparationVersion: 'batch24-web-dashboard-2026-11-04-v1',
+    preparationVersion: 'batch25-web-dashboard-2026-11-04-v1',
     sourceFiles,
     sourceDates: {
       bnetza: '2026-09-30',
@@ -280,6 +365,9 @@ const dashboard = {
       historicalKbaObservations: 33,
       federalStates: 16,
       powerBandsMutuallyExclusive: true,
+      historicalBbsrUnits: 400,
+      bbsrSourceComponents: 401,
+      urbanRuralChargingPointCount: 211253,
     },
     map: {
       featureCount: geoJson.features.length,
@@ -291,6 +379,7 @@ const dashboard = {
   },
   national,
   powerBands,
+  urbanRural,
   equipmentStatus,
   history,
   stateCharging,

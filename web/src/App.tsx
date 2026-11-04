@@ -1,16 +1,19 @@
 import { useEffect, useState } from 'react'
-import { BarChart3, ChevronRight, CircleAlert, Database, MapPinned } from 'lucide-react'
+import { BarChart3, Building2, ChevronRight, CircleAlert, Database, MapPinned } from 'lucide-react'
 import { loadDashboardData } from './data/loadData'
 import type { DashboardData, GeoJsonFeatureCollection } from './data/types'
 import { GeographicView } from './pages/GeographicView'
 import { NationalSummary } from './pages/NationalSummary'
+import { UrbanRuralView } from './pages/UrbanRuralView'
 
-type Page = 'national' | 'geographic'
+type Page = 'national' | 'geographic' | 'urban-rural'
 
 const publicAsset = (filename: string) => `${import.meta.env.BASE_URL}assets/${filename}`
 
 function pageFromHash() : Page {
-  return window.location.hash === '#geographic' ? 'geographic' : 'national'
+  if (window.location.hash === '#geographic') return 'geographic'
+  if (window.location.hash === '#urban-rural') return 'urban-rural'
+  return 'national'
 }
 
 export default function App() {
@@ -56,6 +59,7 @@ export default function App() {
           <nav className="primary-nav" aria-label="Dashboard pages">
             <button type="button" className={`nav-button ${page === 'national' ? 'is-active' : ''}`} onClick={() => navigate('national')} aria-current={page === 'national' ? 'page' : undefined}><BarChart3 size={16} aria-hidden="true" /> National Summary</button>
             <button type="button" className={`nav-button ${page === 'geographic' ? 'is-active' : ''}`} onClick={() => navigate('geographic')} aria-current={page === 'geographic' ? 'page' : undefined}><MapPinned size={16} aria-hidden="true" /> Geographic View</button>
+            <button type="button" className={`nav-button ${page === 'urban-rural' ? 'is-active' : ''}`} onClick={() => navigate('urban-rural')} aria-current={page === 'urban-rural' ? 'page' : undefined}><Building2 size={16} aria-hidden="true" /> Urban vs. Rural</button>
           </nav>
           <div className="topbar__status"><Database size={14} aria-hidden="true" /> Validated local extracts <ChevronRight size={13} aria-hidden="true" /></div>
         </div>
@@ -80,7 +84,7 @@ export default function App() {
         ) : page === 'national' ? (
           <NationalSummary data={dashboard} />
         ) : (
-          <GeographicView data={dashboard} geoJson={geoJson} />
+          page === 'geographic' ? <GeographicView data={dashboard} geoJson={geoJson} /> : <UrbanRuralView data={dashboard} />
         )}
       </main>
 

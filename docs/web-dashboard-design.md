@@ -9,6 +9,8 @@ validated local evidence. It answers two questions in sequence:
    stock trend over time?
 2. How does the current infrastructure and BEV picture differ across the 16
    federal states?
+3. How do charging-point totals and declared-power composition differ across
+   historical BBSR urban/rural categories?
 
 The design keeps exact values, dates, source grain and caveats close to the
 visuals. It is deliberately descriptive and does not imply infrastructure
@@ -135,3 +137,38 @@ BNetzA register is a published register rather than a utilization feed. The
 table remains available as an exact-value alternative to the map and charts.
 Buttons, links, selects and selectable rows use native controls or keyboard
 handlers. Local assets are used for the map; no external map API is required.
+
+## Page 3 — Urban vs. Rural Charging Infrastructure
+
+Batch 25 adds a third page without changing the information architecture or
+visual treatment of the existing Executive Overview pages. The page begins
+with the BBSR `2025-12-31` and BNetzA `2026-09-30` source-date pills, then four
+equal KPI cards for historical target units, source components, charging
+points and the four-category fast-share range.
+
+The main analysis row contains two linked views:
+
+- an absolute, zero-baseline horizontal comparison of charging points by the
+  four exclusive historical BBSR types; and
+- a 100% stacked horizontal technology mix for normal, fast below 150 kW, high
+  power from 150 to below 350 kW, and ultra-fast at least 350 kW.
+
+The exact comparison table repeats the source counts and derived bands. Three
+short findings are placed below the table so the narrative remains descriptive
+and tied to the visible values. The page uses the existing approved palette;
+the power-band colors are shared with the National Summary and the stacked
+legend is always visible.
+
+Category selection is intentionally a linked highlight, not a filter: clicking
+the bar, stacked segment, legend/category button or table row highlights the
+same category in both charts and the table. Clear selection restores the
+default. Native buttons, `aria-pressed`, Enter/Space row activation and
+visible `:focus-visible` styling provide keyboard access. Tooltips show exact
+counts, shares and units and are confined to their chart bounds.
+
+The page states that the BBSR categories are historical 2025 target geography
+derived from the charging-only BNetzA register; Hanau/Main-Kinzig is
+consolidated to the historical target, Kassel uses the corrected city
+classification, and Trier/Trier-Saarburg remain separate. It explicitly says
+that no KBA ratio, demand, adequacy, accessibility, utilization, availability
+or causal conclusion is supported.
