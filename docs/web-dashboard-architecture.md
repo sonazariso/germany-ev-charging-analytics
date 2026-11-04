@@ -2,7 +2,7 @@
 
 ## Status and boundary
 
-Batch 25.1 maintains a local, static web dashboard for the validated Batch 19
+Batch 27 maintains a local, static web dashboard for the validated Batch 19
 dashboard export contracts and Batch 21 presentation preparation. The export
 version retains its historical Batch 19 identifier for lineage, but the active
 storage path and browser contract are neutral and web-only. It is a presentation
@@ -13,7 +13,7 @@ API.
 The build is deterministic:
 
 1. `web/scripts/prepare-data.mjs` reads the six approved CSV inputs plus the
-   validated historical BBSR type export used by the third page.
+   validated historical BBSR type export used by the Urban vs. Rural report.
 2. It verifies Batch 19 manifest hashes, row counts, column counts, dates,
    state membership, national/state reconciliations, the 33-row history, and
    the four mutually exclusive power bands.
@@ -60,8 +60,9 @@ flowchart LR
 - `web/src/pages/GeographicView.tsx` renders the local 16-state map, ranking,
   comparison table, BEV-penetration chart and cross-panel selection state.
 - `web/src/pages/FleetChargingView.tsx` joins the validated state contracts in
-  memory, derives the 16-state comparison, and owns the user-selected
-  state-level expansion scenario. It does not add a map or a new export.
+  memory, derives the 16-state observed distribution and owns the linked
+  chart/table metric presentation. It does not add a map, simulator, or new
+  export.
 - `web/src/components/EChart.tsx` owns ECharts registration, resize handling,
   disposal and option updates; chart components receive no raw CSV input.
 - `web/src/data/theme.ts` and `web/src/styles.css` define the approved Batch 24
@@ -83,7 +84,7 @@ The runtime routes and their validated inputs are:
 | National Summary | `/#national` | `national_charging_2026_09_30.csv`, `kba_national_stock_history.csv`, and the two preparation CSVs | BNetzA equipment/point counts, declared equipment MW, mutually exclusive maximum-per-point power bands, status, and national KBA history. |
 | Geographic View | `/#geographic` | `state_charging_2026_09_30.csv`, `state_ev_charging_comparison_2026.csv`, and the local 16-feature GeoJSON | Sixteen-state charging counts and declared-power shares, KBA passenger-car/BEV/PHEV stock, and BEV penetration. The comparison is KBA `2026-07-01` versus BNetzA `2026-09-30`. |
 | Urban vs. Rural Charging Infrastructure | `/#urban-rural` | `bbsr_type_charging_2025_geography.csv` and its provenance metadata | Four historical BBSR types, 400 target units from 401 source components, charging points, fast share, and `>=150`/`>=350 kW` composition. No KBA join. |
-| EV Fleet & Charging Infrastructure Alignment | `/#fleet-charging` | `state_charging_2026_09_30.csv` and `state_ev_charging_comparison_2026.csv` through `dashboard.json` | Sixteen-state BEV stock, published point slots, `CONTEXT_ONLY` BEVs per point, sortable comparison, and a user-selected state-level `CEIL`/`MAX(0, ...)` scenario. No KBA registration-region or BBSR join. |
+| EV Fleet & Charging Regional Distribution | `/#fleet-charging` | `state_charging_2026_09_30.csv` and `state_ev_charging_comparison_2026.csv` through `dashboard.json` | Sixteen-state BEV stock, published point slots, BEV share, charging-point share, percentage-point difference, `CONTEXT_ONLY` BEVs per point, and sortable comparison. No simulator, KBA registration-region or BBSR join. |
 
 All four reports are descriptive. Equipment rows and point slots remain
 separate; the state report keeps `Deutschland`/`Sonstige` outside the 16-state
@@ -174,11 +175,13 @@ rewritten by this step. The metadata records the BBSR and BNetzA dates,
 historical unit/source-component counts, the source hash and the validation
 totals.
 
-Report 04 is implemented at `/#fleet-charging` as a single page. It reuses the
-validated state arrays in `dashboard.json`, starts without a target, and
-calculates hypothetical outputs only after a valid positive user input. No
-official sufficiency threshold, map, registration-region selector or BBSR/KBA
-join is exposed.
+Report 04 is implemented at `/#fleet-charging` as a single status-only page. It
+reuses the validated state arrays in `dashboard.json`, derives the two state
+shares and their percentage-point difference from the 16-state totals, and
+offers a toggle to the dated context ratio. No target input, simulator,
+proposed-addition calculation, official sufficiency threshold, map,
+registration-region selector or BBSR/KBA join is exposed. The former Batch 27
+simulator is retained only as superseded historical evidence.
 
 `web/src/pages/UrbanRuralView.tsx` owns the page-level selection state and
 renders the KPI cards, both charts, exact comparison table, findings and

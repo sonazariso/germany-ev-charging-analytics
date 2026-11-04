@@ -30,9 +30,11 @@ The local preview uses the root base path. Open:
 - `http://127.0.0.1:4173/#urban-rural`
 - `http://127.0.0.1:4173/#fleet-charging`
 
-Batch 27 ran `npm run check` and `npm run build` with Node.js 22.23.4. A clean
-checkout install/audit and the owner-controlled publication gates remain
-separate release checks.
+Batch 28 reproduced `npm ci`, `npm run check`, the root build, and the
+`/germany-ev-charging-analytics/` Pages-base build in a disposable clean clone
+with Node.js 22.23.4 and npm 10.9.9. `npm audit --json` reported one moderate
+direct `echarts@5.6.0` advisory and one high direct `vite@7.1.7` advisory; the
+owner risk/remediation decision and publication gates remain separate.
 
 For development with hot reload, use `npm run dev -- --host 127.0.0.1`.
 

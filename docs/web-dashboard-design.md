@@ -17,10 +17,10 @@ validated local evidence. It answers two questions in sequence:
 
 The design keeps exact values, dates, source grain and caveats close to the
 visuals. It is deliberately descriptive and does not imply infrastructure
-adequacy or utilization. Batch 25 changes the web presentation and export path
-only; the data preparation contract and KPI formulas remain those validated in
-Batches 19–24. No browser query reaches DuckDB, and no Tableau artifact is
-required by the current product.
+adequacy or utilization. Batches 25–27 changed the web presentation and export
+path only; the data preparation contract and KPI formulas remain those
+validated in Batches 19–24. No browser query reaches DuckDB, and no Tableau
+artifact is required by the current product.
 
 ## Visual system
 
@@ -193,27 +193,24 @@ classification, and Trier/Trier-Saarburg remain separate. It explicitly says
 that no KBA ratio, demand, adequacy, accessibility, utilization, availability
 or causal conclusion is supported.
 
-## Page 4 — EV Fleet & Charging Infrastructure Alignment
+## Page 4 — EV Fleet & Charging Regional Distribution
 
-Batch 27 adds a single `#fleet-charging` page with two vertically ordered
-sections. The first section shows three derived 16-state KPIs (BEV stock,
-charging points and `CONTEXT_ONLY` BEVs per point), a zero-baseline horizontal
-ranking across all 16 named states, and a compact exact-value table. The table
-sorts every displayed column, links row selection to chart highlighting,
-provides a clear-selection control, and supports Enter/Space keyboard
-activation. `Deutschland` and `Sonstige` remain outside this state comparison.
+Batch 27.1 keeps the single `#fleet-charging` page focused on the currently
+observed regional distribution. It shows three derived 16-state KPIs (BEV
+stock, charging points and the `CONTEXT_ONLY` BEVs-per-point ratio), a compact
+zero-baseline diverging bar chart of BEV share minus charging-point share in
+percentage points, and a native toggle to the ratio view. `Deutschland` and
+`Sonstige` remain outside the state comparison.
 
-The second section is an intentionally empty-by-default simulator. A native
-scope selector offers all 16 states or one state, a positive numeric field has
-an example placeholder of `10`, and reset clears both controls. Valid input
-calculates target points independently for each state using `CEIL(BEV stock /
-target ratio)`, clamps additional points at zero, and sums state-level results
-for the all-state scope. The scenario chart ranks calculated additional point
-slots and the detail table exposes the state-level arithmetic.
+The exact-value table keeps all 16 states, sorts every displayed column, adds
+BEV share, charging-point share, and percentage-point difference, links row
+selection to chart highlighting, provides a clear-selection control, and
+supports Enter/Space keyboard activation. The page retains the approved green
+palette, source-date badges, compact layout and no-map boundary.
 
-The simulator is labelled user-selected and hypothetical. Its methodology note
-states that outputs are not verified infrastructure shortages or investment
-recommendations and lists the registered-stock, private/workplace charging,
-register coverage, date-gap, utilization/accessibility/reliability/energy/grid
-and no-official-threshold limitations. No map, hero image or oversized banner
-is used on this page.
+One concise limitation is visible. The remaining source-date, stock-versus-
+demand, public-register coverage, private/workplace charging, point-slot
+grain, and unmodeled utilization/availability/energy/grid limitations are in a
+collapsible Methodology & Data Limitations section. The prior Batch 27
+expansion simulator is superseded and retained only in historical validation
+and decision records.

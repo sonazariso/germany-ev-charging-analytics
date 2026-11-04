@@ -3,12 +3,16 @@
 ## Current Batch
 
 Batch 28 is the current GitHub publication-readiness and blocker-resolution
-audit with result `BATCH28_PARTIAL`. The prior Batch 27 implementation handoff
-was reproduced locally with Node.js 22.23.4: `npm run check` and `npm run build`
-both pass. Remaining Batch 28 work is publication evidence, dependency audit
-and owner approval.
+audit with result `BATCH28_PARTIAL`. Batch 27 is already committed locally as
+`b2eed1d`; its implementation and browser evidence remain the historical Batch
+27 handoff. Node.js `22.23.4` and npm `10.9.9` are now available at
+`/usr/local/bin`. Batch 28 reproduced `npm ci`, `npm run check`, the root build,
+and the `/germany-ev-charging-analytics/` Pages-base build in a disposable
+clean clone. `npm audit --json` reports one moderate direct `echarts@5.6.0`
+advisory and one high direct `vite@7.1.7` advisory. Remaining work is the
+dependency risk/remediation decision, publication approval and Pages activation.
 
-The actual local implementation contains four routes:
+The committed Batch 27 implementation contains four routes:
 `#national`, `#geographic`, `#urban-rural`, and `#fleet-charging`. The first
 three routes retain their validated contracts, while the fourth route uses the
 existing state comparison and charging extracts without adding a map, BBSR
@@ -17,7 +21,7 @@ historical archive evidence, not the current delivery path.
 
 Current publication statuses are `PUBLIC_REPOSITORY_VERIFIED`,
 `LOCAL_BUILD_VERIFIED`, `WORKFLOW_GUARD_CORRECTED_LOCALLY`,
-`NPM_VALIDATION_VERIFIED`,
+`NPM_VALIDATION_PARTIAL`,
 `PAGES_NOT_DEPLOYED`, `GITHUB_DOCS_PARTIAL`, `WEB_DASHBOARD_VERIFIED` and
 `PUBLICATION_NOT_READY`. The public repository
 `https://github.com/sonazariso/germany-ev-charging-analytics` was reachable
@@ -27,15 +31,27 @@ so no live dashboard or sharing URL is claimed. No push, dispatch, upload or
 deployment occurred.
 
 Other open gates are owner-approved history remediation, source-derived and
-map/brand redistribution licensing, a fresh dependency audit and clean-checkout
-reproduction, Pages settings, and explicit owner approval before pushing or
-dispatching the manual workflow. The workflow-only stale hero-file guard was
-corrected locally by Batch 28 and has not been pushed or dispatched.
+map/brand redistribution licensing, the two dependency advisory decisions,
+Pages settings, and explicit owner approval before pushing or dispatching the
+manual workflow. The workflow-only stale hero-file guard was corrected locally
+by Batch 28 and has not been pushed or dispatched.
 
 The private Persian KPI reference was updated outside this repository and
-remains unstaged. Batch 28 did not modify application code, styles, assets,
-dependencies, source data, DuckDB, KPI values or remote state. Detailed Batch
-27 implementation evidence is in
+must remain outside Git. At the start of the Batch 28 audit, the uncommitted
+paths were the workflow and documentation changes only. During the handoff,
+separate concurrent Report 04 implementation, design and handoff changes
+appeared in `docs/architecture.md`, `docs/kpi-catalog.md`, `docs/kpi-summary.md`,
+`docs/report04_fleet_charging_design.md`, `docs/web-user-guide.md`,
+`reports/batch27_fleet_charging_dashboard_validation.md`,
+`reports/batch27_1_fleet_charging_status_only_validation.md`,
+`web/package.json`, `web/scripts/prepare-data.mjs`,
+`web/scripts/test-report04.mjs`, `web/src/data/format.ts`,
+`web/src/pages/FleetChargingView.tsx` and `web/src/styles.css`; they are
+owner work, remain unstaged and are excluded from the Batch 28 commit. Batch
+28 did not author or validate those changes; its clean-clone validation used
+the committed `b2eed1d` application state. Batch 28 did not modify application
+code, styles, assets, dependencies, source data, DuckDB, KPI values or remote
+state. Detailed Batch 27 implementation evidence is in
 [`reports/batch27_fleet_charging_dashboard_validation.md`](reports/batch27_fleet_charging_dashboard_validation.md).
 Detailed Batch 28 audit evidence is in
 [`reports/batch28_publication_readiness.md`](reports/batch28_publication_readiness.md).

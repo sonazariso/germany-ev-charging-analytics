@@ -6,7 +6,7 @@ four-page executive overview:
 - `#national` — National Summary
 - `#geographic` — Geographic View
 - `#urban-rural` — Urban vs. Rural Charging Infrastructure
-- `#fleet-charging` — EV Fleet & Charging Infrastructure Alignment
+- `#fleet-charging` — EV Fleet & Charging Regional Distribution
 
 ## Run locally
 
@@ -58,14 +58,15 @@ No DuckDB object, raw source workbook, or source export is modified.
 - Urban/rural category selection highlights both charts and the comparison
   table without filtering or changing totals; clear-selection restores the
   default and route navigation resets transient selection state.
-- Fleet Alignment derives its 16-state BEV stock, charging-point total and
-  `CONTEXT_ONLY` BEVs-per-point ratio from the validated state contracts. Its
-  ranking/table use all named states only; `Deutschland` and `Sonstige` are
-  not added to the state scope.
-- The fleet simulator starts without a target. After a valid positive input,
-  it calculates `CEIL(BEV stock / target)` and `MAX(0, target - existing)`
-  independently by state, then sums those results for the all-state scope.
-  The target is hypothetical and is not an official adequacy standard.
+- Fleet Alignment derives its 16-state BEV stock, charging-point total, BEV
+  share, charging-point share, percentage-point difference, and `CONTEXT_ONLY`
+  BEVs-per-point ratio from the validated state contracts. Its chart/table use
+  all named states only; `Deutschland` and `Sonstige` are not added to the
+  state scope.
+- The fleet page is status-only. Its main chart defaults to a diverging
+  `BEV share − charging-point share` view and toggles to BEVs per point. It
+  exposes no target input, simulator, scenario chart, proposed-addition
+  calculation, or infrastructure recommendation.
 - The urban/rural page remains charging-only and descriptive. It uses BBSR
   historical target geography and does not join KBA stock or claim adequacy,
   demand, accessibility, utilization or availability.
@@ -85,8 +86,9 @@ and its linked publication documents.
 The dashboard is descriptive. It does not present charger adequacy, demand,
 utilization, availability, historical infrastructure stock, or causality. The
 urban/rural page presents historical BBSR target geography, not a dated
-infrastructure time series. Fleet scenario outputs are arithmetic only and do
-not establish verified infrastructure shortages or investment recommendations.
+infrastructure time series. Report 04 share differences and BEVs-per-point
+ratios are composition/context measures only; the former Batch 27 simulator is
+superseded and retained in historical validation documentation.
 
 ## Publication status checked on 2026-11-04
 
@@ -96,6 +98,10 @@ Pages address `https://sonazariso.github.io/germany-ev-charging-analytics/`
 returned HTTP 404. No live dashboard or sharing URL is claimed. The Pages
 workflow is manual-only; Batch 28 removed the obsolete
 `dist/assets/ev-charging-hero.png` assertion locally, but the workflow was not
-pushed or dispatched. Batch 27's `npm run check` and `npm run build` passed with
-Node.js 22.23.4; dependency audit and fresh deployment evidence remain open.
-No dependency, asset, data or deployment change was made.
+pushed or dispatched. Batch 28 reproduced `npm ci`, `npm run check`, the root
+build, and the `/germany-ev-charging-analytics/` Pages-base build in a clean
+clone with Node.js 22.23.4 and npm 10.9.9. `npm audit --json` reports one
+moderate direct `echarts@5.6.0` advisory and one high direct `vite@7.1.7`
+advisory; no dependency change or forced remediation was made. Root and
+project-subpath preview smoke checks returned HTTP 200 for all four hash URLs
+and the local data, map, favicon, and icon assets. No deployment is claimed.

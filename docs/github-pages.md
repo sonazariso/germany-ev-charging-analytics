@@ -33,6 +33,12 @@ the active artifact, so only the header mark and favicon are loaded as brand
 assets. Their URLs are derived from Vite's base URL; the analytical pages do
 not depend on decorative imagery.
 
+Batch 28 reproduced both the root and project-subpath builds in a clean clone.
+Local preview smoke checks returned HTTP 200 for the four hash routes,
+`dashboard.json`, the 16-state GeoJSON, favicon, and icon assets. This confirms
+the local artifact contract only; the workflow has not been pushed or
+dispatched and GitHub Pages remains unverified.
+
 ## Owner steps before dispatch
 
 1. Review and approve the local workflow-only guard correction; do not treat a

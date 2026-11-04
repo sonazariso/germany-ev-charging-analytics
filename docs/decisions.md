@@ -4,6 +4,32 @@ This log separates approved decisions, implementation details, and pending propo
 
 ## Approved decisions
 
+### Batch 27.1 Report 04 status-only redesign (2026-11-04)
+
+- Decision: Report 04 remains at `#fleet-charging` but describes observed
+  regional distribution only. Remove the infrastructure expansion simulator,
+  target inputs, scenario charts, proposed-addition calculations, and
+  infrastructure recommendations from the active runtime.
+- Decision: Keep the three 16-state KPI cards for BEV stock, charging points,
+  and the weighted BEVs-per-point context ratio. Make the main chart a
+  diverging bar chart of `BEV share − charging-point share` in percentage
+  points, with a toggle to the existing BEVs-per-point ratio.
+- Decision: Preserve the sortable, linked, keyboard-accessible 16-state table
+  and add BEV share, charging-point share, and percentage-point difference.
+  Keep both source dates and the no-map compact green design.
+- Decision: Show one concise visible limitation and move the remaining
+  methodology/data limitations into a collapsible section. Positive and
+  negative differences remain descriptive composition measures; they are not
+  shortage or surplus evidence.
+- Reason: The validated exports support observed distribution and composition
+  comparisons, but not expansion need, adequacy, demand, or investment claims.
+- Status: Approved and implemented locally. The previous Batch 27 simulator
+  design is superseded and retained only as historical evidence.
+- Evidence: `web/src/pages/FleetChargingView.tsx`,
+  `web/scripts/test-report04.mjs`,
+  `docs/report04_fleet_charging_design.md`, and
+  `reports/batch27_1_fleet_charging_status_only_validation.md`.
+
 ### Batch 27 Report 04 web implementation (2026-11-04)
 
 - Decision: Implement Report 04 as one hash-routed `#fleet-charging` page with
@@ -25,8 +51,10 @@ This log separates approved decisions, implementation details, and pending propo
 - Reason: The validated data supports a transparent cross-snapshot comparison
   and arithmetic scenario, but not an official infrastructure adequacy
   threshold, demand model or investment recommendation.
-- Status: Approved and implemented locally. No export, DuckDB object,
-  dependency, remote, upload, deployment or publication changed.
+- Status: Historical Batch 27 implementation; superseded by Batch 27.1. The
+  simulator design remains documented for traceability but is no longer an
+  active Report 04 requirement. No export, DuckDB object, dependency, remote,
+  upload, deployment or publication changed in Batch 27.
 - Evidence: `web/src/pages/FleetChargingView.tsx`,
   `web/public/data/dashboard.json`,
   `reports/batch27_fleet_charging_dashboard_validation.md`.
@@ -408,9 +436,9 @@ The following decisions are the concise project-log form:
 - Historical recommendation: a five-page presentation narrative was outlined
   around the published register, geographic composition, registered EV stock,
   cross-source context, and methods/limitations. Batch 25 superseded that
-  delivery concept with the active three-report web dashboard; ownership,
-  historical evolution, BBSR vehicle ratios, and adequacy scorecards remain
-  outside the current product.
+  delivery concept with the web dashboard, and Batch 27 extended it to the
+  active four-report product; ownership, historical evolution, BBSR vehicle
+  ratios, and adequacy scorecards remain outside the current product.
 - Consequence: Batch 18 adds readiness reports and documentation only. It does
   not create dashboards, extracts, DuckDB objects, source files, new datasets,
   remotes or publication outputs.

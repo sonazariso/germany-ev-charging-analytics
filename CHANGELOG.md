@@ -4,9 +4,12 @@ This changelog records project milestones and local repository changes. Historic
 
 ## 2026-11-04 — Batch 28 publication-readiness and blocker resolution
 
-- Audited the current Batch 27 working tree, verified that local commit
-  `9d86cea4` is present, and preserved the four-route local implementation;
-  the three previously validated routes remain the publication baseline.
+- Audited the current Batch 27 handoff, verified that local commit `9d86cea4`
+  is the parent of the local Batch 27 commit `b2eed1d`, and found no
+  uncommitted Batch 27 application or documentation files at audit start; the
+  four committed routes are the publication baseline. Separate concurrent
+  Report 04 application/test changes appeared later and were preserved outside
+  the Batch 28 commit.
 - Audited all reachable Git history and the five previously identified
   personal-path exposure points. No credential, API token, private key, raw
   workbook, DuckDB/WAL or private-project file was found in reachable objects;
@@ -19,10 +22,16 @@ This changelog records project milestones and local repository changes. Historic
   `dist/assets/ev-charging-hero.png` assertion from the manual Pages workflow;
   permissions, Node 22 setup, repository base path, source-data inputs and
   current branding guards remain unchanged.
-- The current shell had no Node.js/npm runtime, so `npm ci`, `npm audit
-  --json`, `npm run check` and `npm run build` remain pending. No dependency,
-  React/TypeScript/CSS, asset, data, remote, push, upload or deployment change
-  was made.
+- Node.js `22.23.4` and npm `10.9.9` were found at `/usr/local/bin`. In a
+  disposable clean clone, `npm ci`, `npm run check`, the root build, and the
+  `/germany-ev-charging-analytics/` Pages-base build passed. `npm audit --json`
+  reports one moderate direct `echarts@5.6.0` advisory and one high direct
+  `vite@7.1.7` advisory. No dependency, React/TypeScript/CSS, asset, data,
+  remote, push, upload or deployment change was made by Batch 28;
+  `npm audit fix --force` was not run. The concurrent Report 04 paths were not
+  authored, staged or validated by this batch.
+- Root and project-subpath preview smoke checks returned HTTP 200 for all four
+  hash URLs and the local dashboard JSON, GeoJSON, favicon and icon assets.
 - Updated the active publication documents and the private Persian reference
   outside Git. Result: `BATCH28_PARTIAL`; no live Pages URL is claimed.
 

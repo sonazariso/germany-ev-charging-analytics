@@ -16,12 +16,17 @@ share is `fast_point_count / charging_point_count`. The map is visual
 recognition only, and selection/sorting changes emphasis or row order rather
 than filtering or changing measures.
 
-The other active reports are `/#national` (**National Summary**) and
-`/#urban-rural` (**Urban vs. Rural Charging Infrastructure**). The national
-report uses the Germany-level BNetzA and national KBA-history contracts. The
-BBSR report uses the four-type historical BBSR contract and BNetzA charging
-data only; it does not join KBA stock. The complete route/input/KPI/limitation
-matrix is in the [web dashboard user guide](web-user-guide.md).
+The other active reports are `/#national` (**National Summary**),
+`/#urban-rural` (**Urban vs. Rural Charging Infrastructure**), and
+`/#fleet-charging` (**EV Fleet & Charging Regional Distribution**). The
+national report uses the Germany-level BNetzA and national KBA-history
+contracts. The BBSR report uses the four-type historical BBSR contract and
+BNetzA charging data only; it does not join KBA stock. The fleet report reuses
+the validated 16-state charging and KBA comparison contracts, keeps the
+91-day cross-source gap visible, derives the two state shares and their
+percentage-point difference, and labels BEVs per point `CONTEXT_ONLY`.
+The complete route/input/KPI/limitation matrix is in the [web dashboard user
+guide](web-user-guide.md).
 
 ## Observed geography
 

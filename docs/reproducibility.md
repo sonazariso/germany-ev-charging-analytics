@@ -94,8 +94,18 @@ npm run check
 npm run build
 ~~~
 
-They were not executable in the Batch 28 shell because Node.js and npm were not
-available; no installation or system configuration change was made.
+Node.js `22.23.4` and npm `10.9.9` were available at `/usr/local/bin` for the
+recovery pass. In a disposable clean clone of the local Batch 27 commit,
+`npm ci`, `npm run check`, the root build, and the Pages-base build all passed.
+`npm audit --json` completed with two unresolved direct advisories: one
+moderate `echarts@5.6.0` advisory and one high `vite@7.1.7` advisory. No
+dependency was upgraded and `npm audit fix --force` was not run.
+
+The root and Pages-base production previews returned HTTP 200 for all four hash
+URLs and for `dashboard.json`, the 16-state GeoJSON, favicon, and icon assets.
+The clean clone had no tracked changes after preparation and build; the audit
+JSON was an explicitly captured review output and is not part of the project
+artifact.
 
 From the repository root, the two read-only export validators are:
 
@@ -585,4 +595,6 @@ that decorative asset from the active artifact. Serving `dist/` under the
 matching project directory returned HTTP 200 for the HTML, JSON files, map and
 remaining brand assets. The current browser has four hash routes; geographic
 selection, clearing, sorting, the 16-state table cue, urban/rural category
-selection, and Report 04 scenario input/scope/reset checks remain available.
+selection, and Report 04 status-only chart-toggle/share-table checks are the
+active interaction contract. The former Report 04 scenario input/scope/reset
+checks remain only as historical Batch 27 evidence.

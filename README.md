@@ -68,7 +68,7 @@ the repository project path.
 | National Summary | `/#national` | `national_charging_2026_09_30.csv`, `kba_national_stock_history.csv`, and the two `preparation/` contracts | BNetzA equipment records, populated point slots, declared equipment MW, mutually exclusive maximum-per-point power bands, equipment status, and 33-observation national BEV/PHEV stock history | BNetzA is a published register, status is a snapshot label rather than uptime, and KBA stock is registered stock rather than sales. |
 | Geographic View | `/#geographic` | `state_charging_2026_09_30.csv`, `state_ev_charging_comparison_2026.csv`, and `web/public/data/germany-states.geo.json` | Sixteen-state equipment/point counts, fast share, power thresholds, passenger-car/BEV/PHEV stock, and BEV penetration (`BEV stock / passenger-car stock`) | KBA `2026-07-01` and BNetzA `2026-09-30` are 91 days apart; the map is visual geometry only; national `Deutschland` and `Sonstige` are outside the 16-state sum. |
 | Urban vs. Rural Charging Infrastructure | `/#urban-rural` | `bbsr_type_charging_2025_geography.csv` plus the BBSR 2025 harmonization provenance | Four BBSR settlement-structural types, historical unit/source-component counts, charging points, fast share, and `>=150`/`>=350 kW` composition | This is charging-only historical BBSR geography paired with the BNetzA 2026-09-30 register. It does not join KBA stock or measure adequacy, demand, accessibility, utilization, availability, or causality. |
-| EV Fleet & Charging Infrastructure Alignment | `/#fleet-charging` | `state_charging_2026_09_30.csv` and `state_ev_charging_comparison_2026.csv` through the prepared JSON | 16-state BEV stock, charging points, `CONTEXT_ONLY` BEVs per point, fast-point share, BEV penetration, and user-selected state-level scenario arithmetic | KBA `2026-07-01` and BNetzA `2026-09-30` are 91 days apart. No official adequacy threshold, demand, utilization, accessibility, reliability, energy or grid model is used. |
+| EV Fleet & Charging Regional Distribution | `/#fleet-charging` | `state_charging_2026_09_30.csv` and `state_ev_charging_comparison_2026.csv` through the prepared JSON | 16-state BEV stock, charging points, BEV share, charging-point share, percentage-point difference, `CONTEXT_ONLY` BEVs per point, fast-point share, and BEV penetration | KBA `2026-07-01` and BNetzA `2026-09-30` are 91 days apart. Shares and ratios are descriptive only; no demand, adequacy, shortage, surplus, utilization, accessibility, reliability, energy or grid claim is made. |
 
 The browser reads the generated `web/public/data/dashboard.json`; it does not
 connect to DuckDB, raw workbooks, or an external API. Full interaction and
@@ -79,10 +79,13 @@ limitation guidance is in the [dashboard user guide](docs/web-user-guide.md).
 - **Public repository:** [github.com/sonazariso/germany-ev-charging-analytics](https://github.com/sonazariso/germany-ev-charging-analytics) is anonymously reachable. The accessible `origin/main` was `1d63919` when checked; the local Batch 27/28 work is not pushed. The reported local commit `9d86cea4` is present.
 - **Deployed dashboard:** none verified. The candidate project URL `https://sonazariso.github.io/germany-ev-charging-analytics/` returned HTTP 404, so it is not a sharing URL. The unverified route candidates would be `.../#national`, `.../#geographic`, `.../#urban-rural`, and `.../#fleet-charging` only after deployment and browser verification.
 - **Pages setup:** `.github/workflows/deploy-pages.yml` is `workflow_dispatch`-only. Batch 28 removed the stale generated-file assertion for the removed `dist/assets/ev-charging-hero.png`; the local workflow now checks the current data, map and branding artifact set. It has not been pushed or dispatched.
-- **Dependency validation:** the Batch 27 handoff records `npm run check` and
-  `npm run build` with Node.js 22.23.4. `npm ci`, `npm audit --json` and a
-  clean-checkout reproduction remain separate release gates. No dependency or
-  system configuration was changed.
+- **Dependency validation:** Node.js `22.23.4` and npm `10.9.9` are available.
+  A disposable clean clone passed `npm ci`, `npm run check`, the root build, and
+  the `/germany-ev-charging-analytics/` Pages-base build. `npm audit --json`
+  reports one moderate direct `echarts@5.6.0` advisory and one high direct
+  `vite@7.1.7` advisory; no dependency was changed and `npm audit fix --force`
+  was not run. Root and project-subpath preview smoke checks returned HTTP 200
+  for all four hash URLs and the local data/map/branding assets.
 - **GitHub Desktop:** the owner-controlled push, Pages settings, manual dispatch, and post-deployment URL verification are documented in [the deployment guide](docs/deployment-github-pages.md). No push, dispatch, upload, or deployment was performed.
 
 ## Architecture and data flow
@@ -150,7 +153,7 @@ Batch 25 adds the third local web view, `#urban-rural`, titled “Urban vs. Rura
 
 Batch 25.1 removes the shared photographic hero/banner and its unused asset, keeps compact report titles, source-date pills and methodology notes, and tightens shared spacing so the first KPI/chart content appears earlier at 100% desktop scale. It records the Report 04 design boundary later implemented by Batch 27; the measured layout evidence and before/after captures are in [the Batch 25.1 visual QA report](reports/batch25_1_visual_qa.md).
 
-Batch 27 implements [Report 04](docs/report04_fleet_charging_design.md) as one compact `#fleet-charging` page. The page derives the 16-state baseline from the validated state contracts, labels BEVs per point `CONTEXT_ONLY`, excludes `Deutschland` and `Sonstige`, and provides a no-default user-selected simulator. The all-state scenario sums independently calculated state-level `CEIL`/`MAX(0, ...)` results. It does not add a map, BBSR vehicle join, official threshold, raw export, DuckDB object, or investment recommendation.
+Batch 27.1 supersedes the Batch 27 simulator design in [Report 04](docs/report04_fleet_charging_design.md). The compact `#fleet-charging` page now derives the 16-state baseline from the validated state contracts, shows BEV share, charging-point share and their percentage-point difference, toggles to the dated `CONTEXT_ONLY` BEVs-per-point ratio, and excludes `Deutschland` and `Sonstige`. The old simulator validation remains historical; no target input, scenario chart, proposed-addition calculation, map, BBSR vehicle join, official threshold, raw export, DuckDB object, or investment recommendation is active.
 
 The current neutral-path preparation records are [`reports/batch19_dashboard_data_validation.md`](reports/batch19_dashboard_data_validation.md) and [`reports/batch21_dashboard_overview_validation.md`](reports/batch21_dashboard_overview_validation.md). The immutable export-version string retains its historical Batch 19 lineage for reproducibility.
 
@@ -293,8 +296,9 @@ The local DuckDB database, virtual environment, raw workbooks, temporary files, 
 - [Batch 25 web-only migration validation](reports/batch25_web_only_migration_validation.md)
 - [Batch 25 urban/rural dashboard validation](reports/batch25_urban_rural_dashboard_validation.md)
 - [Batch 25.1 visual and interaction QA](reports/batch25_1_visual_qa.md)
-- [Report 04 fleet and charging design proposal](docs/report04_fleet_charging_design.md)
+- [Report 04 fleet and charging status-only contract](docs/report04_fleet_charging_design.md)
 - [Batch 27 Report 04 dashboard validation](reports/batch27_fleet_charging_dashboard_validation.md)
+- [Batch 27.1 Report 04 status-only validation](reports/batch27_1_fleet_charging_status_only_validation.md)
 - [Batch 28 GitHub publication-readiness audit](reports/batch28_publication_readiness.md)
 - [Publication readiness](docs/publication-readiness.md)
 - [GitHub Pages deployment boundary](docs/github-pages.md)

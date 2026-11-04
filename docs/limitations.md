@@ -32,5 +32,6 @@
   `https://github.com/sonazariso/germany-ev-charging-analytics`, but the
   candidate Pages URL returned HTTP 404 on 2026-11-04. The dashboard is a
   locally verified build; no live URL, deployment, or public screenshot is
-  claimed. The manual workflow also has a stale guard for the removed hero
-  asset and requires an owner-approved workflow fix before dispatch.
+claimed. The manual workflow's obsolete guard for the removed hero asset was
+  corrected locally in Batch 28, but the workflow still requires owner review,
+  push, CI validation and explicit dispatch approval.

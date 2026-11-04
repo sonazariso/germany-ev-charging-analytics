@@ -2,10 +2,10 @@
 
 ## Current classification (Batch 28 audit — 2026-11-04)
 
-- `LOCAL_SUBPATH_BUILD_VERIFIED`: Batch 25.1 and the separate Batch 27 handoff
-  report record local root/subpath build and browser evidence. Batch 27 also
-  reran the current root build and browser checks with Node.js 22.23.4. This is
-  local evidence, not a deployment claim.
+- `LOCAL_SUBPATH_BUILD_VERIFIED`: Batch 28 reproduced the root and
+  `/germany-ev-charging-analytics/` builds in a disposable clean clone and
+  returned HTTP 200 for all four hash URLs plus the local data, map, favicon and
+  icon assets. This is local evidence, not a deployment claim.
 - `PUBLIC_REPOSITORY_VERIFIED`: the public repository URL is
   `https://github.com/sonazariso/germany-ev-charging-analytics`; the accessible
   remote `main` was `1d63919` when checked. The local documentation audit was
@@ -16,18 +16,32 @@
 - `GITHUB_DOCS_PARTIAL`: the public documentation kit and manual-only Pages
   workflow are present. Batch 28 removed the stale generated-file assertion
   for the hero asset removed in Batch 25.1, but the local correction has not
-  been pushed or dispatched; owner/legal approvals, dependency review and
-  clean-checkout release evidence remain open.
-- `NPM_VALIDATION_PARTIAL`: Batch 27 ran `npm run check` and `npm run build`
-  with Node.js 22.23.4. `npm ci`, `npm audit --json`, clean-checkout
-  reproduction and owner/legal approvals remain open.
+  been pushed or dispatched; owner/legal approvals, the two dependency
+  advisory decisions, CI execution and deployment evidence remain open.
+- `NPM_VALIDATION_PARTIAL`: Node.js `22.23.4` and npm `10.9.9` are available.
+  A clean clone passed `npm ci`, `npm run check`, the root build and the
+  Pages-base build. `npm audit --json` reports one moderate direct
+  `echarts@5.6.0` advisory and one high direct `vite@7.1.7` advisory; no
+  dependency change or forced remediation was made.
 - `WEB_DASHBOARD_VERIFIED`: the exact 1440×900, 1920×1080, and 2560×1600
   captures, native 100% scroll captures, live Chrome routes, hash navigation,
   donut selection, geographic sorting, and state highlighting were verified
-  locally on 2026-11-04. The Batch 25.1 visual report records the compact
-  layout measurements, interaction checks and before/after screenshot links.
+  locally on 2026-11-04. Batch 28 additionally smoke-tested all four hash
+  routes and required assets from both local base paths. The Batch 25.1 visual
+  report records the compact layout measurements, interaction checks and
+  before/after screenshot links.
 - `PUBLICATION_NOT_READY`: no deployed dashboard, live URL, or public release
   of the current local state is claimed.
+
+Batch 27 is already committed locally as `b2eed1d`. At the start of the Batch
+28 audit there were no uncommitted Batch 27 application or documentation
+files. During the handoff, separate concurrent Report 04 implementation,
+design and handoff changes appeared in the shared worktree, including the
+Report 04 docs/reports and `web/` package, preparation, test, formatting, page
+and style paths; they are preserved, excluded from the Batch 28 change set,
+and require their own validation before release.
+The clean-clone validation below is evidence for the committed Batch 27
+baseline, not those concurrent changes.
 
 Batch 25.1 finalized the active stack as Python/DuckDB → validated dashboard CSV
 exports → deterministic JSON → React/TypeScript/Vite/ECharts → manual GitHub
@@ -56,14 +70,15 @@ The analytical facts retain these dates and scopes:
 
 ## Open gates
 
-1. Accept the completed Batch 25.1 browser/viewport/accessibility evidence and
-   reproduce the release checks from a clean checkout.
+1. Review the completed Batch 25.1/27 browser evidence and Batch 28
+   clean-checkout build, route, and asset evidence; CI still has to reproduce
+   the workflow after an approved push.
 2. Complete tracked/history privacy and published-asset review.
 3. Confirm source-derived extract, coordinate, screenshot, and map reuse terms.
 4. Confirm MIT code-license intent and repository Pages/environment settings.
-5. Review and approve the local workflow-only guard correction, complete the
-   remaining dependency/audit checks, and obtain explicit owner approval before
-   any push or manual Pages dispatch.
+5. Review and approve the local workflow-only guard correction, record the
+   risk/remediation decision for the two npm advisories, and obtain explicit
+   owner approval before any push or manual Pages dispatch.
 
 The tracked/staged-tree privacy scan found no credentials, raw workbooks,
 DuckDB/WAL files, unapproved source binaries or real personal paths. Expected
@@ -73,7 +88,7 @@ icon size set documented in the attribution notice; the photographic hero was
 removed in Batch 25.1. The reachable Git history still
 contains personal absolute paths in five commits from earlier operational
 reports. Do not publish until the owner approves a history-cleanup plan with a
-separately verified backup; no history rewrite was performed in Batch 25.
+separately verified backup; no history rewrite was performed in Batch 28.
 
 An existing `origin` remote is configured. Batch 26 performed read-only remote
 and HTTP checks but did not add, change, fetch, push, upload, or publish through
@@ -92,8 +107,11 @@ it.
   obsolete hero assertion locally. It was not dispatched or pushed.
 - The real local test URL was
   `http://127.0.0.1:4174/germany-ev-charging-analytics/`. National and
-  geographic and urban/rural hash routes loaded; map/state selection, table
-  sorting, and urban/rural category selection/clear were exercised.
+  geographic and urban/rural hash routes loaded in the historical Batch 25.1
+  rehearsal; Batch 27 added the fleet route, and Batch 28 smoke-tested all four
+  routes and required assets from both local base paths. Map/state selection,
+  table sorting, and urban/rural category selection/clear were exercised in the
+  historical browser evidence.
 
 ## Historical path exposure
 
@@ -118,13 +136,15 @@ force-push was attempted.
 
 ## Dependency audit status
 
-The lockfile still pins `echarts@5.6.0` and `vite@7.1.7`. Batch 26 recorded a
-moderate production `echarts` advisory and a high development-server `vite`
-advisory, but Batch 28 could not rerun `npm audit --json` because npm is absent
-from the current environment. Treat those findings as unrefreshed historical
-evidence, not as a current audit result. The required audit and an
-owner-approved upgrade/risk decision remain open before calling the release
-public-ready.
+The lockfile still pins `echarts@5.6.0` and `vite@7.1.7`. Batch 28 ran
+`npm audit --json` in a Node.js 22 clean clone and received one moderate direct
+ECharts advisory and one high direct Vite advisory. ECharts is a production
+dependency with a safe fix offered at `6.1.0` as a major-version change; Vite
+is a development dependency with a safe fix offered at `7.3.7`. No upgrade was
+performed. The production-only audit contains only the moderate ECharts
+advisory; the full audit also includes the high Vite development advisory. The
+owner must choose a reviewed remediation or explicit risk acceptance before
+calling the release public-ready.
 
 The complete Batch 28 history, license, workflow and environment evidence is
 in [`reports/batch28_publication_readiness.md`](../reports/batch28_publication_readiness.md).

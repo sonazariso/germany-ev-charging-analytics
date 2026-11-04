@@ -424,6 +424,28 @@ include historical BBSR identifiers, source-component provenance and both
 geographic/infrastructure dates; they contain no KBA vehicle fields. Blank
 cells are NULLs, not zeros.
 
+## Current web dashboard artifact
+
+`web/public/data/dashboard.json` is a deterministic presentation artifact
+generated from the seven dashboard CSV inputs. It is not a new DuckDB object,
+source dataset, or independent KPI calculation layer. The browser loads its
+arrays and derives the Report 04 scenario in memory:
+
+| JSON member | Grain / role | Current report use |
+|---|---|---|
+| `national`, `powerBands`, `equipmentStatus`, `history` | Germany snapshot, power-band/status categories, and national stock-date rows | National Summary |
+| `stateCharging` | One named federal state × BNetzA `2026-09-30` snapshot | Geographic View and Fleet Alignment |
+| `stateComparison` | One named federal state with KBA `2026-07-01` and BNetzA `2026-09-30` fields | Geographic View and Fleet Alignment |
+| `urbanRural` | Four BBSR historical types paired with BNetzA charging metrics | Urban vs. Rural Charging Infrastructure |
+| `meta` | Source hashes, dates, validation totals, and map provenance | All four reports |
+
+Report 04 sums only the 16 named state rows, keeps `Deutschland`/`Sonstige`
+outside that scope, labels BEVs per point `CONTEXT_ONLY`, and derives BEV share,
+charging-point share, and their percentage-point difference in the browser
+without writing back to the artifact or analytical database. The former Batch
+27 target/additional-point simulator is superseded and is retained only in the
+historical validation record.
+
 ## Historical Batch 20 semantic fact and dimension contracts
 
 Batch 20 adds no DuckDB schema. It documents logical historical facts and

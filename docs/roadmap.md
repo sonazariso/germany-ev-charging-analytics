@@ -14,8 +14,10 @@ This roadmap distinguishes established work from planned work. A planned item is
   with the smallest workflow-only correction.
 - [x] Update the release/status/publication documentation and private Persian
   reference outside Git.
-- [x] Run `npm run check` and `npm run build` with the locally available Node.js
-  22.23.4 runtime; retain `npm ci`/audit as separate clean-checkout gates.
+- [x] Run `npm ci`, `npm audit --json`, `npm run check` and `npm run build` in a
+  Node.js 22 clean checkout; the check/build commands passed for both root and
+  Pages-base builds, while the audit recorded one moderate ECharts and one high
+  Vite advisory for owner risk/remediation review.
 - [ ] Obtain owner approval for history remediation, source/asset licensing,
   dependency risk, Pages settings, push and manual workflow dispatch.
 
@@ -83,6 +85,10 @@ This roadmap distinguishes established work from planned work. A planned item is
   contract and interactions, and recorded exact before/after visual QA. Added
   the design-only Report 04 proposal; its implementation was deferred to
   Batch 27.
+- Batch 27.1: superseded the Report 04 expansion simulator with a status-only
+  16-state distribution view, signed share-difference chart, metric toggle,
+  expanded sortable table, concise limitation treatment, deterministic
+  calculation tests, and updated active documentation.
 
 These are project milestones supported by local artifacts. They are not historical Git commits unless a local commit is explicitly identified in the handoff.
 
@@ -117,7 +123,28 @@ These are project milestones supported by local artifacts. They are not historic
 - [x] Carry the Report 04 scope, KBA coverage, input bounds and disclaimer
   boundary into the Batch 27 implementation.
 
-### Batch 27 Report 04 fleet and charging dashboard
+### Batch 27.1 Report 04 status-only redesign
+
+- [x] Keep the `#fleet-charging` route and three national cards for BEV stock,
+  charging points, and BEVs per point.
+- [x] Make the main chart a diverging BEV-share-minus-point-share chart in
+  percentage points, with a toggle to the `CONTEXT_ONLY` BEVs-per-point view.
+- [x] Preserve linked state highlighting, keyboard row activation, sortable
+  table behavior, source-date badges, the green palette, compact layout, and
+  no-map boundary; add BEV share, charging-point share, and the difference to
+  the table.
+- [x] Replace the lengthy visible methodology with one concise limitation and
+  a collapsible Methodology & Data Limitations section.
+- [x] Add state-share reconciliation assertions and
+  `npm run test:report04`; validate 16 states, 2,362,218 BEVs, 211,253 points,
+  100% shares, near-zero difference sum, NRW +2.66 pp, and Berlin −1.31 pp.
+- [ ] Complete final 100% browser visual QA, documentation consistency review,
+  and local commit after successful build validation.
+
+The former Batch 27 simulator report and formulas remain in the repository as
+superseded historical evidence.
+
+### Historical Batch 27 Report 04 fleet and charging dashboard (superseded)
 
 - [x] Add the `#fleet-charging` route and the
   “EV Fleet & Charging Infrastructure Alignment” page using the validated
@@ -127,7 +154,8 @@ These are project milestones supported by local artifacts. They are not historic
   labeling.
 - [x] Add the blank-by-default, positive-number-only expansion simulator with
   all-state and one-state scope, `CEIL`/`MAX(0, …)` derivation, and explicit
-  no-official-threshold wording.
+  no-official-threshold wording. This implementation is superseded by Batch
+  27.1 and is retained for historical traceability only.
 - [x] Validate the page with `npm run check`, `npm run build`, and native
   Chrome interaction checks for target 10, Saarland scope, reset, invalid
   input, sorting, and keyboard selection.

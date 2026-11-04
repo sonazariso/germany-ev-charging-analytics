@@ -53,7 +53,6 @@ jobs:
           test -s dist/index.html
           test -s dist/data/dashboard.json
           test -s dist/data/germany-states.geo.json
-          test -s dist/assets/ev-charging-hero.png
           test -s dist/branding/favicon.ico
           test -s dist/branding/icon-32.png
           test -s dist/branding/icon-64.png
