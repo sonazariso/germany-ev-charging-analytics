@@ -6,7 +6,7 @@ This portfolio project builds a reproducible, Germany-wide analytical foundation
 
 The analytical core is a validated local DuckDB model with a still-provisional KBA geographic layer, separate source-grain BBSR charging-only layers, the Batch 18 KPI readiness register, and validated Batch 19/21 export contracts. Batch 13.2 corrects the Kassel city/county join only in its new layer and aggregates Hanau with the remaining Main-Kinzig source row; the official baseline, Trier treatment, and source dates remain preserved.
 
-The current runnable presentation layer is a static React/TypeScript/Vite/ECharts dashboard with `#national`, `#geographic`, and `#urban-rural` views. It reads only validated tracked exports plus a locally attributed 16-state GeoJSON asset. The dashboard includes the existing owner-approved hero photograph and the exact recolored icon under `web/public/`; these brand assets are decorative, not analytical evidence. Tableau design and diagnostic records remain explicitly historical; Tableau is not part of the supported current stack. The current GitHub/Pages status is documented in [publication readiness](docs/publication-readiness.md); no live URL, deployment, or publication is claimed, and the existing `origin` remote was not changed.
+The current runnable presentation layer is a static React/TypeScript/Vite/ECharts dashboard with `#national`, `#geographic`, and `#urban-rural` views. It reads only validated tracked exports plus a locally attributed 16-state GeoJSON asset. The shell uses the exact recolored icon under `web/public/` as its project mark; there is no image hero/banner in the active runtime. Tableau design and diagnostic records remain explicitly historical; Tableau is not part of the supported current stack. The current GitHub/Pages status is documented in [publication readiness](docs/publication-readiness.md); no live URL, deployment, or publication is claimed, and the existing `origin` remote was not changed.
 
 ## Why this matters
 
@@ -118,6 +118,8 @@ Batch 18 finalizes the publication-readiness boundary without implementing the n
 Batch 23 established the local web dashboard described in [docs/web-dashboard-design.md](docs/web-dashboard-design.md). Batch 24 carries that implementation through the approved green visual system, Pages project-path compatibility, documentation, privacy review and publication-readiness gates. Batch 25 completes the current web-only architecture and adds the `#urban-rural` view. The app reads only the validated Batch 19/21 exports from `data/exports/dashboard/` through a deterministic preparation script, renders all three views with React/TypeScript/Vite/ECharts, includes the locally attributed 16-state GeoJSON, and preserves source dates, state scope, methodology notes and selection interactions. It does not modify DuckDB, raw sources or reference data.
 
 Batch 25 adds the third local web view, `#urban-rural`, titled “Urban vs. Rural Charging Infrastructure.” It uses the authoritative historical BBSR 2025 target-unit harmonization with the BNetzA 2026-09-30 charging register, preserves the 400-unit/401-source-component reconciliation, derives four mutually exclusive point-power bands in the frontend preparation contract, and keeps the Hanau/Main-Kinzig, Kassel and Trier boundary notes visible. The page is a descriptive charging-only comparison; it does not join KBA stock, claim adequacy, or change DuckDB, raw workbooks, reference exports or the existing executive pages.
+
+Batch 25.1 removes the shared photographic hero/banner and its unused asset, keeps compact report titles, source-date pills and methodology notes, and tightens shared spacing so the first KPI/chart content appears earlier at 100% desktop scale. It adds the design-only [Report 04 proposal](docs/report04_fleet_charging_design.md) for a future regional-alignment and hypothetical expansion-scenario report; no Report 04 route, simulator, threshold or data contract is implemented. The measured layout evidence and before/after captures are in [the Batch 25.1 visual QA report](reports/batch25_1_visual_qa.md).
 
 The current neutral-path preparation records are [`reports/batch19_dashboard_data_validation.md`](reports/batch19_dashboard_data_validation.md) and [`reports/batch21_dashboard_overview_validation.md`](reports/batch21_dashboard_overview_validation.md). The immutable export-version string retains its historical Batch 19 lineage for reproducibility.
 
@@ -259,6 +261,8 @@ The local DuckDB database, virtual environment, raw workbooks, temporary files, 
 - [Batch 24 publication prep and Pages subpath validation](reports/batch24_codex_publish_prep.md)
 - [Batch 25 web-only migration validation](reports/batch25_web_only_migration_validation.md)
 - [Batch 25 urban/rural dashboard validation](reports/batch25_urban_rural_dashboard_validation.md)
+- [Batch 25.1 visual and interaction QA](reports/batch25_1_visual_qa.md)
+- [Report 04 fleet and charging design proposal](docs/report04_fleet_charging_design.md)
 - [Publication readiness](docs/publication-readiness.md)
 - [GitHub Pages deployment boundary](docs/github-pages.md)
 - [Release checklist](docs/release-checklist.md)

@@ -47,15 +47,14 @@ bundle-redistribution review.
 
 ## Project brand assets
 
-`web/public/assets/ev-charging-hero.png` (2688 × 1536) was supplied by the
-owner from the Adobe-generated project previews on 2026-11-04. The exact
-color-only recoloring of the original icon is installed as the size set under
-`web/public/branding/` with `icon-1024.png` as the canonical file and
-`favicon.ico` as the browser icon. They are decorative project identity assets,
-not source-data evidence or geographic content. The hero is cropped to its
-charging-scene portion and its generated lettering is not used as dashboard
-copy. Confirm the applicable Adobe/account terms and owner redistribution
-approval before public publication.
+The exact color-only recoloring of the owner-supplied icon is installed as the
+size set under `web/public/branding/`, with `icon-1024.png` as the canonical
+file and `favicon.ico` as the browser icon. These are decorative project
+identity assets, not source-data evidence or geographic content. Batch 25.1
+removed the previously supplied photographic hero from the active runtime and
+repository; it is not part of the current artifact. Confirm the applicable
+Adobe/account terms and owner redistribution approval for the remaining icon
+assets before public publication.
 
 ## Publication rule
 

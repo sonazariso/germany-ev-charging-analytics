@@ -18,15 +18,16 @@ file merely exists.
 ## Web verification
 
 - [ ] `npm ci`, `npm run check`, and `npm run build` pass in a clean checkout.
-- [ ] Both local hash pages load from the production preview.
-- [ ] National and geographic pages are inspected at 1440×900, 1920×1080,
+- [ ] All three local hash pages load from the production preview.
+- [ ] National, geographic and urban/rural pages are inspected at 1440×900, 1920×1080,
   and 2560×1600 at 100% zoom where the host supports those viewports.
 - [ ] No horizontal overflow, unintended nested scroll, clipped header,
   overlapping legend, or unreadable chart label is present.
 - [ ] Donut selection, map hover/selection, 16-state table, keyboard sorting,
   focus-visible outlines, tooltips, and hash navigation are verified.
 - [ ] The Pages-subpath build is rehearsed with the real repository slug;
-  favicon, header icon, hero asset and both JSON requests load below that path.
+  favicon, header icon and JSON requests load below that path, with no
+  unexpected image hero/banner request.
 - [ ] Actual screenshots, if retained, have informative filenames, alt text,
   source dates, and owner approval. No mock/AI image is used as evidence.
 
@@ -47,8 +48,8 @@ file merely exists.
 - [ ] BNetzA, KBA, BBSR, and map-geometry attribution/reuse review is approved.
 - [ ] Redistribution of tracked derived extracts, identifiers, coordinates,
   screenshots, and any historical workbook artifacts is approved.
-- [ ] Owner approval covers the Adobe-supplied decorative hero/icon assets and
-  their redistribution terms.
+- [ ] Owner approval covers the Adobe-supplied decorative icon assets and their
+  redistribution terms.
 - [ ] `npm audit --omit=dev` has no unresolved production dependency advisory,
   or the owner has recorded an explicit risk decision and upgrade plan.
 - [ ] GitHub Pages repository/environment configuration is approved.

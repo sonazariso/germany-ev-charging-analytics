@@ -1,6 +1,6 @@
 # Publication readiness
 
-## Current classification (Batch 25)
+## Current classification (Batch 25.1)
 
 - `LOCAL_PAGES_READY`: the local root build and the real repository-subpath
   build passed; the subpath server returned the HTML, data and brand assets,
@@ -11,12 +11,12 @@
 - `WEB_DASHBOARD_VERIFIED`: the exact 1440×900, 1920×1080, and 2560×1600
   captures, native 100% scroll captures, live Chrome routes, hash navigation,
   donut selection, geographic sorting, and state highlighting were verified
-  locally on 2026-11-04. The existing Batch 24 visual report records the
-  viewport findings and screenshot links.
+  locally on 2026-11-04. The Batch 25.1 visual report records the compact
+  layout measurements, interaction checks and before/after screenshot links.
 - `PUBLICATION_NOT_READY`: no remote, live URL, deployment, or public release
   is claimed.
 
-Batch 25 finalized the active stack as Python/DuckDB → validated dashboard CSV
+Batch 25.1 finalized the active stack as Python/DuckDB → validated dashboard CSV
 exports → deterministic JSON → React/TypeScript/Vite/ECharts → manual GitHub
 Pages. The neutral export directory is `data/exports/dashboard/`; historical
 Tableau design and diagnostic records remain archived evidence only.
@@ -41,7 +41,7 @@ The analytical facts retain these dates and scopes:
 
 ## Open gates
 
-1. Accept the completed Batch 24 browser/viewport/accessibility evidence and
+1. Accept the completed Batch 25.1 browser/viewport/accessibility evidence and
    reproduce the release checks from a clean checkout.
 2. Complete tracked/history privacy and published-asset review.
 3. Confirm source-derived extract, coordinate, screenshot, and map reuse terms.
@@ -51,20 +51,21 @@ The analytical facts retain these dates and scopes:
 The tracked/staged-tree privacy scan found no credentials, raw workbooks,
 DuckDB/WAL files, unapproved source binaries or real personal paths. Expected
 ignored source workbooks and analysis databases remain local and outside the
-publication artifact. The current brand binaries are the supplied hero plus
-exact-recolor icon size set documented in the attribution notice. The reachable Git history still
+publication artifact. The current brand binary is the supplied exact-recolor
+icon size set documented in the attribution notice; the photographic hero was
+removed in Batch 25.1. The reachable Git history still
 contains personal absolute paths in five commits from earlier operational
 reports. Do not publish until the owner approves a history-cleanup plan with a
 separately verified backup; no history rewrite was performed in Batch 25.
 
-An existing `origin` remote is configured, but Batch 25 did not add, change,
+An existing `origin` remote is configured, but Batch 25.1 did not add, change,
 fetch, push, upload, or publish through it.
 
-## Batch 25 publication-prep evidence
+## Batch 25.1 publication-prep evidence
 
-- The existing approved hero remains under `web/public/assets/`; the exact
-  recolored icon size set and favicon are tracked under `web/public/branding/`
-  and are used only by the header mark and browser identity.
+- The exact recolored icon size set and favicon are tracked under
+  `web/public/branding/` and are used only by the header mark and browser
+  identity. No hero/banner asset is in the active artifact.
 - `web/vite.config.ts`, `web/src/data/loadData.ts` and `web/index.html` use the
   Vite base URL for project-site assets and JSON requests.
 - The installed workflow is manual-only (`workflow_dispatch`); it runs the

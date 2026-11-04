@@ -2,7 +2,7 @@
 
 ## Status and boundary
 
-Batch 25 maintains a local, static web dashboard for the validated Batch 19
+Batch 25.1 maintains a local, static web dashboard for the validated Batch 19
 dashboard export contracts and Batch 21 presentation preparation. The export
 version retains its historical Batch 19 identifier for lineage, but the active
 storage path and browser contract are neutral and web-only. It is a presentation
@@ -48,8 +48,8 @@ flowchart LR
 ## Runtime structure
 
 - `web/src/App.tsx` provides the hash-based three-page shell, header navigation,
-  loading/error states, base-aware brand mark/banner, source-date footer and
-  page routing.
+  loading/error states, base-aware brand mark, source-date footer and page
+  routing. The active shell has no image hero/banner.
 - `web/src/pages/NationalSummary.tsx` renders the national cards, interactive
   power-band mix, KBA stock history, and equipment status view.
 - `web/src/pages/GeographicView.tsx` renders the local 16-state map, ranking,
@@ -70,12 +70,10 @@ in a global legend.
 
 The shell serves the exact approved recolored icon from
 `web/public/branding/icon-64.png` as the header mark and
-`web/public/branding/favicon.ico` as the favicon. The existing approved hero
-photograph remains `web/public/assets/ev-charging-hero.png` as a right-side,
-cropped banner visual. All URLs are derived from `import.meta.env.BASE_URL` or
-`%BASE_URL%` so they work at `/` during local development and at the GitHub
-Pages project path. The hero is decorative and does not sit behind charts or
-supply dashboard text.
+`web/public/branding/favicon.ico` as the favicon. The photographic hero/banner
+was removed in Batch 25.1, so the active runtime has no large image asset.
+All URLs are derived from `import.meta.env.BASE_URL` or `%BASE_URL%` so they
+work at `/` during local development and at the GitHub Pages project path.
 
 ## Data and relationship rules
 
@@ -149,6 +147,10 @@ four historical type totals. No source CSV, raw workbook or DuckDB object is
 rewritten by this step. The metadata records the BBSR and BNetzA dates,
 historical unit/source-component counts, the source hash and the validation
 totals.
+
+Report 04 is documented separately as a design proposal only. It is not part
+of the browser contract, and the current app does not implement a BEV/point
+simulator or a sufficiency threshold.
 
 `web/src/pages/UrbanRuralView.tsx` owns the page-level selection state and
 renders the KPI cards, both charts, exact comparison table, findings and

@@ -30,7 +30,7 @@ The interface uses the approved Batch 24 palette exactly:
 - Neutral support: a very light sage canvas, white panels, muted green-gray
   copy and pale green grid/border lines.
 
-Color roles are stable across both pages. Deep forest and medium forest carry
+Color roles are stable across all three pages. Deep forest and medium forest carry
 headline text, selected states and the strongest series; sage and light sage
 carry infrastructure context; olive distinguishes fast/penetration measures;
 lime yellow is reserved for ultra-fast power and the small maintenance status.
@@ -41,13 +41,11 @@ Typography is system sans-serif with a strong numeric hierarchy, compact
 uppercase eyebrow labels and readable body copy. Cards use white surfaces,
 subtle green borders, restrained shadows and compact 11 px corners.
 
-The project identity layer is deliberately separate from analytical content. A
-short forest-green banner uses the owner-supplied charging-scene hero as a
-right-side crop, with verified HTML copy on the left. The square owner-supplied
-exact-recolor icon is used in the fixed header and favicon from
-`web/public/branding/`. The existing hero image remains unchanged under
-`web/public/assets/`. Both are decorative, do not appear behind dense charts,
-and do not replace source dates, KPI labels or methodology notes.
+The project identity layer is deliberately separate from analytical content.
+The square owner-supplied exact-recolor icon is used in the fixed header and
+favicon from `web/public/branding/`. The active shell has no photographic
+hero/banner; report titles, source dates, KPI labels and methodology notes are
+the first content below the navigation.
 
 ## Responsive composition
 
@@ -68,6 +66,22 @@ and do not replace source dates, KPI labels or methodology notes.
   controls remain available without making the whole page excessively tall.
   The table header scrolls naturally with the bounded region so no browser-
   specific sticky-header paint artifact can obscure values.
+
+### Batch 25.1 compact layout standard
+
+- The shared shell reserves the 54 px desktop navigation bar and uses compact
+  main padding (`14px` top, `18px` bottom); the page title/source-date block
+  follows immediately, with no image hero or oversized replacement.
+- At 100% desktop scale, the national KPI row begins at approximately 150 px
+  from the viewport top, the geographic highlight row at 150 px, and the
+  urban/rural KPI row at 202 px because its source selector remains visible.
+  The first chart begins at approximately 278 px, 262 px and 330 px on those
+  routes respectively at 1440 px width.
+- The measured before/after document and content footprints, exact viewport
+  captures and interaction QA are recorded in
+  [`reports/batch25_1_visual_qa.md`](../reports/batch25_1_visual_qa.md).
+  Layout height is allowed to grow naturally; no fixed-height container hides
+  analytical content or disables the table's native scroll/keyboard behavior.
 
 ## Page 1 — National Summary
 
@@ -117,8 +131,9 @@ penetration by state using the same state key as the map, ranking and table.
 
 ## Interaction rules
 
-- Header navigation switches between `#national` and `#geographic` without a
-  server-side route and keeps an active underline plus `aria-current`.
+- Header navigation switches between `#national`, `#geographic` and
+  `#urban-rural` without a server-side route and keeps an active underline plus
+  `aria-current`.
 - Donut segments and the external power-band legend highlight a selected band;
   a clear action restores the all-visible default.
 - Map states, ranking rows, table rows and BEV-penetration bars select a state.

@@ -66,14 +66,6 @@ export default function App() {
       </header>
 
       <main className="app-main">
-        <section className="hero-banner" aria-labelledby="hero-banner-title">
-          <div className="hero-banner__copy">
-            <p className="hero-banner__eyebrow">Evidence-led e-mobility</p>
-            <h2 id="hero-banner-title">Germany’s charging network in context</h2>
-            <p>Published public-charging infrastructure and registered electric-vehicle stock across national and state scopes.</p>
-          </div>
-          <div className="hero-banner__visual" aria-hidden="true" style={{ backgroundImage: `url("${publicAsset('assets/ev-charging-hero.png')}")` }} />
-        </section>
         {error ? (
           <section className="load-error" role="alert">
             <CircleAlert size={22} aria-hidden="true" />

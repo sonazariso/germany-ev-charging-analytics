@@ -4,6 +4,26 @@ This log separates approved decisions, implementation details, and pending propo
 
 ## Approved decisions
 
+### Batch 25.1 compact shell and Report 04 boundary (2026-11-04)
+
+- Decision: Remove the shared photographic hero/banner from the active web
+  shell and keep report titles, source-date pills, methodology notes, the
+  approved palette, and natural document/table scrolling as the visual
+  hierarchy. Record Report 04 as a design proposal only until its scope and
+  evidence contract are approved.
+- Reason: The hero consumed vertical space without adding analytical evidence;
+  the future regional-alignment and expansion-scenario surfaces require
+  explicit date, grain, mapping and hypothetical-threshold decisions first.
+- Consequences: The hero asset and runtime reference are removed; no new
+  Report 04 route, simulator, sufficiency threshold, or cross-source join is
+  implemented in this batch. The future proposal must retain
+  `CONTEXT_ONLY` ratio language, the 91-day KBA/BNetzA date gap, Trier
+  aggregate-before-join treatment, and provisional mappings.
+- Status: Approved and implemented locally for the shell; Report 04 remains
+  `DESIGN PROPOSAL — NOT IMPLEMENTED`.
+- Evidence: `docs/report04_fleet_charging_design.md`,
+  `reports/batch25_1_visual_qa.md`, `web/src/App.tsx`, `web/src/styles.css`.
+
 ### Batch 25 web-only presentation stack (2026-11-04)
 
 - Decision: The supported current presentation product is a static React/TypeScript/Vite/ECharts dashboard backed by validated tracked exports under `data/exports/dashboard/` and deployable as a GitHub Pages static artifact. Tableau design and diagnostic material remains historical archive evidence, not a current runtime dependency.

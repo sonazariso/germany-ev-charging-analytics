@@ -2,7 +2,9 @@
 
 ## Current Batch
 
-Batch 25 — web-only migration and urban/rural dashboard completed with
+Batch 25.1 — hero removal, compact desktop layout optimization and Report 04
+design proposal completed with `BATCH_25_1_PASS`. Batch 25 web-only migration
+and urban/rural dashboard completed with
 `WEB_ONLY_MIGRATION_PASS`; Batch 24.1
 executive UI polish remains `BATCH_24_1_PASS`; the prior
 Batch 24 web visual refinement remains `VISUAL_REFINEMENT_PASS`;
@@ -17,9 +19,24 @@ local Chrome captures were reviewed at 1440×900 and 1920×1080, with native
 100% display captures covering scrolled states and keyboard focus. `npm run
 check` and `npm run build` passed. Batch 25 also moved the active export path to
 `data/exports/dashboard/` without changing CSV bytes, installed the exact
-recolored icon set under `web/public/branding/`, and preserved the existing
-hero hash. No DuckDB object, raw/reference file, historical report, remote or
-publication changed.
+recolored icon set under `web/public/branding/`. Batch 25.1 removed the shared
+hero/banner component and `web/public/assets/ev-charging-hero.png`, retained
+the compact title/source-date treatment, and reduced shared vertical spacing.
+At 100% scale, the first KPI/chart regions move up about 156–161 px; content
+footprints reduce by 184–191 px depending on route and viewport. The before /
+after captures and exact measurements are in
+[`reports/batch25_1_visual_qa.md`](reports/batch25_1_visual_qa.md). No DuckDB
+object, raw/reference file, source CSV/JSON contract, remote or publication
+changed.
+
+## Batch 25.1 design boundary
+
+[`docs/report04_fleet_charging_design.md`](docs/report04_fleet_charging_design.md)
+is a design proposal only. It specifies a future 04A 16-state regional
+alignment and 04B user-selected hypothetical expansion scenario, with explicit
+KBA July 2026 / BNetzA September 2026 dates, `CONTEXT_ONLY` ratio labelling,
+no default sufficiency threshold, and preserved Trier/provisional mapping
+rules. No Report 04 route, simulator, new export or data join was implemented.
 
 ## Batch 25 urban/rural dashboard
 
@@ -51,13 +68,13 @@ The dashboard evidence is in
 The migration evidence is in
 [`reports/batch25_web_only_migration_validation.md`](reports/batch25_web_only_migration_validation.md).
 
-## Batch 24 publication preparation
+## Batch 24 publication preparation (superseded by Batch 25.1)
 
-The local publication-prep pass is `LOCAL_PAGES_READY` but remains
-`PUBLICATION_NOT_READY`. The owner-supplied `ev-charging-hero.png` is tracked
-under `web/public/assets/`, while the exact recolored icon sizes/favicon are
-tracked under `web/public/branding/`; the icon is the base-aware header
-mark/favicon and the hero is a cropped decorative banner.
+The local publication-prep pass remains `PUBLICATION_NOT_READY`. Batch 25.1
+removed the decorative hero from the active artifact and retained only the
+exact recolored icon sizes/favicon under `web/public/branding/`; the older
+hero-bearing capture below is historical Batch 24 evidence, not a current
+runtime requirement.
 Both root and `/germany-ev-charging-analytics/` production builds passed. A
 matching local subpath server returned the HTML, dashboard JSON, map GeoJSON
 and brand assets; Chrome loaded all three hash routes and verified geographic

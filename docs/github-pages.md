@@ -21,10 +21,10 @@ that a public site exists.
   only by the explicit manual workflow.
 
 The exact recolored icon sizes and favicon are served from
-`web/public/branding/`; the existing approved hero visual remains under
-`web/public/assets/`. The header mark, favicon and hero URL are all derived from
-Vite's base URL. The hero is used only as a cropped decorative banner; the
-analytical pages do not depend on it.
+`web/public/branding/`. Batch 25.1 removed the photographic hero/banner from
+the active artifact, so only the header mark and favicon are loaded as brand
+assets. Their URLs are derived from Vite's base URL; the analytical pages do
+not depend on decorative imagery.
 
 ## Owner steps before dispatch
 

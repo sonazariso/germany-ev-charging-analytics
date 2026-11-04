@@ -13,7 +13,7 @@ deploy or claim a live URL.
    history from GitHub Desktop alone and do not force-push without an approved
    backup and coordinated plan.
 3. Confirm redistribution terms for BNetzA, KBA, BBSR, the local GeoJSON and
-   the supplied hero/icon assets. MIT applies to project code, not automatically
+   the supplied icon assets. MIT applies to project code, not automatically
    to source-derived data or third-party geometry.
 4. Confirm the dependency-audit decision, GitHub Pages settings and the manual
    `workflow_dispatch` approval.
@@ -39,7 +39,7 @@ deploy or claim a live URL.
 3. Confirm the workflow's `npm ci`, `npm run check`, project-path build and
    generated-file guard all pass before accepting the deployment.
 4. Test `#national`, `#geographic` and `#urban-rural` at the resulting project
-   URL. Check the JSON, GeoJSON, hero, exact recolored icon and favicon requests
+   URL. Check the JSON, GeoJSON, exact recolored icon and favicon requests
    in the browser network panel; no request should use a root-absolute path or
    mixed-content HTTP URL.
 5. Add a live URL to `README.md` only after the deployed pages and owner/legal

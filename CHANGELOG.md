@@ -2,6 +2,24 @@
 
 This changelog records project milestones and local repository changes. Historical Batch 01–03 entries describe work evidenced by local reports; they do not imply historical Git commits or inferred dates.
 
+## 2026-11-04 — Batch 25.1 hero removal, layout optimization and Report 04 design
+
+- Removed the shared photographic hero/banner from the React shell and deleted
+  the unused `web/public/assets/ev-charging-hero.png` asset. The header icon,
+  compact report titles, source-date pills and methodology notes remain.
+- Tightened shared desktop spacing without changing KPI formulas, validated
+  dashboard data, BBSR charging-only logic, state mappings, palette or chart
+  interactions. The first KPI/chart regions now begin about 156–161 px earlier;
+  route content footprints reduce by 184–191 px.
+- Added [`docs/report04_fleet_charging_design.md`](docs/report04_fleet_charging_design.md)
+  as a **DESIGN PROPOSAL — NOT IMPLEMENTED** for 04A regional alignment and
+  04B user-selected hypothetical expansion scenarios. No route, simulator,
+  threshold, data join or new export was added.
+- Captured before/after screenshots and exact-size local QA measurements in
+  [`reports/batch25_1_visual_qa.md`](reports/batch25_1_visual_qa.md). `npm run
+  check`, `npm run build`, data reconciliation and `git diff --check` passed;
+  no remote, upload, deployment or publication occurred.
+
 ## 2026-11-04 — Batch 25 web-only architecture and branding migration
 
 - Finalized the active stack as Python/DuckDB → validated dashboard CSV exports

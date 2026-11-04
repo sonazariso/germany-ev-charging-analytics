@@ -45,6 +45,11 @@ This roadmap distinguishes established work from planned work. A planned item is
   exports to `data/exports/dashboard/` without changing bytes, installed the
   approved exact-recolor branding, and recorded publication blockers without
   pushing or dispatching Pages.
+- Batch 25.1: removed the shared photographic hero/banner and unused asset,
+  tightened the three-page desktop layout while preserving the validated data
+  contract and interactions, and recorded exact before/after visual QA. Added
+  the design-only Report 04 proposal; no simulator, threshold, route or new
+  data contract was implemented.
 
 These are project milestones supported by local artifacts. They are not historical Git commits unless a local commit is explicitly identified in the handoff.
 
@@ -64,6 +69,20 @@ These are project milestones supported by local artifacts. They are not historic
 - [x] Record the result in
   `reports/batch25_urban_rural_dashboard_validation.md` and update the private
   Persian KPI reference outside Git.
+
+### Batch 25.1 layout and Report 04 boundary
+
+- [x] Remove the shared image hero/banner and its unused repository asset while
+  retaining the compact report title, source-date and methodology treatment.
+- [x] Tighten shared spacing for 100% desktop viewing without fixed-height
+  content hiding, horizontal overflow, or changes to KPI/data logic.
+- [x] Capture before/after screenshots and page-height measurements at
+  1440×900, 1920×1080 and 2560×1600 for all three routes.
+- [x] Add the Report 04 regional-alignment and expansion-scenario design
+  proposal with explicit dates, `CONTEXT_ONLY` ratio language, no default
+  sufficiency threshold, and preserved Trier/provisional mapping rules.
+- [ ] Implement Report 04 only after scope, KBA coverage, input bounds,
+  disclaimer language and owner approval are resolved.
 
 ## Batch 06 completion
 

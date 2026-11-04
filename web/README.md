@@ -58,10 +58,11 @@ No DuckDB object, raw source workbook, or source export is modified.
 - The map geometry is local and attribution is in [`public/data/geo-attribution.md`](public/data/geo-attribution.md).
 
 The exact approved recolored icon sizes and favicon are local files in
-[`public/branding/`](public/branding/). The existing approved hero photograph
-remains in [`public/assets/`](public/assets/). Their runtime URLs use Vite's
-`import.meta.env.BASE_URL`, so the same assets work at the local root and at
-`/germany-ev-charging-analytics/` on GitHub Pages.
+[`public/branding/`](public/branding/). The active shell has no photographic
+hero/banner; Batch 25.1 removed that asset and tightened shared spacing. The
+remaining icon runtime URLs use Vite's `import.meta.env.BASE_URL`, so the same
+branding works at the local root and at `/germany-ev-charging-analytics/` on
+GitHub Pages.
 
 For the project-level publication boundary, source licenses, reproducibility
 notes, and the manual-only GitHub Pages workflow, see the [root README](../README.md)

@@ -528,7 +528,7 @@ four mutually exclusive power bands; then writes the deterministic
 `web/public/data/dashboard.json` artifact. It records source checksums, roles,
 dates and map provenance in that artifact.
 
-The browser routes are `/#national` and `/#geographic`. The map uses the
+The browser routes are `/#national`, `/#geographic` and `/#urban-rural`. The map uses the
 versioned local asset `web/public/data/germany-states.geo.json`; its source and
 license metadata are in `web/public/data/geo-attribution.md`. `web/node_modules`
 and `web/dist` are ignored. The dashboard preparation script does not write
@@ -550,8 +550,10 @@ these UI changes.
 The publication-prep pass also ran `npm ci`, a root-base production build and
 `VITE_BASE_PATH=/germany-ev-charging-analytics/ npm run build`. The generated
 HTML used base-prefixed script, stylesheet and icon URLs, and the generated
-site contained the dashboard JSON, 16-state GeoJSON, hero PNG and icon PNG.
-Serving `dist/` under the matching project directory returned HTTP 200 for the
-HTML, both JSON files and both brand assets. Chrome then loaded both
-`#national` and `#geographic` routes from that subpath; geographic selection,
-clearing, sorting and the 16-state table cue remained available.
+site contained the dashboard JSON, 16-state GeoJSON and icon PNG. The older
+Batch 24 rehearsal also checked the then-present hero PNG; Batch 25.1 removed
+that decorative asset from the active artifact. Serving `dist/` under the
+matching project directory returned HTTP 200 for the HTML, JSON files, map and
+remaining brand assets. The current browser has three hash routes; geographic
+selection, clearing, sorting, the 16-state table cue and urban/rural category
+selection remain available.
