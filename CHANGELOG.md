@@ -2,6 +2,26 @@
 
 This changelog records project milestones and local repository changes. Historical Batch 01–03 entries describe work evidenced by local reports; they do not imply historical Git commits or inferred dates.
 
+## 2026-11-04 — Batch 30 ECharts advisory exposure and compatibility trial
+
+- Recorded `BATCH30_PARTIAL`. The main tree remains on
+  `echarts@5.6.0` with one moderate direct-production advisory; source review
+  found no `type: 'lines'` series or other current Lines-series preconditions
+  in the four reports.
+- Tested `echarts@6.1.0` only in a disposable worktree. `npm ci`, full and
+  production-only audits, `npm run check`, root and Pages-base builds, four
+  route renders, representative interactions, data identity and desktop visual
+  comparison passed with no observed design change.
+- The available browser UI supplied a 150% responsive-layout proxy rather than
+  a true device-width/mobile viewport, and did not expose an independent
+  pointer-hover capture. The proposed decision is owner-approved v6.1.0 as a
+  separate dependency-only follow-up; interim risk acceptance is time-limited
+  through 2026-12-04.
+- Added the Batch 30 report and updated the decision/publication registers,
+  project status and private Persian reference outside Git. No main
+  application, design, CSS, asset, data, dependency, remote, push, upload or
+  deployment changed.
+
 ## 2026-11-04 — Batch 29 dependency security remediation and validation
 
 - Reproduced the dependency security baseline with Node.js `22.23.4`, npm

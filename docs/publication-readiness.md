@@ -1,6 +1,6 @@
 # Publication readiness
 
-## Current classification (Batch 29 remediation — 2026-11-04)
+## Current classification (Batch 30 ECharts trial — 2026-11-04)
 
 - `LOCAL_SUBPATH_BUILD_VERIFIED`: Batch 28 reproduced the root and
   `/germany-ev-charging-analytics/` builds in a disposable clean clone and
@@ -132,6 +132,23 @@ private directories in the audited material. Because the repository is public,
 history cleanup with a separately verified backup, review of all reachable
 refs and coordinated force-push is required before publication. No rewrite or
 force-push was attempted.
+
+## Batch 30 ECharts exposure and compatibility evidence
+
+Batch 30 isolated ECharts 6.1.0 without changing main. The trial passed both
+audits, check, root and Pages-base builds, four-route browser QA, representative
+interactions and visual comparison. The current source has no Lines-series
+preconditions for GHSA-fgmj-fm8m-jvvx / CVE-2026-45249, but the main
+echarts@5.6.0 audit finding remains until an owner-approved dependency decision
+is applied. The browser environment provided a 150% zoom responsive-layout
+proxy, not a true mobile device viewport, so the result is BATCH30_PARTIAL.
+
+The exact exposure analysis, source-file line evidence, clean trial results,
+visual comparison, and proposed A/B decision are in
+[reports/batch30_echarts_compatibility.md](../reports/batch30_echarts_compatibility.md).
+The current main tree remains on ECharts 5.6.0; no publication readiness is
+claimed. Remaining gates include owner approval, true mobile-width QA,
+licensing, history/privacy review, Pages settings, CI and deployment evidence.
 
 ## Dependency audit status (Batch 29)
 

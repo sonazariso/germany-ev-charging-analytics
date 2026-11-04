@@ -2,6 +2,32 @@
 
 This log separates approved decisions, implementation details, and pending proposals. A local document entry is not an official data-source decision.
 
+## Pending decisions
+
+### Batch 30 ECharts advisory and v6 compatibility decision (2026-11-04)
+
+- Evidence: The current four reports contain no ECharts series with
+  type: 'lines'. Report 01 has only two numeric type: 'line' series, with an
+  explicit confined tooltip formatter; Reports 02-04 use map, pie, and bar
+  series with explicit formatters. The exact source evidence is recorded in
+  [reports/batch30_echarts_compatibility.md](../reports/batch30_echarts_compatibility.md).
+- Trial result: A disposable ECharts 6.1.0 worktree passed both audits, the
+  data/type checks, root and Pages-base builds, four-route browser QA,
+  representative interactions, and desktop plus narrow-layout visual
+  comparison. The main dependency and application remain unchanged at ECharts
+  5.6.0.
+- Recommended decision A: approve a separate dependency-only ECharts 6.1.0
+  follow-up after true mobile-width QA and explicit owner approval. ECharts 6
+  is a major release, so the trial is evidence for approval, not permission to
+  mutate main.
+- Interim decision B: if A is not approved immediately, accept the remaining
+  npm advisory only as a time-limited risk acceptance through 2026-12-04.
+  Reassess sooner if a Lines series, user-authored data names, or an
+  unformatted tooltip is introduced. Do not publish while the decision,
+  licensing, history, Pages, and deployment gates remain open.
+- Status: Pending owner decision; BATCH30_PARTIAL. This entry is not a
+  publication approval and does not resolve the npm advisory.
+
 ## Approved decisions
 
 ### Batch 27.1 Report 04 status-only redesign (2026-11-04)

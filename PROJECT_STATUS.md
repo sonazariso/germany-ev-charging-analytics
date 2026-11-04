@@ -2,16 +2,19 @@
 
 ## Current Batch
 
-Batch 29 is the current dependency security remediation and validation pass.
-It is `BATCH29_PARTIAL`: Vite was safely updated from `7.1.7` to `7.3.7` and
-its required locked `esbuild` dependency from `0.25.12` to `0.28.2`; the only
-remaining audit finding is the moderate direct production ECharts advisory on
-`5.6.0`. Its fix, `6.1.0`, is a major release with compatibility and visual-QA
-implications, so owner approval is required before that upgrade. Batch 27.1's
-status-only Report 04 implementation remains complete and unchanged. Node.js
-`22.23.4` and npm `10.9.9` are available at `/usr/local/bin`; Batch 29 passed
-clean install, check, root/Pages-base builds, browser QA, HTTP probes and data
-fingerprint comparison. No push, dispatch, upload or deployment occurred.
+Batch 30 is the current ECharts advisory exposure and compatibility-trial pass.
+It is `BATCH30_PARTIAL`: the main application remains on `echarts@5.6.0` with
+one moderate direct-production audit finding, while a disposable
+`echarts@6.1.0` trial passed clean audits, checks, root/Pages-base builds,
+four-route browser QA, representative interactions and visual comparison.
+Source review found no `type: 'lines'` series in the four reports; the only
+`type: 'line'` series are the two numeric National-history series with an
+explicit confined formatter. The trial is evidence for a follow-up upgrade,
+not permission to mutate main. The available browser UI supplied a 150%
+responsive-layout proxy rather than a true mobile device viewport, so owner
+approval and true mobile-width QA remain open. Node.js `22.23.4` and npm
+`10.9.9` remain available at `/usr/local/bin`. No push, dispatch, upload or
+deployment occurred.
 
 The current implementation contains four routes:
 `#national`, `#geographic`, `#urban-rural`, and `#fleet-charging`. The first
@@ -64,6 +67,29 @@ Detailed Batch 29 dependency evidence is in
 [`reports/batch29_dependency_security_validation.md`](reports/batch29_dependency_security_validation.md),
 with exact manifest versions in
 [`docs/dependency-inventory.md`](docs/dependency-inventory.md).
+
+## Batch 30 ECharts advisory exposure and compatibility trial
+
+The current code has no Lines-series preconditions for
+GHSA-fgmj-fm8m-jvvx / CVE-2026-45249. The shared wrapper registers LineChart,
+not LinesChart; Report 01 uses only numeric type: 'line' data with a custom
+confined tooltip; Reports 02-04 use map, pie and bar series with explicit
+formatters. No dangerouslySetInnerHTML or innerHTML usage was found. This
+removes the advisory's current code-path preconditions but does not make the
+dependency audit green.
+
+The isolated ECharts 6.1.0 worktree changed only web/package.json and
+web/package-lock.json. Both full and production-only audits returned zero
+vulnerabilities; npm run check, root build, Pages-base build, four-route
+browser QA, representative interactions and data identity passed. No main
+application, CSS, asset, data, KPI or dependency file changed.
+
+The recommended decision is A: after owner approval and true mobile-width QA,
+make a separate dependency-only ECharts 6.1.0 change. Interim decision B is a
+time-limited risk acceptance through 2026-12-04; publication remains blocked
+until the decision and the independent licensing, history/privacy, Pages, CI
+and deployment gates are cleared. Full evidence is in
+[reports/batch30_echarts_compatibility.md](reports/batch30_echarts_compatibility.md).
 
 ## Batch 29 dependency security remediation
 
