@@ -521,3 +521,14 @@ tooltip hover/click display, hash navigation, mouse and keyboard focus, state
 selection/clearing, sorting, native table scrolling and all 16 state rows.
 No source, reference, export, DuckDB or KPI-definition file is written by
 these UI changes.
+
+### Batch 24 Pages-path rehearsal
+
+The publication-prep pass also ran `npm ci`, a root-base production build and
+`VITE_BASE_PATH=/germany-ev-charging-analytics/ npm run build`. The generated
+HTML used base-prefixed script, stylesheet and icon URLs, and the generated
+site contained the dashboard JSON, 16-state GeoJSON, hero PNG and icon PNG.
+Serving `dist/` under the matching project directory returned HTTP 200 for the
+HTML, both JSON files and both brand assets. Chrome then loaded both
+`#national` and `#geographic` routes from that subpath; geographic selection,
+clearing, sorting and the 16-state table cue remained available.

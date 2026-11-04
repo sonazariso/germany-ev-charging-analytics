@@ -45,6 +45,16 @@ installed `package.json` metadata: React and React DOM (MIT), Vite and
 CSS uses system font fallbacks. Keep the dependency notices with any future
 bundle-redistribution review.
 
+## Project brand assets
+
+`web/public/assets/ev-charging-hero.png` (2688 × 1536) and
+`web/public/assets/ev-charging-icon.png` (1024 × 1024) were supplied by the
+owner from the Adobe-generated project previews on 2026-11-04. They are
+decorative project identity assets, not source-data evidence or geographic
+content. The hero is cropped to its charging-scene portion and its generated
+lettering is not used as dashboard copy. Confirm the applicable Adobe/account
+terms and owner redistribution approval before public publication.
+
 ## Publication rule
 
 These notices record the repository’s current provenance. They are not a

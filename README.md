@@ -6,7 +6,7 @@ This portfolio project builds a reproducible, Germany-wide analytical foundation
 
 The analytical core is a validated local DuckDB model with a still-provisional KBA geographic layer, separate source-grain BBSR charging-only layers, the Batch 18 KPI readiness register, and validated Batch 19/21 export contracts. Batch 13.2 corrects the Kassel city/county join only in its new layer and aggregates Hanau with the remaining Main-Kinzig source row; the official baseline, Trier treatment, and source dates remain preserved.
 
-The current runnable presentation layer is a static React/TypeScript/Vite/ECharts dashboard with `#national` and `#geographic` views. It reads only validated tracked exports plus a locally attributed 16-state GeoJSON asset. Tableau remains a historical design/exploration path: no native workbook or public Tableau view is claimed. The current GitHub/Pages status is documented in [publication readiness](docs/publication-readiness.md); no live URL, deployment, or publication is claimed, and the existing `origin` remote was not changed.
+The current runnable presentation layer is a static React/TypeScript/Vite/ECharts dashboard with `#national` and `#geographic` views. It reads only validated tracked exports plus a locally attributed 16-state GeoJSON asset. The dashboard also includes owner-supplied decorative brand assets under `web/public/assets/`; they are not analytical evidence. Tableau remains a historical design/exploration path: no native workbook or public Tableau view is claimed. The current GitHub/Pages status is documented in [publication readiness](docs/publication-readiness.md); no live URL, deployment, or publication is claimed, and the existing `origin` remote was not changed.
 
 ## Why this matters
 
@@ -243,6 +243,7 @@ The local DuckDB database, virtual environment, raw workbooks, temporary files, 
 - [Batch 22.6 Tableau worksheet visual capture](reports/batch22_6_tableau_worksheet_visual_capture.md)
 - [Batch 23 web dashboard validation](reports/batch23_web_dashboard_validation.md)
 - [Batch 24 visual refinement/readiness](reports/batch24_web_visual_refinement.md)
+- [Batch 24 publication prep and Pages subpath validation](reports/batch24_codex_publish_prep.md)
 - [Publication readiness](docs/publication-readiness.md)
 - [GitHub Pages deployment boundary](docs/github-pages.md)
 - [Release checklist](docs/release-checklist.md)

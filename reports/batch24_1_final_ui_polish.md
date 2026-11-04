@@ -136,7 +136,7 @@ Updated:
 
 Updated outside Git:
 
-- `/Users/admin/dev/germany-ev-charging-analytics-private/Germany_EV_Charging_KPI_Catalog_FA.md`
+- The private Persian KPI reference outside the Git worktree
 
 No remote was configured, and no push, upload, deployment or publication was
 performed. No unrelated worktree changes were present at the start of the

@@ -46,6 +46,11 @@ No DuckDB object, raw source workbook, or source export is modified.
 - State selection highlights the map, ranking, table, and penetration chart. Sorting changes table order only; it never changes totals.
 - The map geometry is local and attribution is in [`public/data/geo-attribution.md`](public/data/geo-attribution.md).
 
+The header icon and restrained banner visual are local files in
+[`public/assets/`](public/assets/). Their runtime URLs use Vite's
+`import.meta.env.BASE_URL`, so the same assets work at the local root and at
+`/germany-ev-charging-analytics/` on GitHub Pages.
+
 For the project-level publication boundary, source licenses, reproducibility
 notes, and the manual-only GitHub Pages workflow, see the [root README](../README.md)
 and its linked publication documents.

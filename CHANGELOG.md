@@ -2,6 +2,24 @@
 
 This changelog records project milestones and local repository changes. Historical Batch 01–03 entries describe work evidenced by local reports; they do not imply historical Git commits or inferred dates.
 
+## 2026-11-04 — Batch 24 Codex publication preparation
+
+- Integrated the owner-supplied charging hero and project icon under
+  `web/public/assets/`; the icon is used in the header/favicon and the hero is
+  a cropped, decorative top-page banner with verified HTML copy.
+- Rehearsed the root and `/germany-ev-charging-analytics/` Vite builds, served
+  the latter under its matching local subpath, and verified HTTP 200 responses
+  for both dashboard JSON files and both brand assets.
+- Replaced the Pages workflow with the supplied `workflow_dispatch`-only
+  workflow, including `npm ci`, `npm run check`, subpath build and generated
+  file guards. No workflow dispatch, upload or deployment was performed.
+- Audited the five historical personal-path change points, redacted the one
+  current report reference, and documented the required owner-approved
+  history cleanup, source/asset licensing review and npm audit findings.
+- Preserved the validated KPI values, source dates, geographic mappings,
+  DuckDB, raw sources and Batch 19 exports. No remote or publication action
+  occurred.
+
 ## 2026-11-04 — Batch 24.1 executive UI polish
 
 - Corrected chart tooltip presentation across both dashboard routes: labels and

@@ -16,6 +16,26 @@ local Chrome captures were reviewed at 1440×900 and 1920×1080, with native
 check` and `npm run build` passed. No DuckDB object, raw/reference file, Batch
 19 export, Tableau asset, remote or publication changed.
 
+## Batch 24 publication preparation
+
+The local publication-prep pass is `LOCAL_PAGES_READY` but remains
+`PUBLICATION_NOT_READY`. The owner-supplied `ev-charging-hero.png` and
+`ev-charging-icon.png` are tracked under `web/public/assets/`; the icon is the
+base-aware header mark/favicon and the hero is a cropped decorative banner.
+Both root and `/germany-ev-charging-analytics/` production builds passed. A
+matching local subpath server returned the HTML, dashboard JSON, map GeoJSON
+and brand assets; Chrome loaded both hash routes and verified geographic state
+selection/clear and sorting without changing any KPI.
+
+The supplied Pages workflow is manual-only (`workflow_dispatch`) and includes
+the locked install, data/type check, repository-subpath build and generated
+file guard. It was not dispatched. The current working tree has no absolute
+local paths after redacting the Batch 24.1 report reference, but five
+historical path-change commits remain in reachable history. Owner-approved
+history cleanup with a verified backup, source/data/map/brand licensing
+approval, Pages settings approval and dependency audit review remain required.
+No remote, push, upload or deployment occurred.
+
 ## Batch 24.1 deliverables
 
 - `web/src/pages/NationalSummary.tsx` and

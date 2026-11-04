@@ -38,6 +38,13 @@ Typography is system sans-serif with a strong numeric hierarchy, compact
 uppercase eyebrow labels and readable body copy. Cards use white surfaces,
 subtle green borders, restrained shadows and compact 11 px corners.
 
+The project identity layer is deliberately separate from analytical content. A
+short forest-green banner uses the owner-supplied charging-scene hero as a
+right-side crop, with verified HTML copy on the left. The square owner-supplied
+icon is used in the fixed header and favicon. The image is decorative, does
+not appear behind dense charts, and does not replace source dates, KPI labels
+or methodology notes.
+
 ## Responsive composition
 
 - The navigation is a compact fixed header (54 px desktop, 58 px narrow

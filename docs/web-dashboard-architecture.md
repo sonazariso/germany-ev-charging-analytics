@@ -43,7 +43,8 @@ flowchart LR
 ## Runtime structure
 
 - `web/src/App.tsx` provides the hash-based two-page shell, header navigation,
-  loading/error states, source-date footer and page routing.
+  loading/error states, base-aware brand mark/banner, source-date footer and
+  page routing.
 - `web/src/pages/NationalSummary.tsx` renders the national cards, interactive
   power-band mix, KBA stock history, and equipment status view.
 - `web/src/pages/GeographicView.tsx` renders the local 16-state map, ranking,
@@ -59,6 +60,14 @@ The pages intentionally use separate semantic components for KPI cards, chart
 cards, date/source labels and selection banners. This keeps source dates and
 methodology notes attached to the views that need them rather than hiding them
 in a global legend.
+
+## Project identity assets
+
+The shell serves the owner-supplied `ev-charging-icon.png` as the header mark
+and favicon and uses `ev-charging-hero.png` as a right-side, cropped banner
+visual. Both URLs are derived from `import.meta.env.BASE_URL` so they work at
+`/` during local development and at the GitHub Pages project path. The hero is
+decorative and does not sit behind charts or supply dashboard text.
 
 ## Data and relationship rules
 
@@ -104,3 +113,6 @@ npm run dev -- --host 127.0.0.1
 The local routes are `/#national` and `/#geographic`. `npm run check` rebuilds
 the JSON artifact and runs TypeScript validation. `npm run build` performs the
 production Vite build, and `npm run preview` serves that built bundle locally.
+For a Pages-path rehearsal, run
+`VITE_BASE_PATH=/germany-ev-charging-analytics/ npm run build` and serve
+`dist/` below that same path.

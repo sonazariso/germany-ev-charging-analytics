@@ -2,9 +2,12 @@
 
 ## Current classification
 
+- `LOCAL_PAGES_READY`: the local root build and the real repository-subpath
+  build passed; the subpath server returned the HTML, data and brand assets,
+  and Chrome loaded both hash routes and the tested interactions.
 - `GITHUB_DOCS_PARTIAL`: the public documentation kit and manual-only Pages
-  workflow are present, but final owner/legal approvals and clean-checkout
-  release evidence remain open.
+  workflow are present, but final owner/legal approvals, dependency review and
+  clean-checkout release evidence remain open.
 - `WEB_DASHBOARD_VERIFIED`: the exact 1440×900, 1920×1080, and 2560×1600
   captures, native 100% scroll captures, live Chrome routes, hash navigation,
   donut selection, geographic sorting, and state highlighting were verified
@@ -39,14 +42,61 @@ The analytical facts retain these dates and scopes:
 4. Confirm MIT code-license intent and repository Pages/environment settings.
 5. Obtain explicit owner approval before any manual Pages dispatch.
 
-The current-tree privacy scan found no credentials, raw workbooks, DuckDB/WAL
-files, large binaries, or real personal paths. The reachable Git history still
+The tracked/staged-tree privacy scan found no credentials, raw workbooks,
+DuckDB/WAL files, unapproved source binaries or real personal paths. Expected
+ignored source workbooks and analysis databases remain local and outside the
+publication artifact. The only newly added binaries are the two owner-supplied
+brand PNGs documented in the attribution notice. The reachable Git history still
 contains personal absolute paths in five commits from earlier operational
 reports. Do not publish until the owner approves a history-cleanup plan with a
 separately verified backup; no history rewrite was performed in Batch 24.
 
 An existing `origin` remote is configured, but Batch 24 did not add, change,
 fetch, push, upload, or publish through it.
+
+## Batch 24 publication-prep evidence
+
+- Brand assets are tracked under `web/public/assets/` with stable filenames and
+  are used only by the header mark, favicon and restrained top-page banner.
+- `web/vite.config.ts`, `web/src/data/loadData.ts` and `web/index.html` use the
+  Vite base URL for project-site assets and JSON requests.
+- The installed workflow is manual-only (`workflow_dispatch`); it runs the
+  lockfile install, data/type check, Pages-base-path build and generated-file
+  guard before uploading the artifact. It was not dispatched.
+- The real local test URL was
+  `http://127.0.0.1:4174/germany-ev-charging-analytics/`. National and
+  geographic hash routes loaded; the geographic map, 16-state table, state
+  selection/clear and sort control were exercised.
+
+## Historical path exposure
+
+The current working tree scan is clean after replacing the one current report
+reference with a repository-neutral description. The five historical
+path-change commits identified by the Batch 24 audit remain reachable:
+
+| Commit | Exposure class | Assessment |
+|---|---|---|
+| `37176d4` | Tableau diagnostics | Local user-library, tool and configuration locations in operational documentation. |
+| `70f071f` | GUI capability check | Local process, extension and tool locations in the capability report and status notes. |
+| `6a66c10` | Web visual refinement | Local project/capture locations in Batch 24 visual-refinement documentation. |
+| `d2f0371` | Publication documentation | Sanitization changes are visible in history; parent blobs retain the earlier path strings. |
+| `121554c` | Batch 24.1 report | A private-reference location was recorded in the report; the current worktree copy is now redacted, but the old commit remains unchanged. |
+
+The scan found no credentials, tokens, raw workbooks, DuckDB/WAL files or
+private directories in the audited material. Because the repository is public,
+`.gitignore` cannot remove the historical strings. A full owner-approved
+history cleanup with a separately verified backup, review of all reachable
+refs and coordinated force-push is required before publication. No rewrite or
+force-push was attempted.
+
+## Additional release blocker
+
+`npm audit --omit=dev` reports one moderate direct-production `echarts`
+advisory for the locked 5.6.0 range; the full audit also reports a high Vite
+development-server advisory for the locked 7.1.7 range. The static Pages
+artifact does not run the Vite dev server, but the dependency review and an
+owner-approved upgrade/test decision remain open before calling the release
+public-ready.
 
 See the [release checklist](release-checklist.md), [attribution notice](attribution.md),
 [license decision](license-choice.md), and [GitHub Pages boundary](github-pages.md).

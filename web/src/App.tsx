@@ -7,6 +7,8 @@ import { NationalSummary } from './pages/NationalSummary'
 
 type Page = 'national' | 'geographic'
 
+const publicAsset = (filename: string) => `${import.meta.env.BASE_URL}assets/${filename}`
+
 function pageFromHash() : Page {
   return window.location.hash === '#geographic' ? 'geographic' : 'national'
 }
@@ -48,7 +50,7 @@ export default function App() {
       <header className="topbar">
         <div className="topbar__inner">
           <button type="button" className="brand" onClick={() => navigate('national')} aria-label="Go to National Summary">
-            <span className="brand__mark"><ZapMark /></span>
+            <span className="brand__mark"><img src={publicAsset('ev-charging-icon.png')} alt="" /></span>
             <span className="brand__copy"><strong>Germany EV</strong><small>Charging Analytics</small></span>
           </button>
           <nav className="primary-nav" aria-label="Dashboard pages">
@@ -60,6 +62,14 @@ export default function App() {
       </header>
 
       <main className="app-main">
+        <section className="hero-banner" aria-labelledby="hero-banner-title">
+          <div className="hero-banner__copy">
+            <p className="hero-banner__eyebrow">Evidence-led e-mobility</p>
+            <h2 id="hero-banner-title">Germany’s charging network in context</h2>
+            <p>Published public-charging infrastructure and registered electric-vehicle stock across national and state scopes.</p>
+          </div>
+          <div className="hero-banner__visual" aria-hidden="true" style={{ backgroundImage: `url("${publicAsset('ev-charging-hero.png')}")` }} />
+        </section>
         {error ? (
           <section className="load-error" role="alert">
             <CircleAlert size={22} aria-hidden="true" />
@@ -80,8 +90,4 @@ export default function App() {
       </footer>
     </div>
   )
-}
-
-function ZapMark() {
-  return <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z" /></svg>
 }

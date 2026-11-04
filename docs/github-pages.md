@@ -8,16 +8,22 @@ that a public site exists.
 
 - Trigger: `workflow_dispatch` only; there is no `push` or `pull_request`
   trigger.
-- Approval gate: the dispatcher must check `confirm_publication`.
-- Build: `npm ci` and the real `npm run build` under `web/` using
-  `web/package-lock.json` and Node.js 22.23.4.
-- Base path: `VITE_BASE_PATH=/<repository-name>/`, supplied from the GitHub
-  repository name. Vite rewrites the favicon and runtime data paths for that
-  project-site path.
+- Build: `npm ci`, `npm run check`, and the real `npm run build` under `web/`
+  using `web/package-lock.json` and Node.js 22.
+- Base path: `VITE_BASE_PATH=/germany-ev-charging-analytics/` is supplied for
+  this repository. Vite rewrites the favicon, bundled assets and runtime data
+  paths for that project-site path.
+- Artifact verification: the workflow checks that the HTML and both data files
+  exist and rejects incompatible root-relative asset references.
 - Navigation: the app uses `#national` and `#geographic`, so it does not need
   server-side history fallback.
 - Artifact: `web/dist/` is uploaded to the Pages artifact service and deployed
   only by the explicit manual workflow.
+
+The project icon and hero visual are served from `web/public/assets/`. The
+header mark, favicon and hero URL are all derived from Vite's base URL. The
+hero is used only as a cropped decorative banner; the analytical pages do not
+depend on it.
 
 ## Owner steps before dispatch
 
@@ -26,7 +32,8 @@ that a public site exists.
 2. Confirm the repository slug and Pages source/environment configuration.
 3. Confirm that the tracked derived extracts, map geometry, screenshots (if
    any), and attribution are approved for publication.
-4. Dispatch manually with the approval checkbox enabled.
+4. Dispatch the workflow manually only after the owner has approved the
+   checklist, history remediation and attribution/licensing decisions.
 5. Inspect both hash pages at the resulting project URL and record the URL and
    verification evidence in the release handoff.
 

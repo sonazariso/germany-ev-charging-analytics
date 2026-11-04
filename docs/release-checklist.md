@@ -25,6 +25,8 @@ file merely exists.
   overlapping legend, or unreadable chart label is present.
 - [ ] Donut selection, map hover/selection, 16-state table, keyboard sorting,
   focus-visible outlines, tooltips, and hash navigation are verified.
+- [ ] The Pages-subpath build is rehearsed with the real repository slug;
+  favicon, header icon, hero asset and both JSON requests load below that path.
 - [ ] Actual screenshots, if retained, have informative filenames, alt text,
   source dates, and owner approval. No mock/AI image is used as evidence.
 
@@ -45,6 +47,10 @@ file merely exists.
 - [ ] BNetzA, KBA, BBSR, and map-geometry attribution/reuse review is approved.
 - [ ] Redistribution of tracked derived extracts, identifiers, coordinates,
   screenshots, and any Tableau artifacts is approved.
+- [ ] Owner approval covers the Adobe-supplied decorative hero/icon assets and
+  their redistribution terms.
+- [ ] `npm audit --omit=dev` has no unresolved production dependency advisory,
+  or the owner has recorded an explicit risk decision and upgrade plan.
 - [ ] GitHub Pages repository/environment configuration is approved.
 - [ ] Owner explicitly approves the manual workflow dispatch.
 
