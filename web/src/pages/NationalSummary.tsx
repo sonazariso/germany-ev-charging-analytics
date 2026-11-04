@@ -25,16 +25,35 @@ function HistoryTooltip(params: unknown) {
   ].join('')
 }
 
+function formatStockAxis(value: number) {
+  if (value === 0) return '0'
+  return `${(value / 1_000_000).toFixed(1)}M`
+}
+
+function BandLegend({ bands, selectedBand, onSelect }: { bands: DashboardData['powerBands']; selectedBand: string | null; onSelect: (name: string) => void }) {
+  return (
+    <div className="band-legend" aria-label="Charging point mix legend">
+      {bands.map((band) => (
+        <button key={band.name} type="button" className={`band-legend__item ${selectedBand === band.name ? 'is-selected' : ''}`} aria-pressed={selectedBand === band.name} onClick={() => onSelect(band.name)}>
+          <span className="band-legend__swatch" style={{ backgroundColor: powerBandColors[band.name] }} aria-hidden="true" />
+          <span>{band.name}</span>
+        </button>
+      ))}
+    </div>
+  )
+}
+
 export function NationalSummary({ data }: NationalSummaryProps) {
   const [selectedBand, setSelectedBand] = useState<string | null>(null)
   const julyHistory = data.history.find((row) => row.stockDate === data.meta.sourceDates.kba) ?? data.history[data.history.length - 1]
+  const maintenanceStatus = data.equipmentStatus.find((status) => status.name === 'In Wartung')
 
   const mixOption = useMemo(() => ({
     animationDuration: 350,
     textStyle: chartTextStyle,
     tooltip: {
       trigger: 'item',
-      backgroundColor: colors.navy,
+      backgroundColor: colors.deepForest,
       borderWidth: 0,
       textStyle: { color: '#FFFFFF' },
       formatter: (params: Record<string, unknown>) => {
@@ -43,22 +62,13 @@ export function NationalSummary({ data }: NationalSummaryProps) {
         return band ? `<div class="tooltip-date">${name}</div><div class="tooltip-row"><span>Points</span><strong>${formatCount(band.chargingPointCount)}</strong></div><div class="tooltip-row"><span>Share</span><strong>${formatPercent(band.chargingPointSharePct, 1)}</strong></div>` : name
       },
     },
-    legend: {
-      bottom: 0,
-      left: 'center',
-      selectedMode: 'single',
-      itemWidth: 10,
-      itemHeight: 10,
-      textStyle: { color: colors.muted, fontSize: 11 },
-      selected: Object.fromEntries(data.powerBands.map((band) => [band.name, selectedBand === null || selectedBand === band.name])),
-    },
     graphic: [
       {
         type: 'group',
         left: 'center',
         top: 'middle',
         children: [
-          { type: 'text', top: -18, style: { text: formatCount(data.national.chargingPointCount), fill: colors.navy, fontSize: 23, fontWeight: 750, textAlign: 'center' } },
+          { type: 'text', top: -18, style: { text: formatCount(data.national.chargingPointCount), fill: colors.deepForest, fontSize: 23, fontWeight: 750, textAlign: 'center' } },
           { type: 'text', top: 16, style: { text: 'Total points', fill: colors.muted, fontSize: 11, textAlign: 'center' } },
         ],
       },
@@ -69,18 +79,17 @@ export function NationalSummary({ data }: NationalSummaryProps) {
         type: 'pie',
         radius: ['53%', '76%'],
         center: ['50%', '45%'],
-        selectedMode: 'single',
+        selectedMode: false,
         selectedOffset: 5,
         avoidLabelOverlap: true,
         label: { show: false },
         labelLine: { show: false },
-        itemStyle: { borderColor: colors.panel, borderWidth: 3 },
+        itemStyle: { borderColor: colors.panel, borderWidth: 2 },
         emphasis: { scale: true, scaleSize: 4 },
         data: data.powerBands.map((band) => ({
           name: band.name,
           value: band.chargingPointCount,
-          selected: selectedBand === band.name,
-          itemStyle: { color: powerBandColors[band.name] ?? colors.blue, opacity: selectedBand === null || selectedBand === band.name ? 1 : 0.38 },
+          itemStyle: { color: powerBandColors[band.name], borderColor: selectedBand === band.name ? colors.deepForest : colors.panel, borderWidth: selectedBand === band.name ? 3 : 2, opacity: selectedBand === null || selectedBand === band.name ? 1 : 0.3 },
         })),
       },
     ],
@@ -89,31 +98,33 @@ export function NationalSummary({ data }: NationalSummaryProps) {
   const historyOption = useMemo(() => ({
     animationDuration: 450,
     textStyle: chartTextStyle,
-    color: [colors.navyAccent, colors.gold],
+    color: [colors.deepForest, colors.olive],
     tooltip: {
       trigger: 'axis',
       axisPointer: { type: 'line', lineStyle: { color: colors.axis, type: 'dashed' } },
-      backgroundColor: colors.navy,
+      backgroundColor: colors.deepForest,
       borderWidth: 0,
       textStyle: { color: '#FFFFFF' },
       formatter: HistoryTooltip,
     },
-    legend: { top: 0, right: 0, itemWidth: 12, itemHeight: 8, textStyle: { color: colors.muted, fontSize: 11 } },
-    grid: { left: 54, right: 124, top: 38, bottom: 42 },
+    legend: { top: 0, right: 0, itemWidth: 12, itemHeight: 8, textStyle: { color: colors.muted, fontSize: 10 } },
+    grid: { left: 48, right: 112, top: 34, bottom: 32 },
     xAxis: {
       type: 'category',
       boundaryGap: false,
       data: data.history.map((row) => row.stockDate),
       axisLine: { lineStyle: { color: colors.grid } },
       axisTick: { show: false },
-      axisLabel: { ...axisLabel, formatter: (value: string) => formatDateLabel(value) },
+      axisLabel: { ...axisLabel, fontSize: 10, formatter: (value: string) => formatDateLabel(value) },
     },
     yAxis: {
       type: 'value',
       min: 0,
+      max: 2_500_000,
+      interval: 500_000,
       axisLine: { show: false },
       axisTick: { show: false },
-      axisLabel: { ...axisLabel, formatter: (value: number) => `${Math.round(value / 1000000)}m` },
+      axisLabel: { ...axisLabel, fontSize: 10, formatter: (value: number) => formatStockAxis(value) },
       splitLine,
     },
     series: [
@@ -123,7 +134,7 @@ export function NationalSummary({ data }: NationalSummaryProps) {
         smooth: 0.2,
         showSymbol: false,
         lineStyle: { width: 2.5 },
-        endLabel: { show: true, formatter: (params: Record<string, unknown>) => `BEV ${formatCount(Number(params.value))}`, color: colors.navyAccent, fontSize: 11, fontWeight: 700 },
+        endLabel: { show: true, formatter: (params: Record<string, unknown>) => `BEV ${formatCount(Number(params.value))}`, color: colors.deepForest, fontSize: 10, fontWeight: 700 },
         data: data.history.map((row) => row.bevStock),
       },
       {
@@ -132,7 +143,7 @@ export function NationalSummary({ data }: NationalSummaryProps) {
         smooth: 0.2,
         showSymbol: false,
         lineStyle: { width: 2.5 },
-        endLabel: { show: true, formatter: (params: Record<string, unknown>) => `PHEV ${formatCount(Number(params.value))}`, color: colors.gold, fontSize: 11, fontWeight: 700 },
+        endLabel: { show: true, formatter: (params: Record<string, unknown>) => `PHEV ${formatCount(Number(params.value))}`, color: colors.mediumForest, fontSize: 10, fontWeight: 700 },
         data: data.history.map((row) => row.phevStock),
       },
     ],
@@ -144,7 +155,7 @@ export function NationalSummary({ data }: NationalSummaryProps) {
     tooltip: {
       trigger: 'axis',
       axisPointer: { type: 'shadow' },
-      backgroundColor: colors.navy,
+      backgroundColor: colors.deepForest,
       borderWidth: 0,
       textStyle: { color: '#FFFFFF' },
       formatter: (params: unknown) => {
@@ -162,9 +173,9 @@ export function NationalSummary({ data }: NationalSummaryProps) {
       data: data.powerBands.map((band) => ({
         name: band.name,
         value: band.chargingPointCount,
-        itemStyle: { color: powerBandColors[band.name] ?? colors.blue, borderRadius: [0, 4, 4, 0], opacity: selectedBand === null || selectedBand === band.name ? 1 : 0.35 },
+        itemStyle: { color: powerBandColors[band.name], borderRadius: [0, 4, 4, 0], opacity: selectedBand === null || selectedBand === band.name ? 1 : 0.35 },
       })),
-      label: { show: true, position: 'right', color: colors.navy, fontSize: 11, formatter: (params: Record<string, unknown>) => formatCount(Number(params.value)) },
+      label: { show: true, position: 'right', color: colors.deepForest, fontSize: 10, formatter: (params: Record<string, unknown>) => formatCount(Number(params.value)) },
       emphasis: { focus: 'series' },
     }],
   }), [data, selectedBand])
@@ -175,7 +186,7 @@ export function NationalSummary({ data }: NationalSummaryProps) {
     tooltip: {
       trigger: 'axis',
       axisPointer: { type: 'shadow' },
-      backgroundColor: colors.navy,
+      backgroundColor: colors.deepForest,
       borderWidth: 0,
       textStyle: { color: '#FFFFFF' },
       formatter: (params: unknown) => {
@@ -190,8 +201,9 @@ export function NationalSummary({ data }: NationalSummaryProps) {
     series: [{
       type: 'bar',
       barWidth: 22,
-      data: data.equipmentStatus.map((status) => ({ name: status.name, value: status.equipmentCount, itemStyle: { color: status.name === 'In Wartung' ? colors.gold : colors.teal, borderRadius: [0, 4, 4, 0] } })),
-      label: { show: true, position: 'right', color: colors.navy, fontSize: 11, formatter: (params: Record<string, unknown>) => formatCount(Number(params.value)) },
+      data: data.equipmentStatus.map((status) => ({ name: status.name, value: status.equipmentCount, itemStyle: { color: status.name === 'In Wartung' ? colors.limeYellow : colors.forest, borderRadius: [0, 4, 4, 0] } })),
+      barMinHeight: 6,
+      label: { show: true, position: 'right', distance: 8, color: colors.deepForest, fontSize: 10, fontWeight: 700, formatter: (params: Record<string, unknown>) => formatCount(Number(params.value)) },
     }],
   }), [data])
 
@@ -227,7 +239,8 @@ export function NationalSummary({ data }: NationalSummaryProps) {
           actions={selectedBand ? <button type="button" className="button button--quiet" onClick={() => setSelectedBand(null)}>Clear band</button> : undefined}
           note="Bands use the maximum parsed declared power per point; they total exactly 211,253 point slots."
         >
-          <EChart option={mixOption} height={300} ariaLabel="Donut chart of four mutually exclusive charging power bands" onEvents={{ click: selectBand }} />
+          <EChart option={mixOption} height={218} ariaLabel="Donut chart of four mutually exclusive charging power bands" onEvents={{ click: selectBand }} />
+          <BandLegend bands={data.powerBands} selectedBand={selectedBand} onSelect={(name) => setSelectedBand((current) => current === name ? null : name)} />
         </ChartCard>
 
         <ChartCard
@@ -236,7 +249,7 @@ export function NationalSummary({ data }: NationalSummaryProps) {
           className="chart-card--history"
           note={`Latest observation: ${formatDateLabel(julyHistory.stockDate)} · BEV ${formatCount(julyHistory.bevStock)} · PHEV ${formatCount(julyHistory.phevStock)}`}
         >
-          <EChart option={historyOption} height={300} ariaLabel="Line chart showing national BEV and PHEV stock across 33 KBA observations" />
+          <EChart option={historyOption} height={218} ariaLabel="Line chart showing national BEV and PHEV stock across 33 KBA observations" />
         </ChartCard>
       </div>
 
@@ -246,11 +259,12 @@ export function NationalSummary({ data }: NationalSummaryProps) {
           subtitle="Absolute point-slot count · zero baseline"
           actions={selectedBand ? <span className="active-filter"><span className="active-filter__dot" /> {selectedBand}</span> : undefined}
         >
-          <EChart option={powerOption} height={225} ariaLabel="Horizontal bar chart of charging point counts by power band" onEvents={{ click: selectBand }} />
+          <EChart option={powerOption} height={170} ariaLabel="Horizontal bar chart of charging point counts by power band" onEvents={{ click: selectBand }} />
         </ChartCard>
 
-        <ChartCard title="Equipment Status" subtitle="Published snapshot status · zero baseline" note="The 20 In Wartung records remain visible; status is a snapshot label, not uptime. ">
-          <EChart option={statusOption} height={225} ariaLabel="Horizontal bar chart of operating and maintenance equipment status" />
+        <ChartCard title="Equipment Status" subtitle="Published snapshot status · zero baseline" note="Status is a snapshot label, not uptime.">
+          {maintenanceStatus && <div className="status-callout"><span className="status-callout__marker" aria-hidden="true" /><span>In Wartung</span><strong>{formatCount(maintenanceStatus.equipmentCount)}</strong><span>records</span></div>}
+          <EChart option={statusOption} height={170} ariaLabel="Horizontal bar chart of operating and maintenance equipment status" />
         </ChartCard>
       </div>
 

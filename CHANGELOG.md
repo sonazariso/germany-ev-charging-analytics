@@ -2,6 +2,30 @@
 
 This changelog records project milestones and local repository changes. Historical Batch 01–03 entries describe work evidenced by local reports; they do not imply historical Git commits or inferred dates.
 
+## 2026-11-04 — Batch 24 web visual refinement
+
+- Applied the approved green visual system across the local React dashboard:
+  forest `#41653E`, sage `#85AC75`, light sage `#A8C99D`, warm cream
+  `#F1EDC6`, deep forest `#183A0B`, medium forest `#37601F`, olive green
+  `#98B638` and lime yellow `#E2E049`.
+- Tightened the responsive layout for desktop widths, kept navigation visible
+  during natural scrolling, removed page-level horizontal overflow, and made
+  the state table dense with bounded scrolling, keyboard selection, sorting and
+  visible data bars.
+- Corrected chart readability without changing source values: all four donut
+  segments are visible by default, EV history uses explicit 0.5M ticks through
+  2.5M, power/status charts use zero baselines, and `In Wartung` remains
+  visible at exactly 20 records.
+- Added the compact below-map green legend and retained all 16 federal states,
+  shared state selection and accessible focus behavior.
+- Added `reports/batch24_web_visual_refinement.md` and exact-size local browser
+  captures under `reports/batch24_visual_qa/` for 1440×900, 1920×1080 and
+  2560×1600, plus native 100% scrolled-state evidence.
+- Passed `npm run check`, `npm run build`, numerical contract validation and
+  local Chrome interaction/visual QA. No raw/reference data, Batch 19 export,
+  DuckDB object, KPI formula, Tableau asset, remote, upload or publication
+  changed.
+
 ## 2026-11-03 — Batch 23 local web dashboard
 
 - Added the local React/TypeScript/Vite dashboard under `web/` with `#national`

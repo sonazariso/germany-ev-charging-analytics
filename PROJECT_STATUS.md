@@ -2,14 +2,27 @@
 
 ## Current Batch
 
-Batch 23 — local web dashboard completed with `WEB_DASHBOARD_PASS`.
-The dashboard consumes only the validated Batch 19/21 CSV exports through
-`web/scripts/prepare-data.mjs`, validates the six input contracts, and renders
-the responsive `#national` and `#geographic` views with React, TypeScript,
-Vite, ECharts and Lucide. The local 16-state GeoJSON is attributed and
-checksum-recorded. `npm run check`, `npm run build`, and live Chrome inspection
-of both routes passed. No DuckDB object, raw/reference file, Batch 19 export,
-Tableau asset, remote or publication changed.
+Batch 24 — web visual refinement completed with `VISUAL_REFINEMENT_PASS`.
+The dashboard keeps the validated Batch 23 data contract while applying the
+approved green palette, compact responsive layout, fixed navigation, readable
+zero-based charts, accessible band/state selection and a dense bounded state
+table. Exact-size local Chrome captures were reviewed at 1440×900, 1920×1080
+and 2560×1600, with native 100% display captures covering scrolled states.
+`npm run check` and `npm run build` passed. No DuckDB object, raw/reference
+file, Batch 19 export, Tableau asset, remote or publication changed.
+
+## Batch 24 deliverables
+
+- `web/src/data/theme.ts`, `web/src/pages/NationalSummary.tsx`,
+  `web/src/pages/GeographicView.tsx` and `web/src/styles.css` — approved
+  palette, compact responsive composition, chart readability and interaction
+  refinements; `web/src/App.tsx` carries the Batch 24 handoff label.
+- `docs/web-dashboard-design.md` — responsive visual system, exact palette,
+  chart roles, map legend and accessibility rules.
+- `reports/batch24_web_visual_refinement.md` — implementation, numerical and
+  browser QA handoff.
+- `reports/batch24_visual_qa/` — exact-size local browser captures plus native
+  100% scrolled-state evidence.
 
 ## Batch 23 deliverables
 
@@ -43,7 +56,8 @@ Batch 19 export or official KPI deployment changed.
 
 ## Last completed Batch
 
-Batch 23 — local web dashboard completed after Batch 22.6's
+Batch 24 — web visual refinement completed after Batch 23's local dashboard
+implementation and Batch 22.6's
 Tableau worksheet visual capture, Batch 22.5's
 local GUI automation capability check and Batch 22.4's Tableau Desktop
 External Client API startup-reset diagnosis,

@@ -46,23 +46,22 @@ function buildMapOption(data: DashboardData, selectedState: string | null) {
     textStyle: chartTextStyle,
     tooltip: {
       trigger: 'item',
-      backgroundColor: colors.navy,
+      backgroundColor: colors.deepForest,
       borderWidth: 0,
       textStyle: { color: '#FFFFFF' },
       formatter: (params: Record<string, unknown>) => mapTooltip(params, data),
     },
     visualMap: {
+      show: false,
       min,
       max,
-      left: 'center',
-      bottom: 4,
       orient: 'horizontal',
       calculable: false,
       itemWidth: 120,
       itemHeight: 8,
       text: ['More points', 'Fewer points'],
       textStyle: { color: colors.muted, fontSize: 10 },
-      inRange: { color: ['#D5E3E7', '#81C2C1', colors.teal, colors.navyAccent] },
+      inRange: { color: [colors.lightSage, colors.sage, colors.olive, colors.deepForest] },
     },
     series: [{
       name: 'Charging points',
@@ -71,12 +70,12 @@ function buildMapOption(data: DashboardData, selectedState: string | null) {
       roam: false,
       selectedMode: 'single',
       zoom: 1.05,
-      layoutCenter: ['50%', '45%'],
-      layoutSize: '93%',
+      layoutCenter: ['50%', '42%'],
+      layoutSize: '80%',
       label: { show: false },
       itemStyle: { borderColor: '#FFFFFF', borderWidth: 1.2 },
-      emphasis: { label: { show: true, color: colors.navy, fontSize: 10, fontWeight: 700 }, itemStyle: { areaColor: '#8CCBC8', borderColor: colors.navy, borderWidth: 1.6 } },
-      select: { itemStyle: { areaColor: colors.selected, borderColor: colors.navy, borderWidth: 2 }, label: { show: true, color: '#FFFFFF', fontSize: 10, fontWeight: 700 } },
+      emphasis: { label: { show: true, color: colors.deepForest, fontSize: 10, fontWeight: 700 }, itemStyle: { areaColor: colors.lightSage, borderColor: colors.deepForest, borderWidth: 1.6 } },
+      select: { itemStyle: { areaColor: colors.deepForest, borderColor: colors.mediumForest, borderWidth: 2 }, label: { show: true, color: '#FFFFFF', fontSize: 10, fontWeight: 700 } },
       data: data.stateCharging.map((row) => ({
         name: row.stateName,
         value: row.chargingPointCount,
@@ -94,7 +93,7 @@ function buildRankingOption(rows: StateCharging[], selectedState: string | null)
     tooltip: {
       trigger: 'axis',
       axisPointer: { type: 'shadow' },
-      backgroundColor: colors.navy,
+      backgroundColor: colors.deepForest,
       borderWidth: 0,
       textStyle: { color: '#FFFFFF' },
       formatter: (params: unknown) => {
@@ -103,14 +102,14 @@ function buildRankingOption(rows: StateCharging[], selectedState: string | null)
         return row ? `<div class="tooltip-date">${row.stateName}</div><div class="tooltip-row"><span>Charging points</span><strong>${formatCount(row.chargingPointCount)}</strong></div><div class="tooltip-row"><span>Fast share</span><strong>${formatPercent(row.fastPointSharePct, 2)}</strong></div>` : ''
       },
     },
-    grid: { left: 155, right: 54, top: 12, bottom: 24 },
+    grid: { left: 148, right: 48, top: 8, bottom: 22 },
     xAxis: { type: 'value', min: 0, axisLine: { lineStyle: { color: colors.grid } }, axisTick: { show: false }, axisLabel: { color: colors.axis, fontSize: 10 }, splitLine: { lineStyle: { color: colors.grid } } },
-    yAxis: { type: 'category', inverse: false, data: topRows.map((row) => row.stateName), axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: colors.muted, fontSize: 10, width: 145, overflow: 'truncate' } },
+    yAxis: { type: 'category', inverse: false, data: topRows.map((row) => row.stateName), axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: colors.muted, fontSize: 10, width: 138, overflow: 'truncate' } },
     series: [{
       type: 'bar',
-      barWidth: 14,
-      data: topRows.map((row) => ({ name: row.stateName, value: row.chargingPointCount, itemStyle: { color: row.stateName === selectedState ? colors.selected : colors.teal, borderRadius: [0, 4, 4, 0] } })),
-      label: { show: true, position: 'right', color: colors.navy, fontSize: 10, formatter: (params: Record<string, unknown>) => formatCount(Number(params.value)) },
+      barWidth: 12,
+      data: topRows.map((row) => ({ name: row.stateName, value: row.chargingPointCount, itemStyle: { color: row.stateName === selectedState ? colors.mediumForest : colors.sage, borderRadius: [0, 4, 4, 0] } })),
+      label: { show: true, position: 'right', color: colors.deepForest, fontSize: 10, formatter: (params: Record<string, unknown>) => formatCount(Number(params.value)) },
     }],
   }
 }
@@ -123,7 +122,7 @@ function buildPenetrationOption(rows: StateComparison[], selectedState: string |
     tooltip: {
       trigger: 'axis',
       axisPointer: { type: 'shadow' },
-      backgroundColor: colors.navy,
+      backgroundColor: colors.deepForest,
       borderWidth: 0,
       textStyle: { color: '#FFFFFF' },
       formatter: (params: unknown) => {
@@ -131,14 +130,14 @@ function buildPenetrationOption(rows: StateComparison[], selectedState: string |
         return `<div class="tooltip-date">${String(point?.name ?? '')}</div><div class="tooltip-row"><span>BEV penetration</span><strong>${formatPercent(Number(point?.value), 2)}</strong></div>`
       },
     },
-    grid: { left: 154, right: 48, top: 12, bottom: 24 },
+    grid: { left: 148, right: 42, top: 8, bottom: 22 },
     xAxis: { type: 'value', min: 0, max: 7, axisLine: { lineStyle: { color: colors.grid } }, axisTick: { show: false }, axisLabel: { color: colors.axis, fontSize: 10, formatter: (value: number) => `${value}%` }, splitLine: { lineStyle: { color: colors.grid } } },
-    yAxis: { type: 'category', inverse: true, data: sortedRows.map((row) => row.stateName), axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: colors.muted, fontSize: 10, width: 145, overflow: 'truncate' } },
+    yAxis: { type: 'category', inverse: true, data: sortedRows.map((row) => row.stateName), axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: colors.muted, fontSize: 10, width: 138, overflow: 'truncate' } },
     series: [{
       type: 'bar',
       barWidth: 13,
-      data: sortedRows.map((row) => ({ name: row.stateName, value: row.bevPenetrationPct, itemStyle: { color: row.stateName === selectedState ? colors.selected : colors.navyAccent, borderRadius: [0, 4, 4, 0] } })),
-      label: { show: true, position: 'right', color: colors.navy, fontSize: 10, formatter: (params: Record<string, unknown>) => formatPercent(Number(params.value), 2) },
+      data: sortedRows.map((row) => ({ name: row.stateName, value: row.bevPenetrationPct, itemStyle: { color: row.stateName === selectedState ? colors.mediumForest : colors.olive, borderRadius: [0, 4, 4, 0] } })),
+      label: { show: true, position: 'right', color: colors.deepForest, fontSize: 10, formatter: (params: Record<string, unknown>) => formatPercent(Number(params.value), 2) },
     }],
   }
 }
@@ -158,6 +157,8 @@ export function GeographicView({ data, geoJson }: GeographicViewProps) {
   const mostCharging = maximumBy(data.stateCharging, (row) => row.chargingPointCount)
   const highestPenetration = maximumBy(data.stateComparison, (row) => row.bevPenetrationPct)
   const highestFastShare = maximumBy(data.stateCharging, (row) => row.fastPointSharePct)
+  const mapMin = Math.min(...data.stateCharging.map((row) => row.chargingPointCount))
+  const mapMax = Math.max(...data.stateCharging.map((row) => row.chargingPointCount))
 
   const mapOption = useMemo(() => buildMapOption(data, selectedState), [data, selectedState])
   const rankingOption = useMemo(() => buildRankingOption(data.stateCharging, selectedState), [data.stateCharging, selectedState])
@@ -229,11 +230,18 @@ export function GeographicView({ data, geoJson }: GeographicViewProps) {
 
       <div className="dashboard-grid dashboard-grid--geo-main">
         <ChartCard title="Germany State Map" subtitle="Charging point count · click a state to highlight related views" className="chart-card--map" note="Local geometry: 16 Bundesländer; attribution and source license are documented below the map.">
-          <EChart option={mapOption} height={410} ariaLabel="Interactive choropleth map of Germany's 16 federal states by charging point count" onEvents={{ click: selectStateFromParams }} />
+          <div className="map-visual">
+            <EChart option={mapOption} height={286} ariaLabel="Interactive choropleth map of Germany's 16 federal states by charging point count" onEvents={{ click: selectStateFromParams }} />
+            <div className="map-legend" aria-label="Charging point count map scale">
+              <span>Fewer · {formatCount(mapMin)}</span>
+              <span className="map-legend__scale" aria-hidden="true" />
+              <span>More · {formatCount(mapMax)}</span>
+            </div>
+          </div>
           <p className="map-attribution"><a href="https://github.com/isellsoap/deutschlandGeoJSON" target="_blank" rel="noreferrer">DeutschlandGeoJSON</a> · GIS-DATA / DIVA-GIS · Unlicense</p>
         </ChartCard>
         <ChartCard title="Charging Point Ranking" subtitle="Top ten federal states · absolute point-slot count" className="chart-card--ranking" actions={<span className="chart-inline-label"><span className="legend-dot legend-dot--teal" /> Point slots</span>}>
-          <EChart option={rankingOption} height={410} ariaLabel="Horizontal ranking of the ten German federal states with the most charging points" onEvents={{ click: selectStateFromParams }} />
+          <EChart option={rankingOption} height={286} ariaLabel="Horizontal ranking of the ten German federal states with the most charging points" onEvents={{ click: selectStateFromParams }} />
         </ChartCard>
       </div>
 
@@ -267,7 +275,7 @@ export function GeographicView({ data, geoJson }: GeographicViewProps) {
         </ChartCard>
 
         <ChartCard title="BEV Penetration by State" subtitle="KBA registered stock · July 2026 · all 16 states" className="chart-card--penetration" actions={<span className="chart-inline-label"><span className="legend-dot legend-dot--navy" /> BEV share</span>}>
-          <EChart option={penetrationOption} height={520} ariaLabel="Horizontal comparison of BEV penetration across all 16 German federal states" onEvents={{ click: selectStateFromParams }} />
+          <EChart option={penetrationOption} height={390} ariaLabel="Horizontal comparison of BEV penetration across all 16 German federal states" onEvents={{ click: selectStateFromParams }} />
         </ChartCard>
       </div>
 

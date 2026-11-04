@@ -2,7 +2,7 @@
 
 ## Product intent
 
-The Batch 23 dashboard is a compact two-page executive surface for the
+The Batch 24 dashboard is a compact two-page executive surface for the
 validated local evidence. It answers two questions in sequence:
 
 1. What is the national charging-register picture and how does registered EV
@@ -12,72 +12,107 @@ validated local evidence. It answers two questions in sequence:
 
 The design keeps exact values, dates, source grain and caveats close to the
 visuals. It is deliberately descriptive and does not imply infrastructure
-adequacy or utilization.
+adequacy or utilization. Batch 24 changes presentation and interaction only;
+the data preparation contract and KPI formulas remain those validated in Batch
+23.
 
 ## Visual system
 
-- Canvas: deep navy `#071522` with a slightly lighter header and panel
-  surfaces.
-- Cards: white surfaces with subtle borders and restrained shadows for a
-  high-contrast analytical workspace.
-- Infrastructure: cyan/blue tones.
-- Fast and high-power emphasis: amber.
-- EV stock: green for BEV, purple for PHEV.
-- Typography: system sans-serif, strong numeric hierarchy, compact uppercase
-  eyebrow labels and readable body copy.
-- Layout rhythm: 8 px base spacing, generous panel padding, 14 px card radius.
+The interface uses the approved Batch 24 palette exactly:
+
+- Primary interface: forest `#41653E`, sage `#85AC75`, light sage `#A8C99D`
+  and warm cream `#F1EDC6`.
+- Chart and accent: deep forest `#183A0B`, medium forest `#37601F`, olive
+  green `#98B638` and lime yellow `#E2E049`.
+- Neutral support: a very light sage canvas, white panels, muted green-gray
+  copy and pale green grid/border lines.
+
+Color roles are stable across both pages. Deep forest and medium forest carry
+headline text, selected states and the strongest series; sage and light sage
+carry infrastructure context; olive distinguishes fast/penetration measures;
+lime yellow is reserved for ultra-fast power and the small maintenance status.
+All four charging-power categories remain visually distinct in the default
+state.
+
+Typography is system sans-serif with a strong numeric hierarchy, compact
+uppercase eyebrow labels and readable body copy. Cards use white surfaces,
+subtle green borders, restrained shadows and compact 11 px corners.
+
+## Responsive composition
+
+- The navigation is a compact fixed header (54 px desktop, 58 px narrow
+  layout) with active-page indication. Content reserves the header height, so
+  the bar remains visible during natural vertical scrolling.
+- The wide content frame is capped at 1,480 px. At wide desktop widths the
+  national page uses five KPI columns, a compact donut/history row and a
+  two-column lower chart row. The geographic page uses a map/ranking row and a
+  dense table/penetration row.
+- At narrower widths the KPI/highlight cards collapse to three, two and then
+  one columns; analytical grids collapse to one column before content becomes
+  cramped. Vertical scrolling is allowed; page-level horizontal overflow is
+  suppressed.
+- The comparison table is dense and bounded with its own scroll region. Its
+  sticky header, 16 accessible state rows, visible data bars and compact sort
+  controls keep the audit surface usable without making the whole page
+  excessively tall.
 
 ## Page 1 — National Summary
 
-The page opens with the BNetzA and KBA snapshot pills, then five large KPI
+The page opens with the BNetzA and KBA snapshot pills, then five compact KPI
 cards:
 
 - registered charging equipment;
 - charging-point slots;
 - fast charging points;
-- declared equipment nominal power;
-- national registered BEVs, with PHEVs as a compact supplement.
+- registered BEV stock, with PHEV stock as a compact supplement; and
+- declared equipment nominal power.
 
 The next row combines an interactive four-band charging-power donut with the
 33-observation BEV/PHEV KBA history. The donut uses the mutually exclusive
-normal, fast, high-power and ultra-fast definitions; the line chart keeps
-BEV/PHEV end labels and shows exact stock, date and penetration in tooltips.
+normal, fast, high-power and ultra-fast definitions and keeps all four segments
+visible by default. Its keyboard-accessible legend uses the exact chart
+palette, and selection dims non-selected segments without hiding them. The
+history uses a zero baseline with meaningful `0`, `0.5M`, `1.0M`, `1.5M`,
+`2.0M` and `2.5M` ticks; BEV is deep forest and PHEV is olive.
 
 The lower row contains the horizontal power-band comparison and the current
 equipment-status breakdown. Both charts use zero-based axes and explicit
-numeric labels so small categories are not visually exaggerated.
+numeric labels. The status chart preserves the exact `In Wartung` label and
+the visible value `20`; the small category is given a minimum readable bar
+height and a separate callout, without implying uptime.
 
 ## Page 2 — Geographic View
 
-The page starts with four evidence-led highlights: NRW charging-point scale,
-Hamburg BEV penetration, Sachsen-Anhalt fast-share intensity and the national
-16-state BEV scope. A selection banner then keeps the active state visible and
-offers a clear-selection action.
+The page starts with four evidence-led highlights: the 16-state scope, NRW
+charging-point scale, Hamburg BEV penetration and Sachsen-Anhalt fast-share
+intensity. A selection banner keeps the active state visible and offers a
+clear-selection action.
 
 The main analysis row contains:
 
-- a local Germany state choropleth with a sequential charging-point scale;
-- a top-10 charging-point ranking with visible values and clickable rows.
+- a local green Germany choropleth with all 16 Bundesländer;
+- a compact horizontal legend below the map geometry, labelled with the
+  observed minimum and maximum; and
+- a green top-10 charging-point ranking with visible values and clickable
+  state context.
 
 The state comparison table is the detailed audit surface. It includes all 16
-states, charging points, BEV stock, BEV penetration, fast share, and visible
+states, charging points, BEV stock, BEV penetration, fast share and visible
 data bars for the primary measures. A sort control changes the table order
-without changing the underlying source grain.
-
-The final chart compares BEV penetration by state. Map, ranking, table and
-penetration-chart selections use the same state key so the active context is
-consistent across the page.
+without changing the underlying source grain. The final chart compares BEV
+penetration by state using the same state key as the map, ranking and table.
 
 ## Interaction rules
 
 - Header navigation switches between `#national` and `#geographic` without a
-  server-side route.
-- Donut segments and power bars highlight their selected band and expose exact
-  count/share tooltips.
+  server-side route and keeps an active underline plus `aria-current`.
+- Donut segments and the external power-band legend highlight a selected band;
+  a clear action restores the all-visible default.
 - Map states, ranking rows, table rows and BEV-penetration bars select a state.
 - Selected state rows are keyboard-focusable; Enter/Space activates them.
-- The geographic selection banner clears back to the all-state view.
-- Tooltips always include the relevant date and metric grain.
+- Mouse clicks do not leave a persistent focus outline. Keyboard focus uses a
+  visible lime-yellow `:focus-visible` treatment.
+- Tooltips include the relevant date and metric grain where applicable.
 
 ## Methodology and accessibility
 
@@ -85,5 +120,5 @@ The visible notes explain maximum-per-point power parsing, registered-stock
 meaning, 16-state scope, cross-snapshot timing and the limitation that the
 BNetzA register is a published register rather than a utilization feed. The
 table remains available as an exact-value alternative to the map and charts.
-Buttons, links, and selectable rows use native controls or keyboard handlers;
-the page layout collapses to one column on narrow screens.
+Buttons, links, selects and selectable rows use native controls or keyboard
+handlers. Local assets are used for the map; no external map API is required.

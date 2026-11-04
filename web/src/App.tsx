@@ -75,7 +75,7 @@ export default function App() {
       </main>
 
       <footer className="app-footer">
-        <span>Batch 23 web dashboard · {dashboard?.meta.preparationVersion ?? 'loading'}</span>
+        <span>Validated local web dashboard · {dashboard?.meta.preparationVersion ?? 'loading'}</span>
         <span>Local assets · no external map API</span>
       </footer>
     </div>
