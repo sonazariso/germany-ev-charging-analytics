@@ -25,10 +25,33 @@ This log separates approved decisions, implementation details, and pending propo
   Reassess sooner if a Lines series, user-authored data names, or an
   unformatted tooltip is introduced. Do not publish while the decision,
   licensing, history, Pages, and deployment gates remain open.
-- Status: Pending owner decision; BATCH30_PARTIAL. This entry is not a
-  publication approval and does not resolve the npm advisory.
+- Status: The owner-approved interim risk boundary supersedes the pending
+  choice for this preflight: accept through `2026-12-04` only, with the
+  Lines-series condition unchanged. This remains a time-limited risk record,
+  not a dependency approval or publication approval.
 
 ## Approved decisions
+
+### Batch 33 final publication constraints (2026-11-04)
+
+- Decision: Accept the five documented historical local-path exposures for this
+  publication review; do not rewrite Git history in this batch. Any cleanup is
+  a separate backup-first project requiring its own authorization.
+- Decision: Keep `echarts@5.6.0` and accept its direct moderate advisory only
+  through `2026-12-04`, because the active reports do not use a vulnerable
+  Lines series. Do not silently extend the date or upgrade the dependency in
+  this preflight.
+- Decision: Publish only files with verified redistribution rights and
+  required attribution. The owner instruction does not by itself prove rights
+  for the 34 retained screenshots or seven active branding files.
+- Decision: Require real-device mobile QA for all four routes and independent
+  desktop-hover evidence before publication. The desktop pass is recorded;
+  mobile remains open.
+- Decision: Push, Pages configuration, manual workflow dispatch, and live URL
+  verification are authorized only after every gate passes; none was performed
+  in Batch 33.
+- Status: Recorded owner constraints, not a file-level rights approval or a
+  deployment approval. The current release result is `RELEASE_NO_GO`.
 
 ### Batch 27.1 Report 04 status-only redesign (2026-11-04)
 

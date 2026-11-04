@@ -1,29 +1,42 @@
 # Publication readiness
 
-## Current classification (Batch 32 final public-release gate — 2026-11-04)
+## Current classification (Batch 33 final publication preflight — 2026-11-04)
 
-`BATCH32_READY_FOR_OWNER_SIGNOFF` and **NO-GO for a shared public link**.
-The local four-report code, Node/npm installation, deterministic check, root
-and Pages-base builds, artifact/route smoke, workflow policy, source-term
-evidence, ECharts exposure, and historical-path classification were rechecked.
-The exact routes remain `#national`, `#geographic`, `#urban-rural`, and
-`#fleet-charging`.
+`RELEASE_NO_GO`: the local candidate is technically reproducible, but it is
+not authorized for public publication or a shared live URL. The four routes,
+Pages-base artifact, source-term evidence, current-tree privacy scan, and
+desktop hover pass are recorded in the [Batch 33 preflight report](../reports/batch33_final_publication_preflight.md).
 
-This status means the evidence and owner decision form are ready; it does not
-mean owner approval or deployment. Real-device mobile QA and independent
-desktop hover/click QA remain `NOT-VERIFIED`. The five reachable historical
-path exposures, exact derived-data/map/screenshot/brand redistribution scope,
-ECharts decision, workflow/Pages approval, CI, and live deployment remain open.
-Main ECharts stays at `5.6.0`; the proposed risk acceptance remains explicitly
-time-limited through `2026-12-04` and is not approved or extended silently.
-See the [Batch 32 final gate report](../reports/batch32_final_release_gate.md)
-for the matrix, unfilled owner decisions, and conditional one-time publication
-steps.
+The owner decisions recorded for this batch are: accept the documented five
+historical local-path exposures without rewriting history; accept the direct
+`echarts@5.6.0` moderate advisory only through `2026-12-04` because no
+vulnerable Lines-series use is present; publish only assets with verified
+redistribution rights and attribution; require real-device mobile QA and
+desktop-hover QA; and authorize push/Pages publication only after every gate
+passes. These decisions do not themselves approve any exact screenshot,
+branding, coordinate, or derived-data file.
 
-The public `origin/main` remains `1d63919bcf0abba381449a126d7c7974d4e9c8c1`;
-after the local Batch 32 documentation commit, local `main` is 14 commits
-ahead and no remote state changed. The candidate Pages URL returned HTTP 404
-on 2026-11-04. No live dashboard URL is claimed.
+The remaining blockers are real-device mobile verification, rights evidence
+for 34 retained screenshots, and rights evidence for the seven active brand
+files. Pages settings, CI, push, workflow dispatch, and live-route checks were
+not performed. The LAN production preview for owner mobile QA is
+`http://192.168.178.67:4178/germany-ev-charging-analytics/`; the four routes
+are `#national`, `#geographic`, `#urban-rural`, and `#fleet-charging`.
+
+Fresh Node/npm installation, deterministic check, root and Pages-base builds,
+artifact/route smoke, and the high-confidence current-tree/artifact privacy
+scan passed. BNetzA, KBA, BBSR, and GeoJSON source-term evidence is recorded;
+the BBSR web check was transiently inconsistent, but the direct page and
+preserved workbook usage terms were re-verified. No app, data, dependency,
+history, remote, or deployment change was made for this preflight.
+
+## Batch 32 baseline evidence
+
+Batch 32 established the prior owner-reviewable sign-off and its full evidence
+remains in the [Batch 32 final gate report](../reports/batch32_final_release_gate.md).
+Batch 33 supersedes its pending-decision classification with the owner
+decisions above, while preserving the historical-path, licensing, QA, and
+deployment boundaries.
 
 ## Batch 31 baseline evidence
 
@@ -102,25 +115,26 @@ The analytical facts retain these dates and scopes:
 
 ## Open gates
 
-1. Review the completed Batch 25.1/27 browser evidence and Batch 28
-   clean-checkout build, route, and asset evidence; CI still has to reproduce
-   the workflow after an approved push.
-2. Complete tracked/history privacy and published-asset review.
-3. Confirm source-derived extract, coordinate, screenshot, and map reuse terms.
-4. Confirm MIT code-license intent and repository Pages/environment settings.
-5. Review and approve the local workflow-only guard correction, record the
-   risk/remediation decision for the two npm advisories, and obtain explicit
-   owner approval before any push or manual Pages dispatch.
+1. Complete real-device mobile portrait/landscape QA for all four routes. The
+   desktop hover pass is complete, but it is not a substitute for mobile.
+2. Produce rights/attribution evidence or remove from the release inventory all
+   34 retained screenshots and seven active branding files. A prompt-level
+   owner decision is not evidence of third-party redistribution terms.
+3. After gates 1–2, recheck the exact staged inventory, configure Pages,
+   push the approved local commits, dispatch the manual workflow, and verify
+   the live four-route URL. None of these publication actions was performed.
+4. Keep the owner-approved ECharts `5.6.0` risk boundary unchanged through
+   `2026-12-04`; do not upgrade or silently extend it in this preflight.
 
-The tracked/staged-tree privacy scan found no credentials, raw workbooks,
-DuckDB/WAL files, unapproved source binaries or real personal paths. Expected
-ignored source workbooks and analysis databases remain local and outside the
-publication artifact. The current brand binary is the supplied exact-recolor
-icon size set documented in the attribution notice; the photographic hero was
-removed in Batch 25.1. The reachable Git history still
+The tracked/staged-tree and generated-artifact scans found no credentials, raw
+workbooks, DuckDB/WAL files, unapproved source binaries or real personal paths.
+Expected ignored source workbooks and analysis databases remain local and
+outside the publication artifact. The current brand binary is the supplied
+exact-recolor icon size set documented in the attribution notice; the
+photographic hero was removed in Batch 25.1. The reachable Git history still
 contains personal absolute paths in five commits from earlier operational
-reports. Do not publish until the owner approves a history-cleanup plan with a
-separately verified backup; no history rewrite was performed in Batch 28.
+reports. Per the Batch 33 owner decision, that documented exposure is accepted
+for this publication review; no history rewrite was performed or authorized.
 
 An existing `origin` remote is configured. Batch 26 performed read-only remote
 and HTTP checks but did not add, change, fetch, push, upload, or publish through
@@ -161,10 +175,10 @@ path-change commits identified by the Batch 24 audit remain reachable:
 
 The scan found no credentials, tokens, raw workbooks, DuckDB/WAL files or
 private directories in the audited material. Because the repository is public,
-`.gitignore` cannot remove the historical strings. A full owner-approved
-history cleanup with a separately verified backup, review of all reachable
-refs and coordinated force-push is required before publication. No rewrite or
-force-push was attempted.
+`.gitignore` cannot remove the historical strings. The owner accepted the
+exposure for this release review without a history rewrite; any future cleanup
+remains a separate backup-first project and must not be inferred from this
+documentation commit.
 
 ## Batch 30 ECharts exposure and compatibility evidence
 

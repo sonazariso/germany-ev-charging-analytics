@@ -2,6 +2,25 @@
 
 This changelog records project milestones and local repository changes. Historical Batch 01–03 entries describe work evidenced by local reports; they do not imply historical Git commits or inferred dates.
 
+## 2026-11-04 — Batch 33 final publication preflight
+
+- Recorded `RELEASE_NO_GO` after reviewing the exact tracked inventory and the
+  13-file Pages artifact. The four local routes, production smoke checks,
+  deterministic check, root/Pages-base builds, current-tree/artifact privacy
+  scan, and independent desktop hover pass are verified.
+- Recorded the owner decisions to accept the documented historical paths, to
+  accept the direct ECharts `5.6.0` moderate advisory only through
+  `2026-12-04`, and to authorize publication only for assets with verified
+  rights and attribution after all QA gates pass.
+- Re-verified BNetzA, KBA, BBSR, and GeoJSON source-term evidence. Real-device
+  mobile QA remains open; rights evidence remains open for 34 retained
+  screenshots and seven active branding files. No app, data, dependency,
+  history, remote, push, Pages dispatch, upload, or deployment changed.
+- Started the LAN production preview at
+  `http://192.168.178.67:4178/germany-ev-charging-analytics/` for owner mobile
+  QA and updated the publication, attribution, license, checklist, decision,
+  status, and private Persian reference records.
+
 ## 2026-11-04 — Batch 32 final public-release gate
 
 - Prepared `BATCH32_READY_FOR_OWNER_SIGNOFF` with a definitive local gate

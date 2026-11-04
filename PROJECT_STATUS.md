@@ -2,7 +2,48 @@
 
 ## Current Batch
 
-Batch 32 is the current final public-release gate. It is
+Batch 33 is the current final publication preflight. Its result is
+`RELEASE_NO_GO`: the four-route local candidate, Pages-base artifact,
+source-term evidence, current-tree privacy scan, and independent desktop-hover
+pass are verified, but real-device mobile QA and exact rights evidence for 34
+retained screenshots and seven active branding files remain open. The owner
+accepted the documented historical local-path exposure without a history
+rewrite and accepted the direct `echarts@5.6.0` moderate advisory only through
+`2026-12-04`, with no vulnerable Lines-series use identified. Publication is
+authorized only after every gate passes. No app, data, dependency, history,
+remote, push, dispatch, upload, or deployment change was made in Batch 33.
+
+The current implementation contains four routes:
+`#national`, `#geographic`, `#urban-rural`, and `#fleet-charging`. The desktop
+hover pass verified representative tooltips on all four. The owner mobile-QA
+preview is available at
+`http://192.168.178.67:4178/germany-ev-charging-analytics/`; this LAN URL is
+not a public deployment and the Mac host cannot independently prove its own
+LAN hairpin path.
+
+Current publication statuses are `RELEASE_NO_GO`,
+`PUBLIC_REPOSITORY_VERIFIED`, `LOCAL_BUILD_VERIFIED`,
+`WORKFLOW_GUARD_CORRECTED_LOCALLY`, `ROUTE_ASSET_SMOKE_PASS`,
+`NPM_VALIDATION_PARTIAL`, `HISTORY_OWNER_ACCEPTED`, `SOURCE_TERMS_VERIFIED`,
+`SCREENSHOT_RIGHTS_NOT_VERIFIED`, `BRANDING_RIGHTS_NOT_VERIFIED`,
+`MOBILE_QA_NOT_VERIFIED`, `DESKTOP_HOVER_QA_VERIFIED`, `PAGES_NOT_DEPLOYED`,
+and `PUBLICATION_NOT_READY`. Fresh `npm ci`, `npm run check`, root build, and
+Pages-base build passed. Full and production-only audits report exactly one
+moderate direct ECharts finding, accepted only through the owner decision date.
+
+The generated Pages artifact contains 13 files and passed route/asset smoke.
+The current tracked tree and artifact contain no high-confidence secrets,
+private paths, raw workbooks, databases, or uncontrolled export matches. The
+BNetzA, KBA, BBSR, and GeoJSON source terms are recorded; BBSR had one
+transient web retrieval inconsistency, while direct page/workbook evidence was
+rechecked. The full matrix is in
+[`reports/batch33_final_publication_preflight.md`](reports/batch33_final_publication_preflight.md).
+The private Persian reference was updated outside this repository and must
+remain outside Git.
+
+## Batch 32 baseline
+
+Batch 32 was the prior final public-release gate. It was
 `BATCH32_READY_FOR_OWNER_SIGNOFF`: local route/build/asset/workflow evidence
 and the unfilled owner decision form are complete, but the release remains
 NO-GO pending source and asset redistribution approval, historical-path

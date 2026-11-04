@@ -1,5 +1,20 @@
 # License and reuse decision
 
+## Batch 33 owner decision and current boundary — 2026-11-04
+
+The owner accepted the documented historical local-path exposure without a
+Git-history rewrite and accepted the direct `echarts@5.6.0` moderate advisory
+only through `2026-12-04`, with no vulnerable Lines-series use identified.
+Neither decision extends MIT to data or visual assets. Publication is limited
+to files with verified redistribution rights and required attribution.
+
+For this preflight, BNetzA, KBA, BBSR, and GeoJSON source-term evidence is
+recorded, while the exact redistribution rights for 34 retained screenshots
+and seven active branding files remain unverified. The release decision is
+therefore `RELEASE_NO_GO`; do not push or deploy until those assets are
+approved or removed and real-device mobile QA is complete. See the [Batch 33
+preflight report](../reports/batch33_final_publication_preflight.md).
+
 ## Current state
 
 The tracked root [`LICENSE`](../LICENSE) is an MIT license for project code

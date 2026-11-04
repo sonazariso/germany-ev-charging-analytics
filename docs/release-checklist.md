@@ -4,6 +4,28 @@ Use this checklist for a future public GitHub/Pages release. A checked item
 must be supported by current evidence; do not mark a gate complete because a
 file merely exists.
 
+## Batch 33 final publication preflight — 2026-11-04
+
+Result: `RELEASE_NO_GO`. The local production artifact, source-term evidence,
+current-tree privacy scan, and desktop hover pass are complete. The owner
+accepted the historical-path exposure and the direct ECharts moderate advisory
+through `2026-12-04`, but publication remains conditional on real-device
+mobile QA and verified rights/attribution for 34 retained screenshots and
+seven active branding files.
+
+- [x] Four local hash routes and the Pages-subpath artifact load from the LAN production preview.
+- [x] `npm ci`, deterministic check, root build, and Pages-base build passed; audit boundary is recorded.
+- [x] Desktop hover/tooltips were verified independently on all four routes.
+- [x] Current tracked files, reachable history classification, and generated artifact were reviewed; no history rewrite was performed.
+- [ ] Real-device mobile portrait/landscape QA completed for all four routes.
+- [ ] Exact screenshot and branding rights/attribution verified or the files excluded.
+- [ ] Pages settings, push, manual dispatch, and live four-route verification completed.
+
+The LAN preview is `http://192.168.178.67:4178/germany-ev-charging-analytics/`.
+The full matrix and conditional one-time publication procedure are in the
+[Batch 33 final publication preflight](../reports/batch33_final_publication_preflight.md).
+No push, dispatch, upload, or deployment was performed.
+
 ## Batch 32 final gate — 2026-11-04
 
 Result: `BATCH32_READY_FOR_OWNER_SIGNOFF`; publication status: **NO-GO** until

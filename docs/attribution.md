@@ -3,6 +3,30 @@
 Code is covered by the tracked [MIT license](../LICENSE). Official data and
 third-party geometry are separate and retain their own terms.
 
+## Batch 33 final asset-rights preflight — 2026-11-04
+
+The source-term evidence was rechecked for the exact local candidate. BNetzA
+remains CC BY 4.0 with `bundesnetzagentur.de` attribution; KBA FZ 27 remains
+under Datenlizenz Deutschland – Namensnennung 2.0; the BBSR workbook usage
+sheet records Datenlizenz Deutschland – Namensnennung – Version 2.0 and the
+recommended BBSR attribution; and the copied state GeoJSON remains attributed
+to GIS-DATA / DIVA-GIS under its Unlicense source notice. The BBSR web check
+was transiently inconsistent, so the direct page response and preserved
+workbook usage record are documented together rather than treated as a blanket
+approval.
+
+The active candidate contains transformed/aggregated JSON, copied state
+geometry with coordinates, seven branding files (favicon plus six PNGs), and
+no hero/banner. The repository retains 34 historical visual-QA screenshots.
+Source terms support the named data use, but no third-party redistribution
+right was inferred for the exact screenshot or owner-supplied branding files.
+Those 41 visual assets remain `RIGHTS-NOT-VERIFIED` and are blockers unless
+documented rights/attribution are added or the files are excluded from the
+publication inventory.
+
+The complete file inventory, checksums, source URLs, and release decision are
+in the [Batch 33 final publication preflight](../reports/batch33_final_publication_preflight.md).
+
 ## Batch 32 source-rights gate — 2026-11-04
 
 The final gate rechecked the cited source pages and the active artifact

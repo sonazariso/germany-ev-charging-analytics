@@ -1,5 +1,28 @@
 # GitHub publication checklist
 
+## Batch 33 final preflight — 2026-11-04
+
+Result: `RELEASE_NO_GO`. The owner accepted the documented historical paths,
+accepted the `echarts@5.6.0` advisory only through `2026-12-04`, and authorized
+publication conditionally after all gates pass. Local check/build/artifact
+validation and independent desktop hover verification passed. Real-device
+mobile QA, rights evidence for 34 retained screenshots and seven active brand
+files, Pages configuration, CI, push, dispatch, and live-route verification
+remain incomplete.
+
+The exact evidence and conditional publication sequence are in the [Batch 33
+final publication preflight](../reports/batch33_final_publication_preflight.md).
+
+- [x] Current tracked tree and generated Pages artifact scanned for high-confidence secrets, private paths, raw workbooks, databases, and uncontrolled outputs.
+- [x] Node/npm install, deterministic check, root build, and Pages-base build passed; audit remains one owner-accepted moderate direct ECharts finding through `2026-12-04`.
+- [x] Four route shells and required data/map/attribution/branding assets passed local production smoke checks.
+- [x] Desktop hover evidence was independently completed for all four routes.
+- [ ] Real-device mobile portrait/landscape QA completed for all four routes.
+- [ ] Exact screenshot and branding redistribution rights/attribution verified, or those files removed from the release inventory.
+- [ ] Pages settings, approved push, manual workflow dispatch, live URL, and public four-route checks completed.
+
+No push, dispatch, upload, or deployment was performed in Batch 33.
+
 ## Batch 32 final gate — 2026-11-04
 
 Result: `BATCH32_READY_FOR_OWNER_SIGNOFF`; publication recommendation: **NO-GO
