@@ -8,10 +8,20 @@ is a publication mechanism, not proof that a public site exists. On
 `https://sonazariso.github.io/germany-ev-charging-analytics/` returned HTTP 404.
 No deployed dashboard or sharing URL is verified.
 
+## Batch 32 public/local boundary — 2026-11-04
+
+The public `origin/main` is still `1d63919bcf0abba381449a126d7c7974d4e9c8c1`;
+its tracked tree has no `.github/workflows/deploy-pages.yml` and contains the
+older two-route application. The manual-only workflow, four-report application,
+and publication documentation described below exist on local `main`, which is
+14 commits ahead after the local Batch 32 documentation commit. The workflow
+is therefore a local publication candidate, not a public CI contract.
+No push, dispatch, upload, deployment, or Pages settings change has occurred.
+
 ## Workflow behavior
 
-- Trigger: `workflow_dispatch` only; there is no `push` or `pull_request`
-  trigger.
+- Local-candidate trigger: `workflow_dispatch` only; there is no `push` or
+  `pull_request` trigger. The public remote does not contain this workflow yet.
 - Build: `npm ci`, `npm run check`, and the real `npm run build` under `web/`
   using `web/package-lock.json` and Node.js 22.
 - Base path: `VITE_BASE_PATH=/germany-ev-charging-analytics/` is supplied for

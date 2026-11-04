@@ -40,3 +40,15 @@
 claimed. The manual workflow's obsolete guard for the removed hero asset was
   corrected locally in Batch 28, but the workflow still requires owner review,
   push, CI validation and explicit dispatch approval.
+
+## Batch 32 publication boundary
+
+The local Pages-base artifact and all four hash-route shells/assets return
+successfully from a temporary local preview. This does not verify a GitHub
+Pages deployment, real-device mobile layout, or independent desktop pointer
+hover behavior. Historical 150% browser-zoom evidence is a responsive proxy,
+not a real mobile device test. The current release remains `NO-GO` until the
+owner resolves source/asset rights, historical paths, ECharts, device/browser
+QA, workflow/Pages settings, CI, and live-route checks. The former hero/banner
+is absent from the active artifact; the remaining icon set and any retained
+screenshots have separate redistribution decisions.

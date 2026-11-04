@@ -3,6 +3,48 @@
 Code is covered by the tracked [MIT license](../LICENSE). Official data and
 third-party geometry are separate and retain their own terms.
 
+## Batch 32 source-rights gate — 2026-11-04
+
+The final gate rechecked the cited source pages and the active artifact
+boundary. The BNetzA notice continues to link the public register to CC BY 4.0;
+the KBA GovData record identifies the Kraftfahrt-Bundesamt dataset and the
+DL-DE/by-2.0 text permits copying, processing, combining, and transmission
+with the provider, license/link, dataset URI, and changed-data notice where
+supplied. BBSR availability was inconsistent in this batch: the web source
+check returned HTTP 503 while the direct Node Markdown-link probe returned
+HTTP 200, so its local manifest/workbook record remains pending external
+re-verification. The copied GeoJSON source remains attributed to
+GIS-DATA/DIVA-GIS and the Unlicense source repository.
+
+The active web artifact contains transformed/aggregated CSV/JSON outputs, the
+copied state geometry (and its coordinates), six recolored icon PNGs plus a
+favicon, and no photographic/generated hero. The active CSV/JSON outputs do
+not contain point-location coordinate fields. Historical screenshots and any
+retained hero are outside the active Pages artifact. These facts document
+modifications and scope; they do not approve redistribution. Owner/legal
+review must approve or reject each exact release asset and the runtime/source
+notice placement before publication.
+
+## Batch 31 source-term recheck — 2026-11-04
+
+The current release review rechecked the source notices and separated the
+release materials by scope:
+
+| Material | Current evidence and access date | Term / required credit | Batch 31 status |
+|---|---|---|---|
+| BNetzA Ladesäulenregister | [Official usage notice](https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/E-Mobilitaet/Ladesaeulenkarte/start.html), checked 2026-11-04; local source identity in `config/sources.json` | CC BY 4.0; `bundesnetzagentur.de` | Source use and transformation are supported with attribution. Exact fields, identifiers, coordinates, screenshots, and derived release packaging still require owner/legal confirmation. |
+| KBA FZ 27 | [GovData record](https://www.govdata.de/suche/daten/fz-27-2026-bestand-an-kraftfahrzeugen-und-kraftfahrzeuganhangern-nach-ausgewahlten-merkmalen-bu) and [DL-DE/by-2.0 text](https://www.govdata.de/dl-de/by-2-0), checked 2026-11-04 | Datenlizenz Deutschland – Namensnennung 2.0; provider `Kraftfahrt-Bundesamt`; license/link, dataset URI, and change notice where applicable | Copying/processing/combining is supported by the license terms; exact changed CSV/JSON asset scope and source-note placement remain owner/legal gates. |
+| BBSR reference | Local `data/reference/bbsr_source_manifest.json` and preserved workbook usage record checked 2026-11-02; web source check returned HTTP 503 while the direct Node link probe returned HTTP 200 on 2026-11-04 | Datenlizenz Deutschland – Namensnennung – Version 2.0; `Bundesinstitut für Bau-, Stadt- und Raumforschung: Laufende Raumbeobachtung des BBSR` | Availability/source-note evidence is inconsistent. The tracked CSV and dashboard outputs are changed/derived references and remain unapproved for release until externally re-verified and reviewed. |
+| State-map GeoJSON | Local [`geo-attribution.md`](../web/public/data/geo-attribution.md), source [README](https://github.com/isellsoap/deutschlandGeoJSON/blob/main/README.md), and [license](https://github.com/isellsoap/deutschlandGeoJSON/blob/main/LICENSE.md), checked 2026-11-04 | Unlicense/public-domain dedication; retain GIS-DATA / DIVA-GIS credit and source URLs | Local credit and checksum are present. Owner approval is still required for redistribution of the exact copied geometry and any screenshots. |
+| Brand assets and screenshots | Owner-supplied exact-recolor icon set and retained visual-QA captures | No Adobe/account redistribution term or blanket data-license extension is assumed | Owner approval is required. The photographic hero is removed from the active artifact. |
+
+These terms do not approve a release package. Raw workbooks are ignored and
+remain local; tracked derived CSV/JSON, aggregated presentation data,
+coordinates, screenshots, and branding must each be included or excluded by
+the owner-approved release inventory. The runtime currently carries map
+provenance and source dates but does not display the complete BNetzA/KBA/BBSR
+license notices; no dashboard design change was made in Batch 31.
+
 ## BNetzA
 
 Source: [Bundesnetzagentur E-Mobilität](https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/E-Mobilitaet/start.htm),

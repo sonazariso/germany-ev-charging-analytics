@@ -1,5 +1,47 @@
 # GitHub publication checklist
 
+## Batch 32 final gate — 2026-11-04
+
+Result: `BATCH32_READY_FOR_OWNER_SIGNOFF`; publication recommendation: **NO-GO
+until owner/external gates clear**. Local Node/npm, lockfile, check, default
+and Pages-base builds, generated artifact, four route shells, required assets,
+workflow policy, source evidence, and history classification were rechecked.
+The candidate Pages URL remains HTTP 404; no official sharing URL is verified.
+
+The full matrix and exact conditional Push origin → Pages settings → manual
+workflow → live verification sequence are in
+[`reports/batch32_final_release_gate.md`](../reports/batch32_final_release_gate.md).
+
+- [ ] Owner explicitly decides historical-path acceptance versus a separate backup-first rewrite project.
+- [ ] Owner/legal reviewer approves the exact derived-data, coordinate/map, screenshot, branding, and source-notice inventory; BBSR availability was inconsistent (web source check HTTP 503; direct Node probe HTTP 200) and remains pending.
+- [ ] Owner chooses ECharts `6.1.0` follow-up or expressly accepts `5.6.0` risk through `2026-12-04`.
+- [ ] Owner supplies/independently confirms real mobile and desktop hover/click evidence, or explicitly accepts the missing checks.
+- [ ] Owner approves the local workflow correction, public push, Pages source, manual dispatch, and live four-route verification.
+
+No item above is checked on the owner’s behalf. No push, dispatch, upload, or
+deployment has been performed.
+
+## Batch 31 current assessment — 2026-11-04
+
+Result: `BATCH31_PARTIAL`; publication recommendation: **NO-GO pending owner
+and external gates**. Fresh Node 22/npm 10 validation, clean-checkout builds,
+root/Pages-base preview smoke, route/asset checks, and workflow inspection
+passed locally. The main `echarts@5.6.0` audit still has one moderate finding;
+true mobile and independent desktop hover evidence is not verified; five
+historical commits retain personal/private machine paths; exact derived-data,
+map, screenshot, and brand redistribution approval is open; and no push,
+workflow dispatch, or deployment occurred.
+
+The full decision matrix, licensing table, path classification, QA protocol,
+and command results for the local candidate are in
+[`reports/batch31_publication_signoff.md`](../reports/batch31_publication_signoff.md).
+
+- [ ] Owner decides history acceptance, backup-first rewrite, or sanitized new repository.
+- [ ] Owner/legal reviewer approves the exact raw/derived/aggregated/map/screenshot/brand release inventory and source notices.
+- [ ] Owner chooses ECharts 6.1.0 follow-up or expressly accepts the existing proposed risk through `2026-12-04`.
+- [ ] Owner supplies real mobile and independent desktop hover/click screenshots for all four routes.
+- [ ] Owner approves workflow, Pages settings, push, manual dispatch, and live-route verification.
+
 ## Batch 28 status snapshot — 2026-11-04
 
 - Public repository: `https://github.com/sonazariso/germany-ev-charging-analytics`.

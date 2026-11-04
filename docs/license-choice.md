@@ -45,3 +45,31 @@ These findings distinguish:
 Batch 28 did not declare any of the derived extract, coordinate, screenshot,
 historical-workbook or owner-supplied icon redistribution cases approved. The
 owner/legal review and exact release asset decision remain open.
+
+## Batch 31 sign-off status — 2026-11-04
+
+Batch 31 rechecked the current BNetzA and KBA notices and the preserved BBSR
+and map records. The evidence supports the documented source terms, but does
+not approve the exact release package. The tracked dashboard JSON/CSV outputs
+are changed or aggregated presentation artifacts; map geometry, screenshots,
+and the owner-supplied/recolored icon set are separate decisions. The BBSR
+official page returned HTTP 503 during the current check, so its local
+manifest record remains evidence pending external re-verification.
+
+Status: `NEEDS_EXTERNAL_VERIFICATION` / `OWNER_APPROVAL_REQUIRED`. Keep the
+MIT code license distinct from all data and asset terms, and do not mark the
+publication gate complete until the owner/legal reviewer signs the exact
+release inventory and required source notices.
+
+## Batch 32 final gate status — 2026-11-04
+
+`BATCH32_READY_FOR_OWNER_SIGNOFF` does not change the license decision. The
+active release candidate consists of MIT code/documentation, transformed or
+aggregated BNetzA/KBA/BBSR CSV/JSON outputs, copied GeoJSON with coordinates,
+and owner-supplied/recolored branding. The former hero is absent; screenshots
+are historical evidence unless separately retained. BNetzA/KBA/GeoJSON source
+terms are documented, but BBSR availability was inconsistent in this batch
+(web source check HTTP 503; direct Node link probe HTTP 200). Exact
+redistribution of derived outputs, geometry, coordinates, screenshots, and
+branding remains `OWNER-APPROVAL-REQUIRED`. No approval is inferred from the
+local build or source-license text.

@@ -1,6 +1,39 @@
 # Publication readiness
 
-## Current classification (Batch 30 ECharts trial — 2026-11-04)
+## Current classification (Batch 32 final public-release gate — 2026-11-04)
+
+`BATCH32_READY_FOR_OWNER_SIGNOFF` and **NO-GO for a shared public link**.
+The local four-report code, Node/npm installation, deterministic check, root
+and Pages-base builds, artifact/route smoke, workflow policy, source-term
+evidence, ECharts exposure, and historical-path classification were rechecked.
+The exact routes remain `#national`, `#geographic`, `#urban-rural`, and
+`#fleet-charging`.
+
+This status means the evidence and owner decision form are ready; it does not
+mean owner approval or deployment. Real-device mobile QA and independent
+desktop hover/click QA remain `NOT-VERIFIED`. The five reachable historical
+path exposures, exact derived-data/map/screenshot/brand redistribution scope,
+ECharts decision, workflow/Pages approval, CI, and live deployment remain open.
+Main ECharts stays at `5.6.0`; the proposed risk acceptance remains explicitly
+time-limited through `2026-12-04` and is not approved or extended silently.
+See the [Batch 32 final gate report](../reports/batch32_final_release_gate.md)
+for the matrix, unfilled owner decisions, and conditional one-time publication
+steps.
+
+The public `origin/main` remains `1d63919bcf0abba381449a126d7c7974d4e9c8c1`;
+after the local Batch 32 documentation commit, local `main` is 14 commits
+ahead and no remote state changed. The candidate Pages URL returned HTTP 404
+on 2026-11-04. No live dashboard URL is claimed.
+
+## Batch 31 baseline evidence
+
+Batch 31 established the prior owner-reviewable sign-off and its full evidence
+remains in the [Batch 31 report](../reports/batch31_publication_signoff.md).
+Batch 32 re-ran the scoped local checks and carries forward its explicit
+distinction between historical Chrome/narrow-layout evidence and unavailable
+real-device/independent hover evidence.
+
+## Batch 30 baseline evidence
 
 - `LOCAL_SUBPATH_BUILD_VERIFIED`: Batch 28 reproduced the root and
   `/germany-ev-charging-analytics/` builds in a disposable clean clone and
@@ -13,11 +46,11 @@
 - `PAGES_NOT_DEPLOYED`: the candidate URL
   `https://sonazariso.github.io/germany-ev-charging-analytics/` returned HTTP
   404 on 2026-11-04. No exact sharing URL is verified.
-- `GITHUB_DOCS_PARTIAL`: the public documentation kit and manual-only Pages
-  workflow are present. Batch 28 removed the stale generated-file assertion
-  for the hero asset removed in Batch 25.1, but the local correction has not
-  been pushed or dispatched; owner/legal approvals, the remaining ECharts
-  advisory decision, CI execution and deployment evidence remain open.
+- `GITHUB_DOCS_PARTIAL`: the local documentation kit and manual-only Pages
+  workflow are present. The public `origin/main` at `1d63919` has not received
+  the local Batch 28 guard correction or the later four-report documentation;
+  owner/legal approvals, the remaining ECharts advisory decision, CI execution
+  and deployment evidence remain open.
 - `NPM_VALIDATION_PARTIAL`: Node.js `22.23.4` and npm `10.9.9` are available.
   Batch 29 updated Vite `7.1.7` to `7.3.7` and the required locked `esbuild`
   `0.25.12` to `0.28.2`. `npm ci`, `npm run check`, the root build and the

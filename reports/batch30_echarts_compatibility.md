@@ -31,9 +31,8 @@ risk acceptance through 2026-12-04. Publication remains blocked.
   Batch 28 publication report, the Batch 29 dependency report, and the approved
   dashboard design documents before testing.
 - Main HEAD was 5e02f53 (Batch 29) with a clean worktree.
-- The trial ran in disposable worktree
-  /private/tmp/germany-ev-charging-analytics-batch30-echarts6 at the exact
-  Batch 29 commit. Its only tracked changes were web/package.json and
+- The trial ran in a disposable worktree at the exact Batch 29 commit. Its
+  only tracked changes were web/package.json and
   web/package-lock.json.
 - The main application source, CSS, assets, data, KPI calculations, workflows,
   history, remote state, and publication state were not changed. Nothing was

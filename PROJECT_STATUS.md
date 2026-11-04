@@ -2,19 +2,19 @@
 
 ## Current Batch
 
-Batch 30 is the current ECharts advisory exposure and compatibility-trial pass.
-It is `BATCH30_PARTIAL`: the main application remains on `echarts@5.6.0` with
-one moderate direct-production audit finding, while a disposable
-`echarts@6.1.0` trial passed clean audits, checks, root/Pages-base builds,
-four-route browser QA, representative interactions and visual comparison.
-Source review found no `type: 'lines'` series in the four reports; the only
-`type: 'line'` series are the two numeric National-history series with an
-explicit confined formatter. The trial is evidence for a follow-up upgrade,
-not permission to mutate main. The available browser UI supplied a 150%
-responsive-layout proxy rather than a true mobile device viewport, so owner
-approval and true mobile-width QA remain open. Node.js `22.23.4` and npm
-`10.9.9` remain available at `/usr/local/bin`. No push, dispatch, upload or
-deployment occurred.
+Batch 32 is the current final public-release gate. It is
+`BATCH32_READY_FOR_OWNER_SIGNOFF`: local route/build/asset/workflow evidence
+and the unfilled owner decision form are complete, but the release remains
+NO-GO pending source and asset redistribution approval, historical-path
+treatment, the ECharts decision, real mobile and independent desktop hover
+evidence, workflow approval, Pages settings, CI, and deployment. The main
+application remains on `echarts@5.6.0` with one moderate direct-production
+audit finding. Batch 30's isolated `echarts@6.1.0` trial is evidence for a
+separate follow-up, not permission to mutate main. The proposed interim risk
+acceptance remains expressly pending through `2026-12-04` and must not be
+silently extended. Node.js `22.23.4` and npm `10.9.9` remain available. No
+push, dispatch, upload, deployment, dependency upgrade, or history rewrite
+occurred.
 
 The current implementation contains four routes:
 `#national`, `#geographic`, `#urban-rural`, and `#fleet-charging`. The first
@@ -25,22 +25,36 @@ no simulator, target inputs, proposed-addition calculations, map, BBSR join,
 registration-region selector or official adequacy threshold. Tableau is
 historical archive evidence, not the current delivery path.
 
-Current publication statuses are `PUBLIC_REPOSITORY_VERIFIED`,
-`LOCAL_BUILD_VERIFIED`, `WORKFLOW_GUARD_CORRECTED_LOCALLY`,
-`NPM_VALIDATION_PARTIAL`,
-`PAGES_NOT_DEPLOYED`, `GITHUB_DOCS_PARTIAL`, `WEB_DASHBOARD_VERIFIED` and
-`PUBLICATION_NOT_READY`. The public repository
+Current publication statuses are `BATCH32_READY_FOR_OWNER_SIGNOFF`,
+`PUBLIC_REPOSITORY_VERIFIED`, `LOCAL_BUILD_VERIFIED`,
+`WORKFLOW_GUARD_CORRECTED_LOCALLY`, `ROUTE_ASSET_SMOKE_PASS`,
+`NPM_VALIDATION_PARTIAL`, `HISTORY_OWNER_APPROVAL_REQUIRED`,
+`LICENSING_NEEDS_EXTERNAL_VERIFICATION`,
+`MOBILE_HOVER_QA_NOT_VERIFIED`, `PAGES_NOT_DEPLOYED`,
+`GITHUB_DOCS_PARTIAL`, `WEB_DASHBOARD_VERIFIED` and `PUBLICATION_NOT_READY`.
+The public repository
 `https://github.com/sonazariso/germany-ev-charging-analytics` was reachable
-anonymously on 2026-11-04; the candidate Pages URL
+anonymously on 2026-11-04 at `origin/main` commit `1d63919bcf0…`; after the
+local Batch 32 documentation commit, local `main` is 14 commits ahead and no
+remote state changed. The candidate Pages URL
 `https://sonazariso.github.io/germany-ev-charging-analytics/` returned HTTP 404,
 so no live dashboard or sharing URL is claimed. No push, dispatch, upload or
 deployment occurred.
 
 Other open gates are owner-approved history remediation, source-derived and
 map/brand redistribution licensing, the ECharts dependency decision, Pages
-settings, and explicit owner approval before pushing or dispatching the manual
-workflow. The workflow-only stale hero-file guard was corrected locally by
-Batch 28 and has not been pushed or dispatched.
+settings, real-device/browser evidence, and explicit owner approval before
+pushing or dispatching the manual workflow. The workflow-only stale hero-file
+guard was corrected locally by Batch 28 and has not been pushed or dispatched.
+
+The full Batch 32 gate matrix, owner decision form and conditional publication
+steps are in
+[`reports/batch32_final_release_gate.md`](reports/batch32_final_release_gate.md).
+The Batch 31 baseline sign-off remains in
+[`reports/batch31_publication_signoff.md`](reports/batch31_publication_signoff.md).
+The four exact active routes are `#national`, `#geographic`, `#urban-rural`,
+and `#fleet-charging`; the active report names and contracts are not inferred
+from historical Tableau material.
 
 The private Persian KPI reference was updated outside this repository and
 must remain outside Git. At the start of the Batch 28 audit, the uncommitted

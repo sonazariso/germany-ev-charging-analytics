@@ -2,6 +2,60 @@
 
 This changelog records project milestones and local repository changes. Historical Batch 01–03 entries describe work evidenced by local reports; they do not imply historical Git commits or inferred dates.
 
+## 2026-11-04 — Batch 32 final public-release gate
+
+- Prepared `BATCH32_READY_FOR_OWNER_SIGNOFF` with a definitive local gate
+  matrix for the four actual hash routes: `#national`, `#geographic`,
+  `#urban-rural`, and `#fleet-charging`. The result is still **NO-GO** for a
+  shared public link until the unfilled owner decisions are resolved.
+- Re-ran Node `22.23.4`/npm `10.9.9`, `npm ci`, `npm run check`, the default
+  production build, the exact GitHub Pages project-subpath build, production
+  route/asset smoke, the generated-file guard, and the current ECharts source
+  scan. No application, dependency, data, KPI, or asset file changed.
+- Confirmed public `origin/main` at `1d63919bcf0…` versus the validation
+  baseline local `main` at `f06c6f8c33…` (13 local commits ahead), then created
+  the local Batch 32 documentation commit; the current local branch is 14
+  commits ahead. The manual-only workflow name, permissions, base path and
+  artifact contract remain local, and the candidate Pages URL is HTTP 404.
+- Rechecked source rights and active-asset scope. BNetzA/KBA/GeoJSON terms are
+  documented; BBSR availability was inconsistent (web source check HTTP 503;
+  direct Node link probe HTTP 200); exact derived-data, coordinate, map,
+  screenshot and branding release approval remains pending. The former hero is
+  absent from the active artifact.
+- Classified the five historical path exposures, found zero high-confidence
+  secret-format matches and zero sensitive filenames across 40 reachable
+  revisions, and redacted the remaining disposable Batch 30 worktree path.
+  No history rewrite or force-push was performed.
+- Updated the final gate report, publication/readiness/checklist, attribution,
+  license, limitations, status, changelog, and the private Persian KPI
+  reference outside Git. No push, workflow dispatch, upload or deployment was
+  performed.
+
+## 2026-11-04 — Batch 31 publication sign-off, mobile QA & ECharts decision
+
+- Recorded `BATCH31_PARTIAL` and a grounded publication `NO-GO`: the exact
+  four local routes, current `HEAD`/Batch 30 commit, workflow contract, source
+  boundaries, clean-checkout builds, root/Pages-base preview smoke, and fresh
+  Node/npm validation were rechecked.
+- Rechecked BNetzA, KBA, BBSR local-record, map, code-license, derived-data,
+  screenshot, and branding scopes. BNetzA/KBA/map terms and the preserved BBSR
+  record are documented, while exact release-asset redistribution and source
+  notice approval remain open; the BBSR page returned HTTP 503 during the
+  current external check.
+- Reclassified the five reachable historical path exposures: no credential
+  pattern or sensitive source-file name was found, but personal/private paths
+  remain owner-decision-required. The least disruptive proposed route is a
+  separately backed-up isolated rewrite; no rewrite or force-push was run.
+- Kept main `echarts@5.6.0` unchanged. Fresh `npm audit --json` still reports
+  exactly one moderate finding. The isolated Batch 30 `6.1.0` result remains
+  evidence only; the proposed risk-acceptance deadline remains
+  `2026-12-04` and is not automatically approved or extended.
+- Added the Batch 31 report and updated current attribution, license,
+  publication-checklist, status, changelog, and the private Persian KPI
+  reference outside Git. Real mobile and independent desktop hover/click QA
+  remain unverified; no source-code push, Pages dispatch, deployment, or local
+  commit was performed.
+
 ## 2026-11-04 — Batch 30 ECharts advisory exposure and compatibility trial
 
 - Recorded `BATCH30_PARTIAL`. The main tree remains on

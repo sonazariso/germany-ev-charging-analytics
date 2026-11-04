@@ -4,6 +4,47 @@ Use this checklist for a future public GitHub/Pages release. A checked item
 must be supported by current evidence; do not mark a gate complete because a
 file merely exists.
 
+## Batch 32 final gate — 2026-11-04
+
+Result: `BATCH32_READY_FOR_OWNER_SIGNOFF`; publication status: **NO-GO** until
+the owner resolves every pending decision. The detailed matrix, exact four
+routes, rights inventory, path classification, ECharts boundary, and one-time
+publication procedure are in
+[`reports/batch32_final_release_gate.md`](../reports/batch32_final_release_gate.md).
+
+- [ ] Choose historical-path acceptance or authorize a separate backup-first history-cleanup project.
+- [ ] Approve the exact BNetzA/KBA/BBSR/GeoJSON/derived-data/coordinate/screenshot/branding release inventory and required notices.
+- [ ] Choose ECharts risk acceptance through `2026-12-04` or authorize a separate `6.1.0` upgrade and fresh QA.
+- [ ] Supply or independently confirm real-mobile portrait/landscape and desktop hover/click QA for all four reports, or explicitly accept the limited initial-release risk.
+- [ ] Approve the exact local Pages workflow correction, public push, Pages source `GitHub Actions`, manual dispatch, and live-route verification.
+
+Do not check any of these on the owner’s behalf. The local production artifact
+and route/asset smoke checks pass, but they are not evidence of owner approval,
+GitHub CI, Pages settings, deployment, real-device QA, or a live sharing URL.
+
+## Exact one-time publication sequence (conditional; not performed)
+
+Only after every Batch 32 decision is explicitly recorded:
+
+1. In GitHub Desktop, open the correct local repository and `main` branch;
+   recheck outgoing commits against `origin/main`, the exact file list, staged
+   paths, and absence of rejected/raw/private assets; choose **Push origin**.
+2. In GitHub **Settings → Pages → Build and deployment**, set **Source:
+   GitHub Actions** and verify the intended repository/Pages environment.
+3. In **Actions → Publish EV dashboard to GitHub Pages → Run workflow**, select
+   the reviewed `main` branch and dispatch once. The trigger is manual-only.
+4. Require a green conclusion and verify the workflow artifact, official
+   deployment URL, project subpath, all JSON/GeoJSON/attribution/brand assets,
+   and all four routes in desktop and real mobile browsers.
+5. Share the official URL and its four verified hash deep links only after the
+   HTTP checks pass. The current candidate URL is HTTP 404 and is not live.
+
+If unapproved data or assets appear, stop sharing the URL, disable the named
+workflow and Pages source in the GitHub UI, remove/replace the item in an
+owner-reviewed commit, and do not re-dispatch until the release inventory is
+approved. Do not perform an emergency history rewrite or force-push without a
+verified backup and separate owner authorization.
+
 ## Documentation and analytical integrity
 
 - [ ] Root README, architecture, setup, user guide, KPI summary, limitations,
