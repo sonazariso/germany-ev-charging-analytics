@@ -7,7 +7,8 @@ This changelog records project milestones and local repository changes. Historic
 - Completed the read-only Git, outgoing-commit, dependency, source-notice and
   GitHub Pages workflow audit requested for public-release preparation. The
   owner-confirmed Batch 35 commit `f925a892ed4e78859eeede727769240490aced70`
-  exists as `HEAD`; only the two unstaged Batch 35 application paths remain
+  was the pre-audit `HEAD` and remains an ancestor of the documentation
+  commit; only the two unstaged Batch 35 application paths remain
   uncommitted.
 - Inventoried all 34 tracked visual-QA screenshots and seven active branding
   files with exact paths, file types/purposes, SHA-256 values, provenance

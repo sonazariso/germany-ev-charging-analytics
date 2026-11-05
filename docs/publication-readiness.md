@@ -15,8 +15,9 @@ Result: `RELEASE_NO_GO`. The complete file-by-file audit is in the
   No image was deleted or replaced in this batch.
 - Batch 35 owner-confirmed iPhone testing closes the real-device mobile QA
   gate as `MOBILE_QA_VERIFIED`; no additional device screenshots are claimed.
-- `f925a892ed4e78859eeede727769240490aced70` exists as `HEAD`. The only
-  remaining uncommitted application paths are
+- `f925a892ed4e78859eeede727769240490aced70` was the pre-audit `HEAD` and
+  remains an ancestor of the documentation commit. The only remaining
+  uncommitted application paths are
   `web/src/pages/UrbanRuralView.tsx` and `web/src/styles.css`; they were not
   staged or committed by this audit.
 - Vite `7.3.7` is clear in the current audit. Direct `echarts@5.6.0` retains

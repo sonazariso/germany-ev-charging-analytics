@@ -12,11 +12,12 @@ file-specific redistribution permission or creator/account license record was
 found. No screenshot was deleted or branding asset replaced.
 
 The owner-confirmed Batch 35 commit
-`f925a892ed4e78859eeede727769240490aced70` exists as `HEAD`. The worktree
-still has exactly two unstaged Batch 35 application paths,
+`f925a892ed4e78859eeede727769240490aced70` was the pre-audit `HEAD` and
+remains an ancestor of the Batch 36 documentation commit. The worktree still
+has exactly two unstaged Batch 35 application paths,
 `web/src/pages/UrbanRuralView.tsx` and `web/src/styles.css`; Batch 36 did not
-stage or commit them. Local `main` is 16 commits ahead of the read-only remote
-`origin/main` at `1d63919bcf0abba381449a126d7c7974d4e9c8c1`. No fetch, push,
+stage or commit them. Local `main` is now 17 commits ahead of the read-only
+remote `origin/main` at `1d63919bcf0abba381449a126d7c7974d4e9c8c1`. No fetch, push,
 upload, workflow dispatch, deployment, dependency change, or history rewrite
 occurred.
 
