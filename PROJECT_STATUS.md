@@ -2,6 +2,37 @@
 
 ## Current Batch
 
+## Batch 40 — final clean GitHub Pages repository preparation — 2026-11-05
+
+Batch 40 completed the isolated release-candidate repository preparation in
+[`reports/batch40_final_publication_preparation.md`](reports/batch40_final_publication_preparation.md).
+The candidate is
+`../germany-ev-charging-analytics-release-candidate-20261105` and contains
+exactly 46 approved tracked files, including the four directly used branding
+assets. All 34 screenshots, the three unused icon sizes, private material,
+secrets, generated validation output, and the original project Git history are
+absent.
+
+Only the isolated candidate was adapted for the proposed repository
+`sonazariso/germany-ev-charging-dashboard`: its manual Pages workflow now uses
+`/germany-ev-charging-dashboard/` and allow-lists only the intended static
+production artifact. The original Vite configuration, application source,
+data/KPI values, chart design, branding bytes, dependency versions, and local
+project configuration remain unchanged. The candidate passed `npm ci`,
+`npm run check`, the fresh Pages-base build, HTTP asset smoke, four-route
+Chrome rendering, 390px responsive validation, and Console review with only
+the known ECharts 5.6.0 listener advisories.
+
+The candidate is now an independent Git repository on `main` with one clean
+root commit, `a04ce063b305e60d4b304efb02dc7fdaa7c84eb9`, no parent commits, and
+no configured remote. The original repository remains unconnected to that
+candidate repository. Public status is still `RELEASE_NO_GO`: no GitHub remote
+repository, push, Pages configuration, Actions dispatch, deployment, or live
+URL verification occurred. The owner must approve the exact candidate and
+source notices, then create the proposed repository and perform the one-time
+publication sequence documented in the Batch 40 report. Revisit the accepted
+ECharts 5.6.0 risk before 2026-12-04.
+
 ## Batch 39 — resolve public release blockers — 2026-11-05
 
 Batch 39 applied the owner decisions from [`prompts/39.md`](prompts/39.md) and

@@ -1,5 +1,30 @@
 # GitHub Desktop and GitHub Pages deployment guide
 
+## Batch 40 clean-candidate handoff — 2026-11-05
+
+The ready-for-review candidate is
+`../germany-ev-charging-analytics-release-candidate-20261105`. It is an
+independent `main` repository with one root commit,
+`a04ce063b305e60d4b304efb02dc7fdaa7c84eb9`, no remote, and no original
+project history. The proposed future repository is
+`sonazariso/germany-ev-charging-dashboard`; its Pages base path is
+`/germany-ev-charging-dashboard/`.
+
+No remote, repository, push, upload, dispatch, or deployment was performed.
+After explicit owner approval, use only this candidate for the public step:
+
+```bash
+cd /Users/admin/dev/germany-ev-charging-analytics-release-candidate-20261105
+git remote add origin git@github.com:sonazariso/germany-ev-charging-dashboard.git
+git push -u origin main
+```
+
+Then configure **Settings → Pages → GitHub Actions**, run the manual
+`Publish EV dashboard to GitHub Pages` workflow on `main`, and verify the
+resulting `germany-ev-charging-dashboard` URL, four hash routes, data/map/
+attribution files, four branding files, Console, desktop layout, and real
+mobile layout. Do not push the original repository or force-push any history.
+
 This guide describes the owner-controlled publication path. The public
 repository is `https://github.com/sonazariso/germany-ev-charging-analytics`, but
 the candidate Pages URL returned HTTP 404 on 2026-11-04. No live dashboard URL

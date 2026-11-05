@@ -1,5 +1,30 @@
 # GitHub Pages deployment boundary
 
+## Batch 40 proposed clean repository boundary — 2026-11-05
+
+The proposed future public repository is
+`https://github.com/sonazariso/germany-ev-charging-dashboard`, with the
+expected Pages URL
+`https://sonazariso.github.io/germany-ev-charging-dashboard/`. Neither URL is
+claimed as active: the repository has not been created and no Pages workflow
+has been dispatched.
+
+The independent candidate at
+`../germany-ev-charging-analytics-release-candidate-20261105` is on a new
+`main` root commit (`a04ce063b305e60d4b304efb02dc7fdaa7c84eb9`) with no remote
+and no original history. Its workflow builds with
+`VITE_BASE_PATH=/germany-ev-charging-dashboard/`, validates the exact four
+runtime branding files, and rejects any artifact outside the intended static
+site allow-list before `web/dist` is uploaded.
+
+The owner-controlled publication sequence is: create the empty repository,
+add its remote to the candidate only after approval, push `main` once, set
+Pages source to GitHub Actions, dispatch the manual workflow, and verify the
+live four hash routes and assets. No push, upload, dispatch, deployment, or
+live URL verification occurred in Batch 40. The original repository’s
+existing Pages boundary below remains historical and must not be used as the
+candidate’s publication history.
+
 The public repository is
 `https://github.com/sonazariso/germany-ev-charging-analytics`. It contains a
 manual-only workflow at `.github/workflows/deploy-pages.yml`, but that workflow

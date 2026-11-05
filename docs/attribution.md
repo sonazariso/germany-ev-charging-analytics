@@ -3,6 +3,17 @@
 Code is covered by the tracked [MIT license](../LICENSE). Official data and
 third-party geometry are separate and retain their own terms.
 
+## Batch 40 candidate handoff — 2026-11-05
+
+The Batch 39 exact notices and four branding hashes were carried into the
+independent 46-file candidate at
+`../germany-ev-charging-analytics-release-candidate-20261105`. Batch 40 did
+not change any branding bytes, source-derived values, or attribution terms.
+The candidate’s `ATTRIBUTION.md` and `web/public/data/geo-attribution.md`
+remain the release-facing notices. The candidate is on a new local root
+commit with no original history and is not published; final owner approval and
+the future Pages/live-route checks remain open.
+
 ## Batch 39 exact candidate notices — 2026-11-05
 
 The [Batch 39 release report](../reports/batch39_public_release_blockers.md)

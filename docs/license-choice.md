@@ -1,5 +1,21 @@
 # License and reuse decision
 
+## Batch 40 candidate license boundary — 2026-11-05
+
+Batch 40 did not select a new license or extend MIT. The independent
+46-file candidate is committed locally at
+`../germany-ev-charging-analytics-release-candidate-20261105` with one new
+root commit and no remote. Its code and documentation retain the included
+MIT license; the transformed BNetzA/KBA/BBSR data, copied GeoJSON, and
+owner-authorized branding retain their separate notices and evidence in
+`ATTRIBUTION.md`.
+
+The proposed repository slug is `germany-ev-charging-dashboard`, but no
+repository or public release exists. The original project history must not be
+used for publication. Public release remains `RELEASE_NO_GO` until the owner
+approves the exact candidate inventory, creates the new repository, and
+completes the Pages/CI/live-route sequence.
+
 ## Batch 39 candidate license boundary — 2026-11-05
 
 The [Batch 39 report](../reports/batch39_public_release_blockers.md) records

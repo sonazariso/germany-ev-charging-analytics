@@ -1,5 +1,30 @@
 # GitHub publication checklist
 
+## Batch 40 independent repository gate — 2026-11-05
+
+Result: `RELEASE_NO_GO` for publication. The candidate is locally versioned
+and ready for explicit owner approval; it is not connected to GitHub.
+
+- [x] Candidate contains exactly 46 approved tracked files on a new `main`
+  root commit: `a04ce063b305e60d4b304efb02dc7fdaa7c84eb9`.
+- [x] Original project history, remotes, 34 screenshots, three unused icon
+  sizes, private files, secrets, `node_modules`, and `dist` are absent.
+- [x] Candidate workflow uses `/germany-ev-charging-dashboard/` and rejects
+  unexpected production artifacts before upload.
+- [x] Four branding hashes and source notices are preserved from Batch 39;
+  application/data/KPI/design/dependency invariants passed review.
+- [x] Candidate checks, fresh build, HTTP smoke, four routes, charts, map,
+  source notices, Console, and 390px responsive evidence passed.
+- [ ] Owner creates `sonazariso/germany-ev-charging-dashboard` and approves
+  the exact candidate inventory.
+- [ ] Owner configures the future remote, pushes `main` once, sets Pages to
+  GitHub Actions, dispatches the manual workflow, and verifies the live four
+  routes/assets on desktop and real mobile.
+
+Do not push the original repository history. The accepted ECharts `5.6.0`
+risk must be revisited before 2026-12-04. No remote, push, dispatch, upload,
+or deployment was performed in Batch 40.
+
 ## Batch 39 sanitized candidate gate — 2026-11-05
 
 Result: `RELEASE_NO_GO` for publication. The [Batch 39 report](../reports/batch39_public_release_blockers.md)

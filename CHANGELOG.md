@@ -2,6 +2,30 @@
 
 This changelog records project milestones and local repository changes. Historical Batch 01–03 entries describe work evidenced by local reports; they do not imply historical Git commits or inferred dates.
 
+## 2026-11-05 — Batch 40 final clean GitHub Pages repository preparation
+
+- Prepared the validated 46-file release candidate at
+  `../germany-ev-charging-analytics-release-candidate-20261105` as an
+  independent local Git repository on `main` with the single root commit
+  `a04ce063b305e60d4b304efb02dc7fdaa7c84eb9` and no configured remote.
+- Adapted only the candidate Pages workflow and release guidance to
+  `VITE_BASE_PATH=/germany-ev-charging-dashboard/` for the proposed
+  `sonazariso/germany-ev-charging-dashboard` repository. The workflow now
+  rejects unexpected generated artifacts and excludes the three unused icon
+  sizes from the production artifact.
+- Verified the exact 46-file staged/committed manifest, four approved branding
+  hashes, absence of all 34 screenshots, private material, secrets, generated
+  output, and original Git history. Application source, data/KPI values, map
+  geometry, chart design, branding bytes, and dependency versions remain
+  unchanged.
+- Passed candidate `npm ci`, `npm run check`, the fresh Pages-base build,
+  artifact/HTTP smoke, four-route Chrome rendering, 390px responsive checks,
+  and Console review with only the known ECharts `5.6.0` listener advisories.
+- Added [`reports/batch40_final_publication_preparation.md`](reports/batch40_final_publication_preparation.md)
+  and updated publication/status/checklist documentation plus the private
+  Persian reference. Publication remains `RELEASE_NO_GO`; no GitHub remote,
+  push, Pages dispatch, upload, deployment, or live URL verification occurred.
+
 ## 2026-11-05 — Batch 39 public release blocker resolution
 
 - Applied the owner decisions from `prompts/39.md`: keep ECharts `5.6.0`

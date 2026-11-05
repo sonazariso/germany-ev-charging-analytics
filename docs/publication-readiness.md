@@ -1,5 +1,34 @@
 # Publication readiness
 
+## Batch 40 independent repository preparation — 2026-11-05
+
+Result: `RELEASE_NO_GO` for public publication; the sanitized candidate is
+ready for owner review as an independent repository. The full evidence is in
+the [Batch 40 final preparation report](../reports/batch40_final_publication_preparation.md).
+
+- The candidate at `../germany-ev-charging-analytics-release-candidate-20261105`
+  contains exactly 46 approved tracked files and has one new root commit on
+  `main`: `a04ce063b305e60d4b304efb02dc7fdaa7c84eb9`. It has no parent commits,
+  no remote, and no original project history.
+- The candidate workflow uses
+  `VITE_BASE_PATH=/germany-ev-charging-dashboard/` for the proposed
+  `sonazariso/germany-ev-charging-dashboard` repository and allow-lists only
+  the intended production HTML, bundles, data/notice files, and four direct
+  branding assets.
+- The four branding hashes, all source notices, the 34 screenshot exclusion,
+  the three unused icon exclusions, and the sanitized inventory remain as
+  recorded in Batch 39. No application, data/KPI, design, branding-byte, or
+  dependency change was made.
+- Candidate `npm ci`, `npm run check`, fresh Pages-base build, HTTP asset
+  smoke, four-route browser rendering, 390px responsive validation, and
+  Console review passed; only the known ECharts `5.6.0` listener advisories
+  appeared.
+
+Remaining gates are owner approval, creation/configuration of the new GitHub
+repository and Pages settings, one approved push, manual Actions dispatch,
+deployment, and live four-route verification. Revisit the accepted ECharts
+`5.6.0` risk before 2026-12-04. No publication action has occurred.
+
 ## Batch 39 release-candidate review — 2026-11-05
 
 Result: `RELEASE_NO_GO` for public publication. The complete evidence is in

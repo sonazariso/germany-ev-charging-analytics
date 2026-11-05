@@ -4,6 +4,30 @@ Use this checklist for a future public GitHub/Pages release. A checked item
 must be supported by current evidence; do not mark a gate complete because a
 file merely exists.
 
+## Batch 40 independent repository gate — 2026-11-05
+
+Result: `RELEASE_NO_GO` for publication; the local candidate repository is
+complete for owner review. See the [Batch 40 final preparation report](../reports/batch40_final_publication_preparation.md).
+
+- [x] Candidate contains exactly 46 approved files and one new root commit on
+  `main`: `a04ce063b305e60d4b304efb02dc7fdaa7c84eb9`.
+- [x] Original history and remotes are absent from the candidate; the source
+  repository remains unchanged and unconnected.
+- [x] All 34 screenshots and three unused branding sizes are excluded; the
+  four direct branding hashes are preserved.
+- [x] Candidate workflow uses `/germany-ev-charging-dashboard/` and verifies
+  only the intended production artifact files.
+- [x] `npm ci`, `npm run check`, fresh production build, HTTP smoke, four
+  routes, charts, map, source notices, Console, and 390px responsive checks
+  passed. Only the known ECharts `5.6.0` listener advisories remain.
+- [ ] Owner approves the exact candidate/source inventory and creates the
+  proposed GitHub repository.
+- [ ] Owner adds the future remote, pushes once, configures Pages, dispatches
+  the manual workflow, and verifies the live desktop/mobile release.
+
+Do not call the release public or `RELEASE_GO` until the unchecked owner and
+live-public gates are complete. Revisit ECharts `5.6.0` before 2026-12-04.
+
 ## Batch 39 release-candidate gate — 2026-11-05
 
 Result: `RELEASE_NO_GO` for publication; candidate preparation gates are
