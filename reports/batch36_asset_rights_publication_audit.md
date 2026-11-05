@@ -20,9 +20,9 @@ The exact result is:
 - The worktree still contains exactly two unstaged Batch 35 application
   changes: `web/src/pages/UrbanRuralView.tsx` and `web/src/styles.css`.
   They remain deliberately uncommitted and are outside this audit commit.
-- Before the Batch 36 documentation commit, local `main` was 16 commits ahead
-  of the remote `origin/main`; after the documentation commit it is 17 ahead.
-  A read-only `git ls-remote` check confirmed the remote branch at
+- Before the Batch 36 documentation commits, local `main` was 16 commits ahead
+  of the remote `origin/main`; the audit documentation commits are additional
+  outgoing commits. A read-only `git ls-remote` check confirmed the remote at
   `1d63919bcf0abba381449a126d7c7974d4e9c8c1`; no fetch, push, or other remote
   mutation was performed.
 - All 34 screenshots are tracked and already present in outgoing local
@@ -80,7 +80,7 @@ as `UNVERIFIED`.
 | Current branch | `main` | `git status --porcelain=v2 --branch` |
 | Local `HEAD` | `f925a892ed4e78859eeede727769240490aced70` | Exact object exists and is the owner-confirmed Batch 35 iPhone-QA documentation commit. |
 | Remote `origin/main` | `1d63919bcf0abba381449a126d7c7974d4e9c8c1` | Read-only `git ls-remote origin refs/heads/main`. |
-| Outgoing commit count | 16 before Batch 36; 17 after its documentation commit | `git log --oneline origin/main..HEAD`. |
+| Outgoing commit count | 16 before Batch 36; the audit documentation commits are additional outgoing commits | `git log --oneline origin/main..HEAD`. |
 | Staged paths before Batch 36 documentation | None | `git diff --cached --name-status` was empty. |
 | Unstaged paths before Batch 36 documentation | 2 | `web/src/pages/UrbanRuralView.tsx`, `web/src/styles.css`. |
 | Untracked release-audit path | Created by this batch | `reports/batch36_asset_rights_publication_audit.md`; it is documentation only. |
@@ -99,12 +99,11 @@ commit them.
 
 ### Outgoing commits
 
-Before the Batch 36 documentation commit, the local branch contained the
+Before the Batch 36 documentation commits, the local branch contained the
 following 16 commits that were not in the remote branch. The screenshot and
 branding files identified below were already inside that outgoing history; they
-were not pending untracked files. The final outgoing set also contains
-`9f4a1418c017d855c14d4d1dedaf815d12c3c784` (`docs: complete Batch 36 asset
-rights audit`).
+were not pending untracked files. The final outgoing set also contains the
+Batch 36 documentation commits recorded by the handoff.
 
 ```text
 f925a89 docs: record Batch 35 owner iPhone QA sign-off

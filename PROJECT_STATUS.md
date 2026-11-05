@@ -16,10 +16,11 @@ The owner-confirmed Batch 35 commit
 remains an ancestor of the Batch 36 documentation commit. The worktree still
 has exactly two unstaged Batch 35 application paths,
 `web/src/pages/UrbanRuralView.tsx` and `web/src/styles.css`; Batch 36 did not
-stage or commit them. Local `main` is now 17 commits ahead of the read-only
-remote `origin/main` at `1d63919bcf0abba381449a126d7c7974d4e9c8c1`. No fetch, push,
-upload, workflow dispatch, deployment, dependency change, or history rewrite
-occurred.
+stage or commit them. Local `main` remains ahead of the read-only remote
+`origin/main` at `1d63919bcf0abba381449a126d7c7974d4e9c8c1`; the exact current
+outgoing count and commit list are recorded in the Batch 36 handoff. No fetch,
+push, upload, workflow dispatch, deployment, dependency change, or history
+rewrite occurred.
 
 The existing dependency decision remains unchanged: `vite@7.3.7` has no
 remaining audit finding, while direct `echarts@5.6.0` still has one moderate
