@@ -3,6 +3,24 @@
 Code is covered by the tracked [MIT license](../LICENSE). Official data and
 third-party geometry are separate and retain their own terms.
 
+## Batch 36 exact visual-asset audit — 2026-11-05
+
+The [Batch 36 asset-rights audit](../reports/batch36_asset_rights_publication_audit.md)
+inventories every retained visual asset. It reconciles 34 tracked historical
+visual-QA screenshots and seven active branding files. The screenshots are
+local dashboard captures documented by the Batch 24/24.1/25/25.1 QA reports;
+they are not referenced by the runtime or copied into the Pages artifact. The
+branding files are the owner-supplied exact-recolor set byte-matched to the
+publish-kit archive and are copied into the active artifact.
+
+No file-specific redistribution permission, creator record, account/source
+license, or complete underlying source/brand clearance was found for either
+class. The exact screenshot and branding classifications are therefore
+`UNVERIFIED`; no permission is inferred from the project MIT license, a local
+QA report, a byte match, or a prompt-level owner instruction. No image was
+deleted or replaced. The former photographic hero remains absent from the
+active runtime.
+
 ## Batch 33 final asset-rights preflight — 2026-11-04
 
 The source-term evidence was rechecked for the exact local candidate. BNetzA

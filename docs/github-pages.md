@@ -8,6 +8,18 @@ is a publication mechanism, not proof that a public site exists. On
 `https://sonazariso.github.io/germany-ev-charging-analytics/` returned HTTP 404.
 No deployed dashboard or sharing URL is verified.
 
+## Batch 36 publication boundary — 2026-11-05
+
+The local workflow and artifact contract were rechecked without changing the
+workflow. The seven files under `web/public/branding/` are copied into the
+13-file Pages artifact and remain rights-unverified; the 34 historical
+screenshots are tracked repository evidence but are not in `web/dist`. The
+owner-confirmed Batch 35 iPhone QA gate is complete, but exact asset/source
+approvals, the two uncommitted Batch 35 application paths, Pages settings, CI,
+push, dispatch, deployment, and live-route verification remain open. The
+[Batch 36 audit](../reports/batch36_asset_rights_publication_audit.md) is the
+current file-level inventory. No publication action was performed.
+
 ## Batch 32 public/local boundary — 2026-11-04
 
 The public `origin/main` is still `1d63919bcf0abba381449a126d7c7974d4e9c8c1`;

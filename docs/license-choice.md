@@ -1,5 +1,22 @@
 # License and reuse decision
 
+## Batch 36 audit boundary — 2026-11-05
+
+Batch 36 completed the exact-file inventory required by the publication gate:
+34 retained visual-QA screenshots and seven active branding files. All 41 are
+`UNVERIFIED` for redistribution because the repository contains no complete
+capture release record, original-source clearance, branding creator record, or
+account-specific license for those exact files. The seven branding files are
+byte-matched to the owner-supplied publish-kit archive, but byte provenance is
+not permission. The screenshots are not in the Pages artifact; the branding
+files are.
+
+The MIT code license remains distinct from official data, derived extracts,
+map geometry, screenshots, and branding. The current release remains
+`RELEASE_NO_GO`; do not push or deploy until the owner-approved release
+inventory and required source notices are complete. No asset was deleted or
+replaced in this audit. See the [Batch 36 audit report](../reports/batch36_asset_rights_publication_audit.md).
+
 ## Batch 33 owner decision and current boundary — 2026-11-04
 
 The owner accepted the documented historical local-path exposure without a

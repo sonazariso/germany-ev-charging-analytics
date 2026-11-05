@@ -4,6 +4,27 @@ Use this checklist for a future public GitHub/Pages release. A checked item
 must be supported by current evidence; do not mark a gate complete because a
 file merely exists.
 
+## Batch 36 audit status — 2026-11-05
+
+Result: `RELEASE_NO_GO`. Batch 35’s owner-confirmed iPhone QA is now complete
+and the mobile gate is `MOBILE_QA_VERIFIED`. Batch 36 completed the exact
+inventory of 34 retained screenshots and seven active branding files, but all
+41 remain `UNVERIFIED` for redistribution. The screenshots are not in the
+Pages artifact; the branding files are. The full evidence is in the
+[Batch 36 audit report](../reports/batch36_asset_rights_publication_audit.md).
+
+- [x] Four local hash routes and the Pages-subpath artifact load from the local production preview.
+- [x] `npm ci`, deterministic check, root build, and Pages-base build passed in the existing Batch 33–35 evidence.
+- [x] Desktop hover/tooltips were verified independently on all four routes.
+- [x] Real-device mobile QA was owner-confirmed on an iPhone for all four routes in Batch 35.
+- [ ] Exact screenshot and branding rights/attribution verified or the files excluded.
+- [ ] Exact source-derived data/map/coordinate release inventory and required notices approved.
+- [ ] Remaining Batch 35 application paths reviewed and committed separately.
+- [ ] Pages settings, push, manual dispatch, and live four-route verification completed.
+
+No asset deletion/replacement, dependency change, push, dispatch, upload,
+deployment, or history rewrite was performed.
+
 ## Batch 33 final publication preflight — 2026-11-04
 
 Result: `RELEASE_NO_GO`. The local production artifact, source-term evidence,

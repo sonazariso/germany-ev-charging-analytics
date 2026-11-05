@@ -2,6 +2,31 @@
 
 This changelog records project milestones and local repository changes. Historical Batch 01–03 entries describe work evidenced by local reports; they do not imply historical Git commits or inferred dates.
 
+## 2026-11-05 — Batch 36 asset-rights and publication-readiness audit
+
+- Completed the read-only Git, outgoing-commit, dependency, source-notice and
+  GitHub Pages workflow audit requested for public-release preparation. The
+  owner-confirmed Batch 35 commit `f925a892ed4e78859eeede727769240490aced70`
+  exists as `HEAD`; only the two unstaged Batch 35 application paths remain
+  uncommitted.
+- Inventoried all 34 tracked visual-QA screenshots and seven active branding
+  files with exact paths, file types/purposes, SHA-256 values, provenance
+  evidence, runtime/artifact use, outgoing-commit status, rights evidence and
+  next actions. All 41 remain `UNVERIFIED`; no image was deleted or replaced.
+- Confirmed that screenshots are not in the Pages artifact, while the branding
+  set is active in that artifact. The supplied branding archive establishes
+  byte identity but not creator or redistribution permission. The release
+  remains `RELEASE_NO_GO` until the exact asset inventory and source-derived
+  release notices are approved or cleared.
+- Rechecked the existing dependency boundary: Vite `7.3.7` is clear, direct
+  ECharts `5.6.0` retains one moderate finding, and the prior owner acceptance
+  remains bounded through `2026-12-04`. No dependency or application source
+  changed. No push, upload, dispatch, deployment or history rewrite occurred.
+- Added [`reports/batch36_asset_rights_publication_audit.md`](reports/batch36_asset_rights_publication_audit.md)
+  and updated publication/status records plus the private Persian reference
+  outside Git. The documentation-only changes are committed separately; the
+  two application paths remain untouched and unstaged.
+
 ## 2026-11-05 — Batch 35 Report 03 mobile responsiveness fix
 
 - Diagnosed Report 03’s mobile defects as desktop-sized ECharts plot margins

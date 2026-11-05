@@ -2,6 +2,35 @@
 
 ## Current Batch
 
+Batch 36 completed the final asset-rights and publication-readiness audit.
+The exact inventory contains 34 retained visual-QA screenshots and seven
+active branding files. Every one is currently classified `UNVERIFIED`: the
+screenshots are tracked/outgoing but absent from the Pages artifact, while the
+branding files are tracked/outgoing and copied into the local Pages artifact.
+The owner-supplied branding archive proves byte provenance only; no
+file-specific redistribution permission or creator/account license record was
+found. No screenshot was deleted or branding asset replaced.
+
+The owner-confirmed Batch 35 commit
+`f925a892ed4e78859eeede727769240490aced70` exists as `HEAD`. The worktree
+still has exactly two unstaged Batch 35 application paths,
+`web/src/pages/UrbanRuralView.tsx` and `web/src/styles.css`; Batch 36 did not
+stage or commit them. Local `main` is 16 commits ahead of the read-only remote
+`origin/main` at `1d63919bcf0abba381449a126d7c7974d4e9c8c1`. No fetch, push,
+upload, workflow dispatch, deployment, dependency change, or history rewrite
+occurred.
+
+The existing dependency decision remains unchanged: `vite@7.3.7` has no
+remaining audit finding, while direct `echarts@5.6.0` still has one moderate
+finding accepted only through `2026-12-04`. The Batch 35 real-device iPhone QA
+gate remains `MOBILE_QA_VERIFIED`; the publication result is still
+`RELEASE_NO_GO` because exact asset rights, source-derived release approvals,
+the dirty application source, and Pages/CI/push/deployment gates remain open.
+The full file-by-file evidence is in
+[`reports/batch36_asset_rights_publication_audit.md`](reports/batch36_asset_rights_publication_audit.md).
+
+## Batch 35 baseline
+
 Batch 35 corrected the Report 03 mobile chart and table layout defects. Its
 overall result is `BATCH35_MOBILE_RESPONSIVE_PASS`; the browser evidence is
 `BATCH35_BROWSER_RESPONSIVE_PASS`: at 390px and 400px emulated

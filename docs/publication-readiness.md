@@ -1,5 +1,32 @@
 # Publication readiness
 
+## Batch 36 final asset-rights and publication-readiness audit — 2026-11-05
+
+Result: `RELEASE_NO_GO`. The complete file-by-file audit is in the
+[Batch 36 report](../reports/batch36_asset_rights_publication_audit.md).
+
+- The inventory reconciles to 34 tracked visual-QA screenshots and seven
+  active branding files. All 41 are currently `UNVERIFIED` for exact-file
+  redistribution. The screenshots are absent from `web/dist` but present in
+  outgoing local Git history; the branding set is copied into the local Pages
+  artifact and guarded by the workflow.
+- The owner-supplied branding archive proves byte identity only. No creator,
+  source-project, account, or file-specific redistribution record was found.
+  No image was deleted or replaced in this batch.
+- Batch 35 owner-confirmed iPhone testing closes the real-device mobile QA
+  gate as `MOBILE_QA_VERIFIED`; no additional device screenshots are claimed.
+- `f925a892ed4e78859eeede727769240490aced70` exists as `HEAD`. The only
+  remaining uncommitted application paths are
+  `web/src/pages/UrbanRuralView.tsx` and `web/src/styles.css`; they were not
+  staged or committed by this audit.
+- Vite `7.3.7` is clear in the current audit. Direct `echarts@5.6.0` retains
+  one moderate finding under the owner-accepted boundary through `2026-12-04`;
+  no dependency change was made.
+- BNetzA, KBA, GeoJSON, and local BBSR source-term evidence remains documented,
+  but exact derived-release scope and current BBSR page availability still
+  require owner/legal review. Pages settings, CI, push, dispatch, deployment,
+  and a live URL remain unverified.
+
 ## Current classification (Batch 33 final publication preflight — 2026-11-04)
 
 `RELEASE_NO_GO`: the local candidate is technically reproducible, but it is
@@ -113,17 +140,23 @@ The analytical facts retain these dates and scopes:
 - 401 BNetzA source components mapped to 400 KBA codes, with 24 provisional
   qualifications and no Trier allocation.
 
-## Open gates
+## Open gates after Batch 36
 
-1. Complete real-device mobile portrait/landscape QA for all four routes. The
-   desktop hover pass is complete, but it is not a substitute for mobile.
+1. The real-device mobile gate is complete as `MOBILE_QA_VERIFIED` based on
+   the owner-confirmed Batch 35 iPhone test. No additional device screenshots
+   are claimed.
 2. Produce rights/attribution evidence or remove from the release inventory all
    34 retained screenshots and seven active branding files. A prompt-level
-   owner decision is not evidence of third-party redistribution terms.
-3. After gates 1–2, recheck the exact staged inventory, configure Pages,
-   push the approved local commits, dispatch the manual workflow, and verify
-   the live four-route URL. None of these publication actions was performed.
-4. Keep the owner-approved ECharts `5.6.0` risk boundary unchanged through
+   owner decision, byte match, or source-term notice is not evidence of
+   permission for these exact visual files.
+3. Approve the exact source-derived data/map/coordinate release inventory and
+   required source notices, including the BBSR caveat recorded in Batch 36.
+4. Review and commit the two remaining Batch 35 application paths separately;
+   they were intentionally excluded from the Batch 36 documentation commit.
+5. After gates 2–4, recheck the exact staged inventory, configure Pages, push
+   the approved local commits, dispatch the manual workflow, and verify the
+   live four-route URL. None of these publication actions was performed.
+6. Keep the owner-approved ECharts `5.6.0` risk boundary unchanged through
    `2026-12-04`; do not upgrade or silently extend it in this preflight.
 
 The tracked/staged-tree and generated-artifact scans found no credentials, raw

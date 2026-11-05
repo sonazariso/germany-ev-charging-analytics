@@ -1,5 +1,24 @@
 # GitHub publication checklist
 
+## Batch 36 audit status — 2026-11-05
+
+Result: `RELEASE_NO_GO`. The full inventory and rights classifications are in
+the [Batch 36 asset-rights audit](../reports/batch36_asset_rights_publication_audit.md).
+Batch 35 owner-confirmed iPhone QA closes the real-device mobile gate. The
+remaining exact-file rights gate covers 34 retained screenshots and seven
+active branding files; all 41 remain `UNVERIFIED`. Screenshots are not in the
+Pages artifact, while branding files are copied into it.
+
+- [x] Current tracked tree, outgoing local history, and generated artifact were reviewed for the named asset classes.
+- [x] Four route shells, local data/map/attribution/branding smoke, desktop hover, and owner-confirmed mobile QA are recorded.
+- [ ] Exact screenshot and branding redistribution rights/attribution verified, or those files removed from the release inventory.
+- [ ] Exact source-derived data/map/coordinate inventory and notices approved.
+- [ ] Remaining Batch 35 application paths committed in a separate reviewed change.
+- [ ] Pages settings, approved push, manual workflow dispatch, live URL, and public four-route checks completed.
+
+No push, dispatch, upload, deployment, asset deletion/replacement, dependency
+change, or history rewrite was performed.
+
 ## Batch 33 final preflight — 2026-11-04
 
 Result: `RELEASE_NO_GO`. The owner accepted the documented historical paths,
