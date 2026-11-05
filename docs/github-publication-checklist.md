@@ -1,5 +1,29 @@
 # GitHub publication checklist
 
+## Batch 38 sanitized candidate gate — 2026-11-05
+
+Result: `RELEASE_NO_GO`. See the [Batch 38 report](../reports/batch38_sanitized_public_release.md).
+
+- [x] The Batch 35 responsive paths were validated and committed separately
+  as `405fccae07e7be77aae9b799dc20d83c84ee58a0`.
+- [x] A 42-file history-free candidate was prepared outside the repository;
+  it contains no screenshots, image files, branding paths, raw workbooks,
+  private docs, local paths, `node_modules`, or `dist`.
+- [x] BNetzA, KBA/DL-DE, BBSR, and GeoJSON notices were preserved and the
+  BBSR HTTP 503 caveat was recorded.
+- [ ] Exact AI tool/account/terms and owner permission for the four direct
+  branding hashes.
+- [ ] Add the four cleared branding files and pass the candidate artifact
+  guard; no silent replacement is authorized.
+- [ ] Final approval of the exact derived CSV/JSON/map/coordinate inventory.
+- [ ] Select the sanitized snapshot/new public repository or authorize a
+  separate backup-first history cleanup.
+- [ ] Approve Pages settings, push, manual dispatch, live URL, and public
+  four-route verification after all preceding gates pass.
+
+No push, dispatch, upload, deployment, asset mutation, dependency upgrade, or
+history rewrite was performed.
+
 ## Batch 37 owner decision package — 2026-11-05
 
 Result: `RELEASE_NO_GO`. The [Batch 37 decision package](../reports/batch37_publication_asset_decisions.md)

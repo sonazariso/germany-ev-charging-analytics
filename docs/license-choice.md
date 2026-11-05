@@ -1,5 +1,21 @@
 # License and reuse decision
 
+## Batch 38 sanitized-release boundary — 2026-11-05
+
+The [Batch 38 report](../reports/batch38_sanitized_public_release.md) confirms
+that MIT remains the code/documentation license only. The independent
+history-free candidate contains 42 minimal dashboard files and no screenshots
+or branding images. All 34 screenshots and all seven branding files are
+excluded; the four direct branding files remain blocked pending exact AI
+generation-tool/account/terms evidence and explicit owner permission, while
+the three unused sizes are excluded after runtime/workflow review.
+
+The owner’s AI-generation declaration is recorded as provenance context, not
+as legal clearance. BNetzA, KBA/DL-DE, BBSR, GeoJSON, coordinates, and derived
+CSV/JSON outputs retain their own source terms and final release approval is
+still open. The result remains `RELEASE_NO_GO`; no new data license or blanket
+permission is inferred.
+
 ## Batch 37 owner decision boundary — 2026-11-05
 
 The [Batch 37 owner decision package](../reports/batch37_publication_asset_decisions.md)

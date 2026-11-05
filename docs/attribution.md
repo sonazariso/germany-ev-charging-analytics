@@ -3,6 +3,29 @@
 Code is covered by the tracked [MIT license](../LICENSE). Official data and
 third-party geometry are separate and retain their own terms.
 
+## Batch 38 sanitized-release boundary — 2026-11-05
+
+The [Batch 38 report](../reports/batch38_sanitized_public_release.md) records
+the source-notice review and the blocked candidate snapshot. The owner stated
+that the logo/branding images were created using AI generation tools; no exact
+tool, account, generation-date terms, prompt/reference record, or exact-file
+permission was supplied. Visual inspection found no apparent third-party mark,
+watermark, or embedded text, but the four direct branding files remain
+`OWNER_REVIEW_REQUIRED`. The 34 screenshots and all seven branding files are
+excluded from the candidate, so no source-data license is being used to clear
+them.
+
+The current notice boundary is:
+
+- [BNetzA Ladesäulenkarte](https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/E-Mobilitaet/Ladesaeulenkarte/start.html): CC BY 4.0 with `bundesnetzagentur.de` attribution for the register data notice.
+- [KBA FZ 27 GovData record](https://www.govdata.de/suche/daten/fz-27-2026-bestand-an-kraftfahrzeugen-und-kraftfahrzeuganhangern-nach-ausgewahlten-merkmalen-bu) and [DL-DE/by-2.0](https://www.govdata.de/dl-de/by-2-0): provider, license/link, dataset URI, and changed-data source-note conditions apply.
+- [BBSR reference page](https://www.bbsr.bund.de/BBSR/DE/forschung/raumbeobachtung/Raumabgrenzungen/downloads/download-referenzen.html): local usage/attribution evidence is preserved, but the Batch 38 external check returned HTTP 503; exact derived-extract approval remains open.
+- [DeutschlandGeoJSON](https://github.com/isellsoap/deutschlandGeoJSON) and its [Unlicense](https://github.com/isellsoap/deutschlandGeoJSON/blob/main/LICENSE.md): local geometry attribution retains the GIS-DATA / DIVA-GIS credit, source path, coverage, and hash.
+
+The source-derived CSV/JSON/map inventory remains subject to final owner/legal
+review. The candidate’s `ATTRIBUTION.md` repeats these notices for a future
+public repository.
+
 ## Batch 37 owner decision boundary — 2026-11-05
 
 The [Batch 37 decision package](../reports/batch37_publication_asset_decisions.md)

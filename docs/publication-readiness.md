@@ -1,5 +1,31 @@
 # Publication readiness
 
+## Batch 38 sanitized public release — 2026-11-05
+
+Result: `RELEASE_NO_GO`. The [Batch 38 report](../reports/batch38_sanitized_public_release.md)
+records the separate responsive application commit, source/build/browser
+validation, source-term review, and the blocked candidate at
+`../germany-ev-charging-analytics-release-candidate-20261105`.
+
+- The candidate has 42 files, no Git history, no screenshots, no image or
+  branding paths, no raw workbooks/private docs, and no generated `dist`.
+- All 34 audited screenshots are excluded. The three unreferenced branding
+  sizes are excluded after runtime/workflow review. The four directly used
+  branding files are withheld because the owner’s AI-generation declaration
+  does not by itself provide exact tool/account/terms/permission evidence.
+- BNetzA, KBA/DL-DE, BBSR, and GeoJSON notices are preserved. Exact
+  source-derived CSV/JSON/map approval remains open, and the current BBSR
+  official page recheck returned HTTP 503.
+- Source check/build, Pages-base build, HTTP/data smoke, four-route browser
+  rendering, 390px overflow/table-scroll checks, navigation, attribution, and
+  interaction checks passed. Chrome showed only the known ECharts 5.6.0
+  non-passive listener advisories under the owner’s accepted boundary through
+  2026-12-04.
+
+No push, Pages dispatch, deployment, replacement asset, dependency upgrade,
+KPI/data change, or history rewrite was performed. Do not publish until the
+four direct branding files and source-derived release inventory are cleared.
+
 ## Batch 37 owner decision package — 2026-11-05
 
 Result: `RELEASE_NO_GO`. The [Batch 37 owner decision package](../reports/batch37_publication_asset_decisions.md)

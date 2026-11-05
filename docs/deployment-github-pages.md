@@ -6,6 +6,21 @@ the candidate Pages URL returned HTTP 404 on 2026-11-04. No live dashboard URL
 is verified. Batch 28 corrected the stale hero-file guard locally; it did not
 push, dispatch, deploy, or upload.
 
+## Batch 38 publication boundary — 2026-11-05
+
+The [Batch 38 report](../reports/batch38_sanitized_public_release.md) records
+the separate responsive application commit and the blocked history-free
+candidate at `../germany-ev-charging-analytics-release-candidate-20261105`.
+The candidate intentionally contains no screenshots or branding files. Its
+workflow checks only the four directly used branding files and cannot pass
+until exact AI-generation provenance/terms and owner permission are recorded
+and those files are added. The three unused sizes are not part of the
+candidate guard.
+
+Source/build/browser validation passed locally, but the exact derived-data/map
+inventory and all publication/Pages gates remain open. Do not push the current
+outgoing history, dispatch Pages, or claim a live URL.
+
 ## Before Push
 
 1. Review `reports/batch25_web_only_migration_validation.md` and resolve every

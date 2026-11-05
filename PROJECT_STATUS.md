@@ -2,6 +2,35 @@
 
 ## Current Batch
 
+## Batch 38 — sanitized public release preparation — 2026-11-05
+
+Batch 38 validated and separately committed the approved Batch 35 responsive
+fixes as `405fccae07e7be77aae9b799dc20d83c84ee58a0`.
+`npm run check`, the Pages-base production build, current artifact HTTP smoke,
+and the isolated candidate check/build all passed. The four report routes,
+charts, map, navigation, attribution, mobile table scroll, and category
+interaction were browser-validated. `echarts@5.6.0` remains unchanged under
+the owner’s acceptance boundary through 2026-12-04.
+
+The independent candidate is
+`../germany-ev-charging-analytics-release-candidate-20261105` and contains 42
+files, zero images, zero screenshots, zero branding paths, no Git history,
+private workbooks, local paths, secrets, `node_modules`, or `dist`. All 34
+screenshots are excluded. The three unused branding sizes are excluded after
+runtime/workflow review; the four direct branding files are withheld pending
+exact AI tool/account/terms evidence and owner permission for their exact
+hashes. The owner’s AI-generation declaration is recorded, but it is not
+treated as legal clearance. The candidate’s four-file branding guard is
+expected to remain blocked until that evidence is supplied.
+
+BNetzA, KBA/DL-DE, BBSR, and GeoJSON notices are preserved and reviewed; the
+BBSR official page returned HTTP 503 during the current external recheck, and
+exact source-derived release approval remains open. No dataset values, dates,
+KPIs, analytical semantics, original assets, history, remote, push, upload,
+dispatch, deployment, or dependency was changed. The release status remains
+`RELEASE_NO_GO`. The full evidence is in
+[`reports/batch38_sanitized_public_release.md`](reports/batch38_sanitized_public_release.md).
+
 Batch 37 converted the Batch 36 asset audit into the owner decision package
 in [`reports/batch37_publication_asset_decisions.md`](reports/batch37_publication_asset_decisions.md).
 The current public `origin/main` image-like tree contains only the older
@@ -15,10 +44,9 @@ a separately approved, backup-first isolated history cleanup. The default
 owner decisions are to exclude all 34 screenshots, exclude the three
 unreferenced icon sizes after a workflow-guard review, and obtain exact
 permission or cleared replacements for the four directly used branding files.
-The release remains `RELEASE_NO_GO`; no asset, application source, history,
-remote, push, deployment, or dependency was changed. The two unstaged Batch
-35 application paths remain untouched and require a separate validation and
-application commit.
+The release remained `RELEASE_NO_GO` at Batch 37 close; no asset, history,
+remote, push, deployment, or dependency was changed in that batch. Batch 38
+later validated and committed the two Batch 35 application paths separately.
 
 ## Batch 36 baseline
 

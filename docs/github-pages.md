@@ -8,6 +8,22 @@ is a publication mechanism, not proof that a public site exists. On
 `https://sonazariso.github.io/germany-ev-charging-analytics/` returned HTTP 404.
 No deployed dashboard or sharing URL is verified.
 
+## Batch 38 sanitized candidate boundary — 2026-11-05
+
+The [Batch 38 report](../reports/batch38_sanitized_public_release.md) records
+the blocked candidate at
+`../germany-ev-charging-analytics-release-candidate-20261105`. It is
+history-free, contains no screenshots or branding assets, and has a candidate
+workflow that guards only the four directly used branding files. The source
+and data build passes, but the artifact guard is expected to fail until those
+four files are rights-cleared and added. The original repository workflow
+still guards all seven current branding files and was not changed in the
+application commit.
+
+No push, Pages setting, workflow dispatch, upload, deployment, or live URL
+verification was performed. The current recommendation is to publish only a
+cleared sanitized snapshot/new repository, not the existing outgoing history.
+
 ## Batch 37 publication boundary — 2026-11-05
 
 Public publication remains `RELEASE_NO_GO`. The [Batch 37 decision package](../reports/batch37_publication_asset_decisions.md)

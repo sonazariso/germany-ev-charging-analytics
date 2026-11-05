@@ -4,6 +4,31 @@ Use this checklist for a future public GitHub/Pages release. A checked item
 must be supported by current evidence; do not mark a gate complete because a
 file merely exists.
 
+## Batch 38 sanitized candidate gate — 2026-11-05
+
+Result: `RELEASE_NO_GO`. The [Batch 38 report](../reports/batch38_sanitized_public_release.md)
+is the current gate record.
+
+- [x] Separate Batch 35 application commit: `405fccae07e7be77aae9b799dc20d83c84ee58a0`.
+- [x] Independent 42-file sanitized candidate prepared outside the worktree;
+  no screenshots, image assets, branding paths, raw workbooks, private docs,
+  secrets, history, `node_modules`, or `dist` are included.
+- [x] Minimal source notices and source-derived dashboard inputs are present;
+  exact final redistribution approval remains open.
+- [ ] Record exact AI branding tool/account/terms and owner permission for the
+  four direct hashes, or provide cleared replacements.
+- [ ] Add the four cleared files and pass the four-file candidate artifact
+  guard; retain the approved visual appearance.
+- [ ] Clear the exact BNetzA/KBA/BBSR/GeoJSON/derived-data/coordinate
+  inventory and required notices.
+- [ ] Choose the sanitized public repository or separately authorize a
+  backup-first history-cleanup project.
+- [ ] Reconfirm ECharts `5.6.0` before 2026-12-04, then approve Pages settings,
+  push, dispatch, deployment, and live four-route verification.
+
+No push, dispatch, upload, deployment, asset deletion/replacement, dependency
+upgrade, or history rewrite was performed.
+
 ## Batch 37 owner decision package — 2026-11-05
 
 Result: `RELEASE_NO_GO`. Use the [Batch 37 decision package](../reports/batch37_publication_asset_decisions.md)

@@ -2,6 +2,27 @@
 
 This changelog records project milestones and local repository changes. Historical Batch 01–03 entries describe work evidenced by local reports; they do not imply historical Git commits or inferred dates.
 
+## 2026-11-05 — Batch 38 sanitized public release preparation
+
+- Validated the owner-approved Batch 35 responsive diff and committed only
+  `web/src/pages/UrbanRuralView.tsx` and `web/src/styles.css` as
+  `405fccae07e7be77aae9b799dc20d83c84ee58a0`.
+- Prepared the independent blocked candidate at
+  `../germany-ev-charging-analytics-release-candidate-20261105` with 42
+  history-free files, minimal dashboard inputs, source notices, and a
+  four-file Pages guard. It contains no screenshots, branding files, raw
+  workbooks, private docs, secrets, local paths, `node_modules`, or `dist`.
+- Recorded the owner’s AI-generation declaration for the branding, visual
+  inspection findings, exact evidence gaps, and the decision not to infer
+  legal clearance solely from AI generation. All 34 screenshots and all seven
+  branding files are excluded from the candidate; four direct files remain a
+  rights blocker and three unused sizes are excluded after dependency review.
+- Rechecked BNetzA, KBA/DL-DE, BBSR, and GeoJSON attribution boundaries;
+  preserved data values, dates, KPIs, analytic semantics, and `echarts@5.6.0`.
+  The result remains `RELEASE_NO_GO`; no push, dispatch, deployment, or
+  history rewrite was performed. Full evidence is in
+  [`reports/batch38_sanitized_public_release.md`](reports/batch38_sanitized_public_release.md).
+
 ## 2026-11-05 — Batch 37 publication asset owner decision package
 
 - Converted the Batch 36 inventory into a complete owner decision table for
