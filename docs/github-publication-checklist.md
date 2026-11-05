@@ -1,5 +1,30 @@
 # GitHub publication checklist
 
+## Batch 39 sanitized candidate gate — 2026-11-05
+
+Result: `RELEASE_NO_GO` for publication. The [Batch 39 report](../reports/batch39_public_release_blockers.md)
+records the 46-file history-free candidate and exact release inventory.
+
+- [x] Owner decisions recorded: keep ECharts `5.6.0` through 2026-12-04,
+  preserve the approved design and four routes, exclude 34 screenshots and
+  three unused icon sizes, and do not publish the original local history.
+- [x] The four direct branding files are restored with the approved hashes;
+  the owner’s AI-generation declaration and available Adobe/third-party
+  evidence are recorded.
+- [x] Exact CSV/JSON/GeoJSON files, hashes, source roles, attribution text,
+  and required changed/derived notices are recorded.
+- [x] Source and isolated candidate check/build validation passes; the
+  four-file artifact guard passes.
+- [x] Candidate scan passes: no screenshots, unused icons, raw workbooks,
+  private reference, absolute local paths, Git history, `node_modules`, or
+  `dist`.
+- [ ] Create/select a separate sanitized public repository and authorize
+  publication; the existing local history is not approved.
+- [ ] Configure Pages, dispatch the manual workflow, verify the live artifact,
+  and complete public four-route desktop/mobile checks.
+
+No push, dispatch, upload, deployment, or history rewrite was performed.
+
 ## Batch 38 sanitized candidate gate — 2026-11-05
 
 Result: `RELEASE_NO_GO`. See the [Batch 38 report](../reports/batch38_sanitized_public_release.md).

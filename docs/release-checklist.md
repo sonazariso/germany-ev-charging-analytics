@@ -4,6 +4,33 @@ Use this checklist for a future public GitHub/Pages release. A checked item
 must be supported by current evidence; do not mark a gate complete because a
 file merely exists.
 
+## Batch 39 release-candidate gate — 2026-11-05
+
+Result: `RELEASE_NO_GO` for publication; candidate preparation gates are
+complete. See the [Batch 39 report](../reports/batch39_public_release_blockers.md).
+
+- [x] Owner decisions recorded: preserve the design/routes, keep ECharts
+  `5.6.0` through `2026-12-04`, exclude all 34 screenshots and three unused
+  icon sizes, and do not publish the original Git history.
+- [x] Four direct branding files restored to the candidate with exact hashes
+  and the owner’s AI-generation declaration recorded.
+- [x] Exact candidate data/GeoJSON inventory, source roles, attribution text,
+  and KBA/BBSR changed-data notices documented.
+- [x] Source and isolated-candidate `npm run check` and Pages-base builds pass;
+  the four-file candidate branding guard passes.
+- [x] Candidate inventory scan passes: 46 files, no screenshots, unused icon
+  sizes, raw workbooks, private reference, local paths, `.git`, `node_modules`,
+  or generated `dist`.
+- [x] Existing desktop/mobile responsive and four-route evidence is preserved;
+  no application, data, KPI, design, or dependency change was made.
+- [ ] Select/create the future public repository and authorize publication;
+  do not use the original local history.
+- [ ] Verify Pages settings, public CI/workflow dispatch, deployment, live
+  HTTP assets, and all four public routes.
+
+No remote, push, upload, dispatch, deployment, or history rewrite was
+performed.
+
 ## Batch 38 sanitized candidate gate — 2026-11-05
 
 Result: `RELEASE_NO_GO`. The [Batch 38 report](../reports/batch38_sanitized_public_release.md)

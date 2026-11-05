@@ -2,6 +2,32 @@
 
 This changelog records project milestones and local repository changes. Historical Batch 01–03 entries describe work evidenced by local reports; they do not imply historical Git commits or inferred dates.
 
+## 2026-11-05 — Batch 39 public release blocker resolution
+
+- Applied the owner decisions from `prompts/39.md`: keep ECharts `5.6.0`
+  through `2026-12-04`, preserve the approved design and four routes, exclude
+  all 34 screenshots and the three unused icon sizes, and do not publish the
+  original local Git history.
+- Restored the four directly used branding files to the sanitized candidate
+  with their exact approved SHA-256 values. The owner’s declaration that all
+  branding images were AI-generated for this project, the prior Adobe
+  publish-kit byte-match record, current Adobe terms, and the no-apparent-mark
+  visual check are recorded without inventing missing product/account metadata.
+- Documented the exact 46-file candidate inventory, BNetzA/KBA/BBSR/GeoJSON
+  source notices, required changed/derived statements, local hashes, and the
+  official BBSR workbook usage evidence. No separate permission gate was added
+  for source terms that already permit transformation/combination with the
+  required notices.
+- Re-ran source and isolated-candidate check/build validation. The candidate
+  four-file branding guard passed; no screenshots, unused icons, raw
+  workbooks, private files, local paths, Git history, `node_modules`, or
+  generated `dist` entered the candidate. The release remains `RELEASE_NO_GO`
+  because no remote, public repository, Pages dispatch, deployment, or live
+  public-route verification is authorized or performed.
+- Added [`reports/batch39_public_release_blockers.md`](reports/batch39_public_release_blockers.md)
+  and updated the release/status, attribution, license, checklist, Pages, and
+  private Persian reference records. The private reference remains outside Git.
+
 ## 2026-11-05 — Batch 38 sanitized public release preparation
 
 - Validated the owner-approved Batch 35 responsive diff and committed only

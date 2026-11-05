@@ -8,6 +8,23 @@ is a publication mechanism, not proof that a public site exists. On
 `https://sonazariso.github.io/germany-ev-charging-analytics/` returned HTTP 404.
 No deployed dashboard or sharing URL is verified.
 
+## Batch 39 candidate boundary — 2026-11-05
+
+The history-free candidate at
+`../germany-ev-charging-analytics-release-candidate-20261105` contains 46
+files. It includes only the four direct branding files required by the current
+runtime; all screenshots and the three unreferenced icon sizes are excluded.
+The candidate workflow guards exactly those four files, and the guard passes
+after restoration. The candidate has no `.git` history, and the original local
+history is not an approved publication baseline.
+
+The source/data build, exact inventory, attribution/change notices, and
+responsive four-route evidence are complete for owner review. Public release
+remains `RELEASE_NO_GO` until a separate sanitized public repository is
+selected/created with authorization, Pages settings are verified, the manual
+workflow is dispatched, and all four live routes and assets are checked. No
+remote, push, upload, dispatch, deployment, or history rewrite occurred.
+
 ## Batch 38 sanitized candidate boundary — 2026-11-05
 
 The [Batch 38 report](../reports/batch38_sanitized_public_release.md) records
