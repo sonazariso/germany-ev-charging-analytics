@@ -1,5 +1,15 @@
 # Attribution and third-party notices
 
+## Batch 42 documentation-only follow-up — 2026-11-05
+
+The release-facing attribution language was reviewed after the verified public
+release. The public `ATTRIBUTION.md` preserves the four approved branding
+hashes, all 34 screenshot exclusions, and the three unused icon exclusions.
+It distinguishes the owner’s ChatGPT generation declaration, the separate
+pre-existing Adobe publish-kit/export byte-match evidence, exact file identity,
+and service-level terms. No missing product, account, date, prompt, session, or
+generation history is inferred. No asset bytes changed in this follow-up.
+
 Code is covered by the tracked [MIT license](../LICENSE). Official data and
 third-party geometry are separate and retain their own terms.
 

@@ -1,5 +1,18 @@
 # Publication readiness
 
+## Batch 42 documentation-only follow-up — 2026-11-05
+
+Result remains `RELEASE_PUBLIC_VERIFIED`. This follow-up updates the public
+portfolio README, public snapshot status, and attribution wording after the
+verified release. It adds no publication gate and changes no application,
+dataset, KPI, asset, dependency, workflow, or deployment state. Historical
+Batch 40/39 `RELEASE_NO_GO` entries below remain historical evidence.
+
+The local public documentation commit must be explicitly pushed before the
+README/attribution wording is visible on the remote. If pushed, rerun the
+manual `Publish EV dashboard to GitHub Pages` workflow and verify all four hash
+routes and the allow-listed artifact.
+
 ## Batch 41 verified public release — 2026-11-05
 
 Result: `RELEASE_PUBLIC_VERIFIED`.

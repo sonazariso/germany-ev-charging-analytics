@@ -2,6 +2,40 @@
 
 ## Current Batch
 
+## Batch 42 — public portfolio README and release-status follow-up — 2026-11-05
+
+Batch 42 is a documentation-only follow-up to the verified Batch 41 public
+release. The public repository was inspected at the start of the batch with a
+clean `main` worktree, the expected `origin` remote, and release commit
+`a04ce063b305e60d4b304efb02dc7fdaa7c84eb9` at both local `HEAD` and
+`origin/main`. No remote, application source, dashboard extract, KPI, map
+asset, dependency, or deployment state was changed by the documentation work.
+
+The public release-facing documents now describe the published repository as a
+sanitized dashboard snapshot containing React/TypeScript source and derived
+extracts, not the complete private upstream analytics pipeline. The public
+`README.md` records the portfolio objective, analytical questions, official
+German sources, preparation and validation controls, four interactive views,
+actual technologies, live links, limitations, setup commands, and license /
+attribution references. `ATTRIBUTION.md` and `SNAPSHOT_STATUS.md` now record
+`RELEASE_PUBLIC_VERIFIED` rather than candidate/unpublished status.
+
+The attribution record preserves all four approved branding files and their
+SHA-256 hashes, the exclusion of all 34 screenshots and the three unused icon
+sizes, the owner's declaration that the branding was generated with ChatGPT,
+and the separate pre-existing Adobe publish-kit byte-match/export evidence.
+Generation, export/editing evidence, exact file identity, and contractual
+terms are explicitly distinguished; no missing product, account, date, prompt,
+session, or generation history is invented. `echarts@5.6.0` remains unchanged
+under the accepted risk boundary through `2026-12-04`.
+
+The original English release records and the private Persian project reference
+were updated to record this follow-up. Existing Batch 40/39 `RELEASE_NO_GO`
+sections remain historical records and are not current release status. The
+local documentation commits require an explicit future push if the follow-up
+documents are to be published; no automatic push or workflow dispatch was
+performed.
+
 ## Batch 41 — record verified public release — 2026-11-05
 
 Batch 41 records the first public release as `RELEASE_PUBLIC_VERIFIED`. The

@@ -1,5 +1,20 @@
 # Roadmap
 
+## Batch 42 public documentation follow-up — 2026-11-05
+
+- [x] Reconcile the public portfolio README with the verified sanitized
+  release, including objectives, sources, method, four views, technologies,
+  setup, limitations, and attribution links.
+- [x] Correct public snapshot status and separate ChatGPT generation,
+  Adobe publish-kit/export evidence, exact file identity, and contractual
+  terms without inventing missing generation history.
+- [x] Preserve all approved branding hashes, screenshot/icon exclusions,
+  ECharts `5.6.0`, source/KPI values, and dashboard design.
+- [x] Record the documentation-only follow-up in the original English release
+  records and private Persian reference outside Git.
+- [ ] Push the local public documentation commit and manually rerun Pages
+  only after review; revisit the accepted ECharts risk by `2026-12-04`.
+
 This roadmap distinguishes established work from planned work. A planned item is not presented as complete.
 
 ## Batch 29 dependency security remediation and validation

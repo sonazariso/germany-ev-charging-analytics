@@ -1,5 +1,18 @@
 # License and reuse decision
 
+## Batch 42 documentation-only follow-up — 2026-11-05
+
+The verified public release boundary is unchanged. MIT continues to cover
+project code and documentation only. Official BNetzA, KBA, BBSR, and GeoJSON
+materials retain their separate notices and terms, and the four approved
+branding files retain the owner’s project-use authorization rather than being
+silently relicensed under MIT.
+
+The release-facing attribution now separates the owner’s ChatGPT generation
+declaration from the pre-existing Adobe publish-kit/export byte-match record,
+exact file identity, and service-level terms. No missing generation history or
+broader contractual permission is inferred.
+
 ## Batch 41 public-release license boundary — 2026-11-05
 
 Batch 41 records `RELEASE_PUBLIC_VERIFIED` for the sanitized public repository

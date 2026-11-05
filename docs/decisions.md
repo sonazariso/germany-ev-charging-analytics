@@ -1,5 +1,22 @@
 # Decision log
 
+## Batch 42 documentation-only release boundary (2026-11-05)
+
+- Decision: Describe the published repository as a sanitized dashboard source
+  and derived-extract snapshot, not as the complete private upstream analytics
+  pipeline.
+- Decision: Keep the four approved direct branding files and their exact hashes;
+  continue excluding all 34 screenshots and the three unused icon sizes. Do
+  not add screenshots or assets in this documentation follow-up.
+- Decision: Keep the owner’s ChatGPT generation declaration separate from the
+  pre-existing Adobe publish-kit/export byte-match evidence, exact file
+  identity, and service terms. Do not invent missing generation history.
+- Decision: Keep `echarts@5.6.0` unchanged under the accepted risk boundary
+  through `2026-12-04`.
+- Status: Documentation-only follow-up after `RELEASE_PUBLIC_VERIFIED`; no
+  application, data, KPI, dependency, remote, push, deployment, or history
+  change was made.
+
 This log separates approved decisions, implementation details, and pending proposals. A local document entry is not an official data-source decision.
 
 ## Pending decisions

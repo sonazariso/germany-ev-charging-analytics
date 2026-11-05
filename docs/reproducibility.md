@@ -1,5 +1,19 @@
 # Reproducibility
 
+## Batch 42 public release boundary — 2026-11-05
+
+The verified public repository is a sanitized dashboard snapshot containing
+React/TypeScript source and derived extracts. It is intentionally not the
+complete private upstream ingestion/DuckDB pipeline. Public reproducibility
+therefore covers the checked-in extract-to-runtime preparation and static build
+contract, while raw workbooks, database objects, internal reports, and the
+private Persian reference remain outside the public repository.
+
+The public README documents the local `npm ci`, `npm run check`, and
+Pages-base build commands. The release baseline remains the independent
+zero-parent commit `a04ce063b305e60d4b304efb02dc7fdaa7c84eb9`; a later local
+documentation follow-up must be pushed explicitly.
+
 ## Environment
 
 The current verified local environment is:

@@ -1,5 +1,11 @@
 # Limitations and interpretation rules
 
+## Batch 42 documentation-only follow-up — 2026-11-05
+
+The public portfolio README now repeats the key source, date, grain, and
+interpretation limitations below. The follow-up changed documentation only;
+it did not broaden any KPI, dataset, source license, or analytical claim.
+
 - The BNetzA register is a published notification register, not an exhaustive
   census of every publicly accessible charger in Germany.
 - An equipment row may represent several charging-point slots. A point slot is

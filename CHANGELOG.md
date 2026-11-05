@@ -2,6 +2,28 @@
 
 This changelog records project milestones and local repository changes. Historical Batch 01–03 entries describe work evidenced by local reports; they do not imply historical Git commits or inferred dates.
 
+## 2026-11-05 — Batch 42 public portfolio README and release-status follow-up
+
+- Rewrote the public README as a professional Data Analyst portfolio README
+  covering the project objective, analytical questions, official German data
+  sources, preparation/validation approach, four interactive views, actual
+  technologies, live dashboard, references, limitations, setup commands, and
+  license/attribution links.
+- Corrected the public `SNAPSHOT_STATUS.md` to `RELEASE_PUBLIC_VERIFIED` and
+  reviewed `ATTRIBUTION.md` so the verified public repository is no longer
+  described as an unpublished candidate. Preserved the four approved branding
+  files, exact image hashes, the 34 screenshot exclusion, and the three unused
+  icon exclusions.
+- Kept the owner declaration that branding was generated with ChatGPT separate
+  from the pre-existing Adobe publish-kit/export byte-match evidence, exact
+  file identity, and contractual terms. No missing generation history was
+  invented.
+- Updated the original release documentation and private Persian reference to
+  record this documentation-only public follow-up. No application source,
+  KPI, dataset, asset, dependency, redesign, remote state, push, deployment,
+  or history rewrite changed. The accepted `echarts@5.6.0` boundary remains
+  unchanged through `2026-12-04`.
+
 ## 2026-11-05 — Batch 41 verified public release
 
 - Recorded the first public release as `RELEASE_PUBLIC_VERIFIED` at the

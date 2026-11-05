@@ -1,5 +1,28 @@
 # GitHub Pages deployment boundary
 
+## Batch 42 documentation-only follow-up — 2026-11-05
+
+The current release remains `RELEASE_PUBLIC_VERIFIED`. Batch 42 reconciled the
+public README, attribution, and snapshot-status language with the verified
+sanitized release; it did not change the dashboard, data, dependencies,
+workflow logic, or deployment artifact.
+
+- Repository: <https://github.com/sonazariso/germany-ev-charging-dashboard>
+- Verified release commit: `a04ce063b305e60d4b304efb02dc7fdaa7c84eb9`
+- Canonical dashboard: <https://sonazariso.github.io/germany-ev-charging-dashboard/>
+- Successful workflow: <https://github.com/sonazariso/germany-ev-charging-dashboard/actions/runs/42016860923>
+
+The public repository contains sanitized React/TypeScript source and derived
+dashboard extracts, not the complete private upstream analytics pipeline. The
+four branding hashes, 34 screenshot exclusion, and three unused icon
+exclusions remain unchanged. The local documentation follow-up requires an
+explicit push before these wording changes appear on the public remote.
+
+After an explicit push, rerun the manual Pages workflow and verify the
+canonical URL plus `#national`, `#geographic`, `#urban-rural`, and
+`#fleet-charging`, then recheck the generated data/map/attribution files and
+the four approved branding files.
+
 ## Batch 41 verified public release — 2026-11-05
 
 The first public release is verified as `RELEASE_PUBLIC_VERIFIED`.

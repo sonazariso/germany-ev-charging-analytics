@@ -1,5 +1,18 @@
 # GitHub Desktop and GitHub Pages deployment guide
 
+## Batch 42 documentation-only follow-up — 2026-11-05
+
+The public release is already verified at
+<https://sonazariso.github.io/germany-ev-charging-dashboard/>. Batch 42 only
+updates release-facing documentation. To publish the local documentation
+commit later, review the public diff and then push it explicitly before
+manually dispatching the existing Pages workflow.
+
+The workflow is manual-only. After it succeeds, recheck the canonical URL,
+all four hash routes, data/map/attribution files, four approved branding files,
+desktop rendering, and real-device mobile behavior. Do not push the original
+development history or force-push.
+
 ## Batch 41 verified public release — 2026-11-05
 
 The first public release is now recorded as `RELEASE_PUBLIC_VERIFIED`.

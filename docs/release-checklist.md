@@ -1,5 +1,26 @@
 # Release checklist
 
+## Batch 42 documentation-only follow-up — 2026-11-05
+
+Result remains `RELEASE_PUBLIC_VERIFIED`.
+
+- [x] Public README documents the objective, analytical questions, official
+  sources, preparation/validation approach, four views, technologies, live
+  link, limitations, setup, and license/attribution references.
+- [x] Public snapshot status records the verified release rather than
+  `RELEASE_NO_GO`.
+- [x] Public attribution separates ChatGPT generation declaration, Adobe
+  publish-kit/export evidence, exact hashes, and contractual terms without
+  inventing missing generation history.
+- [x] Four approved branding files and all exclusions remain unchanged; no
+  screenshots or new assets were added.
+- [x] No application, KPI, dataset, dependency, redesign, automatic push,
+  automatic deployment, or history rewrite occurred.
+
+The local public documentation commit requires an explicit push before these
+docs are visible on the remote. The existing Pages workflow remains manual;
+re-run it after a future approved push and recheck all four public routes.
+
 Use this checklist for a future public GitHub/Pages release. A checked item
 must be supported by current evidence; do not mark a gate complete because a
 file merely exists.
