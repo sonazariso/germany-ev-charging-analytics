@@ -1,5 +1,22 @@
 # GitHub publication checklist
 
+## Batch 37 owner decision package — 2026-11-05
+
+Result: `RELEASE_NO_GO`. The [Batch 37 decision package](../reports/batch37_publication_asset_decisions.md)
+is the release owner’s decision layer.
+
+- [x] All 34 screenshots and seven branding files are listed with exact paths, evidence, use, outgoing-history status, action, and remaining evidence.
+- [x] The current public remote tree was distinguished from the 19 outgoing commits: only the older `web/public/favicon.svg` is currently public, while the current assets and deleted hero/source-icon blobs would be newly exposed by pushing the existing history.
+- [ ] Choose a sanitized snapshot/new repository or separately approve a backup-first isolated history cleanup.
+- [ ] Exclude all screenshots, or clear each retained screenshot exactly.
+- [ ] Permission/attribution or cleared replacement for the four directly used brand files; decide the three unreferenced variants after guard review.
+- [ ] Approve the exact source-derived data/map/coordinate inventory and notices, including the BBSR caveat.
+- [ ] Validate and commit the two Batch 35 source paths separately.
+- [ ] Approve Pages settings, push, manual workflow dispatch, live URL, and four-route checks only after all gates pass.
+
+No push, dispatch, upload, deployment, asset mutation, dependency change, or
+history rewrite was performed.
+
 ## Batch 36 audit status — 2026-11-05
 
 Result: `RELEASE_NO_GO`. The full inventory and rights classifications are in

@@ -2,6 +2,26 @@
 
 ## Current Batch
 
+Batch 37 converted the Batch 36 asset audit into the owner decision package
+in [`reports/batch37_publication_asset_decisions.md`](reports/batch37_publication_asset_decisions.md).
+The current public `origin/main` image-like tree contains only the older
+`web/public/favicon.svg`; none of the 34 screenshots or seven current
+branding files is public on that remote. However, the existing 19 outgoing
+commits contain those 41 files plus the deleted history-only hero and source
+icon, so pushing the current history would newly expose them.
+
+The recommended release path is a sanitized public snapshot/new repository or
+a separately approved, backup-first isolated history cleanup. The default
+owner decisions are to exclude all 34 screenshots, exclude the three
+unreferenced icon sizes after a workflow-guard review, and obtain exact
+permission or cleared replacements for the four directly used branding files.
+The release remains `RELEASE_NO_GO`; no asset, application source, history,
+remote, push, deployment, or dependency was changed. The two unstaged Batch
+35 application paths remain untouched and require a separate validation and
+application commit.
+
+## Batch 36 baseline
+
 Batch 36 completed the final asset-rights and publication-readiness audit.
 The exact inventory contains 34 retained visual-QA screenshots and seven
 active branding files. Every one is currently classified `UNVERIFIED`: the

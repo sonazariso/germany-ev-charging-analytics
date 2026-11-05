@@ -4,6 +4,24 @@ Use this checklist for a future public GitHub/Pages release. A checked item
 must be supported by current evidence; do not mark a gate complete because a
 file merely exists.
 
+## Batch 37 owner decision package — 2026-11-05
+
+Result: `RELEASE_NO_GO`. Use the [Batch 37 decision package](../reports/batch37_publication_asset_decisions.md)
+as the actionable owner gate for the 41 visual assets and outgoing history.
+
+- [x] Complete owner decision table for all 34 screenshots and seven branding files.
+- [ ] Choose a sanitized snapshot/new public repository, or separately approve a backup-first isolated history cleanup; do not accept the existing 19-commit history by default.
+- [ ] Exclude all 34 screenshots, or provide exact capture/source/brand rights for every retained file.
+- [ ] Clear the four directly used branding files with exact permission/attribution, or authorize cleared replacements.
+- [ ] Exclude the three unreferenced icon sizes after workflow/asset-guard review, or clear and retain them.
+- [ ] Resolve the deleted hero/source-icon blobs in the public-history strategy; a normal deletion commit is insufficient.
+- [ ] Approve the exact BNetzA/KBA/BBSR/GeoJSON/derived-data/coordinate inventory and required notices.
+- [ ] Validate and commit the two Batch 35 application paths separately.
+- [ ] Resolve the ECharts decision before `2026-12-04`, then complete Pages settings, approved push, manual dispatch, deployment, and four-route verification.
+
+No asset deletion/replacement, application change, dependency change, push,
+dispatch, upload, deployment, or history rewrite was performed.
+
 ## Batch 36 audit status — 2026-11-05
 
 Result: `RELEASE_NO_GO`. Batch 35’s owner-confirmed iPhone QA is now complete

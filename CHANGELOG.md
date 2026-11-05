@@ -2,6 +2,29 @@
 
 This changelog records project milestones and local repository changes. Historical Batch 01–03 entries describe work evidenced by local reports; they do not imply historical Git commits or inferred dates.
 
+## 2026-11-05 — Batch 37 publication asset owner decision package
+
+- Converted the Batch 36 inventory into a complete owner decision table for
+  all 34 screenshots and seven branding files, with path, provenance evidence,
+  runtime use, outgoing-history status, proposed action, and exact remaining
+  evidence.
+- Identified all 34 screenshots as safe exclusion candidates and the three
+  unreferenced icon sizes as exclusion candidates after workflow-guard review;
+  the four directly used branding files still require exact permission or
+  cleared replacements.
+- Traced the 19 outgoing commits against `origin/main`: the current remote
+  contains only the older `web/public/favicon.svg`, while the outgoing history
+  would newly expose the 41 current assets and the deleted hero/source-icon
+  blobs. No history rewrite was performed.
+- Recorded a sanitized snapshot/new-repository recommendation, the separate
+  Batch 35 two-file validation/commit sequence, and the remaining source,
+  dependency, Pages, and owner gates. No application, asset, dependency,
+  remote, push, deployment, or history change was made.
+- Added [`reports/batch37_publication_asset_decisions.md`](reports/batch37_publication_asset_decisions.md)
+  and updated the publication, attribution, license, release-checklist,
+  GitHub checklist, Pages boundary, project status, and private Persian
+  reference records. The private reference remains outside Git.
+
 ## 2026-11-05 — Batch 36 asset-rights and publication-readiness audit
 
 - Completed the read-only Git, outgoing-commit, dependency, source-notice and

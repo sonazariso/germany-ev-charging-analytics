@@ -1,5 +1,29 @@
 # Publication readiness
 
+## Batch 37 owner decision package — 2026-11-05
+
+Result: `RELEASE_NO_GO`. The [Batch 37 owner decision package](../reports/batch37_publication_asset_decisions.md)
+turns the Batch 36 inventory into release choices without changing the
+application or assets.
+
+- All 34 screenshots are safe to exclude without changing the approved
+  dashboard. The three unreferenced icon sizes are exclusion candidates after
+  a separate workflow/asset-guard review.
+- `favicon.ico`, `icon-32.png`, `icon-64.png`, and `icon-180.png` are directly
+  used or linked by the application and require exact permission/attribution
+  or cleared replacements. The owner-supplied byte match is provenance, not
+  redistribution permission.
+- The current public `origin/main` image-like tree contains only the older
+  `web/public/favicon.svg`, but the 19 outgoing commits contain the 41 current
+  assets and deleted history-only hero/source-icon blobs. A deletion commit
+  alone would not clear those reachable blobs.
+- The recommended publication path is a sanitized snapshot/new repository or
+  a separately approved backup-first isolated history cleanup. No history
+  rewrite, deletion, replacement, push, dispatch, deployment, or application
+  change was performed.
+- The two unstaged Batch 35 source paths require separate validation and a
+  separate application commit before release review.
+
 ## Batch 36 final asset-rights and publication-readiness audit — 2026-11-05
 
 Result: `RELEASE_NO_GO`. The complete file-by-file audit is in the

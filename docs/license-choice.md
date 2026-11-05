@@ -1,5 +1,21 @@
 # License and reuse decision
 
+## Batch 37 owner decision boundary — 2026-11-05
+
+The [Batch 37 owner decision package](../reports/batch37_publication_asset_decisions.md)
+does not select a new license or extend MIT. It separates the 34 screenshots,
+seven branding files, derived data/map material, and reachable historical
+binaries from the MIT-licensed code/documentation.
+
+The recommended default is to exclude all screenshots and the three
+unreferenced icon sizes, and to keep the four directly used branding files
+only after exact owner permission/attribution is recorded; otherwise use
+cleared replacements. The current 19 outgoing commits also contain a deleted
+hero and source-icon blob, so a sanitized snapshot/new repository or separately
+approved backup-first history cleanup is required before public Git history is
+accepted. No legal permission is inferred and the status remains
+`RELEASE_NO_GO`.
+
 ## Batch 36 audit boundary — 2026-11-05
 
 Batch 36 completed the exact-file inventory required by the publication gate:

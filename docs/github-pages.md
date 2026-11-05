@@ -8,6 +8,23 @@ is a publication mechanism, not proof that a public site exists. On
 `https://sonazariso.github.io/germany-ev-charging-analytics/` returned HTTP 404.
 No deployed dashboard or sharing URL is verified.
 
+## Batch 37 publication boundary — 2026-11-05
+
+Public publication remains `RELEASE_NO_GO`. The [Batch 37 decision package](../reports/batch37_publication_asset_decisions.md)
+shows that the current public `origin/main` tree contains only the older
+`web/public/favicon.svg`, while the existing 19 outgoing commits would expose
+34 screenshots, seven current branding files, and the deleted history-only
+hero/source-icon blobs. Pages cannot make that history safe; a sanitized
+snapshot/new repository or a separately approved backup-first isolated history
+cleanup is required before any push or dispatch.
+
+For the approved dashboard presentation, exclude all screenshots and the three
+unreferenced icon sizes by default. The four directly used branding files must
+have exact permission/attribution or cleared replacements before the Pages
+artifact is approved. The two Batch 35 source files must be validated and
+committed separately. No workflow, Pages setting, push, dispatch, upload, or
+deployment was performed.
+
 ## Batch 36 publication boundary — 2026-11-05
 
 The local workflow and artifact contract were rechecked without changing the

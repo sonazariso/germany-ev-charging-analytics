@@ -3,6 +3,24 @@
 Code is covered by the tracked [MIT license](../LICENSE). Official data and
 third-party geometry are separate and retain their own terms.
 
+## Batch 37 owner decision boundary — 2026-11-05
+
+The [Batch 37 decision package](../reports/batch37_publication_asset_decisions.md)
+is the current release decision layer for the 34 screenshots and seven
+branding files. The default is to exclude all screenshots and the three
+unreferenced icon sizes; the four directly used branding files require exact
+owner permission/attribution or cleared replacements. No permission is
+inferred from MIT, a QA capture report, the owner-supplied byte match, or a
+source-data license.
+
+The public `origin/main` currently contains only the older
+`web/public/favicon.svg` in its image-like tree. The 19 outgoing commits also
+contain the current 41 unverified files and deleted history-only hero/source
+icon blobs. A sanitized publication history is therefore required unless the
+owner explicitly accepts those exact exposures. BNetzA, KBA, BBSR, and
+GeoJSON terms remain source notices for their respective data/geometry; they
+do not clear screenshots or branding.
+
 ## Batch 36 exact visual-asset audit — 2026-11-05
 
 The [Batch 36 asset-rights audit](../reports/batch36_asset_rights_publication_audit.md)
