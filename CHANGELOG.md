@@ -2,6 +2,53 @@
 
 This changelog records project milestones and local repository changes. Historical Batch 01–03 entries describe work evidenced by local reports; they do not imply historical Git commits or inferred dates.
 
+## 2026-11-05 — Batch 35 Report 03 mobile responsiveness fix
+
+- Diagnosed Report 03’s mobile defects as desktop-sized ECharts plot margins
+  and legend placement consuming nearly all of the narrow chart width. The
+  existing BBSR table was horizontally scrollable, but its wide layout was
+  visually clipped without a mobile scroll cue.
+- Added a Report 03-only narrow-viewport branch: compact `Type 1`–`Type 4`
+  axis labels with full names retained in the selector, tooltips and table;
+  readable axis margins/ticks; a compact four-item mobile power-band legend;
+  mobile label overlap protection; and an explicit horizontal table-scroll
+  affordance. The desktop branch and all data/KPI/chart contracts remain
+  unchanged.
+- Passed `npm run check`, the Pages-base build, HTTP smoke for the 13-file
+  artifact, 390px/400px browser emulation, desktop rendering, table scroll to
+  the right-hand columns, and all four routes. On 2026-11-05, the owner then
+  confirmed on an iPhone that all four reports opened, the Report 03 charts
+  were readable without overlap, the BBSR table exposed all columns through
+  horizontal scrolling, no unintended page-level horizontal scrolling was
+  present, and touch interactions and filters worked correctly. All five
+  Batch 35 mobile QA checklist items were explicitly approved, so the
+  real-device status is now `PASSED` based on owner confirmation. No
+  additional device tests or screenshots are claimed.
+- Added `reports/batch35_mobile_responsive_qa.md` and updated project status.
+  The private Persian KPI reference was updated outside Git only to record the
+  owner-confirmed QA status; no KPI or data definition changed. No dependency,
+  configuration, remote, push, upload, dispatch or deployment changed.
+
+## 2026-11-04 — Batch 34 local preview repair and four-route QA
+
+- Diagnosed the white page as a preview-mount mismatch: the Pages-base
+  artifact correctly referenced `/germany-ev-charging-analytics/`, while the
+  existing port 4180 Vite preview served `dist` at `/`. Chrome consequently
+  failed to load the project-prefixed JavaScript module and React did not
+  mount. Port 4178 was an already-running path-aware server and was preserved.
+- Rebuilt with
+  `VITE_BASE_PATH=/germany-ev-charging-analytics/ npm run build`, ran
+  `npm run check`, and started a clean path-aware local preview on
+  `0.0.0.0:4181`. HTML, JavaScript, CSS, JSON, GeoJSON, attribution, favicon,
+  and all six branding assets returned HTTP 200.
+- Chrome rendered `#national`, `#geographic`, `#urban-rural`, and
+  `#fleet-charging`; the rebuilt page reported zero Console messages. The
+  Mac LAN-IP hairpin check remained inconclusive, so real-device mobile QA is
+  still owner-operated.
+- Updated `reports/batch34_local_preview_validation.md`, project status, and
+  the private Persian KPI reference. No application source, data, KPI,
+  dependency, design, remote, push, upload, dispatch, or deployment changed.
+
 ## 2026-11-04 — Batch 33 final publication preflight
 
 - Recorded `RELEASE_NO_GO` after reviewing the exact tracked inventory and the

@@ -2,16 +2,58 @@
 
 ## Current Batch
 
-Batch 33 is the current final publication preflight. Its result is
-`RELEASE_NO_GO`: the four-route local candidate, Pages-base artifact,
-source-term evidence, current-tree privacy scan, and independent desktop-hover
-pass are verified, but real-device mobile QA and exact rights evidence for 34
-retained screenshots and seven active branding files remain open. The owner
-accepted the documented historical local-path exposure without a history
-rewrite and accepted the direct `echarts@5.6.0` moderate advisory only through
-`2026-12-04`, with no vulnerable Lines-series use identified. Publication is
-authorized only after every gate passes. No app, data, dependency, history,
-remote, push, dispatch, upload, or deployment change was made in Batch 33.
+Batch 35 corrected the Report 03 mobile chart and table layout defects. Its
+overall result is `BATCH35_MOBILE_RESPONSIVE_PASS`; the browser evidence is
+`BATCH35_BROWSER_RESPONSIVE_PASS`: at 390px and 400px emulated
+mobile widths, the absolute chart uses readable `Type 1`–`Type 4` labels and
+non-overlapping numeric ticks, the technology-mix legend and visible values
+are readable, and the BBSR table reaches its right-hand columns through its
+horizontal scroll container. Full category names remain available in the
+selector, tooltips, and comparison table. The desktop layout remains on its
+original option branch.
+
+Batch 35 ran `npm run check` and
+`VITE_BASE_PATH=/germany-ev-charging-analytics/ npm run build`; the fresh
+13-file Pages-base artifact passed HTTP asset smoke and Chrome rendered all
+four routes. On 2026-11-05, the owner completed testing on an iPhone and
+explicitly confirmed all five Batch 35 mobile QA checklist items: all four
+reports opened, the Report 03 charts were readable without overlap, the BBSR
+table scrolled to all columns, there was no unintended page-level horizontal
+scrolling, and touch interactions and filters worked correctly. Real-device
+mobile QA is therefore `PASSED` based on owner confirmation. No additional
+device tests or screenshots are claimed. The full evidence is in
+[`reports/batch35_mobile_responsive_qa.md`](reports/batch35_mobile_responsive_qa.md).
+
+The current mobile QA gate is `MOBILE_QA_VERIFIED`; the publication state
+remains `RELEASE_NO_GO` / `PUBLICATION_NOT_READY` because the other independent
+publication blockers remain open.
+
+Only `web/src/pages/UrbanRuralView.tsx` and the Report 03-specific rules in
+`web/src/styles.css` changed for the implementation. Source data, KPIs,
+category definitions, chart semantics, dependencies, build/deployment
+configuration, remote state, push, upload, dispatch, and deployment were not
+changed. The private Persian KPI reference was updated outside Git only to
+record the owner-confirmed QA status; no KPI definition, denominator, grain,
+value, or data changed.
+
+## Batch 34 baseline
+
+Batch 34 repaired and verified the local Pages-base preview. Its result is
+`LOCAL_PREVIEW_PATH_PASS`: the exact root cause was a Pages-base artifact being
+served by the existing port 4180 Vite preview at `/` instead of below
+`/germany-ev-charging-analytics/`. The artifact was rebuilt with the existing
+Vite configuration, a clean path-aware preview is listening on
+`0.0.0.0:4181`, and Chrome rendered all four hash routes with zero Console
+messages. Real-device mobile access remains owner-operated because the Mac
+cannot prove its own LAN-IP hairpin request.
+
+Batch 34 ran `npm run check` and
+`VITE_BASE_PATH=/germany-ev-charging-analytics/ npm run build`; HTML,
+JavaScript, CSS, JSON, GeoJSON, attribution, favicon, and branding asset
+smoke checks passed. No application source, data, KPI calculation, design,
+dependency, remote, push, upload, dispatch, or deployment changed. The full
+evidence is in
+[`reports/batch34_local_preview_validation.md`](reports/batch34_local_preview_validation.md).
 
 The current implementation contains four routes:
 `#national`, `#geographic`, `#urban-rural`, and `#fleet-charging`. The desktop
@@ -21,7 +63,7 @@ preview is available at
 not a public deployment and the Mac host cannot independently prove its own
 LAN hairpin path.
 
-Current publication statuses are `RELEASE_NO_GO`,
+At the Batch 34 baseline, publication statuses were `RELEASE_NO_GO`,
 `PUBLIC_REPOSITORY_VERIFIED`, `LOCAL_BUILD_VERIFIED`,
 `WORKFLOW_GUARD_CORRECTED_LOCALLY`, `ROUTE_ASSET_SMOKE_PASS`,
 `NPM_VALIDATION_PARTIAL`, `HISTORY_OWNER_ACCEPTED`, `SOURCE_TERMS_VERIFIED`,
@@ -41,7 +83,7 @@ rechecked. The full matrix is in
 The private Persian reference was updated outside this repository and must
 remain outside Git.
 
-## Batch 32 baseline
+## Batch 33 baseline
 
 Batch 32 was the prior final public-release gate. It was
 `BATCH32_READY_FOR_OWNER_SIGNOFF`: local route/build/asset/workflow evidence
