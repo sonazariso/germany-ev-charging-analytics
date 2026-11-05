@@ -28,10 +28,11 @@ The Vite base is `/` for local development and is supplied as
 data and geometry URLs use `import.meta.env.BASE_URL`, so the same build works
 at a GitHub Pages project-site path. Navigation remains hash-based; no server
 rewrite is required for `#national`, `#geographic`, `#urban-rural` and
-`#fleet-charging`. The candidate Pages URL returned HTTP 404 on 2026-11-04,
-and no live Pages artifact is claimed. The local implementation now contains
-all four routes, including the Batch 27 fleet route; publication still
-requires the owner-controlled Pages gates.
+`#fleet-charging`. The first public Pages release is verified at
+`https://sonazariso.github.io/germany-ev-charging-dashboard/`; the owner
+confirmed the four routes on Mac and iPhone. This is owner-confirmed
+availability, not an independent device/functional test. The implementation
+contains all four routes, including the Batch 27 fleet route.
 
 ```mermaid
 flowchart LR

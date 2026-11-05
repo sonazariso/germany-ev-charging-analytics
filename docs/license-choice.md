@@ -1,5 +1,26 @@
 # License and reuse decision
 
+## Batch 41 public-release license boundary — 2026-11-05
+
+Batch 41 records `RELEASE_PUBLIC_VERIFIED` for the sanitized public repository
+and its GitHub Pages dashboard. No license was changed or broadened:
+
+- MIT applies to project code and documentation only.
+- BNetzA, KBA, BBSR, and state-map geometry retain the source licenses,
+  attribution, and changed/derived-data notices recorded in
+  [`docs/attribution.md`](attribution.md) and the public `ATTRIBUTION.md`.
+- The four direct branding files retain the owner’s project-specific clearance;
+  they are not silently relicensed under MIT.
+- The 34 audited screenshots and three unnecessary icon sizes
+  (`icon-192.png`, `icon-512.png`, `icon-1024.png`) are absent from the public
+  46-file release.
+
+The public repository is
+<https://github.com/sonazariso/germany-ev-charging-dashboard> and the
+canonical dashboard is
+<https://sonazariso.github.io/germany-ev-charging-dashboard/>. The public
+release evidence is in the [Batch 41 verification report](../reports/batch41_release_verification.md).
+
 ## Batch 40 candidate license boundary — 2026-11-05
 
 Batch 40 did not select a new license or extend MIT. The independent

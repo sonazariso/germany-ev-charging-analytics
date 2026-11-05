@@ -1,5 +1,28 @@
 # GitHub Desktop and GitHub Pages deployment guide
 
+## Batch 41 verified public release — 2026-11-05
+
+The first public release is now recorded as `RELEASE_PUBLIC_VERIFIED`.
+
+- Repository: <https://github.com/sonazariso/germany-ev-charging-dashboard>
+- Commit: `a04ce063b305e60d4b304efb02dc7fdaa7c84eb9`
+- Successful run:
+  <https://github.com/sonazariso/germany-ev-charging-dashboard/actions/runs/42016860923>
+- Canonical dashboard:
+  <https://sonazariso.github.io/germany-ev-charging-dashboard/>
+- Report routes: `#national`, `#geographic`, `#urban-rural`, and
+  `#fleet-charging`
+
+The owner confirmed successful opening of all four routes on Mac and iPhone.
+This is an owner-confirmed availability record, not an independent device or
+live interaction test. The previous local mobile QA remains in
+[`reports/batch35_mobile_responsive_qa.md`](../reports/batch35_mobile_responsive_qa.md).
+
+For future maintenance, the workflow remains manually dispatched. Review the
+Actions Node.js/runner warnings and the accepted `echarts@5.6.0` risk before
+2026-12-04; do not treat either follow-up as a reason to alter this release
+record or to upgrade dependencies without a separate authorization and QA.
+
 ## Batch 40 clean-candidate handoff — 2026-11-05
 
 The ready-for-review candidate is

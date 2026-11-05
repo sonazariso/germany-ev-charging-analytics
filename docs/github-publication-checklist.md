@@ -1,5 +1,28 @@
 # GitHub publication checklist
 
+## Batch 41 verified public release — 2026-11-05
+
+Result: `RELEASE_PUBLIC_VERIFIED`.
+
+- [x] Public repository:
+  <https://github.com/sonazariso/germany-ev-charging-dashboard>.
+- [x] Public release commit:
+  `a04ce063b305e60d4b304efb02dc7fdaa7c84eb9`, one independent zero-parent
+  initial commit containing 46 files.
+- [x] GitHub Actions run `42016860923` completed with `SUCCESS`.
+- [x] Canonical Pages URL and all four hash-route URLs are recorded in the
+  [Batch 41 release verification report](../reports/batch41_release_verification.md).
+- [x] Owner confirmed all four routes opened on Mac and iPhone. This is not an
+  independently performed device or live functional-interaction test.
+- [x] The public tree excludes all 34 audited screenshots and the three
+  unnecessary icon sizes (`icon-192.png`, `icon-512.png`, `icon-1024.png`).
+- [x] The accepted `echarts@5.6.0` boundary remains unchanged through
+  2026-12-04; no dependency update was made.
+
+The workflow remains manual-only. The Actions Node.js/runner warnings are
+maintenance follow-ups for a future release; they do not change this verified
+release record.
+
 ## Batch 40 independent repository gate — 2026-11-05
 
 Result: `RELEASE_NO_GO` for publication. The candidate is locally versioned

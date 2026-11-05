@@ -4,6 +4,29 @@ Use this checklist for a future public GitHub/Pages release. A checked item
 must be supported by current evidence; do not mark a gate complete because a
 file merely exists.
 
+## Batch 41 verified public release — 2026-11-05
+
+Result: `RELEASE_PUBLIC_VERIFIED`. The complete handoff is in the
+[Batch 41 release verification report](../reports/batch41_release_verification.md).
+
+- [x] Public repository verified:
+  <https://github.com/sonazariso/germany-ev-charging-dashboard>.
+- [x] Release commit verified as the 46-file, zero-parent initial commit:
+  `a04ce063b305e60d4b304efb02dc7fdaa7c84eb9`.
+- [x] GitHub Actions run `42016860923` verified with `SUCCESS` and a Pages
+  deployment URL.
+- [x] Canonical dashboard and all four report URLs recorded.
+- [x] Owner confirmed all four routes opened successfully on Mac and iPhone;
+  this is not an independent device/functional test.
+- [x] The 34 screenshots and unnecessary `icon-192.png`, `icon-512.png`, and
+  `icon-1024.png` files are absent from the public release.
+- [x] No source, design, KPI, data, dependency, or history change was made in
+  this documentation batch.
+
+Maintenance remains: revisit the accepted `echarts@5.6.0` risk before
+2026-12-04, review the Actions Node.js/runner warnings, and repeat the public
+route/asset checks after material changes.
+
 ## Batch 40 independent repository gate — 2026-11-05
 
 Result: `RELEASE_NO_GO` for publication; the local candidate repository is

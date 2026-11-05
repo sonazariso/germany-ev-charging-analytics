@@ -1,5 +1,41 @@
 # Publication readiness
 
+## Batch 41 verified public release — 2026-11-05
+
+Result: `RELEASE_PUBLIC_VERIFIED`.
+
+The first public release is available at the canonical dashboard URL:
+<https://sonazariso.github.io/germany-ev-charging-dashboard/>. The public
+repository is
+<https://github.com/sonazariso/germany-ev-charging-dashboard>, the release
+commit is
+<https://github.com/sonazariso/germany-ev-charging-dashboard/commit/a04ce063b305e60d4b304efb02dc7fdaa7c84eb9>,
+and the successful deployment run is
+<https://github.com/sonazariso/germany-ev-charging-dashboard/actions/runs/42016860923>.
+
+Canonical report URLs:
+
+- [National Summary](https://sonazariso.github.io/germany-ev-charging-dashboard/#national)
+- [Geographic View](https://sonazariso.github.io/germany-ev-charging-dashboard/#geographic)
+- [Urban vs. Rural Charging Infrastructure](https://sonazariso.github.io/germany-ev-charging-dashboard/#urban-rural)
+- [EV Fleet & Charging Regional Distribution](https://sonazariso.github.io/germany-ev-charging-dashboard/#fleet-charging)
+
+- [x] Public repository and successful GitHub Actions deployment verified.
+- [x] Sanitized release contains 46 files in one independent zero-parent
+  initial commit.
+- [x] All 34 audited screenshots and the three unnecessary icon sizes
+  (`icon-192.png`, `icon-512.png`, `icon-1024.png`) are absent.
+- [x] Owner confirmed all four routes opened successfully on Mac and iPhone.
+  This is owner-confirmed live availability, not independent device testing.
+- [x] Previous local mobile functional QA remains documented separately in
+  [Batch 35](../reports/batch35_mobile_responsive_qa.md).
+
+The accepted `echarts@5.6.0` security risk remains unchanged through
+2026-12-04. The public workflow’s Node.js/runner warnings and the ECharts
+review are maintenance follow-ups; they do not alter the verified release
+status. The detailed evidence and known limitations are in the
+[Batch 41 release verification report](../reports/batch41_release_verification.md).
+
 ## Batch 40 independent repository preparation — 2026-11-05
 
 Result: `RELEASE_NO_GO` for public publication; the sanitized candidate is

@@ -2,6 +2,37 @@
 
 ## Current Batch
 
+## Batch 41 — record verified public release — 2026-11-05
+
+Batch 41 records the first public release as `RELEASE_PUBLIC_VERIFIED`. The
+sanitized public repository is
+[`sonazariso/germany-ev-charging-dashboard`](https://github.com/sonazariso/germany-ev-charging-dashboard)
+and its canonical dashboard is
+[`https://sonazariso.github.io/germany-ev-charging-dashboard/`](https://sonazariso.github.io/germany-ev-charging-dashboard/).
+The complete evidence is in
+[`reports/batch41_release_verification.md`](reports/batch41_release_verification.md).
+
+The public release commit is
+[`a04ce063b305e60d4b304efb02dc7fdaa7c84eb9`](https://github.com/sonazariso/germany-ev-charging-dashboard/commit/a04ce063b305e60d4b304efb02dc7fdaa7c84eb9).
+It is the independent zero-parent initial commit containing 46 files. The
+specified [GitHub Actions run](https://github.com/sonazariso/germany-ev-charging-dashboard/actions/runs/42016860923)
+completed with `SUCCESS` and deployed the Pages artifact.
+
+The four canonical report routes are `#national`, `#geographic`,
+`#urban-rural`, and `#fleet-charging`. The owner explicitly confirmed that
+all four opened successfully on both a Mac and an iPhone. This is recorded as
+`OWNER_CONFIRMED_LIVE_AVAILABILITY`, not as an independently performed device
+or live functional-interaction test. Previous local mobile functional QA is
+preserved in Batch 35.
+
+The public repository contains the sanitized 46-file inventory and no 34
+visual-QA screenshots or three unnecessary icon sizes (`icon-192.png`,
+`icon-512.png`, `icon-1024.png`). No dashboard source, design, KPI, data,
+dependency, or Git history was changed in Batch 41. `echarts@5.6.0` remains
+unchanged under the accepted security-risk boundary through 2026-12-04. The
+Actions Node.js/runner warnings and the ECharts review date are the remaining
+maintenance items.
+
 ## Batch 40 — final clean GitHub Pages repository preparation — 2026-11-05
 
 Batch 40 completed the isolated release-candidate repository preparation in

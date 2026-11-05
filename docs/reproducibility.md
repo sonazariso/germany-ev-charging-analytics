@@ -80,9 +80,10 @@ KBA comparison and local map), `/#urban-rural` (four historical BBSR
 charging-only types), and `/#fleet-charging` (16-state observed BEV/point
 distribution with a share-difference chart and context-ratio toggle). Their
 exact input files, KPI definitions, and limitations are in the [web dashboard
-user guide](web-user-guide.md).
-No deployed Pages URL is verified; the candidate URL returned HTTP 404 on
-2026-11-04.
+user guide](web-user-guide.md). The first public Pages release is recorded at
+`https://sonazariso.github.io/germany-ev-charging-dashboard/`; the owner
+confirmed that all four routes opened on Mac and iPhone. This is not a claim of
+independent device testing in this documentation pass.
 
 Batch 28 audited the Pages workflow and removed its obsolete hero-file guard
 locally. The required web validation commands remain exactly:

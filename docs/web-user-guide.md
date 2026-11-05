@@ -115,18 +115,24 @@ hover interactions.
 
 ## Sharing and publication
 
-The public repository is
-`https://github.com/sonazariso/germany-ev-charging-analytics`. No deployed
-dashboard URL has been verified: the candidate project URL
-`https://sonazariso.github.io/germany-ev-charging-analytics/` returned HTTP 404
-on 2026-11-04. Do not share the candidate hash URLs as live links until the
-owner-approved workflow is dispatched and all four routes are checked.
+The first public release is recorded as `RELEASE_PUBLIC_VERIFIED`.
 
-The local Pages workflow is manual-only. Batch 28 removed the obsolete
-generated-file assertion for the removed hero asset; the workflow was not
-pushed or dispatched. That local correction is recorded in
-[`docs/github-pages.md`](github-pages.md), and the candidate URL remains
-unverified.
+- Repository: <https://github.com/sonazariso/germany-ev-charging-dashboard>
+- Canonical dashboard: <https://sonazariso.github.io/germany-ev-charging-dashboard/>
+- National Summary: <https://sonazariso.github.io/germany-ev-charging-dashboard/#national>
+- Geographic View: <https://sonazariso.github.io/germany-ev-charging-dashboard/#geographic>
+- Urban vs. Rural: <https://sonazariso.github.io/germany-ev-charging-dashboard/#urban-rural>
+- Fleet & Charging: <https://sonazariso.github.io/germany-ev-charging-dashboard/#fleet-charging>
+
+The owner confirmed that all four routes opened successfully on Mac and
+iPhone. This is owner-confirmed live availability, not an independently
+performed device or live functional-interaction test. Previous local mobile
+functional QA remains documented in
+[`reports/batch35_mobile_responsive_qa.md`](../reports/batch35_mobile_responsive_qa.md).
+
+The Pages workflow remains manual-only. The successful deployment run and
+release limitations are recorded in the
+[Batch 41 verification report](../reports/batch41_release_verification.md).
 
 For canonical KPI statuses, formulas, denominators, source dates, and
 unsupported interpretations, see the [KPI summary](kpi-summary.md),

@@ -1,5 +1,28 @@
 # GitHub Pages deployment boundary
 
+## Batch 41 verified public release — 2026-11-05
+
+The first public release is verified as `RELEASE_PUBLIC_VERIFIED`.
+
+- Repository: <https://github.com/sonazariso/germany-ev-charging-dashboard>
+- Release commit: `a04ce063b305e60d4b304efb02dc7fdaa7c84eb9`
+- Successful workflow:
+  <https://github.com/sonazariso/germany-ev-charging-dashboard/actions/runs/42016860923>
+- Canonical dashboard: <https://sonazariso.github.io/germany-ev-charging-dashboard/>
+- Routes: `#national`, `#geographic`, `#urban-rural`, and `#fleet-charging`
+
+The release repository is the sanitized 46-file, zero-parent initial commit.
+All 34 screenshots and the three unnecessary icon sizes are excluded. The
+owner confirmed that all four public routes opened on Mac and iPhone. That is
+owner-confirmed live availability, not an independently performed device or
+live functional-interaction test; previous local mobile QA remains separate.
+
+The specified Actions run completed successfully and deployed the Pages
+artifact. The workflow remains manual-only. Its Node.js 20 deprecation/forced
+Node.js 24 warning and Ubuntu runner migration notice are maintenance items
+for the next workflow review. No dependency or application change was made
+to record this release.
+
 ## Batch 40 proposed clean repository boundary — 2026-11-05
 
 The proposed future public repository is

@@ -6,7 +6,7 @@ This portfolio project builds a reproducible, Germany-wide analytical foundation
 
 The analytical core is a validated local DuckDB model with a still-provisional KBA geographic layer, separate source-grain BBSR charging-only layers, the Batch 18 KPI readiness register, and validated Batch 19/21 export contracts. Batch 13.2 corrects the Kassel city/county join only in its new layer and aggregates Hanau with the remaining Main-Kinzig source row; the official baseline, Trier treatment, and source dates remain preserved.
 
-The current runnable presentation layer is a static React/TypeScript/Vite/ECharts dashboard with `#national`, `#geographic`, `#urban-rural`, and `#fleet-charging` views. It reads only validated tracked exports plus a locally attributed 16-state GeoJSON asset. The shell uses the exact recolored icon under `web/public/` as its project mark; there is no image hero/banner in the active runtime. Tableau design and diagnostic records remain historical archive evidence and are not part of the supported current stack. The current GitHub/Pages status is documented in [publication readiness](docs/publication-readiness.md); no deployed dashboard URL is claimed.
+The current runnable presentation layer is a static React/TypeScript/Vite/ECharts dashboard with `#national`, `#geographic`, `#urban-rural`, and `#fleet-charging` views. It reads only validated tracked exports plus a locally attributed 16-state GeoJSON asset. The shell uses the exact recolored icon under `web/public/` as its project mark; there is no image hero/banner in the active runtime. Tableau design and diagnostic records remain historical archive evidence and are not part of the supported current stack. The first public GitHub Pages release is recorded at [the canonical dashboard URL](https://sonazariso.github.io/germany-ev-charging-dashboard/); its verification boundary is documented in [the Batch 41 release report](reports/batch41_release_verification.md).
 
 ## Why this matters
 
@@ -55,13 +55,13 @@ The state-level KBA FZ 27.2 total labelled Deutschland is 2,365,047 BEVs for Jul
 - React and TypeScript for the browser application.
 - Vite and Apache ECharts for the static build and interactive charts.
 - GitHub Pages as the owner-controlled static-hosting target; the workflow is
-  manual-only and no deployment is currently verified.
+  manual-only and the first public deployment is verified in Batch 41.
 
 ## Current reports and routes
 
 The active application contains exactly four reports. Navigation is hash-based,
-so each route works at the local root and, after a verified Pages deployment, at
-the repository project path.
+so each route works at the local root and at the verified public Pages project
+path.
 
 | Report | Route | Runtime inputs | Measures and definitions | Limits |
 |---|---|---|---|---|
@@ -74,11 +74,13 @@ The browser reads the generated `web/public/data/dashboard.json`; it does not
 connect to DuckDB, raw workbooks, or an external API. Full interaction and
 limitation guidance is in the [dashboard user guide](docs/web-user-guide.md).
 
-## Publication status checked on 2026-11-04
+## Publication status — Batch 41 verified on 2026-11-05
 
-- **Public repository:** [github.com/sonazariso/germany-ev-charging-analytics](https://github.com/sonazariso/germany-ev-charging-analytics) is anonymously reachable. The accessible `origin/main` was `1d63919` when checked; the local Batch 27/28 work is not pushed. The reported local commit `9d86cea4` is present.
-- **Deployed dashboard:** none verified. The candidate project URL `https://sonazariso.github.io/germany-ev-charging-analytics/` returned HTTP 404, so it is not a sharing URL. The unverified route candidates would be `.../#national`, `.../#geographic`, `.../#urban-rural`, and `.../#fleet-charging` only after deployment and browser verification.
-- **Pages setup:** `.github/workflows/deploy-pages.yml` is `workflow_dispatch`-only. Batch 28 removed the stale generated-file assertion for the removed `dist/assets/ev-charging-hero.png`; the local workflow now checks the current data, map and branding artifact set. It has not been pushed or dispatched.
+- **Public repository:** [sonazariso/germany-ev-charging-dashboard](https://github.com/sonazariso/germany-ev-charging-dashboard) is public. Its release commit is the independent zero-parent initial commit [`a04ce063b305e60d4b304efb02dc7fdaa7c84eb9`](https://github.com/sonazariso/germany-ev-charging-dashboard/commit/a04ce063b305e60d4b304efb02dc7fdaa7c84eb9), containing 46 files.
+- **Deployed dashboard:** [https://sonazariso.github.io/germany-ev-charging-dashboard/](https://sonazariso.github.io/germany-ev-charging-dashboard/) is the canonical public URL. The four report URLs are [National](https://sonazariso.github.io/germany-ev-charging-dashboard/#national), [Geographic](https://sonazariso.github.io/germany-ev-charging-dashboard/#geographic), [Urban vs. Rural](https://sonazariso.github.io/germany-ev-charging-dashboard/#urban-rural), and [Fleet & Charging](https://sonazariso.github.io/germany-ev-charging-dashboard/#fleet-charging).
+- **Public verification:** GitHub Actions run [42016860923](https://github.com/sonazariso/germany-ev-charging-dashboard/actions/runs/42016860923) reports `SUCCESS`. The owner confirmed that all four routes opened on Mac and iPhone; this is owner-confirmed availability, not an independent device or live functional-interaction test.
+- **Release inventory:** all 34 audited screenshots and the unnecessary `icon-192.png`, `icon-512.png`, and `icon-1024.png` sizes are excluded. The four direct runtime branding files and required source notices remain in the sanitized release.
+- **Pages setup:** `.github/workflows/deploy-pages.yml` remains `workflow_dispatch`-only. The successful run deployed the Pages artifact. Its Node.js/runner warnings are maintenance follow-ups, not release failures.
 - **Dependency validation:** Node.js `22.23.4` and npm `10.9.9` are available.
   Batch 29 updated the development-only Vite dependency from `7.1.7` to
   `7.3.7` and its required locked `esbuild` from `0.25.12` to `0.28.2`.
@@ -115,7 +117,7 @@ flowchart LR
     R --> S[web/public/data/dashboard.json]
     F --> T[React + TypeScript + ECharts]
     S --> T
-    T --> U[Manual GitHub Pages artifact<br/>not currently verified]
+    T --> U[Public GitHub Pages artifact<br/>Batch 41 verified]
 ~~~
 
 The current architecture is described in [docs/architecture.md](docs/architecture.md). Batch 06 deployed the approved geographic layer to the local DuckDB file; the crosswalk itself remains provisional.
@@ -160,7 +162,7 @@ Batch 27.1 supersedes the Batch 27 simulator design in [Report 04](docs/report04
 
 The current neutral-path preparation records are [`reports/batch19_dashboard_data_validation.md`](reports/batch19_dashboard_data_validation.md) and [`reports/batch21_dashboard_overview_validation.md`](reports/batch21_dashboard_overview_validation.md). The immutable export-version string retains its historical Batch 19 lineage for reproducibility.
 
-Not complete: a dated BBSR/KBA compatibility bridge, KBA-level BBSR classification, genuine historical infrastructure-panel development, final license review, and GitHub publication. Batch 12 Path B remains at zero strict verified KBA regions; Batch 18 explicitly marks historical infrastructure-panel development blocked until multiple dated snapshots and identity/change evidence exist. The historical Tableau experiments remain archived evidence, not a current implementation target. The Batch 25 dashboard remains a local static presentation layer until separate publication approval.
+Remaining analytical work includes a dated BBSR/KBA compatibility bridge, KBA-level BBSR classification, and genuine historical infrastructure-panel development. Batch 12 Path B remains at zero strict verified KBA regions; Batch 18 explicitly marks historical infrastructure-panel development blocked until multiple dated snapshots and identity/change evidence exist. The historical Tableau experiments remain archived evidence, not a current implementation target. The first public dashboard release is verified; its source notices, owner-confirmed route availability boundary, and maintenance items are recorded in Batch 41.
 
 ## Reproducibility
 
@@ -305,6 +307,7 @@ The local DuckDB database, virtual environment, raw workbooks, temporary files, 
 - [Batch 27.1 Report 04 status-only validation](reports/batch27_1_fleet_charging_status_only_validation.md)
 - [Batch 28 GitHub publication-readiness audit](reports/batch28_publication_readiness.md)
 - [Batch 29 dependency security validation](reports/batch29_dependency_security_validation.md)
+- [Batch 41 public release verification](reports/batch41_release_verification.md)
 - [Publication readiness](docs/publication-readiness.md)
 - [GitHub Pages deployment boundary](docs/github-pages.md)
 - [Release checklist](docs/release-checklist.md)
@@ -332,9 +335,9 @@ The local DuckDB database, virtual environment, raw workbooks, temporary files, 
 
 The current roadmap is web-only: maintain the validated Python/DuckDB pipeline,
 neutral dashboard exports, deterministic JSON preparation, React/ECharts QA and
-the manual GitHub Pages release path. A dated KBA-to-BBSR bridge, a genuine
-historical infrastructure panel, final quality/licensing review and GitHub
-publication remain separate future decisions. Batch 20–22 Tableau work is
+the manual GitHub Pages release path. The first public dashboard release is
+verified; a dated KBA-to-BBSR bridge and a genuine historical infrastructure
+panel remain separate future decisions. Batch 20–22 Tableau work is
 retained as historical design and diagnostic evidence; it is not a supported
 current reporting product.
 The current BBSR layer remains source-grain and must not be reinterpreted as

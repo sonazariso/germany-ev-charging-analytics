@@ -33,13 +33,22 @@
   classification, a KBA geography, or a vehicle-stock comparison.
 - The local map geometry is used for visual recognition only; metrics come from
   validated exports and are not inferred from geometry.
-- The public repository is reachable at
-  `https://github.com/sonazariso/germany-ev-charging-analytics`, but the
-  candidate Pages URL returned HTTP 404 on 2026-11-04. The dashboard is a
-  locally verified build; no live URL, deployment, or public screenshot is
-claimed. The manual workflow's obsolete guard for the removed hero asset was
-  corrected locally in Batch 28, but the workflow still requires owner review,
-  push, CI validation and explicit dispatch approval.
+- The first public release is recorded at
+  `https://sonazariso.github.io/germany-ev-charging-dashboard/` and the public
+  repository is `https://github.com/sonazariso/germany-ev-charging-dashboard`.
+  The owner confirmed that all four routes opened on Mac and iPhone; this is
+  owner-confirmed availability, not an independent device or live
+  functional-interaction test. The manual workflow remains a controlled
+  deployment path, and its Node.js/runner warnings require future review.
+
+## Batch 41 publication verification boundary
+
+The first public release is `RELEASE_PUBLIC_VERIFIED`. The four route links,
+release commit, successful workflow, sanitized 46-file inventory, excluded
+screenshots/icon sizes, and owner-confirmation limitation are recorded in the
+[Batch 41 release verification report](../reports/batch41_release_verification.md).
+The prior local mobile QA remains separate; no new independent device test is
+claimed here.
 
 ## Batch 32 publication boundary
 

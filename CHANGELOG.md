@@ -2,6 +2,28 @@
 
 This changelog records project milestones and local repository changes. Historical Batch 01–03 entries describe work evidenced by local reports; they do not imply historical Git commits or inferred dates.
 
+## 2026-11-05 — Batch 41 verified public release
+
+- Recorded the first public release as `RELEASE_PUBLIC_VERIFIED` at the
+  canonical dashboard URL
+  `https://sonazariso.github.io/germany-ev-charging-dashboard/` and linked the
+  public repository, release commit, successful Actions run, and all four
+  report URLs in [`reports/batch41_release_verification.md`](reports/batch41_release_verification.md).
+- Independently verified the public repository’s sanitized 46-file,
+  zero-parent initial commit
+  `a04ce063b305e60d4b304efb02dc7fdaa7c84eb9` and the specified GitHub Actions
+  run `42016860923`, which completed successfully.
+- Recorded the owner’s explicit confirmation that `#national`, `#geographic`,
+  `#urban-rural`, and `#fleet-charging` opened successfully on Mac and iPhone.
+  This is owner-confirmed availability, not an independent device or live
+  interaction test.
+- Confirmed that the public release contains no audited screenshots and no
+  unnecessary `icon-192.png`, `icon-512.png`, or `icon-1024.png` files. No
+  dashboard source, design, KPI, data, dependency, or history changed.
+- Preserved the accepted `echarts@5.6.0` risk boundary through 2026-12-04;
+  the Actions Node.js/runner warnings and the ECharts review are maintenance
+  follow-ups.
+
 ## 2026-11-05 — Batch 40 final clean GitHub Pages repository preparation
 
 - Prepared the validated 46-file release candidate at
