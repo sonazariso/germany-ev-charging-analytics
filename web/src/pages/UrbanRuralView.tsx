@@ -1,4 +1,4 @@
-import { useMemo, useState, type KeyboardEvent } from 'react'
+import { useEffect, useMemo, useState, type KeyboardEvent } from 'react'
 import { Building2, Gauge, Map, RotateCcw, Table2, Wrench, Zap } from 'lucide-react'
 import { ChartCard } from '../components/ChartCard'
 import { EChart } from '../components/EChart'
@@ -20,6 +20,26 @@ const powerBandNames = [
   'High power ≥150 and <350 kW',
   'Ultra-fast ≥350 kW',
 ]
+const mobilePowerBandLabels: Record<string, string> = {
+  'Normal ≤22 kW': 'Normal',
+  'Fast >22 and <150 kW': 'Fast',
+  'High power ≥150 and <350 kW': 'High power',
+  'Ultra-fast ≥350 kW': 'Ultra-fast',
+}
+
+function useMediaQuery(query: string) {
+  const [matches, setMatches] = useState(() => typeof window !== 'undefined' && window.matchMedia(query).matches)
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia(query)
+    const handleChange = () => setMatches(mediaQuery.matches)
+    handleChange()
+    mediaQuery.addEventListener('change', handleChange)
+    return () => mediaQuery.removeEventListener('change', handleChange)
+  }, [query])
+
+  return matches
+}
 
 function firstTooltipPoint(params: unknown) {
   const point = Array.isArray(params) ? params[0] : params
@@ -46,7 +66,9 @@ function mixTooltip(params: unknown, rows: UrbanRuralType[]) {
   return `<div class="tooltip-date">${row.shortLabel} · ${band.name}</div><div class="tooltip-row"><span>Composition</span><strong>${formatPercent(band.chargingPointSharePct, 2)}</strong></div><div class="tooltip-row"><span>Charging points</span><strong>${formatCount(band.chargingPointCount)}</strong></div><div class="tooltip-row"><span>Category total</span><strong>${formatCount(row.chargingPointCount)}</strong></div>`
 }
 
-function buildAbsoluteOption(rows: UrbanRuralType[], selectedTypeCode: number | null) {
+function buildAbsoluteOption(rows: UrbanRuralType[], selectedTypeCode: number | null, isMobile: boolean) {
+  const mobileTypeLabel = (value: string) => findType(rows, value)?.shortLabel ?? value
+
   return {
     animationDuration: 350,
     textStyle: chartTextStyle,
@@ -59,7 +81,7 @@ function buildAbsoluteOption(rows: UrbanRuralType[], selectedTypeCode: number | 
       textStyle: { color: '#FFFFFF' },
       formatter: (params: unknown) => absoluteTooltip(params, rows),
     },
-    grid: { left: 286, right: 100, top: 14, bottom: 34 },
+    grid: isMobile ? { left: 58, right: 68, top: 14, bottom: 36 } : { left: 286, right: 100, top: 14, bottom: 34 },
     xAxis: {
       type: 'value',
       min: 0,
@@ -67,7 +89,7 @@ function buildAbsoluteOption(rows: UrbanRuralType[], selectedTypeCode: number | 
       interval: 30000,
       axisLine: { lineStyle: { color: colors.grid } },
       axisTick: { show: false },
-      axisLabel,
+      axisLabel: { ...axisLabel, ...(isMobile ? { fontSize: 9, hideOverlap: true } : {}) },
       splitLine,
     },
     yAxis: {
@@ -76,7 +98,14 @@ function buildAbsoluteOption(rows: UrbanRuralType[], selectedTypeCode: number | 
       data: rows.map((row) => row.categoryName),
       axisLine: { show: false },
       axisTick: { show: false },
-      axisLabel: { ...axisLabel, color: colors.muted, width: 270, overflow: 'break', lineHeight: 12 },
+      axisLabel: {
+        ...axisLabel,
+        color: colors.muted,
+        width: isMobile ? 48 : 270,
+        overflow: isMobile ? 'truncate' : 'break',
+        lineHeight: 12,
+        ...(isMobile ? { formatter: mobileTypeLabel } : {}),
+      },
     },
     series: [{
       name: 'Charging points',
@@ -98,7 +127,9 @@ function buildAbsoluteOption(rows: UrbanRuralType[], selectedTypeCode: number | 
   }
 }
 
-function buildMixOption(rows: UrbanRuralType[], selectedTypeCode: number | null) {
+function buildMixOption(rows: UrbanRuralType[], selectedTypeCode: number | null, isMobile: boolean) {
+  const mobileTypeLabel = (value: string) => findType(rows, value)?.shortLabel ?? value
+
   return {
     animationDuration: 350,
     textStyle: chartTextStyle,
@@ -112,16 +143,17 @@ function buildMixOption(rows: UrbanRuralType[], selectedTypeCode: number | null)
     },
     legend: {
       top: 0,
-      left: 286,
+      left: isMobile ? 0 : 286,
       right: 0,
+      ...(isMobile ? { width: '100%', itemGap: 7, formatter: (name: string) => mobilePowerBandLabels[name] ?? name } : {}),
       itemWidth: 12,
       itemHeight: 8,
-      itemGap: 10,
+      itemGap: isMobile ? 7 : 10,
       selectedMode: false,
-      textStyle: { color: colors.muted, fontSize: 9 },
+      textStyle: { color: colors.muted, fontSize: isMobile ? 8 : 9 },
       data: powerBandNames,
     },
-    grid: { left: 286, right: 24, top: 38, bottom: 30 },
+    grid: isMobile ? { left: 58, right: 14, top: 56, bottom: 34 } : { left: 286, right: 24, top: 38, bottom: 30 },
     xAxis: {
       type: 'value',
       min: 0,
@@ -129,7 +161,7 @@ function buildMixOption(rows: UrbanRuralType[], selectedTypeCode: number | null)
       interval: 25,
       axisLine: { lineStyle: { color: colors.grid } },
       axisTick: { show: false },
-      axisLabel: { ...axisLabel, formatter: (value: number) => `${value}%` },
+      axisLabel: { ...axisLabel, fontSize: isMobile ? 9 : axisLabel.fontSize, hideOverlap: isMobile, formatter: (value: number) => `${value}%` },
       splitLine,
     },
     yAxis: {
@@ -138,7 +170,14 @@ function buildMixOption(rows: UrbanRuralType[], selectedTypeCode: number | null)
       data: rows.map((row) => row.categoryName),
       axisLine: { show: false },
       axisTick: { show: false },
-      axisLabel: { ...axisLabel, color: colors.muted, width: 270, overflow: 'break', lineHeight: 12 },
+      axisLabel: {
+        ...axisLabel,
+        color: colors.muted,
+        width: isMobile ? 48 : 270,
+        overflow: isMobile ? 'truncate' : 'break',
+        lineHeight: 12,
+        ...(isMobile ? { formatter: mobileTypeLabel } : {}),
+      },
     },
     series: powerBandNames.map((bandName) => ({
       name: bandName,
@@ -163,10 +202,11 @@ function buildMixOption(rows: UrbanRuralType[], selectedTypeCode: number | null)
         show: true,
         position: 'inside',
         color: colors.deepForest,
-        fontSize: 9,
+        fontSize: isMobile ? 8 : 9,
         fontWeight: 750,
-        formatter: (params: Record<string, unknown>) => Number(params.value) >= 8 ? `${Number(params.value).toFixed(1)}%` : '',
+        formatter: (params: Record<string, unknown>) => Number(params.value) >= (isMobile ? 9 : 8) ? `${Number(params.value).toFixed(1)}%` : '',
       },
+      ...(isMobile ? { labelLayout: { hideOverlap: true } } : {}),
       emphasis: { focus: 'self' },
     })),
   }
@@ -191,10 +231,11 @@ function CategorySelector({ rows, selectedTypeCode, onSelect, onClear }: { rows:
 
 export function UrbanRuralView({ data }: UrbanRuralViewProps) {
   const [selectedTypeCode, setSelectedTypeCode] = useState<number | null>(null)
+  const isMobile = useMediaQuery('(max-width: 520px)')
   const rows = data.urbanRural
 
-  const absoluteOption = useMemo(() => buildAbsoluteOption(rows, selectedTypeCode), [rows, selectedTypeCode])
-  const mixOption = useMemo(() => buildMixOption(rows, selectedTypeCode), [rows, selectedTypeCode])
+  const absoluteOption = useMemo(() => buildAbsoluteOption(rows, selectedTypeCode, isMobile), [rows, selectedTypeCode, isMobile])
+  const mixOption = useMemo(() => buildMixOption(rows, selectedTypeCode, isMobile), [rows, selectedTypeCode, isMobile])
 
   const toggleType = (typeCode: number) => setSelectedTypeCode((current) => current === typeCode ? null : typeCode)
 
@@ -264,8 +305,9 @@ export function UrbanRuralView({ data }: UrbanRuralViewProps) {
         <div className="table-scroll-hint" id="urban-rural-table-hint">
           <span className="table-scroll-hint__count"><Table2 size={13} aria-hidden="true" /><strong>4 BBSR types</strong></span>
           <span className="table-scroll-hint__direction">Click or focus a row, then press Enter or Space</span>
+          <span className="table-scroll-hint__mobile">Swipe horizontally to view all columns</span>
         </div>
-        <div className="table-wrap">
+        <div className="table-wrap urban-rural-table-wrap">
           <table className="comparison-table urban-rural-table" aria-describedby="urban-rural-table-hint">
             <thead>
               <tr><th scope="col">BBSR Type</th><th scope="col">Historical geographic units</th><th scope="col">Charging points</th><th scope="col">Fast-point share</th><th scope="col">≥150 kW share</th><th scope="col">≥350 kW share</th></tr>
