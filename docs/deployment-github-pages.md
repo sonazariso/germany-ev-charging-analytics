@@ -1,5 +1,20 @@
 # GitHub Desktop and GitHub Pages deployment guide
 
+## Batch 46 candidate handoff — 2026-11-09
+
+The independent candidate is locally ready at commit
+`9981819f07771440f51c67d3ab5d6b1c9423c03f` with the Pages base path
+`/germany-ev-charging-dashboard/` and seven hash routes, including the
+unnumbered `#quality` section. The manual workflow, artifact allow-list, and
+dependency versions are preserved.
+
+The public baseline remains the earlier four-route release. Batch 46 did not
+push, upload, dispatch, deploy, modify the original remote, or rewrite
+history. Deterministic checks and Pages-base HTTP smoke passed, but the
+computer-use browser host was unavailable, so interactive desktop/mobile and
+Console verification remains open. After explicit owner approval, publish
+only this candidate and repeat the full live-route and browser checks.
+
 ## Batch 42 documentation-only follow-up — 2026-11-05
 
 The public release is already verified at

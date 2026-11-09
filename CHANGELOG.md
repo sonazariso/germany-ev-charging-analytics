@@ -2,6 +2,27 @@
 
 This changelog records project milestones and local repository changes. Historical Batch 01–03 entries describe work evidenced by local reports; they do not imply historical Git commits or inferred dates.
 
+## 2026-11-09 — Batch 46 updated sanitized public release candidate
+
+- Prepared the independent 55-file candidate commit
+  `9981819f07771440f51c67d3ab5d6b1c9423c03f` with all six approved numbered
+  reports: `#national`, `#geographic`, `#urban-rural`, `#fleet-charging`,
+  `#ev-adoption`, and `#operators`, plus the unnumbered `#quality` section.
+- Added the approved district, regional EV-adoption, and privacy-safe operator
+  contracts and deterministic Report 05/07 checks. The sanitized manifest
+  omits raw-source, DuckDB, private-path, internal-report, and history metadata.
+- Preserved the approved design, navigation, branding, map, Pages base path,
+  dependency versions, and `echarts@5.6.0`. Reports 06 and 08 remain absent.
+- Reconciled 117,662 equipment records and 211,253 charging-point slots;
+  retained the `Withheld individual operators` suppression bucket without
+  exposing individual/uncertain labels or identifying operator fields.
+- Passed `npm ci`, `npm run check`, production build, Pages-base artifact/HTTP
+  smoke, and static privacy scans. The computer-use browser host was
+  unavailable, so interactive desktop/mobile/console QA remains open.
+- No push, upload, workflow dispatch, deployment, source-workbook change,
+  original-remote change, or history rewrite was performed. The public
+  baseline remains the earlier four-route release.
+
 ## 2026-11-09 — Batch 45 Report 07 charging operator landscape
 
 - Implemented the local `#operators` Report 07 route at the approved exact

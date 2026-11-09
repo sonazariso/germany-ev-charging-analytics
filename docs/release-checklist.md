@@ -1,5 +1,28 @@
 # Release checklist
 
+## Batch 46 updated sanitized candidate — 2026-11-09
+
+Result: `LOCAL_RELEASE_CANDIDATE_READY; PUBLIC_BASELINE_UNCHANGED`.
+
+- [x] Independent candidate contains 55 tracked files and local commit
+  `9981819f07771440f51c67d3ab5d6b1c9423c03f`.
+- [x] Six approved report routes plus unnumbered `#quality` are included;
+  Reports 06 and 08 are absent.
+- [x] Existing design, navigation, four direct branding files, map, Pages base
+  path, dependency versions, and ECharts `5.6.0` are preserved.
+- [x] Sanitized public extracts and manifest exclude raw workbooks, DuckDB/WAL,
+  private paths, internal reports, source-preparation modules, secrets,
+  screenshots, and unused icon sizes.
+- [x] Data/KPI/privacy checks, deterministic check, production build,
+  Pages-base artifact/HTTP smoke, and static privacy scans passed.
+- [ ] Interactive desktop/mobile browser and Console QA remains open because
+  the computer-use browser host was unavailable in this session.
+- [ ] Owner-approved push, workflow dispatch, deployment, and live public-route
+  verification remain intentionally unperformed.
+
+The original private project remains separate from the sanitized candidate. Do
+not add its remote, rewrite its history, or publish from the original project.
+
 ## Batch 42 documentation-only follow-up — 2026-11-05
 
 Result remains `RELEASE_PUBLIC_VERIFIED`.

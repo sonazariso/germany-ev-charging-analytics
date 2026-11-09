@@ -1,5 +1,19 @@
 # License and reuse decision
 
+## Batch 46 sanitized candidate boundary — 2026-11-09
+
+The independent local candidate is commit
+`9981819f07771440f51c67d3ab5d6b1c9423c03f` with 55 tracked files. It adds
+the six approved report routes and unnumbered `#quality` without changing the
+licensing boundary: MIT covers project code and documentation only; BNetzA,
+KBA, BBSR, map geometry, and the four approved branding files retain their
+separate notices and permissions.
+
+Reports 06 and 08, raw workbooks, DuckDB/WAL files, private references,
+internal reports, screenshots, unused icons, and source-preparation modules
+are excluded. The candidate is local only, and the earlier four-route public
+baseline remains unchanged pending explicit owner approval for publication.
+
 ## Batch 42 documentation-only follow-up — 2026-11-05
 
 The verified public release boundary is unchanged. MIT continues to cover

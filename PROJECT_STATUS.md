@@ -2,6 +2,44 @@
 
 ## Current Batch
 
+## Batch 46 — updated sanitized public release candidate — 2026-11-09
+
+Result: `LOCAL_RELEASE_CANDIDATE_READY; PUBLIC_BASELINE_UNCHANGED`.
+
+The independent candidate at
+`../germany-ev-charging-analytics-release-candidate-20261105` now contains the
+six approved numbered reports and the unnumbered `#quality` Data Quality &
+Methodology section:
+
+`#national`, `#geographic`, `#urban-rural`, `#fleet-charging`, `#ev-adoption`,
+`#operators`, and `#quality`.
+
+The candidate preserves the existing design, navigation, four approved
+branding files, local 16-state geometry, GitHub Pages base path, dependency
+versions, and ECharts `5.6.0`. It contains 55 tracked files in an independent
+local commit `9981819f07771440f51c67d3ab5d6b1c9423c03f`; the candidate is ahead
+of the public baseline but has not been pushed or deployed.
+
+The release candidate uses only the approved validated public extracts and a
+sanitized manifest. It excludes raw workbooks, DuckDB/WAL files, private
+reference material, internal reports, source-preparation modules, secrets,
+local paths, screenshots, and unused icon sizes. The operator contract keeps
+the approved `Withheld individual operators` bucket and exposes no individual
+or uncertain operator labels or identifying operator fields.
+
+Validation passed for 117,662 equipment records, 211,253 charging-point slots,
+48 Report 05 state/date rows, 400 BBSR target units from 401 source components,
+33 KBA history observations, 7,139 privacy-safe operator rows, and 16 map
+features. `npm run check`, the production build, artifact/HTTP smoke, and
+static privacy scans passed. Interactive browser QA could not be independently
+completed because the computer-use browser host was unavailable in this
+session; this is the remaining release gate.
+
+No source workbook, original repository remote, original Git history, remote
+push, upload, workflow dispatch, or deployment was changed by Batch 46. The
+public repository and Pages site therefore remain at the earlier verified
+four-route baseline until a separate owner-approved publication step.
+
 ## Batch 45 — Charging Operator Landscape (Report 07) — 2026-11-09
 
 Batch 45 implements the approved local `#operators` route using the exact

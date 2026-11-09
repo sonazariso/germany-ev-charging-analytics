@@ -1,5 +1,26 @@
 # Limitations and interpretation rules
 
+## Batch 46 candidate interpretation boundary — 2026-11-09
+
+The local candidate adds `#ev-adoption` and `#operators` to the existing
+presentation layer and retains the unnumbered `#quality` evidence section.
+The public baseline remains the earlier four-route release; no live claim is
+made for the additional candidate routes until an owner-approved publication
+and independent route check occur.
+
+- The operator view publishes aggregate bucket × state × date values only.
+  Individual and uncertain labels are grouped as `Withheld individual
+  operators`; no operator IDs, addresses, coordinates, EVSE IDs, Public Keys,
+  or row-level identifiers are public.
+- Report 05 uses registered KBA stock at `2026-01-01`, `2026-04-01`, and
+  `2026-07-01`; Report 07 and the charging baseline use the BNetzA register at
+  `2026-09-30`; the BBSR reference stand is `2025-12-31`. These dates are not
+  interchangeable or contemporaneous.
+- The candidate's deterministic checks, build, artifact/HTTP smoke, and
+  static privacy scans passed. Interactive desktop/mobile/Console QA was not
+  completed because the computer-use browser host was unavailable in the
+  validation session.
+
 ## Batch 42 documentation-only follow-up — 2026-11-05
 
 The public portfolio README now repeats the key source, date, grain, and

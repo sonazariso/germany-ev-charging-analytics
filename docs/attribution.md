@@ -1,5 +1,21 @@
 # Attribution and third-party notices
 
+## Batch 46 sanitized candidate — 2026-11-09
+
+The independent candidate commit
+`9981819f07771440f51c67d3ab5d6b1c9423c03f` carries forward the approved
+BNetzA, KBA, BBSR, GeoJSON and branding notices while adding only the validated
+district, regional-adoption and privacy-safe operator public contracts. The
+sanitized public manifest omits raw-source paths, DuckDB objects, internal
+reports and repository-history provenance. Operator output retains the fixed
+`Withheld individual operators` bucket and no individual/uncertain operator
+labels or identifying fields.
+
+MIT remains limited to project code and documentation. Official datasets,
+derived extracts, map geometry and branding retain separate terms and notices.
+This candidate is local only; the public four-route baseline remains unchanged
+until a future owner-approved push and deployment.
+
 ## Batch 42 documentation-only follow-up — 2026-11-05
 
 The release-facing attribution language was reviewed after the verified public

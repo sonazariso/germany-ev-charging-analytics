@@ -1,5 +1,21 @@
 # GitHub Pages deployment boundary
 
+## Batch 46 updated sanitized candidate — 2026-11-09
+
+The independent candidate at
+`../germany-ev-charging-analytics-release-candidate-20261105` is locally ready
+at commit `9981819f07771440f51c67d3ab5d6b1c9423c03f`. It contains the six
+approved reports and unnumbered `#quality`, uses
+`VITE_BASE_PATH=/germany-ev-charging-dashboard/`, and keeps the manual-only
+workflow and allow-listed artifact boundary.
+
+The public repository and Pages site remain the earlier verified four-route
+baseline at commit `a04ce063b305e60d4b304efb02dc7fdaa7c84eb9`. Batch 46 did not
+push, upload, dispatch, deploy, modify the original remote, or rewrite history.
+After a separate owner-approved push, rerun `npm ci`, `npm run check`, the
+Pages-base build, artifact guard, all seven hash routes, responsive/browser
+QA, and Console review. Reports 06 and 08 must remain absent.
+
 ## Batch 42 documentation-only follow-up — 2026-11-05
 
 The current release remains `RELEASE_PUBLIC_VERIFIED`. Batch 42 reconciled the

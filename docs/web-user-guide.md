@@ -1,5 +1,14 @@
 # Web dashboard user guide
 
+## Batch 46 candidate status — 2026-11-09
+
+The local release candidate contains six numbered reports and the unnumbered
+`#quality` section. Its routes are `#national`, `#geographic`, `#urban-rural`,
+`#fleet-charging`, `#ev-adoption`, `#operators`, and `#quality`. The browser
+reads only the prepared JSON and local geometry; it does not connect to raw
+workbooks, DuckDB, or an external API. The earlier four-route public baseline
+remains unchanged until owner-approved publication.
+
 The active application has six hash-addressed reports plus one unnumbered
 quality section. The browser loads the
 generated `web/public/data/dashboard.json` and local state geometry; it does not
@@ -187,7 +196,9 @@ hover interactions.
 
 ## Sharing and publication
 
-The first public release is recorded as `RELEASE_PUBLIC_VERIFIED`.
+The earlier public release is recorded as `RELEASE_PUBLIC_VERIFIED` and remains
+the current public baseline. The Batch 46 seven-route candidate is local only
+and has not been pushed or deployed.
 
 - Repository: <https://github.com/sonazariso/germany-ev-charging-dashboard>
 - Canonical dashboard: <https://sonazariso.github.io/germany-ev-charging-dashboard/>
@@ -196,8 +207,9 @@ The first public release is recorded as `RELEASE_PUBLIC_VERIFIED`.
 - Urban vs. Rural: <https://sonazariso.github.io/germany-ev-charging-dashboard/#urban-rural>
 - Fleet & Charging: <https://sonazariso.github.io/germany-ev-charging-dashboard/#fleet-charging>
 
-The local Batch 44 `#ev-adoption` route is not included in the published link
-list above; no deployment or publication of Report 05 is claimed.
+The candidate-only routes are `#ev-adoption`, `#operators`, and `#quality`.
+They are not included in the published link list above; no live deployment or
+publication of Reports 05/07 or the quality section is claimed.
 
 The owner confirmed that all four routes in the earlier public release opened successfully on Mac and
 iPhone. This is owner-confirmed live availability, not an independently

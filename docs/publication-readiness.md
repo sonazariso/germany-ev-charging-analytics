@@ -1,5 +1,23 @@
 # Publication readiness
 
+## Batch 46 updated sanitized candidate — 2026-11-09
+
+Result: `LOCAL_RELEASE_CANDIDATE_READY; PUBLIC_BASELINE_UNCHANGED`.
+
+The independent candidate commit is
+`9981819f07771440f51c67d3ab5d6b1c9423c03f` and contains 55 tracked files:
+validated sanitized extracts, all six approved report routes, the unnumbered
+quality section, the existing four branding files, local map, notices, and the
+manual Pages workflow. It excludes Reports 06/08, raw workbooks, DuckDB/WAL,
+private reference material, internal reports, source-preparation modules,
+screenshots, unused icons, secrets and machine-local paths.
+
+Deterministic checks, build, Pages-base artifact/HTTP smoke, KPI reconciliation
+and static privacy scans passed. Interactive desktop/mobile/Console QA remains
+open because the computer-use browser host was unavailable. Publication is not
+claimed: the existing public baseline remains at `a04ce063b305e60d4b304efb02dc7fdaa7c84eb9`
+until a future owner-approved push and deployment.
+
 ## Batch 42 documentation-only follow-up — 2026-11-05
 
 Result remains `RELEASE_PUBLIC_VERIFIED`. This follow-up updates the public

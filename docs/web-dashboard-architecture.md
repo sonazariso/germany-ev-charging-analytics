@@ -2,6 +2,24 @@
 
 ## Status and boundary
 
+### Batch 46 sanitized candidate — 2026-11-09
+
+The independent local candidate at
+`../germany-ev-charging-analytics-release-candidate-20261105` contains the
+current seven-route static presentation layer: six approved numbered reports
+and the unnumbered `#quality` section. It is committed locally as
+`9981819f07771440f51c67d3ab5d6b1c9423c03f`; the earlier four-route public
+baseline remains unchanged. The candidate uses only sanitized prepared
+extracts and local geometry, preserves the Pages base path and
+`echarts@5.6.0`, and does not publish raw workbooks, DuckDB/WAL files,
+private paths, source-preparation modules, screenshots, or unused icons.
+
+The deterministic preparation/check path and production build passed. Pages
+base HTTP smoke and static privacy checks passed; interactive browser and
+Console QA remain unverified because the computer-use browser host was
+unavailable. No push, deployment, workflow dispatch, remote change, or
+history rewrite was performed.
+
 Batch 27.1 maintains a local, static web dashboard for the validated Batch 19
 dashboard export contracts and Batch 21 presentation preparation. The export
 version retains its historical Batch 19 identifier for lineage, but the active
@@ -53,8 +71,9 @@ rewrite is required for `#national`, `#geographic`, `#urban-rural`,
 `https://sonazariso.github.io/germany-ev-charging-dashboard/`; the owner
 confirmed the four routes on Mac and iPhone. This is owner-confirmed
 availability, not an independent device/functional test. The earlier public
-release contains four routes; the local implementation now contains Reports 05
-and 07 as local extensions and does not claim either extension as deployed.
+release contains four routes; the Batch 46 independent candidate contains
+Reports 05 and 07 plus the quality section, but does not claim those additions
+as deployed.
 
 ```mermaid
 flowchart LR
@@ -176,9 +195,9 @@ The dashboard preserves the existing contracts:
   `Sonstige` are reconciled separately and never distributed across states.
 
 No database, raw workbook, reference crosswalk, or new dashboard export schema
-is written by the web preparation script. Batch 44 regenerates the existing
-`dashboard.json` presentation artifact and adds the validated `evAdoption`
-member alongside the Batch 43 district/quality members.
+is written by the web preparation script. Batch 46 regenerates the existing
+`dashboard.json` presentation artifact with the validated district,
+`evAdoption`, privacy-safe operator, and quality members.
 
 ## Geographic asset
 
