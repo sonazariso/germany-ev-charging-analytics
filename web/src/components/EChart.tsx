@@ -70,6 +70,7 @@ export function EChart({ option, height = 300, className = '', ariaLabel, onEven
     const entries = Object.entries(onEvents)
     entries.forEach(([eventName, handler]) => chart.on(eventName, handler as unknown as (...args: unknown[]) => boolean | void))
     return () => {
+      if (chart.isDisposed()) return
       entries.forEach(([eventName, handler]) => chart.off(eventName, handler as unknown as (...args: unknown[]) => boolean | void))
     }
   }, [onEvents])

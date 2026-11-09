@@ -147,6 +147,7 @@ const nationalFile = await readValidatedCsv('national_charging_2026_09_30.csv', 
 const stateChargingFile = await readValidatedCsv('state_charging_2026_09_30.csv', 16, manifestByFilename.get('state_charging_2026_09_30.csv'))
 const stateComparisonFile = await readValidatedCsv('state_ev_charging_comparison_2026.csv', 16, manifestByFilename.get('state_ev_charging_comparison_2026.csv'))
 const historyFile = await readValidatedCsv('kba_national_stock_history.csv', 33, manifestByFilename.get('kba_national_stock_history.csv'))
+const bbsrDistrictFile = await readValidatedCsv('bbsr_district_charging_2025_geography.csv', 400, manifestByFilename.get('bbsr_district_charging_2025_geography.csv'))
 const bbsrTypeFile = await readValidatedCsv('bbsr_type_charging_2025_geography.csv', 4, manifestByFilename.get('bbsr_type_charging_2025_geography.csv'))
 const powerBandFile = await readValidatedCsv('preparation/power_band_distribution_2026_09_30.csv', 4)
 const statusFile = await readValidatedCsv('preparation/equipment_status_breakdown_2026_09_30.csv', 2)
@@ -204,6 +205,34 @@ const stateComparison = stateComparisonFile.rows.map((source) => {
     comparisonScope: source.comparison_scope,
     crossSourceTemporalLabel: source.cross_source_temporal_label,
     crossSourceDateNote: source.cross_source_date_note,
+  }
+})
+
+const districts = bbsrDistrictFile.rows.map((source) => {
+  const chargingPointCount = asInteger(source.charging_point_count, 'districts.charging_point_count')
+  const fastChargingPointCount = asInteger(source.fast_charging_point_count, 'districts.fast_charging_point_count')
+  const fastPointSharePct = asNumber(source.fast_point_share_pct, 'districts.fast_point_share_pct')
+  assertClose(fastPointSharePct, (fastChargingPointCount / chargingPointCount) * 100, `District ${source.historical_bbsr_administrative_district_code} fast share`)
+  return {
+    districtCode: source.historical_bbsr_administrative_district_code,
+    districtName: source.historical_bbsr_administrative_district_name,
+    stateName: source.historical_bbsr_federal_state_name,
+    bbsrReferenceDate: asDate(source.bbsr_reference_date, 'districts.bbsr_reference_date'),
+    bnetzaReferenceDate: asDate(source.bnetza_reference_date, 'districts.bnetza_reference_date'),
+    sourceComponentCount: asInteger(source.source_component_count, 'districts.source_component_count'),
+    boundaryCompatibilityStatus: source.boundary_compatibility_status,
+    equipmentCount: asInteger(source.equipment_count, 'districts.equipment_count'),
+    declaredChargingPointCount: asInteger(source.declared_charging_point_count, 'districts.declared_charging_point_count'),
+    chargingPointCount,
+    normalChargingPointCount: asInteger(source.normal_charging_point_count, 'districts.normal_charging_point_count'),
+    fastChargingPointCount,
+    pointsGe150Kw: asInteger(source.points_ge_150_kw, 'districts.points_ge_150_kw'),
+    pointsGe350Kw: asInteger(source.points_ge_350_kw, 'districts.points_ge_350_kw'),
+    unclassifiablePowerPointCount: asInteger(source.unclassifiable_power_point_count, 'districts.unclassifiable_power_point_count'),
+    equipmentNominalPowerMw: asNumber(source.equipment_nominal_power_mw, 'districts.equipment_nominal_power_mw'),
+    fastPointSharePct,
+    pointsGe150SharePct: asNumber(source.points_ge_150_share_pct, 'districts.points_ge_150_share_pct'),
+    pointsGe350SharePct: asNumber(source.points_ge_350_share_pct, 'districts.points_ge_350_share_pct'),
   }
 })
 
@@ -313,6 +342,30 @@ assertEqual(sum(urbanRural, 'fastChargingPointCount'), 55098, 'BBSR fast-point r
 assertEqual(sum(urbanRural, 'pointsGe150Kw'), 40950, 'BBSR >=150 kW reconciliation')
 assertEqual(sum(urbanRural, 'pointsGe350Kw'), 6950, 'BBSR >=350 kW reconciliation')
 assertEqual(sum(urbanRural.flatMap((row) => row.powerBands), 'chargingPointCount'), 211253, 'BBSR exclusive power-band reconciliation')
+assertEqual(new Set(districts.map((row) => row.districtCode)).size, 400, 'Historical BBSR district key count')
+assertEqual(sum(districts, 'sourceComponentCount'), 401, 'Historical BBSR source-component reconciliation')
+assertEqual(sum(districts, 'equipmentCount'), 117662, 'Historical BBSR district equipment total')
+assertEqual(sum(districts, 'chargingPointCount'), 211253, 'Historical BBSR district point total')
+assertEqual(sum(districts, 'fastChargingPointCount'), 55098, 'Historical BBSR district fast-point total')
+assertEqual(sum(districts, 'unclassifiablePowerPointCount'), 0, 'Historical BBSR district unclassifiable-power total')
+for (const district of districts) {
+  assertEqual(district.declaredChargingPointCount, district.chargingPointCount, `Historical BBSR district ${district.districtCode} declared/populated points`)
+}
+const districtTotalsByState = new Map()
+for (const district of districts) {
+  const current = districtTotalsByState.get(district.stateName) ?? { equipmentCount: 0, chargingPointCount: 0, fastChargingPointCount: 0 }
+  current.equipmentCount += district.equipmentCount
+  current.chargingPointCount += district.chargingPointCount
+  current.fastChargingPointCount += district.fastChargingPointCount
+  districtTotalsByState.set(district.stateName, current)
+}
+for (const state of stateCharging) {
+  const districtTotals = districtTotalsByState.get(state.stateName)
+  if (!districtTotals) throw new Error(`Missing historical BBSR district state reconciliation for ${state.stateName}`)
+  assertEqual(districtTotals.equipmentCount, state.equipmentCount, `${state.stateName} district/equipment reconciliation`)
+  assertEqual(districtTotals.chargingPointCount, state.chargingPointCount, `${state.stateName} district/point reconciliation`)
+  assertEqual(districtTotals.fastChargingPointCount, state.fastChargingPointCount, `${state.stateName} district/fast-point reconciliation`)
+}
 assertEqual(sum(equipmentStatus, 'equipmentCount'), 117662, 'Equipment-status total')
 assertEqual(sum(stateCharging, 'equipmentCount'), 117662, 'State equipment total')
 assertEqual(sum(stateCharging, 'chargingPointCount'), 211253, 'State charging-point total')
@@ -350,6 +403,7 @@ const sourceFiles = [
   { filename: 'state_charging_2026_09_30.csv', sha256: stateChargingFile.sha256, role: 'Batch 19 state charging fact' },
   { filename: 'state_ev_charging_comparison_2026.csv', sha256: stateComparisonFile.sha256, role: 'Batch 19 pre-combined state comparison fact' },
   { filename: 'kba_national_stock_history.csv', sha256: historyFile.sha256, role: 'Batch 19 national KBA history fact' },
+  { filename: 'bbsr_district_charging_2025_geography.csv', sha256: bbsrDistrictFile.sha256, role: 'Batch 19 historical BBSR district charging fact' },
   { filename: 'bbsr_type_charging_2025_geography.csv', sha256: bbsrTypeFile.sha256, role: 'Batch 19 harmonized historical BBSR type charging fact' },
   { filename: 'preparation/power_band_distribution_2026_09_30.csv', sha256: powerBandFile.sha256, role: 'Batch 21 mutually exclusive presentation fact' },
   { filename: 'preparation/equipment_status_breakdown_2026_09_30.csv', sha256: statusFile.sha256, role: 'Batch 21 equipment-status presentation fact' },
@@ -358,11 +412,30 @@ const sourceFiles = [
 const dashboard = {
   meta: {
     exportVersion: manifest.export_version,
-    preparationVersion: 'batch25-web-dashboard-2026-11-04-v1',
+    preparationVersion: 'batch43-web-dashboard-2026-11-09-v1',
     sourceFiles,
     sourceDates: {
       bnetza: '2026-09-30',
       kba: '2026-07-01',
+    },
+    quality: {
+      sourcePopulatedBnetzaRows: 117670,
+      normalizedEquipmentRows: 117662,
+      equipmentPointMismatches: 0,
+      orphanPointRows: 0,
+      duplicateEquipmentKeys: 0,
+      duplicatePointKeys: 0,
+      pointsWithoutValidPower: 0,
+      crosswalkSourceGeographies: 401,
+      crosswalkMappedSourceGeographies: 401,
+      kbaDistrictCodes: 400,
+      provisionalCrosswalkMappings: 24,
+      kbaDistrictDateRows: 1200,
+      duplicateKbaDistrictDateKeys: 0,
+      coordinateExceptions: 1,
+      sharedTrierKbaCode: '07211',
+      sharedTrierJulyBevStock: 7869,
+      publicKeyExposure: 'Excluded from the public joined analytics view',
     },
     validation: {
       equipmentCount: 117662,
@@ -397,6 +470,7 @@ const dashboard = {
   history,
   stateCharging,
   stateComparison,
+  districts,
 }
 
 const outputPath = join(webRoot, 'public', 'data', 'dashboard.json')
@@ -404,4 +478,4 @@ await mkdir(dirname(outputPath), { recursive: true })
 await writeFile(outputPath, `${JSON.stringify(dashboard, null, 2)}\n`, 'utf8')
 
 console.log(`Prepared ${outputPath}`)
-console.log(`Validated ${stateCharging.length} federal states, ${history.length} KBA observations, and ${powerBands.length} mutually exclusive charging bands.`)
+console.log(`Validated ${stateCharging.length} federal states, ${districts.length} historical BBSR districts, ${history.length} KBA observations, and ${powerBands.length} mutually exclusive charging bands.`)

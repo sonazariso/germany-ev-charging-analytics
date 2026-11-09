@@ -102,11 +102,54 @@ export interface StateComparison {
   crossSourceDateNote: string
 }
 
+export interface DistrictCharging {
+  districtCode: string
+  districtName: string
+  stateName: string
+  bbsrReferenceDate: string
+  bnetzaReferenceDate: string
+  sourceComponentCount: number
+  boundaryCompatibilityStatus: string
+  equipmentCount: number
+  declaredChargingPointCount: number
+  chargingPointCount: number
+  normalChargingPointCount: number
+  fastChargingPointCount: number
+  pointsGe150Kw: number
+  pointsGe350Kw: number
+  unclassifiablePowerPointCount: number
+  equipmentNominalPowerMw: number
+  fastPointSharePct: number
+  pointsGe150SharePct: number
+  pointsGe350SharePct: number
+}
+
+export interface DashboardQuality {
+  sourcePopulatedBnetzaRows: number
+  normalizedEquipmentRows: number
+  equipmentPointMismatches: number
+  orphanPointRows: number
+  duplicateEquipmentKeys: number
+  duplicatePointKeys: number
+  pointsWithoutValidPower: number
+  crosswalkSourceGeographies: number
+  crosswalkMappedSourceGeographies: number
+  kbaDistrictCodes: number
+  provisionalCrosswalkMappings: number
+  kbaDistrictDateRows: number
+  duplicateKbaDistrictDateKeys: number
+  coordinateExceptions: number
+  sharedTrierKbaCode: string
+  sharedTrierJulyBevStock: number
+  publicKeyExposure: string
+}
+
 export interface DashboardMeta {
   exportVersion: string
   preparationVersion: string
   sourceFiles: Array<{ filename: string; sha256: string; role: string }>
   sourceDates: { bnetza: string; kba: string }
+  quality: DashboardQuality
   validation: {
     equipmentCount: number
     chargingPointCount: number
@@ -143,6 +186,7 @@ export interface DashboardData {
   history: NationalHistoryRow[]
   stateCharging: StateCharging[]
   stateComparison: StateComparison[]
+  districts: DistrictCharging[]
 }
 
 export interface GeoFeature {
