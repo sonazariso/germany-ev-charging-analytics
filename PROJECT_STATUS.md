@@ -4,7 +4,7 @@
 
 ## Batch 47 — QA corrections — 2026-11-09
 
-Result: `LOCAL_QA_CORRECTIONS_VALIDATED; CANDIDATE_SYNC_IN_PROGRESS`.
+Result: `LOCAL_QA_CORRECTIONS_VALIDATED; CANDIDATE_SYNC_VALIDATED`.
 
 Report 05 now derives interval annotations from the selected comparison window,
 so April–July selections do not retain stale January–July labels in KPI cards
@@ -23,7 +23,10 @@ The Data Quality section now says `Reports 01–05 and 07` and documents Report
 07 equipment share, charging-point share, top-ten register concentration, and
 the privacy-suppressed operator bucket. Local Report 04/05/07 contracts and
 TypeScript/build validation passed. The sanitized candidate sync and its
-independent validation remain part of this batch handoff.
+independent validation passed. The development commit is
+`0b21a47fd77b6a77df07003d9a85722a973d1dee`; the sanitized candidate sync is
+`3580495a2b046c45573efea6b315f5b7719ad2bf`. Interactive browser/device QA is
+not claimed.
 
 ## Batch 46 — updated sanitized public release candidate — 2026-11-09
 

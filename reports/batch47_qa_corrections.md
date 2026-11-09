@@ -124,8 +124,8 @@ coordinate, EVSE, Public Key, display-name, or row-level identifier fields.
 
 ## Local commits
 
-- Development implementation/documentation commit: to be recorded in the
-  final handoff after this report is committed.
+- Development implementation/documentation commit:
+  `0b21a47fd77b6a77df07003d9a85722a973d1dee`.
 - Sanitized candidate sync commit:
   `3580495a2b046c45573efea6b315f5b7719ad2bf`.
 
