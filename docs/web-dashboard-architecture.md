@@ -10,10 +10,16 @@ layer, not a replacement for the DuckDB model and not a new analytical source.
 The browser does not connect to DuckDB, the official workbooks, or an external
 API.
 
+Batch 43 extends the existing presentation layer with a district drill-down
+inside `/#geographic` and an unnumbered `/#quality` Data Quality & Methodology
+section. Both consume the existing validated dashboard export contracts and
+metadata. No DuckDB view, raw workbook, reference crosswalk, or new export
+schema was created for these extensions.
+
 The build is deterministic:
 
-1. `web/scripts/prepare-data.mjs` reads the six approved CSV inputs plus the
-   validated historical BBSR type export used by the Urban vs. Rural report.
+1. `web/scripts/prepare-data.mjs` reads the eight approved dashboard CSV
+   inputs, including the validated historical BBSR district and type exports.
 2. It verifies Batch 19 manifest hashes, row counts, column counts, dates,
    state membership, national/state reconciliations, the 33-row history, and
    the four mutually exclusive power bands.
@@ -27,8 +33,8 @@ The Vite base is `/` for local development and is supplied as
 `VITE_BASE_PATH=/<repository-name>/` by the manual-only Pages workflow. Runtime
 data and geometry URLs use `import.meta.env.BASE_URL`, so the same build works
 at a GitHub Pages project-site path. Navigation remains hash-based; no server
-rewrite is required for `#national`, `#geographic`, `#urban-rural` and
-`#fleet-charging`. The first public Pages release is verified at
+rewrite is required for `#national`, `#geographic`, `#urban-rural`,
+`#fleet-charging` and `#quality`. The first public Pages release is verified at
 `https://sonazariso.github.io/germany-ev-charging-dashboard/`; the owner
 confirmed the four routes on Mac and iPhone. This is owner-confirmed
 availability, not an independent device/functional test. The implementation
@@ -53,17 +59,22 @@ flowchart LR
 
 ## Runtime structure
 
-- `web/src/App.tsx` provides the hash-based four-page shell, header navigation,
+- `web/src/App.tsx` provides the hash-based four-report shell plus the
+  unnumbered quality section, header navigation,
   loading/error states, base-aware brand mark, source-date footer and page
   routing. The active shell has no image hero/banner.
 - `web/src/pages/NationalSummary.tsx` renders the national cards, interactive
   power-band mix, KBA stock history, and equipment status view.
 - `web/src/pages/GeographicView.tsx` renders the local 16-state map, ranking,
-  comparison table, BEV-penetration chart and cross-panel selection state.
+  comparison table, BEV-penetration chart, historical BBSR district drill-down
+  and cross-panel selection state. Districts use no geometry.
 - `web/src/pages/FleetChargingView.tsx` joins the validated state contracts in
   memory, derives the 16-state observed distribution and owns the linked
   chart/table metric presentation. It does not add a map, simulator, or new
   export.
+- `web/src/pages/DataQualityView.tsx` renders the unnumbered source inventory,
+  reconciliation checks, status labels, KPI definitions and limitations from
+  the prepared metadata.
 - `web/src/components/EChart.tsx` owns ECharts registration, resize handling,
   disposal and option updates; chart components receive no raw CSV input.
 - `web/src/data/theme.ts` and `web/src/styles.css` define the approved Batch 24
@@ -86,8 +97,10 @@ The runtime routes and their validated inputs are:
 | Geographic View | `/#geographic` | `state_charging_2026_09_30.csv`, `state_ev_charging_comparison_2026.csv`, and the local 16-feature GeoJSON | Sixteen-state charging counts and declared-power shares, KBA passenger-car/BEV/PHEV stock, and BEV penetration. The comparison is KBA `2026-07-01` versus BNetzA `2026-09-30`. |
 | Urban vs. Rural Charging Infrastructure | `/#urban-rural` | `bbsr_type_charging_2025_geography.csv` and its provenance metadata | Four historical BBSR types, 400 target units from 401 source components, charging points, fast share, and `>=150`/`>=350 kW` composition. No KBA join. |
 | EV Fleet & Charging Regional Distribution | `/#fleet-charging` | `state_charging_2026_09_30.csv` and `state_ev_charging_comparison_2026.csv` through `dashboard.json` | Sixteen-state BEV stock, published point slots, BEV share, charging-point share, percentage-point difference, `CONTEXT_ONLY` BEVs per point, and sortable comparison. No simulator, KBA registration-region or BBSR join. |
+| Data Quality & Methodology | `/#quality` | Prepared `dashboard.json` metadata, validated source dates and local attribution links | Unnumbered quality appendix with source inventory, reconciliation, coverage caveats, KPI definitions, and limitations. It is not Report 05. |
 
-All four reports are descriptive. Equipment rows and point slots remain
+All four reports are descriptive. The quality section documents evidence and
+limitations; it is not a fifth numbered report. Equipment rows and point slots remain
 separate; the state report keeps `Deutschland`/`Sonstige` outside the 16-state
 sum; and the BBSR report keeps its 2025 geographic vintage visible. No report
 measures adequacy, demand, utilization, availability, queueing, or causality.
@@ -114,13 +127,23 @@ The dashboard preserves the existing contracts:
   BNetzA 2026-09-30;
 - the urban/rural page uses historical BBSR 2025 target units and BNetzA
   2026-09-30 charging-only source components; it does not join KBA;
+- the district drill-down uses the existing historical BBSR target-unit export,
+  keeps equipment and point slots at separate grains, and exposes only
+  charging-only district metrics; it does not join KBA stock or publish a
+  district BEV ratio;
+- the 401 BNetzA source components reconcile to 400 historical BBSR targets;
+  source-aware `source_id` plus equipment-row lineage is preserved, shared
+  KBA Trier stock is not allocated or duplicated, and the 24 provisional
+  crosswalk mappings remain visible as a caveat;
 - the fleet page derives BEV share, charging-point share, and their
   percentage-point difference from the 16-state totals, labels BEVs per point
   `CONTEXT_ONLY`, and does not introduce an adequacy, utilization, demand,
   shortage, surplus, or causal KPI.
 
-No database, raw workbook, reference crosswalk, or dashboard export is written
-by the web preparation script.
+No database, raw workbook, reference crosswalk, or new dashboard export schema
+is written by the web preparation script. Batch 43 only regenerates the
+existing `dashboard.json` presentation artifact and adds validated
+district/quality members to that browser contract.
 
 ## Geographic asset
 
@@ -147,8 +170,8 @@ npm run preview
 npm run dev -- --host 127.0.0.1
 ```
 
-The local routes are `/#national`, `/#geographic`, `/#urban-rural` and
-`/#fleet-charging`.
+The local routes are `/#national`, `/#geographic`, `/#urban-rural`,
+`/#fleet-charging` and `/#quality`.
 `npm run check` rebuilds
 the JSON artifact and runs TypeScript validation. `npm run build` performs the
 production Vite build, and `npm run preview` serves that built bundle locally.

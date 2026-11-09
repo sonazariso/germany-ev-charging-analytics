@@ -8,6 +8,29 @@ This document separates measured checks from recommendations. The original repor
 - [Batch 03 crosswalk validation](../reports/batch03_crosswalk_validation.md)
 - [Batch 03 batch-runner demonstration](../reports/batch03_batch_runner_demo.md)
 
+## Batch 43 dashboard quality surface — 2026-11-09
+
+The unnumbered `/#quality` section is a presentation of existing validation
+evidence, not a new source-quality calculation or completeness claim. It uses
+the prepared `dashboard.json` metadata and keeps the following statuses
+explicit:
+
+| Area | Status | Evidence / boundary |
+|---|---|---|
+| Equipment-to-point reconciliation | `PASS` | 117,662 normalized equipment rows; 211,253 point slots; zero mismatch/orphan rows; source-aware equipment-row lineage |
+| Connector-power parsing | `PASS` | Zero point rows without a valid maximum parsed power; 156,155 normal and 55,098 fast point slots |
+| Snapshot coverage | `WARNING` | BNetzA is a published register snapshot, not a complete inventory of every public charger; private/workplace paths are not inferred |
+| Geographic mapping | `WARNING` | 401/401 source geographies map to 400 KBA codes; 24 mappings remain provisional and shared Trier code `07211` is not allocated |
+| KBA key integrity | `PASS` | 1,200 code/date rows and zero duplicate `(code, reference_date)` keys |
+| Cross-source dates | `WARNING` | BNetzA `2026-09-30`, KBA `2026-07-01` and BBSR `2025-12-31` are separate date/vintage roles |
+| District BEV-to-charger ratio | `NOT VERIFIED` | No district vehicle-stock join is published |
+| Utilization/service performance | `NOT APPLICABLE` | No sessions, energy, uptime, queueing or availability fields exist in the approved inputs |
+
+The page also records that the Public Key is excluded from the public joined
+analytics view and that no raw records or local source paths are exposed. These
+controls preserve the dashboard’s existing privacy and attribution boundary;
+they do not make a claim about all public charging infrastructure.
+
 ## Verified checks
 
 ### Source preservation

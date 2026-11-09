@@ -2,6 +2,32 @@
 
 ## Current Batch
 
+## Batch 43 — geographic district drill-down and Data Quality & Methodology — 2026-11-09
+
+Batch 43 adds two scoped presentation extensions to the local dashboard. The
+existing `#geographic` map, state selection and state-level interactions remain
+intact; its new non-geometric district section reuses the validated
+`bbsr_district_charging_2025_geography.csv` export and the historical BBSR
+harmonized layer. It exposes 400 historical target units from 401 source
+components, keeps equipment records separate from point slots, preserves the
+source-aware equipment-row join, and does not publish KBA stock, a district BEV
+ratio, or unverified district geometry. Shared Trier code `07211` is not
+allocated or duplicated, and 24 provisional mappings remain visible.
+
+The unnumbered `#quality` section records source inventory, dates, reconciliation,
+coverage, mapping, identifier/privacy boundaries, KPI definitions and
+limitations with `PASS`, `WARNING`, `NOT VERIFIED` and `NOT APPLICABLE` statuses.
+It explicitly does not claim complete BNetzA public coverage and is not Report
+05. The preparation contract adds only validated `districts` and `meta.quality`
+members to the existing `dashboard.json`; no DuckDB view, crosswalk, raw
+workbook, dependency, export schema or source calculation changed. Reports 05
+and 07 are future handoff only; Reports 06 and 08 were not implemented.
+
+`npm run check` and `npm run build` passed. Chrome desktop and 390×616
+responsive-emulation QA covered all five local routes, district selection,
+search, sort, reset, and route transitions. The known ECharts `5.6.0` boundary
+is unchanged through `2026-12-04`; no push, deploy or real-device QA is claimed.
+
 ## Batch 42 — public portfolio README and release-status follow-up — 2026-11-05
 
 Batch 42 is a documentation-only follow-up to the verified Batch 41 public

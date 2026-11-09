@@ -2,6 +2,27 @@
 
 This changelog records project milestones and local repository changes. Historical Batch 01–03 entries describe work evidenced by local reports; they do not imply historical Git commits or inferred dates.
 
+## 2026-11-09 — Batch 43 geographic drill-down and data-quality extension
+
+- Added the charging-only historical BBSR district drill-down inside the
+  existing `#geographic` route with state selection, search, sort, ranking,
+  reset and responsive table behavior. The 16-state map and existing state
+  interactions remain unchanged; no district geometry or district BEV ratio
+  was added.
+- Added the unnumbered `#quality` Data Quality & Methodology section with
+  source inventory, source dates, reconciliation, coverage/mapping caveats,
+  KPI definitions, privacy boundary and explicit status labels.
+- Reused the validated 400-target/401-source BBSR export and existing
+  dashboard preparation contract. Shared Trier stock remains unallocated, 24
+  provisional mappings remain visible, and BNetzA is not described as a
+  complete public-charger inventory.
+- Added only `districts` and `meta.quality` to the browser JSON contract; no
+  DuckDB view, crosswalk, raw workbook, export schema or dependency changed.
+  Reports 05/07 are future handoff only; Reports 06/08 remain out of scope.
+- Passed `npm run check`, production build, desktop/browser route QA and
+  390×616 Chrome responsive emulation. `echarts@5.6.0` remains unchanged
+  through `2026-12-04`; no push or deployment was performed.
+
 ## 2026-11-05 — Batch 42 public portfolio README and release-status follow-up
 
 - Rewrote the public README as a professional Data Analyst portfolio README

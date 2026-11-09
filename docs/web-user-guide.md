@@ -1,6 +1,7 @@
 # Web dashboard user guide
 
-The active application has four hash-addressed reports. The browser loads the
+The active application has four hash-addressed reports plus one unnumbered
+quality section. The browser loads the
 generated `web/public/data/dashboard.json` and local state geometry; it does not
 connect to DuckDB, raw workbooks, or an external API.
 
@@ -12,9 +13,10 @@ connect to DuckDB, raw workbooks, or an external API.
 | Geographic View | `/#geographic` | `state_charging_2026_09_30.csv`; `state_ev_charging_comparison_2026.csv`; `web/public/data/germany-states.geo.json` | Sixteen-state equipment/point totals; fast-point share; `>=150 kW` and `>=350 kW` shares; passenger-car, BEV, and PHEV stock; BEV penetration (`BEV stock / passenger-car stock`) | KBA `2026-07-01` and BNetzA `2026-09-30` are 91 days apart. National `Deutschland` and `Sonstige` are not part of the 16-state sum. Geometry is visual recognition only. |
 | Urban vs. Rural Charging Infrastructure | `/#urban-rural` | `bbsr_type_charging_2025_geography.csv`; BBSR 2025 harmonization provenance in the prepared metadata | Four historical BBSR settlement-structural types; historical target-unit and BNetzA source-component counts; charging points; fast share; `>=150 kW` and `>=350 kW` shares; national point share | BBSR stand `2025-12-31` is paired with BNetzA `2026-09-30` charging data. It is charging-only, does not join KBA stock, and does not support adequacy, demand, accessibility, utilization, availability, or causal claims. |
 | EV Fleet & Charging Regional Distribution | `/#fleet-charging` | `state_charging_2026_09_30.csv`; `state_ev_charging_comparison_2026.csv` through `dashboard.json` | Sixteen-state BEV stock `2,362,218`; published point slots `211,253`; BEV share; charging-point share; percentage-point difference; `CONTEXT_ONLY` BEVs per point; fast-point share; BEV penetration | KBA `2026-07-01` and BNetzA `2026-09-30` are 91 days apart. The shares and ratio are descriptive and do not establish demand, adequacy, shortage, surplus, or investment need. |
+| Data Quality & Methodology | `/#quality` | `dashboard.json` quality metadata, source inventory and local attribution records | Source dates, reconciliation, coverage, mapping, identifier and limitation checks with `PASS`, `WARNING`, `NOT VERIFIED` and `NOT APPLICABLE` statuses | Unnumbered evidence section; it is not Report 05 and does not invent missing source coverage or raw records. |
 
 The preparation script validates hashes, row counts, dates, state membership,
-and national reconciliations before writing the JSON artifact from the seven
+and national reconciliations before writing the JSON artifact from the eight
 listed CSV inputs.
 
 ## National Summary
@@ -50,6 +52,27 @@ fast-point share. State selection is a highlight state, not a data filter.
 The displayed comparison is descriptive. It keeps BNetzA `2026-09-30` and KBA
 `2026-07-01` visible and does not label any state adequate, underserved, or
 short of infrastructure.
+
+### District drill-down
+
+Choose a federal state in the district control to show its historical BBSR
+target units. Search by district name, choose a table sort, and use **Reset**
+to clear the state and search. The ranking and table show equipment records,
+charging-point slots, fast points and fast-point share; equipment and points
+are not interchangeable. The section is charging-only and non-geometric: it
+uses the BNetzA `2026-09-30` snapshot against the BBSR `2025-12-31` stand,
+retains the 400-target/401-source reconciliation, and does not publish a KBA
+stock ratio. The shared Trier registration stock is not allocated or duplicated,
+and the 24 provisional mappings remain caveats.
+
+## Data Quality & Methodology
+
+Open `/#quality` from the header to review the source inventory, date roles,
+reconciliation controls, KPI definitions and limitations. The status chips
+distinguish `PASS`, `WARNING`, `NOT VERIFIED` and `NOT APPLICABLE`. The page
+explicitly says that the BNetzA snapshot is not a complete public-charger
+census, that Public Key values are not exposed in the public joined view, and
+that district BEV-to-charger ratios are not published.
 
 ## Urban vs. Rural Charging Infrastructure
 
@@ -104,7 +127,8 @@ Batch 27 validation record.
 
 ## Keyboard and navigation
 
-The header buttons navigate between all four hash routes. Native buttons,
+The header buttons navigate between all four report routes and the unnumbered
+quality section. Native buttons,
 select controls, table rows, and clear controls are keyboard reachable. State
 rows and BBSR category rows can be focused and activated with Enter or Space.
 The Report 04 state rows use the same keyboard behavior; its metric toggle and

@@ -526,6 +526,23 @@ audit, official boundary evidence, layer comparison, and backup provenance are
 in
 [`reports/batch13_2_hanau_geographic_harmonization.md`](../reports/batch13_2_hanau_geographic_harmonization.md).
 
+## Batch 43 dashboard presentation extensions
+
+Batch 43 presents KPI 26 through a searchable and sortable district drill-down
+inside the existing `/#geographic` report. It reuses the validated
+`analytics.charging_by_bbsr_district_2025_harmonized` result and its
+`bbsr_district_charging_2025_geography.csv` export; it does not create a new
+view, join KBA stock, or expose a district BEV-to-charger ratio. Equipment
+records and charging-point slots remain separate measures, and the 400 target
+units / 401 source components, historical BBSR stand, BNetzA date, boundary
+status, provisional mappings and shared Trier rule remain visible.
+
+Batch 43 also adds an unnumbered Data Quality & Methodology section. It is a
+documentation and evidence surface, not a new KPI or Report 05. Its labels
+are `PASS`, `WARNING`, `NOT VERIFIED` and `NOT APPLICABLE`; in particular,
+BNetzA coverage is described as a published snapshot rather than a complete
+public-charger census, and a district BEV ratio remains `NOT VERIFIED`.
+
 ## Batch 14 statistical KPI evaluation
 
 Batch 14 evaluates historical presentation candidates from the harmonized layer without

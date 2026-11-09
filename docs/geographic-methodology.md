@@ -559,6 +559,28 @@ allocate, or infer any metric. The map therefore remains separate from the
 provisional BNetzA-to-KBA Crosswalk, the BBSR layers, and the shared Trier
 registration-region treatment.
 
+## Batch 43 district drill-down and quality boundary
+
+The existing `/#geographic` state map and interactions remain unchanged. Batch
+43 adds a non-geometric district detail below the state view using the already
+validated `analytics.charging_by_bbsr_district_2025_harmonized` result and
+`bbsr_district_charging_2025_geography.csv` export. The browser receives 400
+historical BBSR target rows formed from 401 BNetzA source components; the
+source-aware `source_id` plus equipment Excel-row lineage and the separate
+equipment/point grains remain part of the validation boundary.
+
+The district detail is charging-only: BNetzA infrastructure is dated
+`2026-09-30`, the historical BBSR geographic stand is `2025-12-31`, and no KBA
+stock is joined. The 24 provisional crosswalk mappings are not silently
+promoted. KBA code `07211` remains shared Trier/Trier-Saarburg stock and is
+not allocated or duplicated in the district view. No district geometry or
+district BEV-to-charger ratio is published.
+
+The companion `/#quality` section is an unnumbered evidence appendix. It
+surfaces the current source inventory, reconciliation controls, coverage and
+date caveats, identifier/privacy boundary, KPI definitions and limitations
+with explicit `PASS`, `WARNING`, `NOT VERIFIED` and `NOT APPLICABLE` statuses.
+
 The local geometry file is
 `web/public/data/germany-states.geo.json`, sourced from the low-resolution
 `DeutschlandGeoJSON` federal-state collection. Its 16-feature coverage,

@@ -1,12 +1,13 @@
 # Germany EV Charging Analytics — web dashboard
 
-This is the Batch 27.1 React/TypeScript/Vite implementation of the approved
-four-page executive overview:
+This is the Batch 27.1 / Batch 43 React/TypeScript/Vite implementation of the
+approved four-report executive overview plus one unnumbered quality section:
 
 - `#national` — National Summary
 - `#geographic` — Geographic View
 - `#urban-rural` — Urban vs. Rural Charging Infrastructure
 - `#fleet-charging` — EV Fleet & Charging Regional Distribution
+- `#quality` — Data Quality & Methodology (unnumbered)
 
 ## Run locally
 
@@ -37,6 +38,7 @@ locally for a final browser check.
 - `data/exports/dashboard/preparation/power_band_distribution_2026_09_30.csv`
 - `data/exports/dashboard/preparation/equipment_status_breakdown_2026_09_30.csv`
 - `data/exports/dashboard/bbsr_type_charging_2025_geography.csv`
+- `data/exports/dashboard/bbsr_district_charging_2025_geography.csv`
 
 It verifies the historical Batch 19 manifest checksums and row/column contracts
 for the neutral dashboard export directory, validates the Batch 21 presentation rows, validates the
@@ -70,6 +72,13 @@ No DuckDB object, raw source workbook, or source export is modified.
 - The urban/rural page remains charging-only and descriptive. It uses BBSR
   historical target geography and does not join KBA stock or claim adequacy,
   demand, accessibility, utilization or availability.
+- The Geographic View district drill-down reuses the validated historical BBSR
+  target-unit export: 400 targets from 401 source components. It is
+  charging-only, has no district geometry or KBA vehicle join, does not publish
+  a district BEV ratio, and does not allocate shared Trier stock.
+- The Data Quality section is unnumbered and documents evidence/statuses; it
+  does not invent completeness metrics, raw records, local paths or sensitive
+  identifiers.
 - The map geometry is local and attribution is in [`public/data/geo-attribution.md`](public/data/geo-attribution.md).
 
 The exact approved recolored icon sizes and favicon are local files in
@@ -89,6 +98,10 @@ urban/rural page presents historical BBSR target geography, not a dated
 infrastructure time series. Report 04 share differences and BEVs-per-point
 ratios are composition/context measures only; the former Batch 27 simulator is
 superseded and retained in historical validation documentation.
+
+The local routes are `/#national`, `/#geographic`, `/#urban-rural`,
+`/#fleet-charging` and `/#quality`. The current public release record predates
+the Batch 43 local extension; no deployment is claimed here.
 
 ## Publication status checked on 2026-11-04
 

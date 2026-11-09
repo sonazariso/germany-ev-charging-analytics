@@ -1,5 +1,26 @@
 # Roadmap
 
+## Batch 43 geographic drill-down and data-quality extension — 2026-11-09
+
+- [x] Add the district drill-down inside the existing `#geographic` view using
+  the validated 400-row historical BBSR export and preserve the 16-state map,
+  state selection, equipment/point grains, source-aware joins and mobile
+  behavior.
+- [x] Add the unnumbered `#quality` Data Quality & Methodology section with
+  source inventory, date roles, reconciliation, coverage, mapping, privacy,
+  KPI definitions and explicit status labels.
+- [x] Preserve the no-KBA-ratio, no-unverified-geometry and shared-Trier
+  boundaries; keep the 24 provisional mappings visible and do not claim that
+  BNetzA is a complete public-charger inventory.
+- [x] Reuse the existing DuckDB/BBSR validated layer and dashboard export; no
+  new DuckDB view, raw-source change, crosswalk edit, or export schema was
+  created.
+- [x] Validate `npm run check`, the production build, all five local routes,
+  desktop interactions, 390×616 Chrome responsive emulation and route-change
+  console behavior. No real-device QA or deployment is claimed.
+- [x] Prepare the future handoff for Reports 05 and 07 only. Reports 05/07
+  remain unimplemented, and Reports 06/08 are outside this batch.
+
 ## Batch 42 public documentation follow-up — 2026-11-05
 
 - [x] Reconcile the public portfolio README with the verified sanitized

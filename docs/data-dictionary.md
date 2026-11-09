@@ -427,7 +427,7 @@ cells are NULLs, not zeros.
 ## Current web dashboard artifact
 
 `web/public/data/dashboard.json` is a deterministic presentation artifact
-generated from the seven dashboard CSV inputs. It is not a new DuckDB object,
+generated from the eight dashboard CSV inputs. It is not a new DuckDB object,
 source dataset, or independent KPI calculation layer. The browser loads its
 arrays and derives the Report 04 status-only shares and percentage-point
 difference in memory:
@@ -437,8 +437,26 @@ difference in memory:
 | `national`, `powerBands`, `equipmentStatus`, `history` | Germany snapshot, power-band/status categories, and national stock-date rows | National Summary |
 | `stateCharging` | One named federal state × BNetzA `2026-09-30` snapshot | Geographic View and Fleet & Charging Regional Distribution |
 | `stateComparison` | One named federal state with KBA `2026-07-01` and BNetzA `2026-09-30` fields | Geographic View and Fleet & Charging Regional Distribution |
+| `districts` | One historical BBSR target unit paired with BNetzA charging metrics | District drill-down inside Geographic View |
 | `urbanRural` | Four BBSR historical types paired with BNetzA charging metrics | Urban vs. Rural Charging Infrastructure |
-| `meta` | Source hashes, dates, validation totals, and map provenance | All four reports |
+| `meta` | Source hashes, dates, validation totals, map provenance, and quality checks | All four reports and the unnumbered quality section |
+| `meta.quality` | Aggregate reconciliation, crosswalk, date, identifier and exception counts | Data Quality & Methodology |
+
+The `districts` member reuses the validated 400-row
+`bbsr_district_charging_2025_geography.csv` export. Its aggregate-safe fields
+retain the historical BBSR stand `2025-12-31`, BNetzA snapshot date
+`2026-09-30`, source-component count, boundary status, equipment count, point
+counts, and maximum-per-point power measures. Source component names, raw
+records, file paths and Public Key values are not exposed in the browser
+artifact. District rows never contain KBA vehicle stock or a district BEV
+ratio.
+
+`meta.quality` records the already validated quality evidence used by the
+unnumbered page: 117,670 populated BNetzA rows, 117,662 normalized equipment
+rows, 211,253 point slots, 401 mapped source geographies, 400 KBA codes, 24
+provisional mappings, 1,200 KBA code/date rows, one coordinate exception, and
+the shared Trier handling. These values document the current snapshot; they do
+not claim complete public-charger coverage.
 
 Report 04 sums only the 16 named state rows, keeps `Deutschland`/`Sonstige`
 outside that scope, labels BEVs per point `CONTEXT_ONLY`, and derives BEV share,

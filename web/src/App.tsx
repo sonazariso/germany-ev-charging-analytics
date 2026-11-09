@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react'
-import { BarChart3, Building2, ChevronRight, CircleAlert, Database, Gauge, MapPinned } from 'lucide-react'
+import { BarChart3, Building2, ChevronRight, CircleAlert, Database, Gauge, MapPinned, ShieldCheck } from 'lucide-react'
 import { loadDashboardData } from './data/loadData'
 import type { DashboardData, GeoJsonFeatureCollection } from './data/types'
 import { GeographicView } from './pages/GeographicView'
 import { FleetChargingView } from './pages/FleetChargingView'
 import { NationalSummary } from './pages/NationalSummary'
 import { UrbanRuralView } from './pages/UrbanRuralView'
+import { DataQualityView } from './pages/DataQualityView'
 
-type Page = 'national' | 'geographic' | 'urban-rural' | 'fleet-charging'
+type Page = 'national' | 'geographic' | 'urban-rural' | 'fleet-charging' | 'quality'
 
 const publicAsset = (path: string) => `${import.meta.env.BASE_URL}${path}`
 
@@ -15,6 +16,7 @@ function pageFromHash() : Page {
   if (window.location.hash === '#geographic') return 'geographic'
   if (window.location.hash === '#urban-rural') return 'urban-rural'
   if (window.location.hash === '#fleet-charging') return 'fleet-charging'
+  if (window.location.hash === '#quality') return 'quality'
   return 'national'
 }
 
@@ -63,6 +65,7 @@ export default function App() {
             <button type="button" className={`nav-button ${page === 'geographic' ? 'is-active' : ''}`} onClick={() => navigate('geographic')} aria-label="Geographic View" aria-current={page === 'geographic' ? 'page' : undefined}><MapPinned size={16} aria-hidden="true" /><span className="nav-button__label">Geographic View</span></button>
             <button type="button" className={`nav-button ${page === 'urban-rural' ? 'is-active' : ''}`} onClick={() => navigate('urban-rural')} aria-label="Urban vs. Rural" aria-current={page === 'urban-rural' ? 'page' : undefined}><Building2 size={16} aria-hidden="true" /><span className="nav-button__label">Urban vs. Rural</span></button>
             <button type="button" className={`nav-button ${page === 'fleet-charging' ? 'is-active' : ''}`} onClick={() => navigate('fleet-charging')} aria-label="Fleet & Charging Regional Distribution" aria-current={page === 'fleet-charging' ? 'page' : undefined}><Gauge size={16} aria-hidden="true" /><span className="nav-button__label">Fleet &amp; Charging</span></button>
+            <button type="button" className={`nav-button ${page === 'quality' ? 'is-active' : ''}`} onClick={() => navigate('quality')} aria-label="Data Quality and Methodology" aria-current={page === 'quality' ? 'page' : undefined}><ShieldCheck size={16} aria-hidden="true" /><span className="nav-button__label">Data Quality</span></button>
           </nav>
           <div className="topbar__status"><Database size={14} aria-hidden="true" /> Validated local extracts <ChevronRight size={13} aria-hidden="true" /></div>
         </div>
@@ -82,8 +85,10 @@ export default function App() {
           <GeographicView data={dashboard} geoJson={geoJson} />
         ) : page === 'urban-rural' ? (
           <UrbanRuralView data={dashboard} />
-        ) : (
+        ) : page === 'fleet-charging' ? (
           <FleetChargingView data={dashboard} />
+        ) : (
+          <DataQualityView data={dashboard} />
         )}
       </main>
 
