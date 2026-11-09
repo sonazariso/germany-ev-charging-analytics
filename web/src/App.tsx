@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { BarChart3, Building2, ChevronRight, CircleAlert, Database, Gauge, MapPinned, ShieldCheck, TrendingUp } from 'lucide-react'
+import { BarChart3, Building2, ChevronRight, CircleAlert, Database, Gauge, MapPinned, ShieldCheck, TrendingUp, UsersRound } from 'lucide-react'
 import { loadDashboardData } from './data/loadData'
 import type { DashboardData, GeoJsonFeatureCollection } from './data/types'
 import { GeographicView } from './pages/GeographicView'
@@ -8,8 +8,9 @@ import { NationalSummary } from './pages/NationalSummary'
 import { UrbanRuralView } from './pages/UrbanRuralView'
 import { DataQualityView } from './pages/DataQualityView'
 import { EvAdoptionView } from './pages/EvAdoptionView'
+import { OperatorView } from './pages/OperatorView'
 
-type Page = 'national' | 'geographic' | 'urban-rural' | 'fleet-charging' | 'ev-adoption' | 'quality'
+type Page = 'national' | 'geographic' | 'urban-rural' | 'fleet-charging' | 'ev-adoption' | 'operators' | 'quality'
 
 const publicAsset = (path: string) => `${import.meta.env.BASE_URL}${path}`
 
@@ -18,6 +19,7 @@ function pageFromHash() : Page {
   if (window.location.hash === '#urban-rural') return 'urban-rural'
   if (window.location.hash === '#fleet-charging') return 'fleet-charging'
   if (window.location.hash === '#ev-adoption') return 'ev-adoption'
+  if (window.location.hash === '#operators') return 'operators'
   if (window.location.hash === '#quality') return 'quality'
   return 'national'
 }
@@ -68,6 +70,7 @@ export default function App() {
             <button type="button" className={`nav-button ${page === 'urban-rural' ? 'is-active' : ''}`} onClick={() => navigate('urban-rural')} aria-label="Urban vs. Rural" aria-current={page === 'urban-rural' ? 'page' : undefined}><Building2 size={16} aria-hidden="true" /><span className="nav-button__label">Urban vs. Rural</span></button>
             <button type="button" className={`nav-button ${page === 'fleet-charging' ? 'is-active' : ''}`} onClick={() => navigate('fleet-charging')} aria-label="Fleet & Charging Regional Distribution" aria-current={page === 'fleet-charging' ? 'page' : undefined}><Gauge size={16} aria-hidden="true" /><span className="nav-button__label">Fleet &amp; Charging</span></button>
             <button type="button" className={`nav-button ${page === 'ev-adoption' ? 'is-active' : ''}`} onClick={() => navigate('ev-adoption')} aria-label="Regional EV Adoption Dynamics" aria-current={page === 'ev-adoption' ? 'page' : undefined}><TrendingUp size={16} aria-hidden="true" /><span className="nav-button__label">EV Adoption</span></button>
+            <button type="button" className={`nav-button ${page === 'operators' ? 'is-active' : ''}`} onClick={() => navigate('operators')} aria-label="Charging Operator Landscape" aria-current={page === 'operators' ? 'page' : undefined}><UsersRound size={16} aria-hidden="true" /><span className="nav-button__label">Operators</span></button>
             <button type="button" className={`nav-button ${page === 'quality' ? 'is-active' : ''}`} onClick={() => navigate('quality')} aria-label="Data Quality and Methodology" aria-current={page === 'quality' ? 'page' : undefined}><ShieldCheck size={16} aria-hidden="true" /><span className="nav-button__label">Data Quality</span></button>
           </nav>
           <div className="topbar__status"><Database size={14} aria-hidden="true" /> Validated local extracts <ChevronRight size={13} aria-hidden="true" /></div>
@@ -92,6 +95,8 @@ export default function App() {
           <FleetChargingView data={dashboard} />
         ) : page === 'ev-adoption' ? (
           <EvAdoptionView data={dashboard} />
+        ) : page === 'operators' ? (
+          <OperatorView data={dashboard} />
         ) : (
           <DataQualityView data={dashboard} />
         )}

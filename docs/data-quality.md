@@ -31,6 +31,20 @@ analytics view and that no raw records or local source paths are exposed. These
 controls preserve the dashboard’s existing privacy and attribution boundary;
 they do not make a claim about all public charging infrastructure.
 
+## Batch 45 Report 07 privacy and operator checks — 2026-11-09
+
+| Area | Status | Evidence / boundary |
+|---|---|---|
+| Operator equipment/point reconciliation | `PASS` | 117,662 equipment rows and 211,253 point slots; 156,155 normal and 55,098 fast; zero duplicate/orphan/mismatch keys |
+| Operator grain | `PASS` | Exact trimmed raw `Betreiber` label × federal state × `2026-09-30`; labels are not merged into legal entities |
+| Privacy screen | `PASS` | 5,755 screened organization-marker labels plus the fixed `Withheld individual operators` bucket; 12,867 equipment and 19,936 points withheld; compound labels, GbR and explicit person/household cues remain withheld |
+| Public identifier boundary | `PASS` | Operator CSV/JSON contains aggregate fields only; no source IDs, point keys, addresses, coordinates, EVSE IDs, Public Keys or personal operator names |
+| Concentration interpretation | `PASS` | Named top-ten figures are explicitly denominated by the published BNetzA register, not total German market share |
+
+The automated contract is `web/scripts/test-report07.mjs`; the export
+preparation is `scripts/22_prepare_operator_export.py`. The privacy rule is
+conservative and is not a legal-entity classifier.
+
 ## Verified checks
 
 ### Source preservation

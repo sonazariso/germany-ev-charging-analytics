@@ -2,6 +2,35 @@
 
 ## Current Batch
 
+## Batch 45 — Charging Operator Landscape (Report 07) — 2026-11-09
+
+Batch 45 implements the approved local `#operators` route using the exact
+trimmed raw BNetzA `Betreiber` label × federal-state × snapshot-date grain. Raw
+labels remain separate internally; the project does not merge corporate names
+or present raw labels as unique legal entities.
+
+The read-only `scripts/22_prepare_operator_export.py` process validates the
+source-aware equipment/point relationship, then applies the privacy screen
+before generating public output. Only labels with an explicit
+organization/legal-form or institutional marker and no uncertain compound,
+GbR, or explicit person/household cue remain visible. Individual and uncertain
+labels become the fixed `Withheld individual operators` bucket. The
+public CSV and `dashboard.json` contain aggregate counts and state/date fields
+only; no personal operator names, IDs, addresses, coordinates, display names,
+EVSE IDs or Public Keys are present.
+
+The generated contract contains 7,139 rows across 5,756 buckets and 16 states,
+including 12,867 withheld equipment records and 19,936 withheld point slots.
+It reconciles 117,662 equipment rows, 211,253 point slots, 156,155 normal
+points and 55,098 fast points with zero duplicate, orphan or mismatch keys.
+Top-ten concentration is labelled only as a share within the published BNetzA
+register, never as total German market share.
+
+`npm run test:report07` passes the field, privacy, grain, concentration and
+state-reconciliation contract. Reports 06 and 08 are not implemented. No
+dependency upgrade, push, deployment, source workbook change or DuckDB
+mutation was performed.
+
 ## Batch 44 — Regional EV Adoption Dynamics (Report 05) — 2026-11-09
 
 Batch 44 implements the owner-approved local Report 05 route,

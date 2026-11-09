@@ -148,6 +148,17 @@ export interface DistrictCharging {
   pointsGe350SharePct: number
 }
 
+export interface OperatorCharging {
+  operatorLabel: string
+  operatorPrivacyStatus: 'PUBLISHED_LABEL' | 'WITHHELD_INDIVIDUAL_LABELS'
+  bnetzaReferenceDate: string
+  stateName: string
+  equipmentCount: number
+  chargingPointCount: number
+  normalChargingPointCount: number
+  fastChargingPointCount: number
+}
+
 export interface DashboardQuality {
   sourcePopulatedBnetzaRows: number
   normalizedEquipmentRows: number
@@ -194,6 +205,10 @@ export interface DashboardMeta {
     historicalBbsrUnits: number
     bbsrSourceComponents: number
     urbanRuralChargingPointCount: number
+    operatorExportRows: number
+    operatorBuckets: number
+    withheldOperatorEquipmentCount: number
+    withheldOperatorChargingPointCount: number
   }
   map: {
     featureCount: number
@@ -215,6 +230,7 @@ export interface DashboardData {
   stateComparison: StateComparison[]
   evAdoption: EvAdoptionRow[]
   districts: DistrictCharging[]
+  operators: OperatorCharging[]
 }
 
 export interface GeoFeature {

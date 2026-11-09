@@ -2,6 +2,29 @@
 
 This changelog records project milestones and local repository changes. Historical Batch 01–03 entries describe work evidenced by local reports; they do not imply historical Git commits or inferred dates.
 
+## 2026-11-09 — Batch 45 Report 07 charging operator landscape
+
+- Implemented the local `#operators` Report 07 route at the approved exact
+  trimmed raw operator-label × federal-state × BNetzA snapshot-date grain.
+  Raw labels remain separate and are never merged into inferred corporate or
+  legal entities.
+- Added the read-only `scripts/22_prepare_operator_export.py` pipeline and
+  privacy-safe `operator_charging_2026_09_30.csv` contract. Organization-marker
+  labels may be shown only after the privacy screen; compound labels, GbR and
+  explicit person/household cues remain withheld, and individual/uncertain
+  labels are grouped under the fixed `Withheld individual operators` bucket
+  before public JSON/CSV generation. The contract contains 7,139 rows across
+  5,756 buckets.
+- Reconciled 117,662 equipment records, 211,253 point slots, 156,155 normal
+  points and 55,098 fast points across all 16 states with zero duplicate,
+  orphan or mismatch keys. Added `test:report07` to the dashboard check.
+- Added operator KPI, methodology, architecture, data dictionary, data-quality,
+  user-guide, status, roadmap, decision, README and private Persian reference
+  updates. Concentration is documented only as a share within the published
+  BNetzA register, never as total German market share.
+- No Reports 06/08, dependency upgrade, push, deployment or source/DuckDB
+  mutation was performed.
+
 ## 2026-11-09 — Batch 44 Report 05 regional EV adoption dynamics
 
 - Added the local `#ev-adoption` Report 05 route with dated 16-state KBA

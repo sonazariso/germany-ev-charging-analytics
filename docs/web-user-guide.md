@@ -1,6 +1,6 @@
 # Web dashboard user guide
 
-The active application has five hash-addressed reports plus one unnumbered
+The active application has six hash-addressed reports plus one unnumbered
 quality section. The browser loads the
 generated `web/public/data/dashboard.json` and local state geometry; it does not
 connect to DuckDB, raw workbooks, or an external API.
@@ -14,11 +14,12 @@ connect to DuckDB, raw workbooks, or an external API.
 | Urban vs. Rural Charging Infrastructure | `/#urban-rural` | `bbsr_type_charging_2025_geography.csv`; BBSR 2025 harmonization provenance in the prepared metadata | Four historical BBSR settlement-structural types; historical target-unit and BNetzA source-component counts; charging points; fast share; `>=150 kW` and `>=350 kW` shares; national point share | BBSR stand `2025-12-31` is paired with BNetzA `2026-09-30` charging data. It is charging-only, does not join KBA stock, and does not support adequacy, demand, accessibility, utilization, availability, or causal claims. |
 | EV Fleet & Charging Regional Distribution | `/#fleet-charging` | `state_charging_2026_09_30.csv`; `state_ev_charging_comparison_2026.csv` through `dashboard.json` | Sixteen-state BEV stock `2,362,218`; published point slots `211,253`; BEV share; charging-point share; percentage-point difference; `CONTEXT_ONLY` BEVs per point; fast-point share; BEV penetration | KBA `2026-07-01` and BNetzA `2026-09-30` are 91 days apart. The shares and ratio are descriptive and do not establish demand, adequacy, shortage, surplus, or investment need. |
 | Regional EV Adoption Dynamics | `/#ev-adoption` | `kba_state_ev_stock_2026.csv`; `kba_national_stock_history.csv` through `dashboard.json` | Sixteen-state BEV/PHEV stock at three 2026 KBA dates; interval and January-to-July changes; growth percentages; BEV penetration and change in percentage points; state contribution to 16-state BEV change; separate official Germany reconciliation | Registered stock is not registrations, sales, demand or causality. `Deutschland` and `Sonstige` remain outside the 16-state state scope. |
-| Data Quality & Methodology | `/#quality` | `dashboard.json` quality metadata, source inventory and local attribution records | Source dates, reconciliation, coverage, mapping, identifier and limitation checks with `PASS`, `WARNING`, `NOT VERIFIED` and `NOT APPLICABLE` statuses | Unnumbered evidence section; it supports Reports 01–05 and is not a numbered report. |
+| Charging Operator Landscape | `/#operators` | `operator_charging_2026_09_30.csv` through `dashboard.json` | Exact raw operator-label/bucket × state × date; equipment and point counts; normal/fast mix; register-only shares; top-ten concentration; sortable/searchable table | Raw labels are not legal entities. Individual and uncertain labels are grouped under `Withheld individual operators`; no operator IDs or row-level identifiers are public. |
+| Data Quality & Methodology | `/#quality` | `dashboard.json` quality metadata, source inventory and local attribution records | Source dates, reconciliation, coverage, mapping, identifier and limitation checks with `PASS`, `WARNING`, `NOT VERIFIED` and `NOT APPLICABLE` statuses | Unnumbered evidence section; it supports Reports 01–07 and is not a numbered report. |
 
 The preparation script validates hashes, row counts, dates, state membership,
-and national reconciliations before writing the JSON artifact from the nine
-listed CSV inputs.
+and national reconciliations before writing the JSON artifact from the ten
+dashboard CSV inputs, including the Batch 45 operator export.
 
 ## National Summary
 
@@ -150,9 +151,31 @@ January-to-July view. Null or zero denominators remain null in the preparation
 contract, and the page does not call stock changes registrations, sales,
 demand, adequacy, or causal effects.
 
+## Charging Operator Landscape
+
+Open `/#operators` for the privacy-safe Report 07 view of the published BNetzA
+register. The internal grain is exact trimmed raw `Betreiber` label × federal
+state × `2026-09-30`. Similar names are not merged, and a raw label is not
+treated as a unique legal entity.
+
+The page includes operator and state selectors, a label search, reset, sortable
+table, equipment/point-share toggle, normal-versus-fast composition, and a
+state distribution chart. Equipment share uses `equipment / 117,662`; point
+share uses `points / 211,253`; fast share uses `fast points / operator points`.
+The withheld aggregate remains in all denominators. Top-ten concentration is
+described only within the published BNetzA register, never as total German
+market share.
+
+The public contract publishes organization-marker labels only. Individual and
+uncertain identities are shown as `Withheld individual operators`. Public JSON,
+CSV and frontend data contain aggregate fields only; equipment IDs, point keys,
+addresses, coordinates, display names, EVSE IDs, Public Keys and personal
+operator names are not exposed. The full formula and privacy boundary are in
+the [Report 07 methodology](operator-landscape-methodology.md).
+
 ## Keyboard and navigation
 
-The header buttons navigate between all five report routes and the unnumbered
+The header buttons navigate between all six report routes and the unnumbered
 quality section. Native buttons,
 select controls, table rows, and clear controls are keyboard reachable. State
 rows and BBSR category rows can be focused and activated with Enter or Space.

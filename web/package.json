@@ -8,7 +8,8 @@
     "prepare:data": "node scripts/prepare-data.mjs",
     "test:report04": "node scripts/test-report04.mjs",
     "test:report05": "node scripts/test-report05.mjs",
-    "check": "npm run prepare:data && npm run test:report04 && npm run test:report05 && tsc --noEmit",
+    "test:report07": "node scripts/test-report07.mjs",
+    "check": "npm run prepare:data && npm run test:report04 && npm run test:report05 && npm run test:report07 && tsc --noEmit",
     "build": "npm run prepare:data && tsc --noEmit && vite build",
     "preview": "vite preview"
   },

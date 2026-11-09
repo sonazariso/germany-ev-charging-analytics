@@ -97,14 +97,14 @@ export function DataQualityView({ data }: DataQualityViewProps) {
         <div>
           <p className="eyebrow">Dashboard appendix · unnumbered section</p>
           <h1>Data Quality &amp; Methodology</h1>
-          <p className="page-heading__lede">Source dates, reconciliation controls, calculation definitions and limitations for Reports 01–05 and the district detail.</p>
+          <p className="page-heading__lede">Source dates, reconciliation controls, calculation definitions and limitations for Reports 01–07 and the district detail.</p>
         </div>
         <SourceDates bnetza={data.meta.sourceDates.bnetza} kba={data.meta.sourceDates.kba} bbsr={bbsrDate} />
       </div>
 
       <section className="quality-intro" aria-label="Quality section boundary">
         <ShieldCheck size={20} aria-hidden="true" />
-        <div><strong>This is an unnumbered methodology section.</strong><p>It supports Reports 01–05 and is not a numbered report. Quality labels describe evidence status; they do not create new KPIs.</p></div>
+        <div><strong>This is an unnumbered methodology section.</strong><p>It supports Reports 01–07 and is not a numbered report. Quality labels describe evidence status; they do not create new KPIs.</p></div>
       </section>
 
       <section className="quality-status-legend" aria-label="Quality status legend">

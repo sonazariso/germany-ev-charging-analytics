@@ -554,6 +554,36 @@ percentage changes, penetration in percent, penetration change in percentage
 points, and contribution to the 16-state change. No Report 05 measure is an
 infrastructure adequacy, utilization, causal, or sales KPI.
 
+## Batch 45 Report 07 charging operator landscape
+
+Report 07 is implemented locally at `/#operators` using
+`data/exports/dashboard/operator_charging_2026_09_30.csv`. Its exact analytical
+grain is trimmed raw BNetzA `Betreiber` label × federal state × snapshot date.
+Raw labels are preserved internally and are never merged into corporate groups
+or unique legal entities based on name similarity. The public contract applies
+a conservative privacy screen before export; individual and uncertain labels
+are represented only by `Withheld individual operators`.
+
+| Report 07 measure | Formula / source | Grain and status | Interpretation control |
+|---|---|---|---|
+| Registered equipment | Count of equipment rows | Operator label/bucket × state × `2026-09-30`; `HEADLINE_READY_WITH_DATES` | Equipment records are not legal entities; denominator is 117,662 published-register rows |
+| Charging points | Count of populated point slots after source-aware `source_id + equipment_excel_row` join | Operator label/bucket × state × date; `HEADLINE_READY_WITH_DATES` | Point slots are separate from equipment; denominator is 211,253 |
+| Normal charging points | Maximum parsed point power `<=22 kW` | Same operator/state/date grain; `HEADLINE_READY_WITH_DATES` | Existing validated maximum-token classification |
+| Fast charging points | Maximum parsed point power `>22 kW` | Same operator/state/date grain; `HEADLINE_READY_WITH_DATES` | Declared power is not utilization or availability |
+| Equipment share | `equipment count / 117,662 × 100` | Operator bucket within published register; `HEADLINE_READY_WITH_DATES` | Not total German market share |
+| Charging-point share | `point count / 211,253 × 100` | Operator bucket within published register; `HEADLINE_READY_WITH_DATES` | Not total German market share |
+| Fast-point share | `fast points / operator points × 100` | Operator bucket; `HEADLINE_READY_WITH_DATES` | Mix of registered point slots only |
+| Top-10 concentration | Ten named published-label counts / corresponding register denominator | Published-label ranking; `EXPLORATORY` descriptive concentration | Excludes the withheld name bucket from the named ranking but includes its records in denominators; not market share |
+
+The public export has 7,139 rows, 5,756 buckets and 16 federal states. It
+reconciles to 117,662 equipment rows, 211,253 point slots, 156,155 normal
+points and 55,098 fast points. Compound labels, GbR labels and explicit
+person/household cues remain withheld. Public rows contain no equipment IDs,
+point keys, addresses, coordinates, display names, EVSE IDs, Public Keys or
+personal operator names.
+See the [Report 07 methodology](operator-landscape-methodology.md) for the
+release gate and privacy rule.
+
 ## Batch 43 dashboard presentation extensions
 
 Batch 43 presents KPI 26 through a searchable and sortable district drill-down

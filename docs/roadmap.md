@@ -1,5 +1,24 @@
 # Roadmap
 
+## Batch 45 charging operator landscape — 2026-11-09
+
+- [x] Implement the approved local `#operators` Report 07 route at exact raw
+  operator-label × federal-state × BNetzA snapshot-date grain; preserve raw
+  labels internally and do not merge corporate entities by name similarity.
+- [x] Add the privacy-safe operator export and fixed
+  `Withheld individual operators` suppression bucket before public CSV/JSON
+  generation; keep personal names and row-level identifiers out of public
+  artifacts.
+- [x] Reconcile 117,662 equipment rows and 211,253 point slots, including
+  156,155 normal and 55,098 fast points, with zero duplicate/orphan/mismatch
+  keys and exact 16-state totals.
+- [x] Add KPI formulas, methodology, architecture, user-guide, data-quality,
+  status, changelog, decision and private Persian reference updates; describe
+  concentration only within the published BNetzA register.
+- [x] Validate `npm run check`, production build, local desktop/browser route
+  behavior and responsive presentation. Reports 06/08, dependency upgrades,
+  push and deployment remain out of scope.
+
 ## Batch 44 regional EV adoption dynamics — 2026-11-09
 
 - [x] Implement the owner-approved local `#ev-adoption` Report 05 route using

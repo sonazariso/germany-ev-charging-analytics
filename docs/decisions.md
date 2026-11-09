@@ -1,5 +1,31 @@
 # Decision log
 
+## Batch 45 approved operator privacy and analytical grain (2026-11-09)
+
+- Decision: Implement Report 07 locally at `/#operators` using exact trimmed
+  raw BNetzA `Betreiber` label × federal state × `2026-09-30` snapshot date.
+  Preserve raw labels internally; never merge corporate entities or infer unique
+  legal entities from name similarity.
+- Decision: Apply privacy suppression before every public extract. Publish only
+  labels with an explicit organization/legal-form or institutional marker; map
+  individual and uncertain labels to the fixed public bucket
+  `Withheld individual operators`.
+- Decision: Public operator JSON/CSV/frontend data may contain only aggregate
+  bucket/state/date fields and equipment/point measures. No personal operator
+  names, source IDs, point keys, addresses, coordinates, EVSE IDs, display names
+  or Public Keys may appear.
+- Decision: Keep equipment and point grains separate and validate the
+  source-aware relationship using `source_id + equipment_excel_row`. Reconcile
+  all 117,662 equipment rows and 211,253 point slots without double counting.
+- Decision: Describe top-ten concentration only as a share within the published
+  BNetzA register. It must never be labelled total German market share.
+- Status: Approved and implemented locally. Reports 06/08, dependency changes,
+  push, deployment and source/DuckDB mutation remain out of scope.
+- Evidence: `scripts/22_prepare_operator_export.py`,
+  `data/exports/dashboard/operator_charging_2026_09_30.csv`,
+  `web/scripts/test-report07.mjs`, `web/src/pages/OperatorView.tsx`, and
+  `docs/operator-landscape-methodology.md`.
+
 ## Batch 42 documentation-only release boundary (2026-11-05)
 
 - Decision: Describe the published repository as a sanitized dashboard source

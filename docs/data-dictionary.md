@@ -427,7 +427,7 @@ cells are NULLs, not zeros.
 ## Current web dashboard artifact
 
 `web/public/data/dashboard.json` is a deterministic presentation artifact
-generated from the nine dashboard CSV inputs. It is not a new DuckDB object,
+generated from the ten dashboard CSV inputs. It is not a new DuckDB object,
 source dataset, or independent KPI calculation layer. The browser loads its
 arrays and derives the Report 04 status-only shares and percentage-point
 difference in memory:
@@ -440,7 +440,8 @@ difference in memory:
 | `districts` | One historical BBSR target unit paired with BNetzA charging metrics | District drill-down inside Geographic View |
 | `urbanRural` | Four BBSR historical types paired with BNetzA charging metrics | Urban vs. Rural Charging Infrastructure |
 | `evAdoption` | One named federal state × KBA reference date; 16 states × 3 dates with prepared interval and cumulative fields | Regional EV Adoption Dynamics |
-| `meta` | Source hashes, dates, validation totals, map provenance, and quality checks | All five reports and the unnumbered quality section |
+| `operators` | One screened raw-operator bucket × named federal state × BNetzA snapshot date; aggregate counts only | Charging Operator Landscape |
+| `meta` | Source hashes, dates, validation totals, map provenance, and quality checks | All six reports and the unnumbered quality section |
 | `meta.quality` | Aggregate reconciliation, crosswalk, date, identifier and exception counts | Data Quality & Methodology |
 
 The `districts` member reuses the validated 400-row
@@ -451,6 +452,25 @@ counts, and maximum-per-point power measures. Source component names, raw
 records, file paths and Public Key values are not exposed in the browser
 artifact. District rows never contain KBA vehicle stock or a district BEV
 ratio.
+
+## Report 07 operator contract
+
+The `operators` member is prepared from
+`operator_charging_2026_09_30.csv` at the exact trimmed raw `Betreiber` label ×
+state × date grain. The public artifact distinguishes `PUBLISHED_LABEL` from
+`WITHHELD_INDIVIDUAL_LABELS`; the latter always uses the fixed label
+`Withheld individual operators`. The member contains only
+`operatorLabel`, `operatorPrivacyStatus`, `bnetzaReferenceDate`, `stateName`,
+`equipmentCount`, `chargingPointCount`, `normalChargingPointCount`, and
+`fastChargingPointCount`. It contains no row-level source identifiers or
+personal operator names. Raw labels are not unique legal entities, and similar
+names are not merged.
+
+The preparation contract reconciles the operator rows to the national and
+state charging contracts before writing JSON: 117,662 equipment rows, 211,253
+point slots, 156,155 normal points and 55,098 fast points. Operator
+concentration is calculated only against the published BNetzA register
+denominators, never as total German market share.
 
 `meta.quality` records the already validated quality evidence used by the
 unnumbered page: 117,670 populated BNetzA rows, 117,662 normalized equipment

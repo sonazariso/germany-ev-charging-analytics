@@ -64,7 +64,7 @@ national/state/history reconciliations, four mutually exclusive power bands,
 and the 16-feature local GeoJSON. The normalized artifact records source
 hashes, source dates, validation values, and map provenance.
 
-The five reports are documented in the [web dashboard user guide](web-user-guide.md).
+The six reports are documented in the [web dashboard user guide](web-user-guide.md).
 The browser does not connect to DuckDB or the raw workbooks after the JSON
 artifact has been prepared.
 

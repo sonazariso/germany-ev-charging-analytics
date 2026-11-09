@@ -22,9 +22,18 @@ changes in the preparation layer, and keeps the official Germany total and
 `Sonstige` residual separate from the 16-state scope. No DuckDB view, raw
 workbook, dependency, or new export schema was created.
 
+Batch 45 adds the local `/#operators` Report 07 page. It reads the new
+privacy-screened `operator_charging_2026_09_30.csv` export at the exact raw
+operator-label × state × snapshot-date grain. Raw labels are retained only
+inside the local preparation process; the public JSON/CSV contains aggregate
+operator buckets, including the fixed `Withheld individual operators` bucket,
+and no row-level identifiers or personal operator names. Labels carrying GbR or
+explicit person/household cues remain withheld even when a legal-form marker is
+present.
+
 The build is deterministic:
 
-1. `web/scripts/prepare-data.mjs` reads the nine approved dashboard CSV
+1. `web/scripts/prepare-data.mjs` reads the ten approved dashboard CSV
    inputs, including the validated historical BBSR district and type exports.
 2. It verifies Batch 19 manifest hashes, row counts, column counts, dates,
    state membership, national/state reconciliations, the 33-row history, and
@@ -40,12 +49,12 @@ The Vite base is `/` for local development and is supplied as
 data and geometry URLs use `import.meta.env.BASE_URL`, so the same build works
 at a GitHub Pages project-site path. Navigation remains hash-based; no server
 rewrite is required for `#national`, `#geographic`, `#urban-rural`,
-`#fleet-charging`, `#ev-adoption` and `#quality`. The first public Pages release is verified at
+`#fleet-charging`, `#ev-adoption`, `#operators` and `#quality`. The first public Pages release is verified at
 `https://sonazariso.github.io/germany-ev-charging-dashboard/`; the owner
 confirmed the four routes on Mac and iPhone. This is owner-confirmed
 availability, not an independent device/functional test. The earlier public
-release contains four routes; the local implementation now contains Report 05
-as a fifth report and does not claim that extension as deployed.
+release contains four routes; the local implementation now contains Reports 05
+and 07 as local extensions and does not claim either extension as deployed.
 
 ```mermaid
 flowchart LR
@@ -60,6 +69,7 @@ flowchart LR
     D --> H2[Urban vs. Rural]
     D --> H3[Fleet & Charging Distribution]
     D --> H4[Regional EV Adoption Dynamics]
+    D --> H5[Charging Operator Landscape]
     F --> H
     G --> I[Local Vite build]
     H --> I
@@ -67,7 +77,7 @@ flowchart LR
 
 ## Runtime structure
 
-- `web/src/App.tsx` provides the hash-based five-report shell plus the
+- `web/src/App.tsx` provides the hash-based six-report shell plus the
   unnumbered quality section, header navigation,
   loading/error states, base-aware brand mark, source-date footer and page
   routing. The active shell has no image hero/banner.
@@ -84,6 +94,9 @@ flowchart LR
   dated state-stock rows, with period/state controls, development charts,
   rankings, penetration change, and a sortable all-state table. It does not
   recalculate source KPIs or join charging infrastructure.
+- `web/src/pages/OperatorView.tsx` renders Report 07 from the privacy-safe
+  state-grain export, derives named-label register shares, keeps the withheld
+  bucket in denominators, and provides sortable/searchable controls.
 - `web/src/pages/DataQualityView.tsx` renders the unnumbered source inventory,
   reconciliation checks, status labels, KPI definitions and limitations from
   the prepared metadata.
@@ -110,9 +123,10 @@ The runtime routes and their validated inputs are:
 | Urban vs. Rural Charging Infrastructure | `/#urban-rural` | `bbsr_type_charging_2025_geography.csv` and its provenance metadata | Four historical BBSR types, 400 target units from 401 source components, charging points, fast share, and `>=150`/`>=350 kW` composition. No KBA join. |
 | EV Fleet & Charging Regional Distribution | `/#fleet-charging` | `state_charging_2026_09_30.csv` and `state_ev_charging_comparison_2026.csv` through `dashboard.json` | Sixteen-state BEV stock, published point slots, BEV share, charging-point share, percentage-point difference, `CONTEXT_ONLY` BEVs per point, and sortable comparison. No simulator, KBA registration-region or BBSR join. |
 | Regional EV Adoption Dynamics | `/#ev-adoption` | `kba_state_ev_stock_2026.csv` and `kba_national_stock_history.csv` through `dashboard.json` | Sixteen-state BEV/PHEV stock at three KBA dates, interval/cumulative changes, safe percentage changes, BEV penetration and percentage-point changes, contribution to 16-state BEV change, and official Germany reconciliation. |
+| Charging Operator Landscape | `/#operators` | `operator_charging_2026_09_30.csv` through `dashboard.json` | Exact trimmed raw operator label/bucket × federal state × BNetzA date; equipment, point, normal/fast counts, register-only shares and sortable concentration view. Privacy screen suppresses individual/uncertain labels. |
 | Data Quality & Methodology | `/#quality` | Prepared `dashboard.json` metadata, validated source dates and local attribution links | Unnumbered quality appendix with source inventory, reconciliation, coverage caveats, KPI definitions, and limitations. It is not a numbered report. |
 
-All five reports are descriptive. The quality section documents evidence and
+All six reports are descriptive. The quality section documents evidence and
 limitations; it is not a numbered report. Equipment rows and point slots remain
 separate; the state report keeps `Deutschland`/`Sonstige` outside the 16-state
 sum; and the BBSR report keeps its 2025 geographic vintage visible. No report
@@ -192,7 +206,7 @@ npm run dev -- --host 127.0.0.1
 ```
 
 The local routes are `/#national`, `/#geographic`, `/#urban-rural`,
-`/#fleet-charging`, `/#ev-adoption` and `/#quality`.
+`/#fleet-charging`, `/#ev-adoption`, `/#operators` and `/#quality`.
 `npm run check` rebuilds
 the JSON artifact and runs TypeScript validation. `npm run build` performs the
 production Vite build, and `npm run preview` serves that built bundle locally.

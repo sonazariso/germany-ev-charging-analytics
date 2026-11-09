@@ -47,6 +47,12 @@ const expectedNationalTotals = {
   '2026-07-01': { passengerCarStock: 49696710, bevStock: 2365047, phevStock: 1226863 },
 }
 
+const publicOperatorMarker = /(?:\b(?:gmbh|ag|kg|ug|e\.?\s*v\.?|se|ohg|e\.?\s*g\.?|aktiengesellschaft|gesellschaft\s+mit\s+beschränkter\s+haftung|gmbh\s*&\s*co\.?\s*(?:kg|ohg))\b|\b(?:stadtwerke?|gemeindewerke?|gemeinde(?:verwaltung)?|stadtverwaltung|landratsamt|landkreis|kreisfreie\s+stadt|zweckverband|verbandsgemeinde|samtgemeinde|kirchengemeinde|universitätsstadt|universitaet|sparkasse|volksbank|amt|markt)\b)/i
+const privateOrUncertainOperatorMarker = /(?:,|\bc\s*\/\s*o\b|\binh(?:aber(?:in)?)?\b|\beinzel(?:unternehmen|unternehmer(?:in)?|firma|person)\b|\bfreiberuf(?:ler|lich)\b|\bpersonenges(?:ellschaft)?\b|\be\.?\s*k(?:fr)?\.?|\b(?:herr|frau|prof|dr)\.?(?=\s|$)|\bgeschw\.?\b|&\s*(?:sohn|söhne)\b|\b(?:gbr|famil(?:ie|ien)\w*|eheleute|erben|personen(?:gemeinschaft)?|privat\w*)\b)/i
+const withheldOperatorLabel = 'Withheld individual operators'
+const withheldOperatorStatus = 'WITHHELD_INDIVIDUAL_LABELS'
+const publishedOperatorStatus = 'PUBLISHED_LABEL'
+
 const urbanRuralCategories = {
   1: { categoryName: 'Independent urban districts', sourceCategoryNameDe: 'kreisfreie Großstadt' },
   2: { categoryName: 'Urban districts', sourceCategoryNameDe: 'städtischer Kreis' },
@@ -184,6 +190,9 @@ const bbsrDistrictFile = await readValidatedCsv('bbsr_district_charging_2025_geo
 const bbsrTypeFile = await readValidatedCsv('bbsr_type_charging_2025_geography.csv', 4, manifestByFilename.get('bbsr_type_charging_2025_geography.csv'))
 const powerBandFile = await readValidatedCsv('preparation/power_band_distribution_2026_09_30.csv', 4)
 const statusFile = await readValidatedCsv('preparation/equipment_status_breakdown_2026_09_30.csv', 2)
+const operatorManifestEntry = manifestByFilename.get('operator_charging_2026_09_30.csv')
+if (!operatorManifestEntry) throw new Error('Missing Batch 45 operator export manifest entry')
+const operatorFile = await readValidatedCsv('operator_charging_2026_09_30.csv', operatorManifestEntry.row_count, operatorManifestEntry)
 const geoJson = JSON.parse(await readFile(geoJsonPath, 'utf8'))
 
 const nationalSource = nationalFile.rows[0]
@@ -451,6 +460,64 @@ const equipmentStatus = statusFile.rows.map((source) => ({
   equipmentSharePct: asNumber(source.equipment_share_pct, 'equipmentStatus.equipment_share_pct'),
 }))
 
+const operatorRows = operatorFile.rows.map((source) => {
+  const operatorLabel = source.operator_label
+  const privacyStatus = source.operator_privacy_status
+  const stateName = source.state_name
+  if (!expectedStates.includes(stateName)) throw new Error(`Unexpected operator federal state: ${stateName}`)
+  if (![publishedOperatorStatus, withheldOperatorStatus].includes(privacyStatus)) throw new Error(`Unexpected operator privacy status: ${privacyStatus}`)
+  if (privacyStatus === withheldOperatorStatus && operatorLabel !== withheldOperatorLabel) throw new Error('Withheld operator row exposes a raw label')
+  if (privacyStatus === publishedOperatorStatus && (!publicOperatorMarker.test(operatorLabel) || privateOrUncertainOperatorMarker.test(operatorLabel))) throw new Error(`Unverified operator label in public export: ${operatorLabel}`)
+  return {
+    operatorLabel,
+    operatorPrivacyStatus: privacyStatus,
+    bnetzaReferenceDate: asDate(source.bnetza_reference_date, 'operators.bnetza_reference_date'),
+    stateName,
+    equipmentCount: asInteger(source.equipment_count, 'operators.equipment_count'),
+    chargingPointCount: asInteger(source.charging_point_count, 'operators.charging_point_count'),
+    normalChargingPointCount: asInteger(source.normal_charging_point_count, 'operators.normal_charging_point_count'),
+    fastChargingPointCount: asInteger(source.fast_charging_point_count, 'operators.fast_charging_point_count'),
+  }
+})
+
+const operatorKeys = new Set()
+for (const row of operatorRows) {
+  const key = `${row.operatorLabel}|${row.operatorPrivacyStatus}|${row.bnetzaReferenceDate}|${row.stateName}`
+  if (operatorKeys.has(key)) throw new Error(`Duplicate operator export row: ${key}`)
+  operatorKeys.add(key)
+}
+const operatorTotals = {
+  equipmentCount: sum(operatorRows, 'equipmentCount'),
+  chargingPointCount: sum(operatorRows, 'chargingPointCount'),
+  normalChargingPointCount: sum(operatorRows, 'normalChargingPointCount'),
+  fastChargingPointCount: sum(operatorRows, 'fastChargingPointCount'),
+}
+assertEqual(operatorTotals.equipmentCount, 117662, 'Operator equipment reconciliation')
+assertEqual(operatorTotals.chargingPointCount, 211253, 'Operator charging-point reconciliation')
+assertEqual(operatorTotals.normalChargingPointCount, 156155, 'Operator normal-point reconciliation')
+assertEqual(operatorTotals.fastChargingPointCount, 55098, 'Operator fast-point reconciliation')
+const operatorStateTotals = new Map()
+for (const row of operatorRows) {
+  const current = operatorStateTotals.get(row.stateName) ?? { equipmentCount: 0, chargingPointCount: 0, normalChargingPointCount: 0, fastChargingPointCount: 0 }
+  current.equipmentCount += row.equipmentCount
+  current.chargingPointCount += row.chargingPointCount
+  current.normalChargingPointCount += row.normalChargingPointCount
+  current.fastChargingPointCount += row.fastChargingPointCount
+  operatorStateTotals.set(row.stateName, current)
+}
+for (const state of stateCharging) {
+  const operatorState = operatorStateTotals.get(state.stateName)
+  if (!operatorState) throw new Error(`Missing operator state aggregate: ${state.stateName}`)
+  assertEqual(operatorState.equipmentCount, state.equipmentCount, `${state.stateName} operator equipment reconciliation`)
+  assertEqual(operatorState.chargingPointCount, state.chargingPointCount, `${state.stateName} operator point reconciliation`)
+  assertEqual(operatorState.normalChargingPointCount, state.normalChargingPointCount, `${state.stateName} operator normal-point reconciliation`)
+  assertEqual(operatorState.fastChargingPointCount, state.fastChargingPointCount, `${state.stateName} operator fast-point reconciliation`)
+}
+const withheldOperatorRows = operatorRows.filter((row) => row.operatorPrivacyStatus === withheldOperatorStatus)
+const operatorBuckets = new Set(operatorRows.map((row) => row.operatorLabel))
+const withheldOperatorEquipmentCount = sum(withheldOperatorRows, 'equipmentCount')
+const withheldOperatorChargingPointCount = sum(withheldOperatorRows, 'chargingPointCount')
+
 assertEqual(national.geographyName, 'Germany', 'National geography')
 assertEqual(national.bnetzaReferenceDate, '2026-09-30', 'BNetzA reference date')
 assertEqual(national.equipmentCount, 117662, 'Equipment reconciliation')
@@ -548,6 +615,7 @@ const sourceFiles = [
   { filename: 'kba_national_stock_history.csv', sha256: historyFile.sha256, role: 'Batch 19 national KBA history fact' },
   { filename: 'bbsr_district_charging_2025_geography.csv', sha256: bbsrDistrictFile.sha256, role: 'Batch 19 historical BBSR district charging fact' },
   { filename: 'bbsr_type_charging_2025_geography.csv', sha256: bbsrTypeFile.sha256, role: 'Batch 19 harmonized historical BBSR type charging fact' },
+  { filename: 'operator_charging_2026_09_30.csv', sha256: operatorFile.sha256, role: 'Batch 45 privacy-safe operator/state charging fact' },
   { filename: 'preparation/power_band_distribution_2026_09_30.csv', sha256: powerBandFile.sha256, role: 'Batch 21 mutually exclusive presentation fact' },
   { filename: 'preparation/equipment_status_breakdown_2026_09_30.csv', sha256: statusFile.sha256, role: 'Batch 21 equipment-status presentation fact' },
 ]
@@ -555,7 +623,7 @@ const sourceFiles = [
 const dashboard = {
   meta: {
     exportVersion: manifest.export_version,
-    preparationVersion: 'batch44-web-dashboard-2026-11-09-v1',
+    preparationVersion: 'batch45-web-dashboard-2026-11-09-v1',
     sourceFiles,
     sourceDates: {
       bnetza: '2026-09-30',
@@ -600,6 +668,10 @@ const dashboard = {
       historicalBbsrUnits: 400,
       bbsrSourceComponents: 401,
       urbanRuralChargingPointCount: 211253,
+      operatorExportRows: operatorRows.length,
+      operatorBuckets: operatorBuckets.size,
+      withheldOperatorEquipmentCount,
+      withheldOperatorChargingPointCount,
     },
     map: {
       featureCount: geoJson.features.length,
@@ -618,6 +690,7 @@ const dashboard = {
   stateComparison,
   evAdoption,
   districts,
+  operators: operatorRows,
 }
 
 const outputPath = join(webRoot, 'public', 'data', 'dashboard.json')
@@ -625,4 +698,4 @@ await mkdir(dirname(outputPath), { recursive: true })
 await writeFile(outputPath, `${JSON.stringify(dashboard, null, 2)}\n`, 'utf8')
 
 console.log(`Prepared ${outputPath}`)
-console.log(`Validated ${stateCharging.length} federal states, ${evAdoption.length} Report 05 state/date rows, ${districts.length} historical BBSR districts, ${history.length} KBA observations, and ${powerBands.length} mutually exclusive charging bands.`)
+console.log(`Validated ${stateCharging.length} federal states, ${evAdoption.length} Report 05 state/date rows, ${districts.length} historical BBSR districts, ${operatorRows.length} privacy-safe Report 07 rows, ${history.length} KBA observations, and ${powerBands.length} mutually exclusive charging bands.`)
