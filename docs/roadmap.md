@@ -1,5 +1,23 @@
 # Roadmap
 
+## Batch 44 regional EV adoption dynamics — 2026-11-09
+
+- [x] Implement the owner-approved local `#ev-adoption` Report 05 route using
+  the existing validated KBA state export and national history.
+- [x] Validate 16 named states at `2026-01-01`, `2026-04-01`, and `2026-07-01`,
+  chronological keys, no duplicates, 16-state totals, official Germany,
+  `Sonstige` residuals, interval/cumulative formulas, and contribution sums.
+- [x] Add dated KPI cards, quarterly development, absolute-versus-percentage
+  comparison, state ranking, penetration change, state selector, sortable
+  table, clear/reset behavior, responsive layout and stock-language caveats.
+- [x] Document the source scope, denominator rules, reconciliation boundary,
+  KPI statuses and limitations in the English and private Persian references.
+- [x] Keep the existing ECharts `5.6.0` dependency, raw XLSX files, DuckDB
+  objects, and export schemas unchanged; do not implement Report 07.
+- [x] Complete the production build and local desktop/mobile browser QA, then
+  create the focused local commit. No push, deployment or publication is
+  implied by this local batch.
+
 ## Batch 43 geographic drill-down and data-quality extension — 2026-11-09
 
 - [x] Add the district drill-down inside the existing `#geographic` view using

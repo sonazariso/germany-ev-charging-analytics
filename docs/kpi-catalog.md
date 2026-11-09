@@ -526,6 +526,34 @@ audit, official boundary evidence, layer comparison, and backup provenance are
 in
 [`reports/batch13_2_hanau_geographic_harmonization.md`](../reports/batch13_2_hanau_geographic_harmonization.md).
 
+## Batch 44 Report 05 regional EV adoption dynamics
+
+Report 05 is a local presentation of the validated KBA state snapshots already
+described by the vehicle-stock readiness work. It uses the existing
+`data/exports/dashboard/kba_state_ev_stock_2026.csv` contract at
+`2026-01-01`, `2026-04-01`, and `2026-07-01` for exactly 16 named states. The
+official national history remains a separate series, and the state scope never
+silently absorbs `Sonstige`.
+
+| Report 05 measure | Formula / source | Grain and status | Interpretation control |
+|---|---|---|---|
+| BEV stock | KBA state `Elektro` value | State × KBA date; `HEADLINE_READY_WITH_DATES` | Registered stock, not registrations, sales or demand |
+| PHEV stock | KBA state `darunter Plug-in` value | State × KBA date; `HEADLINE_READY_WITH_DATES` | Registered stock, not registrations, sales or demand |
+| BEV/PHEV interval change | Current stock − immediately previous snapshot | State × Jan–Apr or Apr–Jul; `HEADLINE_READY_WITH_DATES` | Absolute stock movement only; never label as registrations |
+| BEV/PHEV growth percentage | `100 × interval change / previous stock` | State × interval; `HEADLINE_READY_WITH_DATES` | Null for zero/missing denominator; denominator date remains visible |
+| BEV/PHEV January-to-July change | July stock − January stock | State × cumulative period; `HEADLINE_READY_WITH_DATES` | Cumulative stock difference, not a sales total |
+| BEV/PHEV January-to-July growth | `100 × cumulative change / January stock` | State × cumulative period; `HEADLINE_READY_WITH_DATES` | Null for zero/missing January baseline |
+| BEV penetration | `100 × BEV stock / passenger-car stock` | State × KBA date; `HEADLINE_READY_WITH_DATES` | Passenger-car stock is the denominator; not share of all vehicles |
+| BEV penetration change | Current penetration − previous penetration | State × interval; percentage points; `HEADLINE_READY_WITH_DATES` | Percentage-point change, not relative percent growth |
+| State contribution to 16-state BEV change | `100 × state BEV change / total 16-state BEV change` | State × interval/cumulative period; `EXPLORATORY` | Compositional contribution; null when denominator is zero/missing |
+| Official Germany reconciliation | Official KBA `Deutschland` history versus the separately summed 16 states and residual `Sonstige` | Germany × KBA date; `VALIDATED` | Official Germany is never substituted for the 16-state scope |
+
+The prepared browser contract stores these fields in `evAdoption`; it does not
+introduce a DuckDB view or a new CSV schema. The page shows absolute and
+percentage changes, penetration in percent, penetration change in percentage
+points, and contribution to the 16-state change. No Report 05 measure is an
+infrastructure adequacy, utilization, causal, or sales KPI.
+
 ## Batch 43 dashboard presentation extensions
 
 Batch 43 presents KPI 26 through a searchable and sortable district drill-down

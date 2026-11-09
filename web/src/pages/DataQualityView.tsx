@@ -86,7 +86,7 @@ export function DataQualityView({ data }: DataQualityViewProps) {
 
   const sources = [
     { name: 'Bundesnetzagentur · Ladesäulenregister', date: data.meta.sourceDates.bnetza, role: 'Published charging equipment and point snapshot', href: 'https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/E-Mobilitaet/Ladesaeulenkarte/start.html' },
-    { name: 'Kraftfahrt-Bundesamt · FZ 27', date: data.meta.sourceDates.kba, role: 'Registered passenger-car stock, BEV and PHEV measures', href: 'https://www.govdata.de/suche/daten/fz-27-2026-bestand-an-kraftfahrzeugen-und-kraftfahrzeuganhangern-nach-ausgewahlten-merkmalen-bu' },
+    { name: 'Kraftfahrt-Bundesamt · FZ 27', date: 'January, April and July 2026', role: 'Registered passenger-car stock, BEV and PHEV measures; Report 05 uses three state snapshots', href: 'https://www.govdata.de/suche/daten/fz-27-2026-bestand-an-kraftfahrzeugen-und-kraftfahrzeuganhangern-nach-ausgewahlten-merkmalen-bu' },
     { name: 'BBSR · reference tables', date: bbsrDate, role: 'Historical district and settlement-structural reference', href: 'https://www.bbsr.bund.de/BBSR/DE/forschung/raumbeobachtung/Raumabgrenzungen/downloads/download-referenzen.html' },
     { name: 'DeutschlandGeoJSON', date: 'Local 16-state asset', role: 'Visual state geometry only; metrics are not inferred from geometry', href: data.meta.map.sourceUrl },
   ]
@@ -97,14 +97,14 @@ export function DataQualityView({ data }: DataQualityViewProps) {
         <div>
           <p className="eyebrow">Dashboard appendix · unnumbered section</p>
           <h1>Data Quality &amp; Methodology</h1>
-          <p className="page-heading__lede">Source dates, reconciliation controls, calculation definitions and limitations for the four reports and the district detail.</p>
+          <p className="page-heading__lede">Source dates, reconciliation controls, calculation definitions and limitations for Reports 01–05 and the district detail.</p>
         </div>
         <SourceDates bnetza={data.meta.sourceDates.bnetza} kba={data.meta.sourceDates.kba} bbsr={bbsrDate} />
       </div>
 
       <section className="quality-intro" aria-label="Quality section boundary">
         <ShieldCheck size={20} aria-hidden="true" />
-        <div><strong>This is an unnumbered methodology section.</strong><p>It supports the four approved reports and is not Report 05. Quality labels describe evidence status; they do not create new KPIs.</p></div>
+        <div><strong>This is an unnumbered methodology section.</strong><p>It supports Reports 01–05 and is not a numbered report. Quality labels describe evidence status; they do not create new KPIs.</p></div>
       </section>
 
       <section className="quality-status-legend" aria-label="Quality status legend">
@@ -144,6 +144,7 @@ export function DataQualityView({ data }: DataQualityViewProps) {
                 <tr><th scope="row">Point slots</th><td>Count populated point rows; not connector count.</td><td>Point slot · HEADLINE_READY_WITH_DATES</td></tr>
                 <tr><th scope="row">Fast share</th><td>Fast point slots ÷ all point slots × 100.</td><td>State/district · HEADLINE_READY_WITH_DATES</td></tr>
                 <tr><th scope="row">BEV penetration</th><td>Registered BEV stock ÷ passenger-car stock × 100.</td><td>KBA state · dated descriptive KPI</td></tr>
+                <tr><th scope="row">Regional adoption</th><td>State BEV/PHEV stock, interval and cumulative change, percentage change, BEV penetration, penetration change in percentage points, and each state's contribution to the 16-state BEV change.</td><td>16 states × 3 KBA dates · HEADLINE_READY_WITH_DATES</td></tr>
                 <tr><th scope="row">BEVs per point</th><td>BEV stock ÷ charging-point slots; no district version is published.</td><td>Cross-source · CONTEXT_ONLY / NOT VERIFIED by district</td></tr>
               </tbody>
             </table>

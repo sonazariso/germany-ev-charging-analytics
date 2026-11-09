@@ -102,6 +102,30 @@ export interface StateComparison {
   crossSourceDateNote: string
 }
 
+export interface EvAdoptionRow {
+  stateName: string
+  kbaReferenceDate: string
+  passengerCarStock: number
+  bevStock: number
+  phevStock: number
+  combinedPluginStock: number
+  bevPenetrationPct: number
+  phevPenetrationPct: number
+  combinedPluginPenetrationPct: number
+  bevStockChangeFromPrevious: number | null
+  bevGrowthPctFromPrevious: number | null
+  phevStockChangeFromPrevious: number | null
+  phevGrowthPctFromPrevious: number | null
+  bevPenetrationChangePpFromPrevious: number | null
+  bevContributionToSixteenStateChangePct: number | null
+  bevStockChangeFromJanuary: number | null
+  bevGrowthPctFromJanuary: number | null
+  phevStockChangeFromJanuary: number | null
+  phevGrowthPctFromJanuary: number | null
+  bevPenetrationChangePpFromJanuary: number | null
+  bevContributionToSixteenStateChangePctFromJanuary: number | null
+}
+
 export interface DistrictCharging {
   districtCode: string
   districtName: string
@@ -162,6 +186,9 @@ export interface DashboardMeta {
     nationalPhevStock: number
     sixteenStateBevStock: number
     historicalKbaObservations: number
+    regionalAdoptionRows: number
+    regionalAdoptionStates: number
+    regionalAdoptionDates: number
     federalStates: number
     powerBandsMutuallyExclusive: boolean
     historicalBbsrUnits: number
@@ -186,6 +213,7 @@ export interface DashboardData {
   history: NationalHistoryRow[]
   stateCharging: StateCharging[]
   stateComparison: StateComparison[]
+  evAdoption: EvAdoptionRow[]
   districts: DistrictCharging[]
 }
 

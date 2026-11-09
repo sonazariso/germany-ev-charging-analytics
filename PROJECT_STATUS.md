@@ -2,6 +2,38 @@
 
 ## Current Batch
 
+## Batch 44 — Regional EV Adoption Dynamics (Report 05) — 2026-11-09
+
+Batch 44 implements the owner-approved local Report 05 route,
+`#ev-adoption`, without implementing Report 07. The page uses the existing
+validated `kba_state_ev_stock_2026.csv` contract and official national history
+for KBA snapshots dated 2026-01-01, 2026-04-01, and 2026-07-01. The prepared
+browser contract contains exactly 16 states × three dates, validates
+chronological keys and duplicate prevention, and keeps official Germany plus
+the `Sonstige` residual separate from the 16-state sum.
+
+The page exposes BEV/PHEV stock, interval and January-to-July changes, safe
+percentage changes, BEV penetration and percentage-point change, state
+contribution to 16-state BEV change, official-Germany comparison, a state and
+period selector, ranking/table controls, and responsive charts/tables. All
+derived fields are prepared once; zero or missing denominators remain null.
+Stock changes are explicitly not labelled registrations, sales, demand,
+adequacy, or causal effects.
+
+Validated totals include 16-state BEV stock of 2,031,870 / 2,167,111 /
+2,362,218 for January / April / July, PHEV stock of 1,121,516 / 1,165,933 /
+1,225,241, July official Germany BEV/PHEV stock of 2,365,047 / 1,226,863,
+and July `Sonstige` residuals of 2,829 / 1,622. The January–July 16-state BEV
+change is +330,348 (+16.26%).
+
+`npm run check` and `npm run build` passed, including the dedicated Report 05
+contract test and TypeScript validation. Chrome desktop QA covered the new
+controls and all existing routes; 390×616 responsive emulation covered the
+stacked layout, table containment and methodology note, with zero console
+messages. No real-device QA, owner device verification, push or deployment is
+claimed. No DuckDB view, source XLSX, dependency, export schema, or Report 07
+page changed.
+
 ## Batch 43 — geographic district drill-down and Data Quality & Methodology — 2026-11-09
 
 Batch 43 adds two scoped presentation extensions to the local dashboard. The

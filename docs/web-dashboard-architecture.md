@@ -16,9 +16,15 @@ section. Both consume the existing validated dashboard export contracts and
 metadata. No DuckDB view, raw workbook, reference crosswalk, or new export
 schema was created for these extensions.
 
+Batch 44 adds the local `/#ev-adoption` Report 05 page. It consumes the
+existing validated KBA state export and national history, derives dated stock
+changes in the preparation layer, and keeps the official Germany total and
+`Sonstige` residual separate from the 16-state scope. No DuckDB view, raw
+workbook, dependency, or new export schema was created.
+
 The build is deterministic:
 
-1. `web/scripts/prepare-data.mjs` reads the eight approved dashboard CSV
+1. `web/scripts/prepare-data.mjs` reads the nine approved dashboard CSV
    inputs, including the validated historical BBSR district and type exports.
 2. It verifies Batch 19 manifest hashes, row counts, column counts, dates,
    state membership, national/state reconciliations, the 33-row history, and
@@ -34,11 +40,12 @@ The Vite base is `/` for local development and is supplied as
 data and geometry URLs use `import.meta.env.BASE_URL`, so the same build works
 at a GitHub Pages project-site path. Navigation remains hash-based; no server
 rewrite is required for `#national`, `#geographic`, `#urban-rural`,
-`#fleet-charging` and `#quality`. The first public Pages release is verified at
+`#fleet-charging`, `#ev-adoption` and `#quality`. The first public Pages release is verified at
 `https://sonazariso.github.io/germany-ev-charging-dashboard/`; the owner
 confirmed the four routes on Mac and iPhone. This is owner-confirmed
-availability, not an independent device/functional test. The implementation
-contains all four routes, including the Batch 27 fleet route.
+availability, not an independent device/functional test. The earlier public
+release contains four routes; the local implementation now contains Report 05
+as a fifth report and does not claim that extension as deployed.
 
 ```mermaid
 flowchart LR
@@ -52,6 +59,7 @@ flowchart LR
     D --> H[Geographic View]
     D --> H2[Urban vs. Rural]
     D --> H3[Fleet & Charging Distribution]
+    D --> H4[Regional EV Adoption Dynamics]
     F --> H
     G --> I[Local Vite build]
     H --> I
@@ -59,7 +67,7 @@ flowchart LR
 
 ## Runtime structure
 
-- `web/src/App.tsx` provides the hash-based four-report shell plus the
+- `web/src/App.tsx` provides the hash-based five-report shell plus the
   unnumbered quality section, header navigation,
   loading/error states, base-aware brand mark, source-date footer and page
   routing. The active shell has no image hero/banner.
@@ -72,6 +80,10 @@ flowchart LR
   memory, derives the 16-state observed distribution and owns the linked
   chart/table metric presentation. It does not add a map, simulator, or new
   export.
+- `web/src/pages/EvAdoptionView.tsx` renders Report 05 from the prepared
+  dated state-stock rows, with period/state controls, development charts,
+  rankings, penetration change, and a sortable all-state table. It does not
+  recalculate source KPIs or join charging infrastructure.
 - `web/src/pages/DataQualityView.tsx` renders the unnumbered source inventory,
   reconciliation checks, status labels, KPI definitions and limitations from
   the prepared metadata.
@@ -97,10 +109,11 @@ The runtime routes and their validated inputs are:
 | Geographic View | `/#geographic` | `state_charging_2026_09_30.csv`, `state_ev_charging_comparison_2026.csv`, and the local 16-feature GeoJSON | Sixteen-state charging counts and declared-power shares, KBA passenger-car/BEV/PHEV stock, and BEV penetration. The comparison is KBA `2026-07-01` versus BNetzA `2026-09-30`. |
 | Urban vs. Rural Charging Infrastructure | `/#urban-rural` | `bbsr_type_charging_2025_geography.csv` and its provenance metadata | Four historical BBSR types, 400 target units from 401 source components, charging points, fast share, and `>=150`/`>=350 kW` composition. No KBA join. |
 | EV Fleet & Charging Regional Distribution | `/#fleet-charging` | `state_charging_2026_09_30.csv` and `state_ev_charging_comparison_2026.csv` through `dashboard.json` | Sixteen-state BEV stock, published point slots, BEV share, charging-point share, percentage-point difference, `CONTEXT_ONLY` BEVs per point, and sortable comparison. No simulator, KBA registration-region or BBSR join. |
-| Data Quality & Methodology | `/#quality` | Prepared `dashboard.json` metadata, validated source dates and local attribution links | Unnumbered quality appendix with source inventory, reconciliation, coverage caveats, KPI definitions, and limitations. It is not Report 05. |
+| Regional EV Adoption Dynamics | `/#ev-adoption` | `kba_state_ev_stock_2026.csv` and `kba_national_stock_history.csv` through `dashboard.json` | Sixteen-state BEV/PHEV stock at three KBA dates, interval/cumulative changes, safe percentage changes, BEV penetration and percentage-point changes, contribution to 16-state BEV change, and official Germany reconciliation. |
+| Data Quality & Methodology | `/#quality` | Prepared `dashboard.json` metadata, validated source dates and local attribution links | Unnumbered quality appendix with source inventory, reconciliation, coverage caveats, KPI definitions, and limitations. It is not a numbered report. |
 
-All four reports are descriptive. The quality section documents evidence and
-limitations; it is not a fifth numbered report. Equipment rows and point slots remain
+All five reports are descriptive. The quality section documents evidence and
+limitations; it is not a numbered report. Equipment rows and point slots remain
 separate; the state report keeps `Deutschland`/`Sonstige` outside the 16-state
 sum; and the BBSR report keeps its 2025 geographic vintage visible. No report
 measures adequacy, demand, utilization, availability, queueing, or causality.
@@ -139,11 +152,19 @@ The dashboard preserves the existing contracts:
   percentage-point difference from the 16-state totals, labels BEVs per point
   `CONTEXT_ONLY`, and does not introduce an adequacy, utilization, demand,
   shortage, surplus, or causal KPI.
+- Report 05 uses one row per named state and KBA reference date for the three
+  snapshots `2026-01-01`, `2026-04-01`, and `2026-07-01`. BEV/PHEV stock
+  changes use the earlier snapshot for interval growth; cumulative changes use
+  January as the baseline. BEV penetration is `BEV stock / passenger-car stock`
+  and penetration change is in percentage points. State contribution is the
+  state's BEV change divided by the total 16-state BEV change. Zero or missing
+  denominators produce null percentage fields. Official `Deutschland` and
+  `Sonstige` are reconciled separately and never distributed across states.
 
 No database, raw workbook, reference crosswalk, or new dashboard export schema
-is written by the web preparation script. Batch 43 only regenerates the
-existing `dashboard.json` presentation artifact and adds validated
-district/quality members to that browser contract.
+is written by the web preparation script. Batch 44 regenerates the existing
+`dashboard.json` presentation artifact and adds the validated `evAdoption`
+member alongside the Batch 43 district/quality members.
 
 ## Geographic asset
 
@@ -171,7 +192,7 @@ npm run dev -- --host 127.0.0.1
 ```
 
 The local routes are `/#national`, `/#geographic`, `/#urban-rural`,
-`/#fleet-charging` and `/#quality`.
+`/#fleet-charging`, `/#ev-adoption` and `/#quality`.
 `npm run check` rebuilds
 the JSON artifact and runs TypeScript validation. `npm run build` performs the
 production Vite build, and `npm run preview` serves that built bundle locally.

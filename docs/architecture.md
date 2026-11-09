@@ -53,15 +53,25 @@ Batch 27.1 maintains the static web presentation path. It starts from the
 validated Batch 19/21 CSV contracts under `data/exports/dashboard/`, validates
 and normalizes them with
 `web/scripts/prepare-data.mjs`, writes `web/public/data/dashboard.json`, and
-serves four React/ECharts pages through Vite. The browser never connects to
-DuckDB or an external API. The page-two map uses a locally verified 16-state
-GeoJSON asset with attribution and checksum metadata. See
+serves the React/ECharts reports through Vite. Batch 44 adds a fifth local
+report without changing the analytical storage layer. The browser never
+connects to DuckDB or an external API. The page-two map uses a locally verified
+16-state GeoJSON asset with attribution and checksum metadata. See
 [`web-dashboard-architecture.md`](web-dashboard-architecture.md) and
 [`web-dashboard-design.md`](web-dashboard-design.md).
 
+Batch 44 Report 05 uses the existing `core.kba_state_fuel_stock` data and
+validated `kba_state_ev_stock_2026.csv` export for the three KBA snapshots. The
+preparation layer validates 16 states × three dates, derives interval and
+cumulative stock changes, penetration and percentage-point changes, and state
+contribution. It separately reconciles the official national history and the
+`Sonstige` residual. No new DuckDB view, model, source workbook, or dashboard
+CSV schema is required; Report 07 remains future scope.
+
 The active browser reports are `/#national` (National Summary), `/#geographic`
 (Geographic View), `/#urban-rural` (Urban vs. Rural Charging Infrastructure),
-and `/#fleet-charging` (EV Fleet & Charging Regional Distribution). Their
+`/#fleet-charging` (EV Fleet & Charging Regional Distribution), and
+`/#ev-adoption` (Regional EV Adoption Dynamics). Their
 input contracts, KPI formulas, dates, and limitations are documented in
 [`web-user-guide.md`](web-user-guide.md). No report connects to DuckDB at
 runtime or presents a Tableau workbook.

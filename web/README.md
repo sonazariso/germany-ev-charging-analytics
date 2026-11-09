@@ -1,12 +1,13 @@
 # Germany EV Charging Analytics — web dashboard
 
-This is the Batch 27.1 / Batch 43 React/TypeScript/Vite implementation of the
-approved four-report executive overview plus one unnumbered quality section:
+This is the Batch 44 React/TypeScript/Vite implementation of the approved
+five-report executive overview plus one unnumbered quality section:
 
 - `#national` — National Summary
 - `#geographic` — Geographic View
 - `#urban-rural` — Urban vs. Rural Charging Infrastructure
 - `#fleet-charging` — EV Fleet & Charging Regional Distribution
+- `#ev-adoption` — Regional EV Adoption Dynamics
 - `#quality` — Data Quality & Methodology (unnumbered)
 
 ## Run locally
@@ -35,6 +36,7 @@ locally for a final browser check.
 - `data/exports/dashboard/state_charging_2026_09_30.csv`
 - `data/exports/dashboard/state_ev_charging_comparison_2026.csv`
 - `data/exports/dashboard/kba_national_stock_history.csv`
+- `data/exports/dashboard/kba_state_ev_stock_2026.csv`
 - `data/exports/dashboard/preparation/power_band_distribution_2026_09_30.csv`
 - `data/exports/dashboard/preparation/equipment_status_breakdown_2026_09_30.csv`
 - `data/exports/dashboard/bbsr_type_charging_2025_geography.csv`
@@ -51,6 +53,8 @@ No DuckDB object, raw source workbook, or source export is modified.
 
 - National and state sources remain separate facts; the pre-combined state comparison is used for the fixed KBA July 2026 / BNetzA September 2026 table and penetration chart.
 - The four charging power bands are derived as mutually exclusive rows from the validated nested thresholds: normal, fast below 150 kW, high power below 350 kW, and ultra-fast.
+- Report 05 uses registered KBA passenger-car stock at `2026-01-01`, `2026-04-01`, and `2026-07-01` for all 16 named states. It derives BEV/PHEV interval and January-to-July changes, growth percentages, BEV penetration (`BEV stock / passenger-car stock`), penetration-point changes, and state contribution to the 16-state BEV change. Official `Deutschland` and `Sonstige` are reconciled separately and are never added to the 16-state sum.
+- Report 05 describes stock dynamics only. It does not label stock changes registrations, sales, demand, adequacy, or causal effects. Zero or missing passenger-car denominators yield `null` percentage measures rather than fabricated zeros.
 - The National Summary uses BNetzA `2026-09-30` charging totals and KBA
   `2026-07-01` national stock; the Geographic View uses the same BNetzA date
   plus the fixed 16-state KBA comparison. BEV penetration is
@@ -100,8 +104,9 @@ ratios are composition/context measures only; the former Batch 27 simulator is
 superseded and retained in historical validation documentation.
 
 The local routes are `/#national`, `/#geographic`, `/#urban-rural`,
-`/#fleet-charging` and `/#quality`. The current public release record predates
-the Batch 43 local extension; no deployment is claimed here.
+`/#fleet-charging`, `/#ev-adoption` and `/#quality`. The current public release
+record predates the Batch 43 and Batch 44 local extensions; no deployment of
+those extensions is claimed here.
 
 ## Publication status checked on 2026-11-04
 
@@ -118,7 +123,8 @@ moderate direct production `echarts@5.6.0` advisory
 ([GHSA-fgmj-fm8m-jvvx](https://github.com/advisories/GHSA-fgmj-fm8m-jvvx)).
 The patched `echarts@6.1.0` is a major upgrade with compatibility and visual
 QA implications, so it remains an owner-approval decision. Root and
-project-subpath previews returned HTTP 200 for all four hash URLs and the local
-data, map, favicon, and icon assets; browser QA passed at 100% zoom. No
-deployment is claimed. Exact versions are listed in the
+project-subpath previews returned HTTP 200 for the four previously published
+hash URLs and the local data, map, favicon, and icon assets; Batch 44 adds a
+local fifth report route that is not claimed as published. Browser QA passed
+at 100% zoom. No deployment is claimed. Exact versions are listed in the
 [dependency inventory](../docs/dependency-inventory.md).

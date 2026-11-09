@@ -56,6 +56,14 @@ The manifest points to the [GovData dataset page](https://www.govdata.de/suche/d
 
 The remaining worksheets, including title, imprint, contents, alternate vehicle categories, and footnotes, are retained in raw.kba_rows even when they are not currently normalized into a core table.
 
+Report 05 uses the three FZ 27.2 state snapshots dated `2026-01-01`,
+`2026-04-01`, and `2026-07-01` through the validated
+`kba_state_ev_stock_2026.csv` export. It uses exactly the 16 named federal
+states for the regional scope. The official `Deutschland` value and the
+`Sonstige` residual are retained separately for reconciliation; neither is
+distributed to a named state. The page uses registered stock measures only and
+does not interpret changes as registrations, sales, demand, or causality.
+
 ## Geography and granularity
 
 BNetzA supplies state and district names as part of each equipment record. KBA FZ 27.15 supplies KBA district codes and names. The current crosswalk retains 401 BNetzA state/district combinations and maps them to 400 distinct KBA codes. Trier city and Trier-Saarburg intentionally share code 07211 at the KBA registration-region level.

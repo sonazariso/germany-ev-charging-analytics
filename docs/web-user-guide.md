@@ -1,6 +1,6 @@
 # Web dashboard user guide
 
-The active application has four hash-addressed reports plus one unnumbered
+The active application has five hash-addressed reports plus one unnumbered
 quality section. The browser loads the
 generated `web/public/data/dashboard.json` and local state geometry; it does not
 connect to DuckDB, raw workbooks, or an external API.
@@ -13,10 +13,11 @@ connect to DuckDB, raw workbooks, or an external API.
 | Geographic View | `/#geographic` | `state_charging_2026_09_30.csv`; `state_ev_charging_comparison_2026.csv`; `web/public/data/germany-states.geo.json` | Sixteen-state equipment/point totals; fast-point share; `>=150 kW` and `>=350 kW` shares; passenger-car, BEV, and PHEV stock; BEV penetration (`BEV stock / passenger-car stock`) | KBA `2026-07-01` and BNetzA `2026-09-30` are 91 days apart. National `Deutschland` and `Sonstige` are not part of the 16-state sum. Geometry is visual recognition only. |
 | Urban vs. Rural Charging Infrastructure | `/#urban-rural` | `bbsr_type_charging_2025_geography.csv`; BBSR 2025 harmonization provenance in the prepared metadata | Four historical BBSR settlement-structural types; historical target-unit and BNetzA source-component counts; charging points; fast share; `>=150 kW` and `>=350 kW` shares; national point share | BBSR stand `2025-12-31` is paired with BNetzA `2026-09-30` charging data. It is charging-only, does not join KBA stock, and does not support adequacy, demand, accessibility, utilization, availability, or causal claims. |
 | EV Fleet & Charging Regional Distribution | `/#fleet-charging` | `state_charging_2026_09_30.csv`; `state_ev_charging_comparison_2026.csv` through `dashboard.json` | Sixteen-state BEV stock `2,362,218`; published point slots `211,253`; BEV share; charging-point share; percentage-point difference; `CONTEXT_ONLY` BEVs per point; fast-point share; BEV penetration | KBA `2026-07-01` and BNetzA `2026-09-30` are 91 days apart. The shares and ratio are descriptive and do not establish demand, adequacy, shortage, surplus, or investment need. |
-| Data Quality & Methodology | `/#quality` | `dashboard.json` quality metadata, source inventory and local attribution records | Source dates, reconciliation, coverage, mapping, identifier and limitation checks with `PASS`, `WARNING`, `NOT VERIFIED` and `NOT APPLICABLE` statuses | Unnumbered evidence section; it is not Report 05 and does not invent missing source coverage or raw records. |
+| Regional EV Adoption Dynamics | `/#ev-adoption` | `kba_state_ev_stock_2026.csv`; `kba_national_stock_history.csv` through `dashboard.json` | Sixteen-state BEV/PHEV stock at three 2026 KBA dates; interval and January-to-July changes; growth percentages; BEV penetration and change in percentage points; state contribution to 16-state BEV change; separate official Germany reconciliation | Registered stock is not registrations, sales, demand or causality. `Deutschland` and `Sonstige` remain outside the 16-state state scope. |
+| Data Quality & Methodology | `/#quality` | `dashboard.json` quality metadata, source inventory and local attribution records | Source dates, reconciliation, coverage, mapping, identifier and limitation checks with `PASS`, `WARNING`, `NOT VERIFIED` and `NOT APPLICABLE` statuses | Unnumbered evidence section; it supports Reports 01–05 and is not a numbered report. |
 
 The preparation script validates hashes, row counts, dates, state membership,
-and national reconciliations before writing the JSON artifact from the eight
+and national reconciliations before writing the JSON artifact from the nine
 listed CSV inputs.
 
 ## National Summary
@@ -125,9 +126,33 @@ grid, adequacy, shortage, surplus, investment, and causal claims. The former
 Batch 27 expansion simulator is superseded and retained only in the historical
 Batch 27 validation record.
 
+## Regional EV Adoption Dynamics
+
+Report 05 uses the validated KBA state contract at the three available snapshot
+dates: `2026-01-01`, `2026-04-01`, and `2026-07-01`. It shows BEV and PHEV
+stock, interval change for January–April and April–July, and cumulative change
+from January to July. Percentage change uses the earlier stock as the
+denominator; the January baseline is used for the cumulative measure.
+
+BEV penetration is `BEV stock / passenger-car stock × 100`. Its change is
+reported in percentage points, not percent growth. State contribution is
+`state BEV change / total 16-state BEV change × 100` for the selected interval
+or cumulative period. The 16-state total is calculated from the 16 named state
+rows only. Official `Deutschland` is displayed separately, and `Sonstige` is
+the retained residual between official Germany and the named-state scope; it
+is not distributed to a state.
+
+The page includes a period selector, state selector, KPI cards, a dated
+16-state versus official-Germany development chart, absolute-versus-percentage
+growth comparison, sortable contribution/growth ranking, penetration-change
+view, and a sortable all-state table. Clear/reset returns to the default
+January-to-July view. Null or zero denominators remain null in the preparation
+contract, and the page does not call stock changes registrations, sales,
+demand, adequacy, or causal effects.
+
 ## Keyboard and navigation
 
-The header buttons navigate between all four report routes and the unnumbered
+The header buttons navigate between all five report routes and the unnumbered
 quality section. Native buttons,
 select controls, table rows, and clear controls are keyboard reachable. State
 rows and BBSR category rows can be focused and activated with Enter or Space.
@@ -148,7 +173,10 @@ The first public release is recorded as `RELEASE_PUBLIC_VERIFIED`.
 - Urban vs. Rural: <https://sonazariso.github.io/germany-ev-charging-dashboard/#urban-rural>
 - Fleet & Charging: <https://sonazariso.github.io/germany-ev-charging-dashboard/#fleet-charging>
 
-The owner confirmed that all four routes opened successfully on Mac and
+The local Batch 44 `#ev-adoption` route is not included in the published link
+list above; no deployment or publication of Report 05 is claimed.
+
+The owner confirmed that all four routes in the earlier public release opened successfully on Mac and
 iPhone. This is owner-confirmed live availability, not an independently
 performed device or live functional-interaction test. Previous local mobile
 functional QA remains documented in

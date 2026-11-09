@@ -2,6 +2,26 @@
 
 This changelog records project milestones and local repository changes. Historical Batch 01–03 entries describe work evidenced by local reports; they do not imply historical Git commits or inferred dates.
 
+## 2026-11-09 — Batch 44 Report 05 regional EV adoption dynamics
+
+- Added the local `#ev-adoption` Report 05 route with dated 16-state KBA
+  regional EV stock dynamics for January, April and July 2026. Report 07 was
+  not implemented; Reports 06 and 08 remain out of scope.
+- Added prepared BEV/PHEV interval and January-to-July stock changes, safe
+  percentage changes, passenger-car-denominator BEV penetration, penetration
+  changes in percentage points, and state contribution to 16-state BEV change.
+  The page also shows official Germany separately and preserves the `Sonstige`
+  residual rather than assigning it to a named state.
+- Added state/period selectors, clear/reset, KPI cards, development and
+  absolute-versus-percentage charts, ranking, penetration-change view, and a
+  sortable 16-state table with responsive styling and explicit stock-language
+  limitations.
+- Added the deterministic `evAdoption` browser contract and
+  `npm run test:report05`; the preparation/check path validates 48 rows, 16
+  states, three dates, reconciliations, formulas, contributions and
+  zero/missing denominator handling. No DuckDB view, source XLSX, dependency,
+  export schema, push, or deployment changed.
+
 ## 2026-11-09 — Batch 43 geographic drill-down and data-quality extension
 
 - Added the charging-only historical BBSR district drill-down inside the

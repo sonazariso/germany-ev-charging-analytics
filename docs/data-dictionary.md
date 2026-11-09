@@ -427,7 +427,7 @@ cells are NULLs, not zeros.
 ## Current web dashboard artifact
 
 `web/public/data/dashboard.json` is a deterministic presentation artifact
-generated from the eight dashboard CSV inputs. It is not a new DuckDB object,
+generated from the nine dashboard CSV inputs. It is not a new DuckDB object,
 source dataset, or independent KPI calculation layer. The browser loads its
 arrays and derives the Report 04 status-only shares and percentage-point
 difference in memory:
@@ -439,7 +439,8 @@ difference in memory:
 | `stateComparison` | One named federal state with KBA `2026-07-01` and BNetzA `2026-09-30` fields | Geographic View and Fleet & Charging Regional Distribution |
 | `districts` | One historical BBSR target unit paired with BNetzA charging metrics | District drill-down inside Geographic View |
 | `urbanRural` | Four BBSR historical types paired with BNetzA charging metrics | Urban vs. Rural Charging Infrastructure |
-| `meta` | Source hashes, dates, validation totals, map provenance, and quality checks | All four reports and the unnumbered quality section |
+| `evAdoption` | One named federal state × KBA reference date; 16 states × 3 dates with prepared interval and cumulative fields | Regional EV Adoption Dynamics |
+| `meta` | Source hashes, dates, validation totals, map provenance, and quality checks | All five reports and the unnumbered quality section |
 | `meta.quality` | Aggregate reconciliation, crosswalk, date, identifier and exception counts | Data Quality & Methodology |
 
 The `districts` member reuses the validated 400-row
@@ -464,6 +465,35 @@ charging-point share, and their percentage-point difference in the browser
 without writing back to the artifact or analytical database. The former Batch
 27 target/additional-point simulator is superseded and is retained only in the
 historical validation record.
+
+## Report 05 regional EV adoption contract
+
+The `evAdoption` member is prepared from the validated
+`kba_state_ev_stock_2026.csv` export and the official national rows in
+`kba_national_stock_history.csv`. It contains exactly 16 named federal states
+at each of the KBA reference dates `2026-01-01`, `2026-04-01`, and
+`2026-07-01`. `Deutschland` and `Sonstige` are not state rows and remain
+outside the state array; official Germany is retained in `history` for a
+separate reconciliation display.
+
+| Field family | Definition | Null / scope rule |
+|---|---|---|
+| Passenger-car, BEV and PHEV stock | KBA registered passenger-car stock, `Elektro`, and `darunter Plug-in` values | Stock is not registrations or sales; one row per state/date |
+| Combined plug-in stock | `BEV stock + PHEV stock` | Derived only when both source values are present |
+| BEV/PHEV change from previous | Current stock minus the immediately previous KBA snapshot | January has no previous interval and remains null |
+| BEV/PHEV growth from previous | `100 × change / previous stock` | Null when the earlier stock is zero or missing |
+| BEV penetration | `100 × BEV stock / passenger-car stock` | Passenger-car stock is the denominator; null when zero/missing |
+| BEV penetration change | Current penetration minus previous penetration | Percentage points; null for January or missing values |
+| Change from January | Current stock minus January stock | Cumulative January baseline; January is zero |
+| Growth from January | `100 × change from January / January stock` | Null when the January baseline is zero/missing |
+| State contribution | `100 × state BEV change / total 16-state BEV change` | Interval or January-to-July denominator; null when total change is zero/missing |
+
+The preparation step validates the exact 16-state totals against the KBA
+state-level `Deutschland`/`Sonstige` distinction and checks official Germany
+history separately. The browser does not infer metrics from geometry, join
+charging infrastructure, call stock changes registrations, or make demand,
+adequacy, shortage, surplus, utilization, or causal claims. No DuckDB object or
+new dashboard CSV schema was added for this contract.
 
 ## Historical Batch 20 semantic fact and dimension contracts
 

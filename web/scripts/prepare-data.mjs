@@ -30,6 +30,23 @@ const expectedStates = [
   'Thüringen',
 ]
 
+const adoptionDates = ['2026-01-01', '2026-04-01', '2026-07-01']
+const previousAdoptionDate = new Map([
+  ['2026-01-01', null],
+  ['2026-04-01', '2026-01-01'],
+  ['2026-07-01', '2026-04-01'],
+])
+const expectedStateTotals = {
+  '2026-01-01': { passengerCarStock: 49436020, bevStock: 2031870, phevStock: 1121516 },
+  '2026-04-01': { passengerCarStock: 49494647, bevStock: 2167111, phevStock: 1165933 },
+  '2026-07-01': { passengerCarStock: 49644855, bevStock: 2362218, phevStock: 1225241 },
+}
+const expectedNationalTotals = {
+  '2026-01-01': { passengerCarStock: 49486487, bevStock: 2034260, phevStock: 1122958 },
+  '2026-04-01': { passengerCarStock: 49546014, bevStock: 2169717, phevStock: 1167434 },
+  '2026-07-01': { passengerCarStock: 49696710, bevStock: 2365047, phevStock: 1226863 },
+}
+
 const urbanRuralCategories = {
   1: { categoryName: 'Independent urban districts', sourceCategoryNameDe: 'kreisfreie Großstadt' },
   2: { categoryName: 'Urban districts', sourceCategoryNameDe: 'städtischer Kreis' },
@@ -126,6 +143,21 @@ function assertClose(actual, expected, label, tolerance = 0.000001) {
   if (Math.abs(actual - expected) > tolerance) throw new Error(`${label}: expected ${expected}, received ${actual}`)
 }
 
+function percentageChange(current, previous) {
+  if (current === null || previous === null || previous === 0) return null
+  return ((current - previous) / previous) * 100
+}
+
+function percentagePoints(current, previous) {
+  if (current === null || previous === null) return null
+  return current - previous
+}
+
+function contributionPercent(change, totalChange) {
+  if (change === null || totalChange === null || totalChange === 0) return null
+  return (change / totalChange) * 100
+}
+
 async function readValidatedCsv(filename, expectedRows, manifestEntry = null) {
   const filePath = join(exportRoot, filename)
   const content = await readFile(filePath, 'utf8')
@@ -147,6 +179,7 @@ const nationalFile = await readValidatedCsv('national_charging_2026_09_30.csv', 
 const stateChargingFile = await readValidatedCsv('state_charging_2026_09_30.csv', 16, manifestByFilename.get('state_charging_2026_09_30.csv'))
 const stateComparisonFile = await readValidatedCsv('state_ev_charging_comparison_2026.csv', 16, manifestByFilename.get('state_ev_charging_comparison_2026.csv'))
 const historyFile = await readValidatedCsv('kba_national_stock_history.csv', 33, manifestByFilename.get('kba_national_stock_history.csv'))
+const stateEvAdoptionFile = await readValidatedCsv('kba_state_ev_stock_2026.csv', 48, manifestByFilename.get('kba_state_ev_stock_2026.csv'))
 const bbsrDistrictFile = await readValidatedCsv('bbsr_district_charging_2025_geography.csv', 400, manifestByFilename.get('bbsr_district_charging_2025_geography.csv'))
 const bbsrTypeFile = await readValidatedCsv('bbsr_type_charging_2025_geography.csv', 4, manifestByFilename.get('bbsr_type_charging_2025_geography.csv'))
 const powerBandFile = await readValidatedCsv('preparation/power_band_distribution_2026_09_30.csv', 4)
@@ -245,6 +278,109 @@ const history = historyFile.rows.map((source) => ({
   combinedPluginStock: asInteger(source.combined_plugin_passenger_car_stock, 'history.combined_plugin_passenger_car_stock'),
   bevPenetrationPct: asNumber(source.bev_penetration_pct, 'history.bev_penetration_pct'),
   phevPenetrationPct: asNumber(source.phev_penetration_pct, 'history.phev_penetration_pct'),
+}))
+
+const rawAdoptionRows = stateEvAdoptionFile.rows.map((source) => {
+  const stateName = source.state_name
+  const kbaReferenceDate = asDate(source.kba_reference_date, 'evAdoption.kba_reference_date')
+  if (!expectedStates.includes(stateName)) throw new Error(`Unexpected Report 05 state: ${stateName}`)
+  if (!adoptionDates.includes(kbaReferenceDate)) throw new Error(`Unexpected Report 05 date: ${kbaReferenceDate}`)
+
+  const passengerCarStock = asInteger(source.passenger_car_stock, 'evAdoption.passenger_car_stock')
+  const bevStock = asInteger(source.bev_passenger_car_stock, 'evAdoption.bev_passenger_car_stock')
+  const phevStock = asInteger(source.phev_passenger_car_stock, 'evAdoption.phev_passenger_car_stock')
+  const combinedPluginStock = asInteger(source.combined_plugin_passenger_car_stock, 'evAdoption.combined_plugin_passenger_car_stock')
+  const bevPenetrationPct = asNumber(source.bev_penetration_pct, 'evAdoption.bev_penetration_pct')
+  const phevPenetrationPct = asNumber(source.phev_penetration_pct, 'evAdoption.phev_penetration_pct')
+  const combinedPluginPenetrationPct = asNumber(source.combined_plugin_penetration_pct, 'evAdoption.combined_plugin_penetration_pct')
+
+  assertEqual(combinedPluginStock, bevStock + phevStock, `${stateName} ${kbaReferenceDate} combined plugin stock`)
+  assertClose(bevPenetrationPct, (bevStock / passengerCarStock) * 100, `${stateName} ${kbaReferenceDate} BEV penetration`)
+  assertClose(phevPenetrationPct, (phevStock / passengerCarStock) * 100, `${stateName} ${kbaReferenceDate} PHEV penetration`)
+  assertClose(combinedPluginPenetrationPct, (combinedPluginStock / passengerCarStock) * 100, `${stateName} ${kbaReferenceDate} combined penetration`)
+
+  return {
+    stateName,
+    kbaReferenceDate,
+    passengerCarStock,
+    bevStock,
+    phevStock,
+    combinedPluginStock,
+    bevPenetrationPct,
+    phevPenetrationPct,
+    combinedPluginPenetrationPct,
+  }
+})
+
+const adoptionByKey = new Map()
+for (const row of rawAdoptionRows) {
+  const key = `${row.stateName}|${row.kbaReferenceDate}`
+  if (adoptionByKey.has(key)) throw new Error(`Duplicate Report 05 state/date row: ${key}`)
+  adoptionByKey.set(key, row)
+}
+assertEqual(rawAdoptionRows.length, expectedStates.length * adoptionDates.length, 'Report 05 state/date row count')
+assertEqual(new Set(rawAdoptionRows.map((row) => row.stateName)).size, expectedStates.length, 'Report 05 state count')
+assertEqual(new Set(rawAdoptionRows.map((row) => row.kbaReferenceDate)).size, adoptionDates.length, 'Report 05 date count')
+for (const stateName of expectedStates) {
+  for (const date of adoptionDates) {
+    if (!adoptionByKey.has(`${stateName}|${date}`)) throw new Error(`Missing Report 05 state/date row: ${stateName} ${date}`)
+  }
+}
+
+const adoptionTotals = new Map(adoptionDates.map((date) => {
+  const rows = expectedStates.map((stateName) => adoptionByKey.get(`${stateName}|${date}`))
+  return [date, {
+    passengerCarStock: sum(rows, 'passengerCarStock'),
+    bevStock: sum(rows, 'bevStock'),
+    phevStock: sum(rows, 'phevStock'),
+  }]
+}))
+for (const date of adoptionDates) {
+  const totals = adoptionTotals.get(date)
+  const expected = expectedStateTotals[date]
+  assertEqual(totals.passengerCarStock, expected.passengerCarStock, `Report 05 ${date} 16-state passenger-car stock`)
+  assertEqual(totals.bevStock, expected.bevStock, `Report 05 ${date} 16-state BEV stock`)
+  assertEqual(totals.phevStock, expected.phevStock, `Report 05 ${date} 16-state PHEV stock`)
+
+  const official = history.find((row) => row.stockDate === date)
+  if (!official) throw new Error(`Missing official Germany history row for ${date}`)
+  const expectedOfficial = expectedNationalTotals[date]
+  assertEqual(official.passengerCarStock, expectedOfficial.passengerCarStock, `Report 05 ${date} official Germany passenger-car stock`)
+  assertEqual(official.bevStock, expectedOfficial.bevStock, `Report 05 ${date} official Germany BEV stock`)
+  assertEqual(official.phevStock, expectedOfficial.phevStock, `Report 05 ${date} official Germany PHEV stock`)
+  if (official.bevStock < totals.bevStock || official.phevStock < totals.phevStock || official.passengerCarStock < totals.passengerCarStock) {
+    throw new Error(`Report 05 ${date} official Germany total is below the 16-state sum`)
+  }
+}
+
+const evAdoption = adoptionDates.flatMap((date) => expectedStates.map((stateName) => {
+  const current = adoptionByKey.get(`${stateName}|${date}`)
+  const previousDate = previousAdoptionDate.get(date)
+  const previous = previousDate ? adoptionByKey.get(`${stateName}|${previousDate}`) : null
+  const january = adoptionByKey.get(`${stateName}|2026-01-01`)
+  const currentTotals = adoptionTotals.get(date)
+  const previousTotals = previousDate ? adoptionTotals.get(previousDate) : null
+  const januaryTotals = adoptionTotals.get('2026-01-01')
+  const bevChangeFromPrevious = previous ? current.bevStock - previous.bevStock : null
+  const phevChangeFromPrevious = previous ? current.phevStock - previous.phevStock : null
+  const bevChangeFromJanuary = date === '2026-01-01' ? null : current.bevStock - january.bevStock
+  const phevChangeFromJanuary = date === '2026-01-01' ? null : current.phevStock - january.phevStock
+
+  return {
+    ...current,
+    bevStockChangeFromPrevious: bevChangeFromPrevious,
+    bevGrowthPctFromPrevious: previous ? percentageChange(current.bevStock, previous.bevStock) : null,
+    phevStockChangeFromPrevious: phevChangeFromPrevious,
+    phevGrowthPctFromPrevious: previous ? percentageChange(current.phevStock, previous.phevStock) : null,
+    bevPenetrationChangePpFromPrevious: previous ? percentagePoints(current.bevPenetrationPct, previous.bevPenetrationPct) : null,
+    bevContributionToSixteenStateChangePct: previousTotals ? contributionPercent(bevChangeFromPrevious, currentTotals.bevStock - previousTotals.bevStock) : null,
+    bevStockChangeFromJanuary: bevChangeFromJanuary,
+    bevGrowthPctFromJanuary: date === '2026-01-01' ? null : percentageChange(current.bevStock, january.bevStock),
+    phevStockChangeFromJanuary: phevChangeFromJanuary,
+    phevGrowthPctFromJanuary: date === '2026-01-01' ? null : percentageChange(current.phevStock, january.phevStock),
+    bevPenetrationChangePpFromJanuary: date === '2026-01-01' ? null : percentagePoints(current.bevPenetrationPct, january.bevPenetrationPct),
+    bevContributionToSixteenStateChangePctFromJanuary: date === '2026-01-01' ? null : contributionPercent(bevChangeFromJanuary, currentTotals.bevStock - januaryTotals.bevStock),
+  }
 }))
 
 const powerBands = powerBandFile.rows.map((source) => ({
@@ -381,6 +517,12 @@ assertEqual(history.length, 33, 'Historical KBA observation count')
 assertEqual(new Set(history.map((row) => row.stockDate)).size, 33, 'Historical KBA date uniqueness')
 assertEqual(new Set(stateComparison.map((row) => row.stateName)).size, 16, 'Comparison federal-state count')
 assertEqual(stateComparison[0].kbaReferenceDate, '2026-07-01', 'Comparison KBA date')
+assertEqual(sum(evAdoption.filter((row) => row.kbaReferenceDate === '2026-07-01'), 'bevStock'), 2362218, 'Report 05 July 16-state BEV total')
+assertEqual(sum(evAdoption.filter((row) => row.kbaReferenceDate === '2026-07-01'), 'phevStock'), 1225241, 'Report 05 July 16-state PHEV total')
+for (const date of adoptionDates.slice(1)) {
+  const rows = evAdoption.filter((row) => row.kbaReferenceDate === date)
+  assertClose(sum(rows, 'bevContributionToSixteenStateChangePct'), 100, `Report 05 ${date} BEV contribution total`)
+}
 const stateBevTotal = sum(stateComparison, 'bevPassengerCarStock')
 const stateChargingPointTotal = sum(stateComparison, 'chargingPointCount')
 const stateBevShareTotal = stateComparison.reduce((total, row) => total + (row.bevPassengerCarStock / stateBevTotal) * 100, 0)
@@ -402,6 +544,7 @@ const sourceFiles = [
   { filename: 'national_charging_2026_09_30.csv', sha256: nationalFile.sha256, role: 'Batch 19 national charging fact' },
   { filename: 'state_charging_2026_09_30.csv', sha256: stateChargingFile.sha256, role: 'Batch 19 state charging fact' },
   { filename: 'state_ev_charging_comparison_2026.csv', sha256: stateComparisonFile.sha256, role: 'Batch 19 pre-combined state comparison fact' },
+  { filename: 'kba_state_ev_stock_2026.csv', sha256: stateEvAdoptionFile.sha256, role: 'Batch 19 KBA state stock fact for Report 05' },
   { filename: 'kba_national_stock_history.csv', sha256: historyFile.sha256, role: 'Batch 19 national KBA history fact' },
   { filename: 'bbsr_district_charging_2025_geography.csv', sha256: bbsrDistrictFile.sha256, role: 'Batch 19 historical BBSR district charging fact' },
   { filename: 'bbsr_type_charging_2025_geography.csv', sha256: bbsrTypeFile.sha256, role: 'Batch 19 harmonized historical BBSR type charging fact' },
@@ -412,7 +555,7 @@ const sourceFiles = [
 const dashboard = {
   meta: {
     exportVersion: manifest.export_version,
-    preparationVersion: 'batch43-web-dashboard-2026-11-09-v1',
+    preparationVersion: 'batch44-web-dashboard-2026-11-09-v1',
     sourceFiles,
     sourceDates: {
       bnetza: '2026-09-30',
@@ -449,6 +592,9 @@ const dashboard = {
       nationalPhevStock: 1226863,
       sixteenStateBevStock: 2362218,
       historicalKbaObservations: 33,
+      regionalAdoptionRows: evAdoption.length,
+      regionalAdoptionStates: expectedStates.length,
+      regionalAdoptionDates: adoptionDates.length,
       federalStates: 16,
       powerBandsMutuallyExclusive: true,
       historicalBbsrUnits: 400,
@@ -470,6 +616,7 @@ const dashboard = {
   history,
   stateCharging,
   stateComparison,
+  evAdoption,
   districts,
 }
 
@@ -478,4 +625,4 @@ await mkdir(dirname(outputPath), { recursive: true })
 await writeFile(outputPath, `${JSON.stringify(dashboard, null, 2)}\n`, 'utf8')
 
 console.log(`Prepared ${outputPath}`)
-console.log(`Validated ${stateCharging.length} federal states, ${districts.length} historical BBSR districts, ${history.length} KBA observations, and ${powerBands.length} mutually exclusive charging bands.`)
+console.log(`Validated ${stateCharging.length} federal states, ${evAdoption.length} Report 05 state/date rows, ${districts.length} historical BBSR districts, ${history.length} KBA observations, and ${powerBands.length} mutually exclusive charging bands.`)

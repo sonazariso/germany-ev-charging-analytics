@@ -29,6 +29,7 @@ The local preview uses the root base path. Open:
 - `http://127.0.0.1:4173/#geographic`
 - `http://127.0.0.1:4173/#urban-rural`
 - `http://127.0.0.1:4173/#fleet-charging`
+- `http://127.0.0.1:4173/#ev-adoption`
 
 Batch 29 reproduced `npm ci`, `npm run check`, the root build, and the
 `/germany-ev-charging-analytics/` Pages-base build with Node.js `22.23.4` and
@@ -53,6 +54,7 @@ raw workbooks, source exports, or reference files.
 - `data/exports/dashboard/state_charging_2026_09_30.csv`;
 - `data/exports/dashboard/state_ev_charging_comparison_2026.csv`;
 - `data/exports/dashboard/kba_national_stock_history.csv`;
+- `data/exports/dashboard/kba_state_ev_stock_2026.csv`;
 - `data/exports/dashboard/bbsr_type_charging_2025_geography.csv`;
 - `data/exports/dashboard/preparation/power_band_distribution_2026_09_30.csv`;
 - `data/exports/dashboard/preparation/equipment_status_breakdown_2026_09_30.csv`.
@@ -62,7 +64,7 @@ national/state/history reconciliations, four mutually exclusive power bands,
 and the 16-feature local GeoJSON. The normalized artifact records source
 hashes, source dates, validation values, and map provenance.
 
-The four reports are documented in the [web dashboard user guide](web-user-guide.md).
+The five reports are documented in the [web dashboard user guide](web-user-guide.md).
 The browser does not connect to DuckDB or the raw workbooks after the JSON
 artifact has been prepared.
 
