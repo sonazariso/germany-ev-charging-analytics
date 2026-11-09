@@ -97,14 +97,14 @@ export function DataQualityView({ data }: DataQualityViewProps) {
         <div>
           <p className="eyebrow">Dashboard appendix · unnumbered section</p>
           <h1>Data Quality &amp; Methodology</h1>
-          <p className="page-heading__lede">Source dates, reconciliation controls, calculation definitions and limitations for Reports 01–07 and the district detail.</p>
+          <p className="page-heading__lede">Source dates, reconciliation controls, calculation definitions and limitations for Reports 01–05 and 07 and the district detail.</p>
         </div>
         <SourceDates bnetza={data.meta.sourceDates.bnetza} kba={data.meta.sourceDates.kba} bbsr={bbsrDate} />
       </div>
 
       <section className="quality-intro" aria-label="Quality section boundary">
         <ShieldCheck size={20} aria-hidden="true" />
-        <div><strong>This is an unnumbered methodology section.</strong><p>It supports Reports 01–07 and is not a numbered report. Quality labels describe evidence status; they do not create new KPIs.</p></div>
+        <div><strong>This is an unnumbered methodology section.</strong><p>It supports Reports 01–05 and 07 and is not a numbered report. Quality labels describe evidence status; they do not create new KPIs.</p></div>
       </section>
 
       <section className="quality-status-legend" aria-label="Quality status legend">
@@ -145,6 +145,10 @@ export function DataQualityView({ data }: DataQualityViewProps) {
                 <tr><th scope="row">Fast share</th><td>Fast point slots ÷ all point slots × 100.</td><td>State/district · HEADLINE_READY_WITH_DATES</td></tr>
                 <tr><th scope="row">BEV penetration</th><td>Registered BEV stock ÷ passenger-car stock × 100.</td><td>KBA state · dated descriptive KPI</td></tr>
                 <tr><th scope="row">Regional adoption</th><td>State BEV/PHEV stock, interval and cumulative change, percentage change, BEV penetration, penetration change in percentage points, and each state's contribution to the 16-state BEV change.</td><td>16 states × 3 KBA dates · HEADLINE_READY_WITH_DATES</td></tr>
+                <tr><th scope="row">Equipment share</th><td>Operator equipment records ÷ the in-scope BNetzA equipment total × 100; the all-state denominator is 117,662 and state selections recompute within the selected state.</td><td>Privacy-safe operator bucket × state/date · HEADLINE_READY_WITH_DATES</td></tr>
+                <tr><th scope="row">Charging-point share</th><td>Operator charging-point slots ÷ the in-scope BNetzA point total × 100; the all-state denominator is 211,253 and state selections recompute within the selected state.</td><td>Privacy-safe operator bucket × state/date · HEADLINE_READY_WITH_DATES</td></tr>
+                <tr><th scope="row">Top-10 concentration</th><td>Sum of the ten largest published operator-bucket counts ÷ the corresponding in-scope register total × 100; named rankings exclude the privacy bucket, which remains in the denominator.</td><td>Published BNetzA register · register share only</td></tr>
+                <tr><th scope="row">Privacy-suppressed operator bucket</th><td>Individual and uncertain raw operator labels are grouped under <strong>Withheld individual operators</strong>; their aggregate equipment and point counts remain reconciled, but the bucket is not a legal-entity count.</td><td>Bucket × state/date · privacy contract PASS</td></tr>
                 <tr><th scope="row">BEVs per point</th><td>BEV stock ÷ charging-point slots; no district version is published.</td><td>Cross-source · CONTEXT_ONLY / NOT VERIFIED by district</td></tr>
               </tbody>
             </table>

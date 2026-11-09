@@ -202,7 +202,6 @@ export function OperatorView({ data }: OperatorViewProps) {
   const [sortKey, setSortKey] = useState<SortKey>('equipmentCount')
   const [sortDirection, setSortDirection] = useState<SortDirection>('desc')
 
-  const allSummaries = useMemo(() => aggregateOperatorRows(data.operators), [data.operators])
   const scopedRows = useMemo(() => selectedState === 'all' ? data.operators : data.operators.filter((row) => row.stateName === selectedState), [data.operators, selectedState])
   const summaries = useMemo(() => aggregateOperatorRows(scopedRows), [scopedRows])
   const totals = useMemo(() => ({
@@ -216,12 +215,12 @@ export function OperatorView({ data }: OperatorViewProps) {
     const comparison = typeof leftValue === 'string' && typeof rightValue === 'string' ? leftValue.localeCompare(rightValue) : Number(leftValue) - Number(rightValue)
     return (sortDirection === 'desc' ? -comparison : comparison) || left.operatorLabel.localeCompare(right.operatorLabel)
   }), [visibleRows, sortKey, sortDirection, totals])
-  const selectedSummary = allSummaries.find((row) => operatorKey(row.operatorLabel, row.privacyStatus) === selectedOperatorKey)
+  const selectedSummary = summaries.find((row) => operatorKey(row.operatorLabel, row.privacyStatus) === selectedOperatorKey)
   const publicRows = summaries.filter((row) => row.privacyStatus === PUBLISHED_STATUS)
   const topTenRows = [...publicRows].sort((left, right) => right.equipmentCount - left.equipmentCount || left.operatorLabel.localeCompare(right.operatorLabel)).slice(0, 10)
   const topTenEquipmentConcentration = share(topTenRows.reduce((sum, row) => sum + row.equipmentCount, 0), totals.equipmentCount)
   const topTenPointConcentration = share([...publicRows].sort((left, right) => right.chargingPointCount - left.chargingPointCount || left.operatorLabel.localeCompare(right.operatorLabel)).slice(0, 10).reduce((sum, row) => sum + row.chargingPointCount, 0), totals.chargingPointCount)
-  const operatorOptions = [...allSummaries].sort((left, right) => left.operatorLabel.localeCompare(right.operatorLabel))
+  const operatorOptions = [...summaries].sort((left, right) => left.operatorLabel.localeCompare(right.operatorLabel))
   const comparisonOption = useMemo(() => buildComparisonOption(summaries, totals.equipmentCount, totals.chargingPointCount, selectedOperatorKey, chartMetric), [summaries, totals, selectedOperatorKey, chartMetric])
   const compositionOption = useMemo(() => buildCompositionOption(summaries, selectedOperatorKey), [summaries, selectedOperatorKey])
   const stateRowsForChart = selectedState === 'all' ? data.operators : data.operators.filter((row) => row.stateName === selectedState)
@@ -241,6 +240,13 @@ export function OperatorView({ data }: OperatorViewProps) {
     setSearchTerm('')
     setSortKey('equipmentCount')
     setSortDirection('desc')
+  }
+
+  const handleStateChange = (nextState: string) => {
+    setSelectedState(nextState)
+    if (selectedOperatorKey && nextState !== 'all' && !data.operators.some((row) => row.stateName === nextState && operatorKey(row.operatorLabel, row.operatorPrivacyStatus) === selectedOperatorKey)) {
+      setSelectedOperatorKey(null)
+    }
   }
 
   const selectedStateLabel = selectedState === 'all' ? 'Germany · all 16 federal states' : selectedState
@@ -274,7 +280,7 @@ export function OperatorView({ data }: OperatorViewProps) {
 
       <div className="operator-controls" aria-label="Operator filters and selectors">
         <label className="operator-control operator-control--operator"><span>Operator selector</span><select value={selectedOperatorKey ?? ''} onChange={(event) => setSelectedOperatorKey(event.target.value || null)}><option value="">All operator buckets</option>{operatorOptions.map((row) => <option key={operatorKey(row.operatorLabel, row.privacyStatus)} value={operatorKey(row.operatorLabel, row.privacyStatus)}>{row.operatorLabel}{row.privacyStatus === 'WITHHELD_INDIVIDUAL_LABELS' ? ' · privacy bucket' : ''}</option>)}</select></label>
-        <label className="operator-control"><span>Federal state</span><select value={selectedState} onChange={(event) => setSelectedState(event.target.value)}><option value="all">All 16 federal states</option>{data.stateCharging.map((row) => <option key={row.stateName} value={row.stateName}>{row.stateName}</option>)}</select></label>
+        <label className="operator-control"><span>Federal state</span><select value={selectedState} onChange={(event) => handleStateChange(event.target.value)}><option value="all">All 16 federal states</option>{data.stateCharging.map((row) => <option key={row.stateName} value={row.stateName}>{row.stateName}</option>)}</select></label>
         <label className="operator-control operator-control--search"><span>Search table</span><span className="operator-search"><Search size={14} aria-hidden="true" /><input type="search" value={searchTerm} onChange={(event) => setSearchTerm(event.target.value)} placeholder="Search operator labels" /></span></label>
         <button type="button" className="button button--quiet operator-reset" onClick={resetControls}><RotateCcw size={13} aria-hidden="true" /> Reset</button>
       </div>

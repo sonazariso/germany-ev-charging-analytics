@@ -1,6 +1,6 @@
 # Web dashboard user guide
 
-## Batch 46 candidate status — 2026-11-09
+## Batch 47 QA-corrected candidate status — 2026-11-09
 
 The local release candidate contains six numbered reports and the unnumbered
 `#quality` section. Its routes are `#national`, `#geographic`, `#urban-rural`,
@@ -24,7 +24,7 @@ connect to DuckDB, raw workbooks, or an external API.
 | EV Fleet & Charging Regional Distribution | `/#fleet-charging` | `state_charging_2026_09_30.csv`; `state_ev_charging_comparison_2026.csv` through `dashboard.json` | Sixteen-state BEV stock `2,362,218`; published point slots `211,253`; BEV share; charging-point share; percentage-point difference; `CONTEXT_ONLY` BEVs per point; fast-point share; BEV penetration | KBA `2026-07-01` and BNetzA `2026-09-30` are 91 days apart. The shares and ratio are descriptive and do not establish demand, adequacy, shortage, surplus, or investment need. |
 | Regional EV Adoption Dynamics | `/#ev-adoption` | `kba_state_ev_stock_2026.csv`; `kba_national_stock_history.csv` through `dashboard.json` | Sixteen-state BEV/PHEV stock at three 2026 KBA dates; interval and January-to-July changes; growth percentages; BEV penetration and change in percentage points; state contribution to 16-state BEV change; separate official Germany reconciliation | Registered stock is not registrations, sales, demand or causality. `Deutschland` and `Sonstige` remain outside the 16-state state scope. |
 | Charging Operator Landscape | `/#operators` | `operator_charging_2026_09_30.csv` through `dashboard.json` | Exact raw operator-label/bucket × state × date; equipment and point counts; normal/fast mix; register-only shares; top-ten concentration; sortable/searchable table | Raw labels are not legal entities. Individual and uncertain labels are grouped under `Withheld individual operators`; no operator IDs or row-level identifiers are public. |
-| Data Quality & Methodology | `/#quality` | `dashboard.json` quality metadata, source inventory and local attribution records | Source dates, reconciliation, coverage, mapping, identifier and limitation checks with `PASS`, `WARNING`, `NOT VERIFIED` and `NOT APPLICABLE` statuses | Unnumbered evidence section; it supports Reports 01–07 and is not a numbered report. |
+| Data Quality & Methodology | `/#quality` | `dashboard.json` quality metadata, source inventory and local attribution records | Source dates, reconciliation, coverage, mapping, identifier and limitation checks with `PASS`, `WARNING`, `NOT VERIFIED` and `NOT APPLICABLE` statuses | Unnumbered evidence section; it supports Reports 01–05 and 07 and is not a numbered report. |
 
 The preparation script validates hashes, row counts, dates, state membership,
 and national reconciliations before writing the JSON artifact from the ten
@@ -159,6 +159,10 @@ view, and a sortable all-state table. Clear/reset returns to the default
 January-to-July view. Null or zero denominators remain null in the preparation
 contract, and the page does not call stock changes registrations, sales,
 demand, adequacy, or causal effects.
+The selected period also controls the interval labels beside the KPI cards and
+selected-state detail; the comparison chart continues to show all three
+validated windows. Ranking axes start at zero for all-nonnegative values and
+retain valid negative values when present.
 
 ## Charging Operator Landscape
 
@@ -180,7 +184,10 @@ uncertain identities are shown as `Withheld individual operators`. Public JSON,
 CSV and frontend data contain aggregate fields only; equipment IDs, point keys,
 addresses, coordinates, display names, EVSE IDs, Public Keys and personal
 operator names are not exposed. The full formula and privacy boundary are in
-the [Report 07 methodology](operator-landscape-methodology.md).
+the [Report 07 methodology](operator-landscape-methodology.md). The operator
+selector follows the selected federal state; changing to a state without the
+currently selected operator clears that incompatible selection instead of
+rendering an empty state distribution.
 
 ## Keyboard and navigation
 

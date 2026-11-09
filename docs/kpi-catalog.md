@@ -584,6 +584,12 @@ personal operator names.
 See the [Report 07 methodology](operator-landscape-methodology.md) for the
 release gate and privacy rule.
 
+Batch 47 does not alter these formulas or denominators. It only makes the
+state/operator filter contract explicit in the presentation: operator choices
+are scoped to the selected state, and an incompatible selection is cleared
+before the distribution chart renders. The `2wcom Systems GmbH` QA case is one
+equipment record and one point in Schleswig-Holstein, not a Bayern row.
+
 ## Batch 43 dashboard presentation extensions
 
 Batch 43 presents KPI 26 through a searchable and sortable district drill-down

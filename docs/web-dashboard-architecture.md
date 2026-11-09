@@ -193,9 +193,15 @@ The dashboard preserves the existing contracts:
   state's BEV change divided by the total 16-state BEV change. Zero or missing
   denominators produce null percentage fields. Official `Deutschland` and
   `Sonstige` are reconciled separately and never distributed across states.
+- Batch 47 keeps Report 05 comparison-window labels synchronized with the
+  selected interval and uses a zero lower axis bound for all-nonnegative
+  rankings while preserving valid negative values.
+- Batch 47 scopes Report 07 operator choices to the selected state and clears
+  incompatible operator selections before rendering the federal-state chart;
+  no KPI aggregation, denominator, or privacy field changes.
 
 No database, raw workbook, reference crosswalk, or new dashboard export schema
-is written by the web preparation script. Batch 46 regenerates the existing
+is written by the web preparation script. Batch 47 regenerates the existing
 `dashboard.json` presentation artifact with the validated district,
 `evAdoption`, privacy-safe operator, and quality members.
 

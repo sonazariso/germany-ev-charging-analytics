@@ -2,6 +2,29 @@
 
 ## Current Batch
 
+## Batch 47 — QA corrections — 2026-11-09
+
+Result: `LOCAL_QA_CORRECTIONS_VALIDATED; CANDIDATE_SYNC_IN_PROGRESS`.
+
+Report 05 now derives interval annotations from the selected comparison window,
+so April–July selections do not retain stale January–July labels in KPI cards
+or selected-state detail. Its growth-ranking x-axis starts at zero when all
+values are nonnegative and preserves valid negative values with padded bounds.
+
+Report 07 QA identified an incompatible-filter condition, not a rendering,
+axis-scaling, aggregation, or privacy defect. The validated export places
+`2wcom Systems GmbH` in Schleswig-Holstein with one equipment record and one
+charging point. The operator selector is now scoped to the selected state, and
+changing to a state without the selected operator clears that selection before
+the federal-state chart renders. KPI values, aggregation rules, denominators,
+and the `Withheld individual operators` contract are unchanged.
+
+The Data Quality section now says `Reports 01–05 and 07` and documents Report
+07 equipment share, charging-point share, top-ten register concentration, and
+the privacy-suppressed operator bucket. Local Report 04/05/07 contracts and
+TypeScript/build validation passed. The sanitized candidate sync and its
+independent validation remain part of this batch handoff.
+
 ## Batch 46 — updated sanitized public release candidate — 2026-11-09
 
 Result: `LOCAL_RELEASE_CANDIDATE_READY; PUBLIC_BASELINE_UNCHANGED`.

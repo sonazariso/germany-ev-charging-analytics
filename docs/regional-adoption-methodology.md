@@ -94,6 +94,20 @@ The page provides:
 Selection and sorting change emphasis or row order only. They do not change
 the denominators, totals, reconciliation scope, or prepared values.
 
+## Batch 47 QA corrections
+
+The selected comparison window is now the single presentation source for the
+interval labels shown in the Report 05 KPI cards and selected-state detail.
+Choosing April–July therefore cannot leave a stale January–July annotation
+beside an April–July value. The comparison chart still retains all three
+validated windows (January–April, April–July, and January–July) so interval and
+cumulative context remain available.
+
+The state-growth ranking axis uses zero as its lower bound whenever all valid
+ranking values are nonnegative. If a valid negative value exists, the lower
+bound is padded below that value so it remains visible. This is a presentation
+correction only; it does not clip or transform the prepared values.
+
 ## Interpretation boundary
 
 The KBA measures are aggregate registered stock. Report 05 must not use stock

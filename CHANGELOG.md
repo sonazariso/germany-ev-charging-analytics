@@ -2,6 +2,25 @@
 
 This changelog records project milestones and local repository changes. Historical Batch 01–03 entries describe work evidenced by local reports; they do not imply historical Git commits or inferred dates.
 
+## 2026-11-09 — Batch 47 QA corrections
+
+- Corrected Report 05 interval presentation so the selected comparison window
+  drives KPI-card and selected-state labels; the comparison chart retains all
+  three validated windows. Ranking axes now start at zero for all-nonnegative
+  values and retain valid negative values with padded bounds.
+- Investigated the Report 07 `2wcom Systems GmbH` federal-state chart case and
+  identified an incompatible state/operator filter as the root cause. The
+  current export has one equipment record and one point for this operator in
+  Schleswig-Holstein. State-scoped operator options and incompatible-selection
+  clearing prevent an empty chart without changing KPI aggregation.
+- Updated the Data Quality section from `Reports 01–07` to `Reports 01–05 and
+  07` and added Report 07 definitions for equipment share, point share,
+  top-ten register concentration, and the privacy-suppressed bucket.
+- Updated methodology, architecture, KPI catalog, user-guide, data-quality,
+  status, and private Persian reference documentation. Existing Report 04/05/07
+  contracts passed; no source workbook, DuckDB object, dependency, raw data,
+  remote, push, deployment, or privacy contract changed.
+
 ## 2026-11-09 — Batch 46 updated sanitized public release candidate
 
 - Prepared the independent 55-file candidate commit

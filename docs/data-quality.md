@@ -45,6 +45,22 @@ The automated contract is `web/scripts/test-report07.mjs`; the export
 preparation is `scripts/22_prepare_operator_export.py`. The privacy rule is
 conservative and is not a legal-entity classifier.
 
+## Batch 47 QA corrections — 2026-11-09
+
+The quality appendix now identifies the active numbered scope as Reports
+01–05 and 07; Reports 06 and 08 remain out of scope. Its KPI table explicitly
+defines the Report 07 equipment share, charging-point share, top-ten register
+concentration, and the fixed privacy-suppressed operator bucket.
+
+The Report 07 QA investigation found a filtering issue rather than an
+aggregation or axis-scaling defect. The validated export contains one row for
+`2wcom Systems GmbH`, with one equipment record and one charging point in
+Schleswig-Holstein. The UI now scopes operator choices to the selected state
+and clears an incompatible operator selection, so a state chart cannot appear
+empty solely because the two selectors have no shared row. KPI values,
+denominators, raw-label grain, and the `Withheld individual operators`
+privacy contract are unchanged.
+
 ## Verified checks
 
 ### Source preservation

@@ -83,5 +83,17 @@ exact raw labels from the privacy bucket, keeps the withheld aggregate in all
 denominators, and labels concentration as register-only. The browser receives
 the prepared aggregate JSON; it never connects to DuckDB or the raw workbook.
 
+## Batch 47 filter QA correction
+
+The state selector now scopes the operator selector to buckets present in that
+state. If a selected operator has no row in a newly selected state, the
+operator selection is cleared before the state chart is rendered. This avoids
+an apparently empty chart caused by intersecting two incompatible filters;
+equipment/point aggregation and KPI denominators are unchanged. In the
+validated export, `2wcom Systems GmbH` has one equipment record and one point
+in Schleswig-Holstein. It is therefore not a valid Bayern × operator
+intersection; the corrected UI shows the one-row distribution under its actual
+state and prevents the empty incompatible combination.
+
 No source workbook, raw table, DuckDB object, dependency, remote, deployment,
 or existing report route is changed by Report 07.

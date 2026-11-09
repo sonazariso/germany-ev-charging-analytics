@@ -1,6 +1,6 @@
 # Germany EV Charging Analytics — web dashboard
 
-This is the Batch 44 React/TypeScript/Vite implementation of the approved
+This is the Batch 47 React/TypeScript/Vite implementation of the approved
 five-report executive overview plus one unnumbered quality section:
 
 - `#national` — National Summary
@@ -9,6 +9,12 @@ five-report executive overview plus one unnumbered quality section:
 - `#fleet-charging` — EV Fleet & Charging Regional Distribution
 - `#ev-adoption` — Regional EV Adoption Dynamics
 - `#quality` — Data Quality & Methodology (unnumbered)
+
+The Batch 47 QA correction keeps Report 05 interval labels synchronized with
+the selected period, uses a zero lower bound for all-nonnegative growth
+rankings, and prevents incompatible Report 07 state/operator selections from
+producing an empty state chart. It does not change prepared KPI values or the
+privacy contract.
 
 ## Run locally
 

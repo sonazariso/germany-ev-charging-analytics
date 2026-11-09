@@ -60,6 +60,10 @@ const periodDefinitions: Record<PeriodKey, PeriodDefinition> = {
   'jan-jul': { label: 'Jan → Jul 2026', start: 'jan', end: 'jul' },
 }
 
+function shortPeriodLabel(period: PeriodDefinition) {
+  return period.label.replace(' 2026', '')
+}
+
 const rankingLabels: Record<RankingMetric, string> = {
   bevAbsolute: 'BEV absolute change',
   bevPercent: 'BEV percentage growth',
@@ -112,6 +116,17 @@ function formatRankingValue(metric: RankingMetric, value: number | null) {
   if (metric === 'bevAbsolute' || metric === 'phevAbsolute') return formatSignedCount(value)
   if (metric === 'penetration') return formatSignedPercentagePoints(value, 2)
   return formatSignedPercent(value, 1)
+}
+
+function buildValueAxisBounds(values: Array<number | null>) {
+  const finiteValues = values.filter((value): value is number => value !== null && Number.isFinite(value))
+  if (finiteValues.length === 0) return { min: 0, max: 1 }
+
+  const minimum = Math.min(...finiteValues)
+  const maximum = Math.max(...finiteValues)
+  const min = minimum < 0 ? minimum * 1.08 : 0
+  const max = maximum > 0 ? maximum * 1.12 : 0
+  return min === 0 && max === 0 ? { min: 0, max: 1 } : { min, max }
 }
 
 function buildProfiles(rows: EvAdoptionRow[]): AdoptionProfile[] {
@@ -256,8 +271,8 @@ export function EvAdoptionView({ data }: EvAdoptionViewProps) {
   }), [periodRows, sortDirection, sortKey])
 
   const selectedProfile = profiles.find((profile) => profile.stateName === selectedState)
+  const selectedPeriodRow = selectedState ? periodRows.find((row) => row.stateName === selectedState) : null
   const julyRegional = regionalTotals.find((row) => row.quarter === 'jul')!
-  const januaryRegional = regionalTotals.find((row) => row.quarter === 'jan')!
   const julyOfficial = officialTotals.find((row) => row.date === quarterDates.jul)!
   const julySonstigeBev = julyOfficial.bevStock - julyRegional.bevStock
   const rankingRows = useMemo(() => [...periodRows].sort((left, right) => {
@@ -296,7 +311,7 @@ export function EvAdoptionView({ data }: EvAdoptionViewProps) {
       const end = regionalTotals.find((row) => row.quarter === definition.end)!
       return {
         key,
-        label: definition.label.replace(' 2026', ''),
+        label: shortPeriodLabel(definition),
         bevChange: end.bevStock - start.bevStock,
         phevChange: end.phevStock - start.phevStock,
         bevGrowthPct: safePercentageChange(end.bevStock, start.bevStock),
@@ -328,7 +343,7 @@ export function EvAdoptionView({ data }: EvAdoptionViewProps) {
 
   const rankingOption = useMemo(() => {
     const values = rankingRows.map((row) => metricValue(row, rankingMetric))
-    const maxAbs = Math.max(...values.map((value) => Math.abs(value ?? 0)), 1)
+    const axisBounds = buildValueAxisBounds(values)
     return {
       animationDuration: 300,
       textStyle: chartTextStyle,
@@ -338,7 +353,7 @@ export function EvAdoptionView({ data }: EvAdoptionViewProps) {
         return row ? `<div class="tooltip-date">${row.stateName}</div><div class="tooltip-row"><span>${rankingLabels[rankingMetric]}</span><strong>${formatRankingValue(rankingMetric, metricValue(row, rankingMetric))}</strong></div>` : ''
       } },
       grid: { left: 154, right: 92, top: 12, bottom: 30 },
-      xAxis: { type: 'value', min: Math.min(0, -maxAbs * 0.08), max: maxAbs * 1.12, axisLine: { lineStyle: { color: colors.grid } }, axisTick: { show: false }, axisLabel: { ...axisLabel, formatter: (value: number) => rankingMetric === 'bevAbsolute' || rankingMetric === 'phevAbsolute' ? formatCount(value) : rankingMetric === 'penetration' ? `${value.toFixed(1)} pp` : `${value.toFixed(0)}%` }, splitLine },
+      xAxis: { type: 'value', min: axisBounds.min, max: axisBounds.max, axisLine: { lineStyle: { color: colors.grid } }, axisTick: { show: false }, axisLabel: { ...axisLabel, formatter: (value: number) => rankingMetric === 'bevAbsolute' || rankingMetric === 'phevAbsolute' ? formatCount(value) : rankingMetric === 'penetration' ? `${value.toFixed(1)} pp` : `${value.toFixed(0)}%` }, splitLine },
       yAxis: { type: 'category', inverse: true, data: rankingRows.map((row) => row.stateName), axisLine: { show: false }, axisTick: { show: false }, axisLabel: { ...axisLabel, width: 145, overflow: 'truncate' } },
       series: [{ name: rankingLabels[rankingMetric], type: 'bar', barWidth: 13, data: rankingRows.map((row) => ({ name: row.stateName, value: metricValue(row, rankingMetric), itemStyle: { color: row.stateName === selectedState ? colors.deepForest : colors.sage, opacity: selectedState === null || row.stateName === selectedState ? 1 : 0.35, borderRadius: [0, 4, 4, 0] } })), label: { show: true, position: 'right', distance: 7, color: colors.deepForest, fontSize: 9, formatter: (params: Record<string, unknown>) => formatRankingValue(rankingMetric, Number(params.value)) } }],
     }
@@ -412,10 +427,10 @@ export function EvAdoptionView({ data }: EvAdoptionViewProps) {
       </section>
 
       <section className="kpi-grid kpi-grid--five" aria-label="Regional adoption key performance indicators">
-        <KpiCard label="16-state BEV stock" value={formatCount(julyRegional.bevStock)} detail="Registered passenger cars · July 2026" icon={Car} tone="navy" supplementary={`Jan–Jul ${formatSignedPercent(periodTotals.bevGrowthPct, 1)}`} />
+        <KpiCard label="16-state BEV stock" value={formatCount(julyRegional.bevStock)} detail="Registered passenger cars · July 2026" icon={Car} tone="navy" supplementary={`${shortPeriodLabel(period)} ${formatSignedPercent(periodTotals.bevGrowthPct, 1)}`} />
         <KpiCard label="16-state BEV change" value={formatSignedCount(periodTotals.bevChange)} detail={`${period.label} · registered stock`} icon={TrendingUp} tone="teal" supplementary={`${formatSignedPercent(periodTotals.bevGrowthPct, 1)} percentage change`} />
-        <KpiCard label="16-state PHEV stock" value={formatCount(julyRegional.phevStock)} detail="Registered passenger cars · July 2026" icon={Gauge} tone="blue" supplementary={`Jan–Jul ${formatSignedPercent(safePercentageChange(julyRegional.phevStock, januaryRegional.phevStock), 1)}`} />
-        <KpiCard label="BEV penetration" value={formatPercent(julyRegional.bevPenetrationPct, 2)} detail="BEV stock ÷ passenger-car stock" icon={BarChart3} tone="gold" supplementary={`Jan–Jul ${formatSignedPercentagePoints(safePercentagePoints(julyRegional.bevPenetrationPct, januaryRegional.bevPenetrationPct), 2)}`} />
+        <KpiCard label="16-state PHEV stock" value={formatCount(julyRegional.phevStock)} detail="Registered passenger cars · July 2026" icon={Gauge} tone="blue" supplementary={`${shortPeriodLabel(period)} ${formatSignedPercent(periodTotals.phevGrowthPct, 1)}`} />
+        <KpiCard label="BEV penetration" value={formatPercent(julyRegional.bevPenetrationPct, 2)} detail="BEV stock ÷ passenger-car stock" icon={BarChart3} tone="gold" supplementary={`${shortPeriodLabel(period)} ${formatSignedPercentagePoints(periodTotals.bevPenetrationChangePp, 2)}`} />
         <KpiCard label="Official Germany BEV" value={formatCount(julyOfficial.bevStock)} detail="Deutschland total · includes Sonstige" icon={Table2} tone="navy" supplementary={`Sonstige residual · ${formatCount(julySonstigeBev)}`} />
       </section>
 
@@ -462,7 +477,7 @@ export function EvAdoptionView({ data }: EvAdoptionViewProps) {
         <p><strong>Scope and interpretation:</strong> Report 05 uses KBA FZ 27 state-level registered stock at the three visible reference dates. Absolute change is <strong>end stock − start stock</strong>; percentage change is <strong>(end − start) ÷ start × 100</strong>; BEV penetration is <strong>BEV stock ÷ passenger-car stock × 100</strong>; penetration change is a percentage-point difference; state contribution is <strong>state BEV change ÷ 16-state BEV change × 100</strong>. The official Germany total is retained separately from the 16-state sum because it includes <strong>Sonstige</strong>.</p>
       </section>
 
-      {selectedProfile && <section className="adoption-selected-note" aria-label="Selected state detail"><strong>{selectedProfile.stateName}</strong><span>BEV stock: {formatCount(selectedProfile.jul.bevStock)} in July 2026</span><span>BEV penetration: {formatPercent(selectedProfile.jul.bevPenetrationPct, 2)}</span><span>Jan–Jul change: {formatSignedCount(selectedProfile.jul.bevStockChangeFromJanuary)} ({formatSignedPercent(selectedProfile.jul.bevGrowthPctFromJanuary, 1)})</span><button type="button" className="button button--quiet" onClick={() => setSelectedState(null)}>Clear selection</button></section>}
+      {selectedProfile && selectedPeriodRow && <section className="adoption-selected-note" aria-label="Selected state detail"><strong>{selectedProfile.stateName}</strong><span>BEV stock: {formatCount(selectedProfile.jul.bevStock)} in July 2026</span><span>BEV penetration: {formatPercent(selectedProfile.jul.bevPenetrationPct, 2)}</span><span>{shortPeriodLabel(period)} change: {formatSignedCount(selectedPeriodRow.bevChange)} ({formatSignedPercent(selectedPeriodRow.bevGrowthPct, 1)})</span><button type="button" className="button button--quiet" onClick={() => setSelectedState(null)}>Clear selection</button></section>}
     </div>
   )
 }
