@@ -1,5 +1,14 @@
 # Web dashboard user guide
 
+## Batch 49 Report 05 mobile axis readability — 2026-11-10
+
+On narrow screens, Report 05’s `BEV Penetration Change` chart uses fewer
+percentage-point X-axis ticks and overlap suppression while retaining the `pp`
+unit. Tooltips and bar-end labels keep exact percentage-point values, all 16
+states remain in the chart, and the state/period controls and reset behavior
+are unchanged. Browser and Console checks at 320px, 390×844, 430px, and
+desktop could not be completed because the browser host was unavailable.
+
 ## Batch 48 mobile chart readability — 2026-11-10
 
 On narrow screens, the Report 01 Power Band Distribution and Equipment Status

@@ -2,6 +2,18 @@
 
 ## Status and boundary
 
+### Batch 49 Report 05 mobile axis readability — 2026-11-10
+
+Report 05’s `BEV Penetration Change` chart retains its desktop ECharts option
+as the base and adds a chart-local `media` override through 520px. The narrow
+configuration reduces value-axis tick density, enables axis-label overlap
+suppression, tightens the grid, and keeps the `pp` formatter and exact
+tooltip/data-label formatters. Its bounds keep zero visible for the current
+nonnegative values and preserve padded negative values if they occur. The
+shared `EChart` component, data preparation, and other chart defaults remain
+unchanged. Browser, Console, and real-device QA were unavailable and are not
+claimed.
+
 ### Batch 48 mobile chart readability corrections — 2026-11-10
 
 Report 01’s Power Band Distribution and Equipment Status charts keep their
@@ -126,8 +138,9 @@ flowchart LR
   export.
 - `web/src/pages/EvAdoptionView.tsx` renders Report 05 from the prepared
   dated state-stock rows, with period/state controls, development charts,
-  rankings, penetration change, and a sortable all-state table. It does not
-  recalculate source KPIs or join charging infrastructure.
+  rankings, penetration change, and a sortable all-state table. The
+  penetration chart owns its narrow-screen value-axis readability override. It
+  does not recalculate source KPIs or join charging infrastructure.
 - `web/src/pages/OperatorView.tsx` renders Report 07 from the privacy-safe
   state-grain export, derives named-label register shares, keeps the withheld
   bucket in denominators, and provides sortable/searchable controls.

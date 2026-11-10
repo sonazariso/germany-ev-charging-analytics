@@ -108,6 +108,17 @@ ranking values are nonnegative. If a valid negative value exists, the lower
 bound is padded below that value so it remains visible. This is a presentation
 correction only; it does not clip or transform the prepared values.
 
+## Batch 49 mobile axis readability
+
+The `BEV Penetration Change` chart uses the same validated percentage-point
+values at every width. Through 520px, its chart-local responsive option shows
+fewer X-axis ticks, suppresses overlapping labels, and keeps the `pp` unit;
+tooltips and bar-end labels retain the exact two-decimal values. The current
+data remains zero-based because all valid changes are nonnegative. If a valid
+negative change is present, the axis bounds retain zero and pad below that
+value so the bar is not clipped. This is a presentation-only correction; the
+16-state rows, formulas, denominators, and controls are unchanged.
+
 ## Interpretation boundary
 
 The KBA measures are aggregate registered stock. Report 05 must not use stock

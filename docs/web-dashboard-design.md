@@ -81,6 +81,16 @@ small `In Wartung` category remains a 20-record value with its existing minimum
 readable bar height; it is not scaled to suggest parity with 117,642 operating
 records.
 
+### Batch 49 Report 05 mobile axis readability
+
+The Report 05 `BEV Penetration Change` horizontal bar chart keeps its desktop
+composition and exact `pp` tooltip/bar labels. At widths up to 520px, a
+chart-local ECharts override reduces the X-axis tick density, suppresses
+overlap, tightens the grid, and retains a meaningful zero/negative-aware axis.
+The 16 state bars, colors, title, controls, and desktop layout remain
+unchanged. Browser and Console validation for the requested viewports remains
+open because the browser host was unavailable.
+
 ### Batch 25.1 compact layout standard
 
 - The shared shell reserves the 54 px desktop navigation bar and uses compact

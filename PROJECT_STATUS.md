@@ -2,6 +2,26 @@
 
 ## Current Batch
 
+## Batch 49 — Report 05 mobile axis readability — 2026-11-10
+
+Result: `LOCAL_IMPLEMENTATION_VALIDATED; CANDIDATE_SYNC_VALIDATED; BROWSER_QA_UNVERIFIED`.
+
+Report 05’s `BEV Penetration Change` chart now uses a chart-local ECharts
+responsive override through 520px. Narrow layouts use a smaller grid, fewer
+percentage-point ticks, overlap suppression, and the existing `pp` formatter;
+the desktop option remains the base configuration. The exact tooltip and
+bar-end percentage-point values, 16-state series, state selection, period
+controls, colors, title, and reset behavior are unchanged. Axis bounds retain
+zero for the current nonnegative data and accommodate padded negative values
+if a valid negative change is present.
+
+The development and sanitized-candidate checks/builds, artifact allow-list,
+static privacy scan, HTTP smoke, and data reconciliations passed. Browser and
+Console QA at 320px, 390×844, 430px, desktop, and real-device QA remain
+unverified because the computer-use browser host was unavailable. No source
+workbook, data model, KPI formula, dependency, remote, upload, push,
+deployment, or Report 06/08 surface changed.
+
 ## Batch 48 — mobile chart readability corrections — 2026-11-10
 
 Result: `LOCAL_IMPLEMENTATION_VALIDATED; CANDIDATE_SYNC_VALIDATED; BROWSER_QA_UNVERIFIED`.

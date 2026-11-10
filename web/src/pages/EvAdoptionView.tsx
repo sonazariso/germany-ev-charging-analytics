@@ -118,14 +118,14 @@ function formatRankingValue(metric: RankingMetric, value: number | null) {
   return formatSignedPercent(value, 1)
 }
 
-function buildValueAxisBounds(values: Array<number | null>) {
+function buildValueAxisBounds(values: Array<number | null>, positivePadding = 1.12) {
   const finiteValues = values.filter((value): value is number => value !== null && Number.isFinite(value))
   if (finiteValues.length === 0) return { min: 0, max: 1 }
 
   const minimum = Math.min(...finiteValues)
   const maximum = Math.max(...finiteValues)
   const min = minimum < 0 ? minimum * 1.08 : 0
-  const max = maximum > 0 ? maximum * 1.12 : 0
+  const max = maximum > 0 ? maximum * positivePadding : 0
   return min === 0 && max === 0 ? { min: 0, max: 1 } : { min, max }
 }
 
@@ -361,7 +361,7 @@ export function EvAdoptionView({ data }: EvAdoptionViewProps) {
 
   const penetrationOption = useMemo(() => {
     const rows = [...periodRows].sort((left, right) => (right.bevPenetrationChangePp ?? -Infinity) - (left.bevPenetrationChangePp ?? -Infinity))
-    const maxValue = Math.max(...rows.map((row) => Math.abs(row.bevPenetrationChangePp ?? 0)), 0.1)
+    const axisBounds = buildValueAxisBounds(rows.map((row) => row.bevPenetrationChangePp), 1.18)
     return {
       animationDuration: 300,
       textStyle: chartTextStyle,
@@ -371,9 +371,23 @@ export function EvAdoptionView({ data }: EvAdoptionViewProps) {
         return row ? `<div class="tooltip-date">${row.stateName}</div><div class="tooltip-row"><span>BEV penetration change</span><strong>${formatSignedPercentagePoints(row.bevPenetrationChangePp, 2)}</strong></div><div class="tooltip-row"><span>Ending penetration</span><strong>${formatPercent(row.bevPenetrationEnd, 2)}</strong></div>` : ''
       } },
       grid: { left: 154, right: 92, top: 12, bottom: 30 },
-      xAxis: { type: 'value', min: 0, max: maxValue * 1.18, axisLine: { lineStyle: { color: colors.grid } }, axisTick: { show: false }, axisLabel: { ...axisLabel, formatter: (value: number) => `${value.toFixed(1)} pp` }, splitLine },
+      xAxis: { type: 'value', min: axisBounds.min, max: axisBounds.max, axisLine: { lineStyle: { color: colors.grid } }, axisTick: { show: false }, axisLabel: { ...axisLabel, formatter: (value: number) => `${value.toFixed(1)} pp` }, splitLine },
       yAxis: { type: 'category', inverse: true, data: rows.map((row) => row.stateName), axisLine: { show: false }, axisTick: { show: false }, axisLabel: { ...axisLabel, width: 145, overflow: 'truncate' } },
       series: [{ name: 'BEV penetration change', type: 'bar', barWidth: 13, data: rows.map((row) => ({ name: row.stateName, value: row.bevPenetrationChangePp, itemStyle: { color: row.stateName === selectedState ? colors.deepForest : colors.olive, opacity: selectedState === null || row.stateName === selectedState ? 1 : 0.35, borderRadius: [0, 4, 4, 0] } })), label: { show: true, position: 'right', distance: 7, color: colors.deepForest, fontSize: 9, formatter: (params: Record<string, unknown>) => formatSignedPercentagePoints(Number(params.value), 2) } }],
+      media: [{
+        query: { maxWidth: 520 },
+        option: {
+          grid: { left: 150, right: 56, top: 12, bottom: 28 },
+          xAxis: {
+            splitNumber: 2,
+            axisLabel: { ...axisLabel, fontSize: 9, margin: 8, hideOverlap: true, formatter: (value: number) => `${value.toFixed(1)} pp` },
+          },
+          yAxis: {
+            axisLabel: { ...axisLabel, fontSize: 10, width: 138, overflow: 'truncate' },
+          },
+          series: [{ label: { distance: 4, fontSize: 9 } }],
+        },
+      }],
     }
   }, [periodRows, selectedState])
 

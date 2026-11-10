@@ -2,6 +2,21 @@
 
 This changelog records project milestones and local repository changes. Historical Batch 01–03 entries describe work evidenced by local reports; they do not imply historical Git commits or inferred dates.
 
+## 2026-11-10 — Batch 49 Report 05 mobile axis readability
+
+- Corrected the confirmed narrow-screen X-axis overlap in Report 05’s `BEV
+  Penetration Change` chart with a chart-local ECharts `media` override through
+  520px: fewer percentage-point ticks, overlap suppression, tighter grid
+  margins, and preserved `pp` labels.
+- Kept the desktop configuration, zero/negative-aware presentation bounds,
+  exact tooltip and bar-end values, 16-state data, selection/period/reset
+  interactions, colors, title, KPI definitions, source dates, dependencies,
+  and privacy contract unchanged.
+- Development and sanitized-candidate checks/builds, artifact/privacy/HTTP
+  validation, and data reconciliation passed. Browser/Console/real-device QA
+  remains unverified because the browser host was unavailable; no push or
+  deployment occurred.
+
 ## 2026-11-10 — Batch 48 mobile chart readability corrections
 
 - Added chart-local responsive ECharts options for Report 01’s Power Band
