@@ -30,6 +30,14 @@ function formatStockAxis(value: number) {
   return `${(value / 1_000_000).toFixed(1)}M`
 }
 
+function formatCompactAxis(value: number) {
+  if (!Number.isFinite(value)) return ''
+  const absolute = Math.abs(value)
+  if (absolute >= 1_000_000) return `${(value / 1_000_000).toFixed(absolute >= 10_000_000 ? 0 : 1).replace(/\.0$/, '')}M`
+  if (absolute >= 1_000) return `${(value / 1_000).toFixed(absolute >= 100_000 ? 0 : 1).replace(/\.0$/, '')}k`
+  return String(value)
+}
+
 function BandLegend({ bands, selectedBand, onSelect }: { bands: DashboardData['powerBands']; selectedBand: string | null; onSelect: (name: string) => void }) {
   return (
     <div className="band-legend" aria-label="Charging point mix legend">
@@ -181,6 +189,20 @@ export function NationalSummary({ data }: NationalSummaryProps) {
       label: { show: true, position: 'right', color: colors.deepForest, fontSize: 10, formatter: (params: Record<string, unknown>) => formatCount(Number(params.value)) },
       emphasis: { focus: 'series' },
     }],
+    media: [{
+      query: { maxWidth: 520 },
+      option: {
+        grid: { left: 150, right: 56, top: 12, bottom: 28 },
+        xAxis: {
+          splitNumber: 4,
+          axisLabel: { ...axisLabel, fontSize: 10, margin: 8, hideOverlap: true, formatter: (value: string | number) => formatCompactAxis(Number(value)) },
+        },
+        yAxis: {
+          axisLabel: { ...axisLabel, fontSize: 10, width: 138, lineHeight: 12, overflow: 'break' },
+        },
+        series: [{ label: { distance: 4, fontSize: 9 } }],
+      },
+    }],
   }), [data, selectedBand])
 
   const statusOption = useMemo(() => ({
@@ -208,6 +230,20 @@ export function NationalSummary({ data }: NationalSummaryProps) {
       data: data.equipmentStatus.map((status) => ({ name: status.name, value: status.equipmentCount, itemStyle: { color: status.name === 'In Wartung' ? colors.limeYellow : colors.forest, borderRadius: [0, 4, 4, 0] } })),
       barMinHeight: 6,
       label: { show: true, position: 'right', distance: 8, color: colors.deepForest, fontSize: 10, fontWeight: 700, formatter: (params: Record<string, unknown>) => formatCount(Number(params.value)) },
+    }],
+    media: [{
+      query: { maxWidth: 520 },
+      option: {
+        grid: { left: 72, right: 64, top: 12, bottom: 28 },
+        xAxis: {
+          splitNumber: 4,
+          axisLabel: { ...axisLabel, fontSize: 10, margin: 8, hideOverlap: true, formatter: (value: string | number) => formatCompactAxis(Number(value)) },
+        },
+        yAxis: {
+          axisLabel: { ...axisLabel, fontSize: 10, margin: 8 },
+        },
+        series: [{ label: { distance: 5, fontSize: 9 } }],
+      },
     }],
   }), [data])
 

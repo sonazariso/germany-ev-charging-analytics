@@ -2,6 +2,27 @@
 
 ## Current Batch
 
+## Batch 48 — mobile chart readability corrections — 2026-11-10
+
+Result: `LOCAL_IMPLEMENTATION_VALIDATED; CANDIDATE_SYNC_VALIDATED; BROWSER_QA_UNVERIFIED`.
+
+Report 01’s Power Band Distribution and Equipment Status horizontal bar charts
+now have chart-local ECharts responsive overrides at widths up to 520px. The
+mobile configuration uses compact `k` axis labels, four approximate value-axis
+intervals, overlap suppression, tighter grid margins, and narrower category
+label geometry while retaining zero baselines, exact tooltips/data labels, all
+bars, existing colors, titles, and interactions. Desktop options remain the
+base configuration; the shared `EChart` component and other reports were not
+changed.
+
+The development `npm run check` and production build passed. The sanitized
+candidate was synchronized and passed its checks, Pages-base build, artifact
+allow-list, static privacy scan, and national reconciliation checks. The
+computer-use browser host was unavailable, so 320px, 390px, 430px, desktop,
+Console, and real-device visual QA remain open and are not claimed. No source
+workbook, aggregation, KPI formula, dependency, remote, upload, push, or
+deployment changed.
+
 ## Batch 47 — QA corrections — 2026-11-09
 
 Result: `LOCAL_QA_CORRECTIONS_VALIDATED; CANDIDATE_SYNC_VALIDATED`.

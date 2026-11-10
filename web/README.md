@@ -1,5 +1,13 @@
 # Germany EV Charging Analytics — web dashboard
 
+This is the Batch 48 mobile-readability update to the Report 01 frontend. The
+Power Band Distribution and Equipment Status charts use local responsive
+ECharts options at widths up to 520px: compact `k` value-axis labels, fewer
+ticks, overlap suppression, and adjusted chart margins. Exact tooltip/data
+labels, zero baselines, source data, KPI values, and interactions are
+unchanged. Browser visual QA for the requested widths was unavailable in this
+session.
+
 This is the Batch 47 React/TypeScript/Vite implementation of the approved
 five-report executive overview plus one unnumbered quality section:
 

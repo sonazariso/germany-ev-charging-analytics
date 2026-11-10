@@ -69,6 +69,18 @@ the first content below the navigation.
   The table header scrolls naturally with the bounded region so no browser-
   specific sticky-header paint artifact can obscure values.
 
+### Batch 48 mobile chart readability
+
+The National Summary lower horizontal charts retain the desktop composition and
+use chart-local ECharts media overrides at widths up to 520px. Power Band
+Distribution and Equipment Status use compact numerical `k` ticks, reduced
+value-axis density, overlap suppression, tighter grid margins, and mobile-safe
+label spacing. Category names remain wrapped/readable, exact tooltip and bar
+labels remain unchanged, and both axes retain a meaningful zero baseline. The
+small `In Wartung` category remains a 20-record value with its existing minimum
+readable bar height; it is not scaled to suggest parity with 117,642 operating
+records.
+
 ### Batch 25.1 compact layout standard
 
 - The shared shell reserves the 54 px desktop navigation bar and uses compact
@@ -106,9 +118,11 @@ history uses a zero baseline with meaningful `0`, `0.5M`, `1.0M`, `1.5M`,
 
 The lower row contains the horizontal power-band comparison and the current
 equipment-status breakdown. Both charts use zero-based axes and explicit
-numeric labels. The status chart preserves the exact `In Wartung` label and
-the visible value `20`; the small category is given a minimum readable bar
-height and a separate callout, without implying uptime.
+numeric labels. At narrow widths, the numeric axis switches to compact `k`
+notation and fewer ticks so labels remain legible. The status chart preserves
+the exact `In Wartung` label and the visible value `20`; the small category is
+given a minimum readable bar height and a separate callout, without implying
+uptime or exaggerating its scale.
 
 ## Page 2 — Geographic View
 

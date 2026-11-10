@@ -2,6 +2,20 @@
 
 This changelog records project milestones and local repository changes. Historical Batch 01–03 entries describe work evidenced by local reports; they do not imply historical Git commits or inferred dates.
 
+## 2026-11-10 — Batch 48 mobile chart readability corrections
+
+- Added chart-local responsive ECharts options for Report 01’s Power Band
+  Distribution and Equipment Status charts: compact `k` axis labels, reduced
+  mobile tick density, overlap suppression, adjusted grid margins, and safe
+  label spacing at widths up to 520px.
+- Preserved the desktop configuration, exact tooltip and data-label values,
+  zero baselines, equipment-versus-point grain, the 20-record maintenance
+  scale, colors, titles, and existing interactions. No shared chart defaults,
+  source data, aggregation, KPI formulas, or dependencies changed.
+- Passed development and sanitized-candidate checks/builds, artifact/privacy
+  validation, and reconciliation checks. Browser visual QA was unavailable in
+  this session and remains explicitly open; no push or deployment occurred.
+
 ## 2026-11-09 — Batch 47 QA corrections
 
 - Corrected Report 05 interval presentation so the selected comparison window

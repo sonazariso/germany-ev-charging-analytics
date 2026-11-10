@@ -2,6 +2,19 @@
 
 ## Status and boundary
 
+### Batch 48 mobile chart readability corrections — 2026-11-10
+
+Report 01’s Power Band Distribution and Equipment Status charts keep their
+desktop ECharts options as the base and add chart-local `media` overrides for
+viewports up to 520px. The mobile override compacts numerical value-axis labels
+to `k` notation, requests fewer ticks, enables axis-label overlap suppression,
+and reduces the horizontal grid footprint while retaining readable category
+labels and the exact tooltip/data-label formatters. The shared `EChart`
+component and other chart defaults remain unchanged. Browser visual QA could
+not be run because the computer-use browser host was unavailable; this batch
+does not claim 320px, 390px, 430px, desktop, Console, or real-device visual
+success.
+
 ### Batch 46 sanitized candidate — 2026-11-09
 
 The independent local candidate at
@@ -101,7 +114,9 @@ flowchart LR
   loading/error states, base-aware brand mark, source-date footer and page
   routing. The active shell has no image hero/banner.
 - `web/src/pages/NationalSummary.tsx` renders the national cards, interactive
-  power-band mix, KBA stock history, and equipment status view.
+  power-band mix, KBA stock history, and equipment status view. Its two
+  horizontal lower charts own their mobile-only value-axis readability
+  overrides; these are deliberately not shared defaults.
 - `web/src/pages/GeographicView.tsx` renders the local 16-state map, ranking,
   comparison table, BEV-penetration chart, historical BBSR district drill-down
   and cross-panel selection state. Districts use no geometry.

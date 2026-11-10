@@ -1,5 +1,16 @@
 # Web dashboard user guide
 
+## Batch 48 mobile chart readability — 2026-11-10
+
+On narrow screens, the Report 01 Power Band Distribution and Equipment Status
+charts use compact `k` value-axis labels and fewer ticks. Category names remain
+available beside the bars, while tooltips and bar-end labels retain exact
+counts. The change is presentation-only: source dates, equipment-versus-point
+grain, zero baselines, KPI values, colors, titles, and interactions are
+unchanged. Interactive visual validation at 320px, 390px, 430px, and desktop
+could not be completed in this session because the browser host was
+unavailable.
+
 ## Batch 47 QA-corrected candidate status — 2026-11-09
 
 The local release candidate contains six numbered reports and the unnumbered
@@ -45,7 +56,10 @@ The four bands total exactly 211,253 point slots. Select a donut segment, bar,
 or legend button to highlight a band; selection changes emphasis only and does
 not filter or change totals. The KBA history contains 33 dated observations of
 registered BEV/PHEV passenger-car stock. The equipment-status chart keeps the
-small `In Wartung` category visible; it is not a live availability measure.
+small `In Wartung` category visible; it is not a live availability measure. On
+narrow screens, its value axis uses compact `k` ticks and reduced density, but
+the exact `20` tooltip/bar label and the 117,642 operating-record scale remain
+unchanged.
 
 ## Geographic View
 
