@@ -1,5 +1,15 @@
 # Web dashboard user guide
 
+## Batch 51 Report 05 form accessibility — 2026-11-11
+
+The Report 05 State selector, Comparison window selector, and ranking Metric
+selector retain their existing visible labels and interaction behavior while
+now exposing stable form identifiers and names. Selecting a state, choosing
+Jan → Apr / Apr → Jul / Jan → Jul, changing the ranking metric, and using
+Reset work through the same controls and values. Browser/Console checks at
+320×844 and 390×844 could not be completed because the browser host was
+unavailable; no visual or clean-refresh Chrome Issues PASS is claimed.
+
 ## Batch 50 Report 05 mobile axes — 2026-11-11
 
 On narrow screens, Report 05’s `State Growth Ranking` and `BEV Penetration

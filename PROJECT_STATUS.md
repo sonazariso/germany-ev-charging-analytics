@@ -2,6 +2,31 @@
 
 ## Current Batch
 
+## Batch 51 — Report 05 form accessibility / Chrome Issues — 2026-11-11
+
+Result: `LOCAL_IMPLEMENTATION_VALIDATED; CANDIDATE_SYNC_VALIDATED; BROWSER_QA_UNVERIFIED; RELEASE_NO_GO`.
+
+The three existing native selectors on `#ev-adoption` now have stable unique
+`id`/`name` pairs: `ev-adoption-state`, `ev-adoption-window`, and
+`ev-adoption-metric`. Each remains inside its existing visible `<label>`, so
+the implicit label association, selected values, state handlers, filtering,
+period logic, reset behavior, charts, table, KPIs, layout, CSS, ECharts
+`5.6.0`, and privacy boundary are unchanged. The Report 05 contract test now
+checks that each expected pair occurs once and that the three IDs and names
+are unique. No DOM-rendering dependency was added because the current test
+stack has no DOM renderer.
+
+Development and candidate checks, root and Pages-base production builds,
+candidate artifact allow-list, static privacy scan, Report 04/05/07
+reconciliation, and root/Pages-base HTTP smoke passed. The browser access host
+was unavailable, so 320×844 and 390×844 keyboard/mouse, Reset, clean-refresh
+Chrome Issues, screenshot, and Console QA are `NOT VERIFIED`. The residual
+`new-tab-page` navigation-chain warning is browser-level and remains out of
+project scope. Release remains `NO-GO` pending owner browser QA and approval.
+
+Development implementation commit: `36e5dd7c4b88d80fbb54494df7df99a666761695`.
+Sanitized candidate implementation commit: `7710e203cea3cd696487020f1fde7bbe9e1de737`.
+
 ## Batch 50 — Report 05 mobile axes — 2026-11-11
 
 Result: `LOCAL_IMPLEMENTATION_VALIDATED; CANDIDATE_SYNC_VALIDATED; BROWSER_QA_UNVERIFIED`.

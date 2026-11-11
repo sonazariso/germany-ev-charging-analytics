@@ -1,5 +1,12 @@
 # Germany EV Charging Analytics — web dashboard
 
+Batch 51 adds stable unique `id`/`name` attributes to the three existing
+Report 05 selectors (state, comparison window, and ranking metric). Their
+wrapped labels, values, handlers, reset behavior, layout, charts, KPIs, and
+data contracts are unchanged. The Report 05 check verifies the exact pairs and
+uniqueness without adding a DOM-test dependency. Browser/Console QA at 320px
+and 390px remains unverified because the browser host was unavailable.
+
 This is the Batch 48 mobile-readability update to the Report 01 frontend. The
 Power Band Distribution and Equipment Status charts use local responsive
 ECharts options at widths up to 520px: compact `k` value-axis labels, fewer

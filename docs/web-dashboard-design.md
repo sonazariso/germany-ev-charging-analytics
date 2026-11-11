@@ -104,6 +104,15 @@ readable state-label column. Zero and
 valid negative values remain represented, while exact tooltips and bar-end
 values remain available. Browser and Console validation remains open.
 
+### Batch 51 Report 05 form accessibility
+
+Report 05’s existing State, Comparison window, and Metric native selects now
+have stable unique identifiers and form names. Their visible labels continue
+to wrap the controls, so keyboard and pointer behavior, selected values,
+reset, spacing, and visual styling are unchanged. This is an accessibility
+metadata correction only; no chart, data, KPI, layout, or CSS change was made.
+Browser/Console validation at 320×844 and 390×844 remains `NOT VERIFIED`.
+
 ### Batch 25.1 compact layout standard
 
 - The shared shell reserves the 54 px desktop navigation bar and uses compact

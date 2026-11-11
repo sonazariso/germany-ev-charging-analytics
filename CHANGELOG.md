@@ -2,6 +2,21 @@
 
 This changelog records project milestones and local repository changes. Historical Batch 01–03 entries describe work evidenced by local reports; they do not imply historical Git commits or inferred dates.
 
+## 2026-11-11 — Batch 51 Report 05 form accessibility
+
+- Added stable unique `id` and meaningful `name` attributes to Report 05’s
+  existing State, Comparison window, and Metric selectors. The selectors keep
+  their wrapped visible labels, selected values, handlers, reset behavior,
+  layout, charts, KPIs, data contracts, and ECharts `5.6.0` unchanged.
+- Added a dependency-free Report 05 source contract that checks the exact
+  three `id`/`name` pairs and their uniqueness; no DOM-test dependency was
+  added because the current stack has no DOM renderer.
+- Development/candidate checks and builds, Pages-base build, artifact/privacy/
+  reconciliation/HTTP validation passed. Browser/Console QA is unverified
+  because the browser host is unavailable; the residual `new-tab-page`
+  navigation warning is browser-level and out of scope. Release remains
+  `NO-GO` pending owner browser QA/approval. No push or deployment occurred.
+
 ## 2026-11-11 — Batch 50 Report 05 mobile axes
 
 - Corrected the approved Report 05 mobile X-axis defects in both `State Growth

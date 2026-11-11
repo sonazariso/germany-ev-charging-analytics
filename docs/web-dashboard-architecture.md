@@ -2,6 +2,19 @@
 
 ## Status and boundary
 
+### Batch 51 Report 05 form accessibility — 2026-11-11
+
+The three existing native selectors in `EvAdoptionView.tsx` now expose stable
+unique `id`/`name` pairs for state, comparison window, and ranking metric. They
+remain wrapped by their existing visible labels, preserving implicit label
+association without redundant ARIA or markup restructuring. The dependency-free
+Report 05 contract test checks the three exact pairs and uniqueness from the
+source; no DOM-rendering dependency was introduced. Values, handlers, reset and
+period behavior, chart/table/KPI contracts, CSS, ECharts `5.6.0`, and the
+privacy boundary remain unchanged. Browser/Console QA is not claimed because
+the browser host was unavailable; the `new-tab-page` navigation warning is a
+browser-level residual outside project scope.
+
 ### Batch 50 Report 05 mobile axes — 2026-11-11
 
 Report 05’s `State Growth Ranking` and `BEV Penetration Change` charts retain
