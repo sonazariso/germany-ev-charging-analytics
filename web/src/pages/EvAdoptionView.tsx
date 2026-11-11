@@ -129,6 +129,47 @@ function buildValueAxisBounds(values: Array<number | null>, positivePadding = 1.
   return min === 0 && max === 0 ? { min: 0, max: 1 } : { min, max }
 }
 
+function formatCompactAxis(value: number) {
+  if (!Number.isFinite(value)) return ''
+  const absolute = Math.abs(value)
+  if (absolute >= 1_000_000) return `${(value / 1_000_000).toFixed(absolute >= 10_000_000 ? 0 : 1).replace(/\.0$/, '')}M`
+  if (absolute >= 1_000) return `${(value / 1_000).toFixed(absolute >= 100_000 ? 0 : 1).replace(/\.0$/, '')}k`
+  return String(value)
+}
+
+function formatPercentagePointAxis(value: number) {
+  if (!Number.isFinite(value)) return ''
+  if (Math.abs(value) < 0.0001) return '0'
+  return `${value.toFixed(Math.abs(value) < 10 ? 1 : 0).replace(/\.0$/, '')} pp`
+}
+
+function niceAxisInterval(span: number, targetSegments: number) {
+  const roughInterval = span / targetSegments
+  const exponent = Math.floor(Math.log10(roughInterval))
+  const magnitude = 10 ** exponent
+  const normalized = roughInterval / magnitude
+  const factor = normalized < 1.5 ? 1 : normalized < 2.5 ? 2 : normalized < 4 ? 3 : normalized < 7 ? 5 : 10
+  return factor * magnitude
+}
+
+function roundAxisNumber(value: number) {
+  return Number(value.toFixed(12))
+}
+
+function buildMobileValueAxis(values: Array<number | null>, positivePadding = 1.12, targetSegments = 3) {
+  const bounds = buildValueAxisBounds(values, positivePadding)
+  const span = bounds.max - bounds.min
+  if (!Number.isFinite(span) || span <= 0) return { min: 0, max: 1, interval: 0.5 }
+
+  // The interval is explicit because ECharts splitNumber is only an
+  // approximate hint. The default gives four labels through 520px; the
+  // narrowest band requests two segments and three labels.
+  const interval = roundAxisNumber(niceAxisInterval(span, targetSegments))
+  const min = bounds.min < 0 ? Math.floor(bounds.min / interval) * interval : 0
+  const max = bounds.max > 0 ? Math.ceil(bounds.max / interval) * interval : 0
+  return { min: roundAxisNumber(min), max: roundAxisNumber(max), interval }
+}
+
 function buildProfiles(rows: EvAdoptionRow[]): AdoptionProfile[] {
   const byKey = new Map(rows.map((row) => [`${row.stateName}|${row.kbaReferenceDate}`, row]))
   const stateNames = [...new Set(rows.map((row) => row.stateName))]
@@ -344,6 +385,8 @@ export function EvAdoptionView({ data }: EvAdoptionViewProps) {
   const rankingOption = useMemo(() => {
     const values = rankingRows.map((row) => metricValue(row, rankingMetric))
     const axisBounds = buildValueAxisBounds(values)
+    const mobileAxis = buildMobileValueAxis(values, 1.12, 3)
+    const narrowAxis = buildMobileValueAxis(values, 1.12, 2)
     return {
       animationDuration: 300,
       textStyle: chartTextStyle,
@@ -356,12 +399,45 @@ export function EvAdoptionView({ data }: EvAdoptionViewProps) {
       xAxis: { type: 'value', min: axisBounds.min, max: axisBounds.max, axisLine: { lineStyle: { color: colors.grid } }, axisTick: { show: false }, axisLabel: { ...axisLabel, formatter: (value: number) => rankingMetric === 'bevAbsolute' || rankingMetric === 'phevAbsolute' ? formatCount(value) : rankingMetric === 'penetration' ? `${value.toFixed(1)} pp` : `${value.toFixed(0)}%` }, splitLine },
       yAxis: { type: 'category', inverse: true, data: rankingRows.map((row) => row.stateName), axisLine: { show: false }, axisTick: { show: false }, axisLabel: { ...axisLabel, width: 145, overflow: 'truncate' } },
       series: [{ name: rankingLabels[rankingMetric], type: 'bar', barWidth: 13, data: rankingRows.map((row) => ({ name: row.stateName, value: metricValue(row, rankingMetric), itemStyle: { color: row.stateName === selectedState ? colors.deepForest : colors.sage, opacity: selectedState === null || row.stateName === selectedState ? 1 : 0.35, borderRadius: [0, 4, 4, 0] } })), label: { show: true, position: 'right', distance: 7, color: colors.deepForest, fontSize: 9, formatter: (params: Record<string, unknown>) => formatRankingValue(rankingMetric, Number(params.value)) } }],
+      media: [{
+        query: { maxWidth: 520 },
+        option: {
+          grid: { left: 132, right: 48, top: 12, bottom: 28 },
+          xAxis: {
+            min: mobileAxis.min,
+            max: mobileAxis.max,
+            interval: mobileAxis.interval,
+            axisLabel: {
+              ...axisLabel,
+              fontSize: 9,
+              margin: 8,
+              hideOverlap: true,
+              formatter: (value: number) => rankingMetric === 'bevAbsolute' || rankingMetric === 'phevAbsolute'
+                ? formatCompactAxis(value)
+                : rankingMetric === 'penetration'
+                  ? formatPercentagePointAxis(value)
+                  : `${value.toFixed(0)}%`,
+            },
+          },
+          yAxis: { axisLabel: { ...axisLabel, fontSize: 10, width: 120, overflow: 'truncate' } },
+          series: [{ label: { distance: 4, fontSize: 9 } }],
+        },
+      }, {
+        query: { maxWidth: 360 },
+        option: {
+          grid: { left: 116, right: 36, top: 12, bottom: 28 },
+          xAxis: { min: narrowAxis.min, max: narrowAxis.max, interval: narrowAxis.interval },
+          yAxis: { axisLabel: { ...axisLabel, fontSize: 9, width: 104, overflow: 'truncate' } },
+        },
+      }],
     }
   }, [rankingMetric, rankingRows, selectedState])
 
   const penetrationOption = useMemo(() => {
     const rows = [...periodRows].sort((left, right) => (right.bevPenetrationChangePp ?? -Infinity) - (left.bevPenetrationChangePp ?? -Infinity))
     const axisBounds = buildValueAxisBounds(rows.map((row) => row.bevPenetrationChangePp), 1.18)
+    const mobileAxis = buildMobileValueAxis(rows.map((row) => row.bevPenetrationChangePp), 1.18, 3)
+    const narrowAxis = buildMobileValueAxis(rows.map((row) => row.bevPenetrationChangePp), 1.18, 2)
     return {
       animationDuration: 300,
       textStyle: chartTextStyle,
@@ -377,15 +453,22 @@ export function EvAdoptionView({ data }: EvAdoptionViewProps) {
       media: [{
         query: { maxWidth: 520 },
         option: {
-          grid: { left: 150, right: 56, top: 12, bottom: 28 },
+          grid: { left: 132, right: 48, top: 12, bottom: 28 },
           xAxis: {
-            splitNumber: 2,
-            axisLabel: { ...axisLabel, fontSize: 9, margin: 8, hideOverlap: true, formatter: (value: number) => `${value.toFixed(1)} pp` },
+            min: mobileAxis.min,
+            max: mobileAxis.max,
+            interval: mobileAxis.interval,
+            axisLabel: { ...axisLabel, fontSize: 9, margin: 8, hideOverlap: true, formatter: formatPercentagePointAxis },
           },
-          yAxis: {
-            axisLabel: { ...axisLabel, fontSize: 10, width: 138, overflow: 'truncate' },
-          },
+          yAxis: { axisLabel: { ...axisLabel, fontSize: 10, width: 120, overflow: 'truncate' } },
           series: [{ label: { distance: 4, fontSize: 9 } }],
+        },
+      }, {
+        query: { maxWidth: 360 },
+        option: {
+          grid: { left: 116, right: 36, top: 12, bottom: 28 },
+          xAxis: { min: narrowAxis.min, max: narrowAxis.max, interval: narrowAxis.interval },
+          yAxis: { axisLabel: { ...axisLabel, fontSize: 9, width: 104, overflow: 'truncate' } },
         },
       }],
     }

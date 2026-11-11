@@ -91,6 +91,19 @@ The 16 state bars, colors, title, controls, and desktop layout remain
 unchanged. Browser and Console validation for the requested viewports remains
 open because the browser host was unavailable.
 
+### Batch 50 Report 05 mobile axis corrections
+
+The Report 05 `State Growth Ranking` and `BEV Penetration Change` horizontal
+bar charts keep their desktop options unchanged. Their chart-local responsive
+media options now round mobile axis bounds to explicit readable intervals from
+the current metric range, use compact count or percentage-point labels, and
+retain `hideOverlap` only as a secondary safeguard. The normal mobile band
+shows three segments/four sparse numeric positions; the chart-width band
+through 360px shows two segments/three positions and a narrower but still
+readable state-label column. Zero and
+valid negative values remain represented, while exact tooltips and bar-end
+values remain available. Browser and Console validation remains open.
+
 ### Batch 25.1 compact layout standard
 
 - The shared shell reserves the 54 px desktop navigation bar and uses compact

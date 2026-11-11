@@ -1,5 +1,17 @@
 # Web dashboard user guide
 
+## Batch 50 Report 05 mobile axes — 2026-11-11
+
+On narrow screens, Report 05’s `State Growth Ranking` and `BEV Penetration
+Change` charts use explicit sparse value-axis intervals derived from the
+displayed metric range. Count axes use compact labels such as `10k`; the
+penetration chart retains readable `pp` labels. Zero and valid negative values
+remain represented, while tooltips and bar-end labels retain exact values and
+all 16 states remain available. The state selector, Jan → Apr, Apr → Jul and
+Jan → Jul comparison windows, highlighting, and Reset behavior are unchanged.
+Browser and Console checks at 320px, 390×844, 430px, and desktop could not be
+completed because the browser host was unavailable.
+
 ## Batch 49 Report 05 mobile axis readability — 2026-11-10
 
 On narrow screens, Report 05’s `BEV Penetration Change` chart uses fewer

@@ -2,6 +2,22 @@
 
 This changelog records project milestones and local repository changes. Historical Batch 01–03 entries describe work evidenced by local reports; they do not imply historical Git commits or inferred dates.
 
+## 2026-11-11 — Batch 50 Report 05 mobile axes
+
+- Corrected the approved Report 05 mobile X-axis defects in both `State Growth
+  Ranking` and `BEV Penetration Change`. Chart-local ECharts media options now
+  use compact count/percentage-point labels, explicit rounded mobile bounds and
+  intervals, sparse ticks, overlap suppression, and narrower grid geometry at
+  chart widths through 520px and 360px.
+- Preserved zero baselines for nonnegative metrics, valid negative values,
+  exact tooltips/bar-end labels, all 16 states, ranking/order, state selection,
+  all three comparison windows, reset behavior, KPI/data contracts, ECharts
+  `5.6.0`, and the unchanged desktop base options.
+- Development and sanitized-candidate check/build, Pages-base build,
+  artifact/privacy/HTTP validation, and KPI reconciliation passed.
+  Browser/Console/real-device QA is unverified because the browser host is
+  unavailable. No push or deployment occurred.
+
 ## 2026-11-10 — Batch 49 Report 05 mobile axis readability
 
 - Corrected the confirmed narrow-screen X-axis overlap in Report 05’s `BEV

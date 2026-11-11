@@ -2,6 +2,35 @@
 
 ## Current Batch
 
+## Batch 50 — Report 05 mobile axes — 2026-11-11
+
+Result: `LOCAL_IMPLEMENTATION_VALIDATED; CANDIDATE_SYNC_VALIDATED; BROWSER_QA_UNVERIFIED`.
+
+Report 05’s `State Growth Ranking` and `BEV Penetration Change` charts now
+derive explicit mobile value-axis intervals from their displayed data range.
+Through 520px, the charts use compact count/percentage-point labels, rounded
+mobile bounds, three readable segments (four sparse tick positions), overlap
+suppression, and tighter chart grids. At chart widths up to 360px, the value
+axis is reduced to two segments and the state-label column is narrowed without
+changing the 16-row
+scope. The ranking axis remains zero-based for nonnegative metrics and keeps
+valid negative values visible; penetration keeps the `pp` unit and the same
+negative-aware bounds.
+
+The Batch 49 `maxWidth: 520` rule was active in ECharts in principle, but its
+`splitNumber` value was only an approximate tick-density hint. Because the
+axis had explicit padded bounds, ECharts could still choose a dense interval;
+`hideOverlap` was only a post-layout fallback. Batch 50 makes the interval and
+mobile bounds explicit and adds the previously uncovered ranking chart. Exact
+tooltips/bar-end labels, sorting, state selection, comparison windows, reset,
+prepared values, KPI definitions, dependencies, and desktop base options are
+unchanged.
+
+Development and sanitized-candidate checks/builds pass, including the Pages
+base build, artifact allow-list, static privacy scan, KPI reconciliation, and
+local HTTP smoke. Browser access is unavailable in this session, so no visual
+PASS is claimed for the requested viewports.
+
 ## Batch 49 — Report 05 mobile axis readability — 2026-11-10
 
 Result: `LOCAL_IMPLEMENTATION_VALIDATED; CANDIDATE_SYNC_VALIDATED; BROWSER_QA_UNVERIFIED`.

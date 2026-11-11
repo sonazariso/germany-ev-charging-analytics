@@ -119,6 +119,25 @@ negative change is present, the axis bounds retain zero and pad below that
 value so the bar is not clipped. This is a presentation-only correction; the
 16-state rows, formulas, denominators, and controls are unchanged.
 
+## Batch 50 mobile axis corrections
+
+The `State Growth Ranking` and `BEV Penetration Change` charts use chart-local
+responsive value-axis options through 520px. The mobile axis interval is
+calculated from the displayed values and the padded presentation bounds, then
+rounded so ECharts receives explicit `min`, `max`, and `interval` values. The
+normal mobile chart uses three segments/four sparse tick positions; at chart
+widths up to 360px it uses two segments/three positions and a smaller grid
+footprint. Counts use compact
+labels such as `10k` and `20k`; penetration changes retain the `pp` unit with
+labels such as `0`, `0.2 pp`, and `0.4 pp` when that interval fits the data.
+
+The existing zero-baseline rule for all-nonnegative rankings remains in force,
+and a valid negative value expands the lower bound below zero rather than being
+clipped. This is presentation-only: prepared values, formulas, denominators,
+16-state scope, ranking order, exact tooltips/bar-end labels, and controls are
+unchanged. The explicit interval is required because ECharts `splitNumber` is
+approximate and `hideOverlap` alone does not guarantee a sparse axis.
+
 ## Interpretation boundary
 
 The KBA measures are aggregate registered stock. Report 05 must not use stock

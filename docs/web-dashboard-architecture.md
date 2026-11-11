@@ -2,6 +2,19 @@
 
 ## Status and boundary
 
+### Batch 50 Report 05 mobile axes — 2026-11-11
+
+Report 05’s `State Growth Ranking` and `BEV Penetration Change` charts retain
+their desktop ECharts options as the base and own chart-local responsive media
+overrides through 520px. The mobile options calculate explicit rounded
+`min`/`max`/`interval` values from the current chart data instead of relying
+only on the approximate `splitNumber` hint. They use compact count and `pp`
+formatters, three segments/four sparse labels through 520px, two segments at
+chart widths up to 360px, overlap suppression, and tighter state-label/grid geometry. The
+shared `EChart` component, data preparation, ranking values, and other reports
+remain unchanged. Browser, Console, and real-device QA are not claimed because
+the browser host was unavailable.
+
 ### Batch 49 Report 05 mobile axis readability — 2026-11-10
 
 Report 05’s `BEV Penetration Change` chart retains its desktop ECharts option
