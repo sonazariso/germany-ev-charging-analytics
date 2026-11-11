@@ -517,8 +517,8 @@ export function EvAdoptionView({ data }: EvAdoptionViewProps) {
       </div>
 
       <section className="adoption-controls" aria-label="Regional adoption controls">
-        <label className="adoption-control"><span>State selector</span><select value={selectedState ?? ''} onChange={(event) => setSelectedState(event.target.value || null)}><option value="">All 16 federal states</option>{profiles.map((profile) => <option key={profile.stateName} value={profile.stateName}>{profile.stateName}</option>)}</select></label>
-        <label className="adoption-control"><span>Comparison window</span><select value={selectedPeriod} onChange={(event) => setSelectedPeriod(event.target.value as PeriodKey)}>{Object.entries(periodDefinitions).map(([key, definition]) => <option key={key} value={key}>{definition.label}</option>)}</select></label>
+        <label className="adoption-control"><span>State selector</span><select id="ev-adoption-state" name="ev-adoption-state" value={selectedState ?? ''} onChange={(event) => setSelectedState(event.target.value || null)}><option value="">All 16 federal states</option>{profiles.map((profile) => <option key={profile.stateName} value={profile.stateName}>{profile.stateName}</option>)}</select></label>
+        <label className="adoption-control"><span>Comparison window</span><select id="ev-adoption-window" name="ev-adoption-window" value={selectedPeriod} onChange={(event) => setSelectedPeriod(event.target.value as PeriodKey)}>{Object.entries(periodDefinitions).map(([key, definition]) => <option key={key} value={key}>{definition.label}</option>)}</select></label>
         {selectedState && <button type="button" className="button button--quiet adoption-control__clear" onClick={() => setSelectedState(null)}>Clear state</button>}
         <button type="button" className="button adoption-control__reset" onClick={resetControls}><RotateCcw size={13} aria-hidden="true" /> Reset controls</button>
       </section>
@@ -541,7 +541,7 @@ export function EvAdoptionView({ data }: EvAdoptionViewProps) {
       </div>
 
       <div className="dashboard-grid dashboard-grid--adoption-secondary">
-        <ChartCard title="State growth ranking" subtitle={`${period.label} · ${rankingLabels[rankingMetric]}`} className="chart-card--adoption-ranking" actions={<label className="adoption-inline-control"><span>Metric</span><select value={rankingMetric} onChange={(event) => setRankingMetric(event.target.value as RankingMetric)}>{Object.entries(rankingLabels).map(([key, label]) => <option key={key} value={key}>{label}</option>)}</select></label>} note="Click a bar to select a state. Contribution uses the change in the 16-state BEV total as its denominator.">
+        <ChartCard title="State growth ranking" subtitle={`${period.label} · ${rankingLabels[rankingMetric]}`} className="chart-card--adoption-ranking" actions={<label className="adoption-inline-control"><span>Metric</span><select id="ev-adoption-metric" name="ev-adoption-metric" value={rankingMetric} onChange={(event) => setRankingMetric(event.target.value as RankingMetric)}>{Object.entries(rankingLabels).map(([key, label]) => <option key={key} value={key}>{label}</option>)}</select></label>} note="Click a bar to select a state. Contribution uses the change in the 16-state BEV total as its denominator.">
           <EChart option={rankingOption} height={430} ariaLabel={`Horizontal bar chart ranking federal states by ${rankingLabels[rankingMetric]}`} onEvents={{ click: chooseStateFromChart }} />
         </ChartCard>
         <ChartCard title="BEV penetration change" subtitle={`${period.label} · percentage-point change using each period’s passenger-car denominator`} className="chart-card--adoption-penetration" note="Penetration is BEV registered stock divided by registered passenger-car stock; a percentage-point change is not a percent growth rate.">

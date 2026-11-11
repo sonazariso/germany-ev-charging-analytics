@@ -4,7 +4,9 @@ import { fileURLToPath } from 'node:url'
 
 const scriptDir = resolve(fileURLToPath(new URL('.', import.meta.url)))
 const dashboardPath = join(scriptDir, '..', 'public', 'data', 'dashboard.json')
+const adoptionViewPath = join(scriptDir, '..', 'src', 'pages', 'EvAdoptionView.tsx')
 const dashboard = JSON.parse(await readFile(dashboardPath, 'utf8'))
+const adoptionViewSource = await readFile(adoptionViewPath, 'utf8')
 const rows = dashboard.evAdoption
 const dates = ['2026-01-01', '2026-04-01', '2026-07-01']
 const states = [
@@ -28,6 +30,19 @@ function safePercentageChange(current, previous) {
 
 function sum(date, field) {
   return rows.filter((row) => row.kbaReferenceDate === date).reduce((total, row) => total + row[field], 0)
+}
+
+const expectedControlAttributes = [
+  ['ev-adoption-state', 'ev-adoption-state'],
+  ['ev-adoption-window', 'ev-adoption-window'],
+  ['ev-adoption-metric', 'ev-adoption-metric'],
+]
+const selectMarkup = adoptionViewSource.match(/<select\b[^>]*>/g) ?? []
+assertEqual(new Set(expectedControlAttributes.map(([id]) => id)).size, 3, 'Report 05 control id uniqueness')
+assertEqual(new Set(expectedControlAttributes.map(([, name]) => name)).size, 3, 'Report 05 control name uniqueness')
+for (const [id, name] of expectedControlAttributes) {
+  const occurrences = selectMarkup.filter((markup) => markup.includes(`id="${id}"`) && markup.includes(`name="${name}"`))
+  assertEqual(occurrences.length, 1, `Report 05 ${id} id/name contract`)
 }
 
 assertEqual(rows.length, 48, 'Report 05 row count')
