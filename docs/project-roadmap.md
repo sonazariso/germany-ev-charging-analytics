@@ -1,0 +1,461 @@
+# Project roadmap
+
+## BBSR strict validation policy
+
+The BBSR final model is `VERIFIED — IMPLEMENTED AND RUNTIME-VALIDATED` for the
+approved 2025 source snapshot.
+No rounding, truncation, approximation, tolerance-based reconciliation, or
+silent numeric repair is permitted. Municipality and district `fl25` values
+remain independent source facts, original source text stays in RAW, and typed
+conversion requires proof of exact preservation. The earlier four-decimal
+comparison is historical evidence only and is not a final-model rule.
+
+Status as of 2026-11-27 UTC.
+
+| Workstream | Status | Next gate |
+|---|---|---|
+| BNetzA/KBA XML-first reader and RAW loader | PASS | Maintain the validated contract |
+| SchemaTest full original-source import | PASS and closed | Preserve the report; do not rerun |
+| Production BNetzA/KBA RAW import | PASS and closed | Preserve live report and TLS exception evidence |
+| BBSR source review | PASS for source/RAW evidence; stage 02 technical PASS; stages 03–04 PASS; domain semantics pending | Preserve the source hash, inventory, complete domain export, and SSMS Stage 03/04 exports; review the corrected categorical mappings and obtain approval for the candidate typed model |
+| BBSR Stage 03 special-code validation | PASS (SSMS runtime verified) | Preserve the `40.csv` through `50.csv` evidence, exact `KGN2024` text domain, and source-field `99` distinction; no DDL/DML or source/model change is authorized |
+| BBSR Stage 04 source-lineage validation | PASS (SSMS runtime verified) | Preserve the `51.csv` through `64.csv` evidence, six-worksheet catalog, 23,178/23,154 RAW/Data coverage, source dates, and 10 Metadata + 4 Blank classification; typed promotion remains separate |
+| BBSR RAW schema migration and production import | PASS; `BBSR_IMPORT_RECONCILED` | Maintain the validated immutable RAW contract and source lineage |
+| BBSR municipality profiling and AGS join validation | PASS; complete for the two 2025 municipality worksheets | Preserve the validation scope; compare other attributes only under separate review; no BNetzA/KBA geographic join is approved |
+| BBSR population reconciliation | Stage 01 and typed numeric sidecars `PASS` | Preserve both independent municipality/district `fl25` values and exact differences; 131 district matches and 269 source-value differences remain distinct outcomes; the prior four-decimal comparison is historical evidence only and is not a final-model rule; do not treat aggregate evidence as row-level lineage validation or approval of a BNetzA/KBA geographic join |
+| BNetzA/BBSR municipality candidate matching | PASS; preliminary analysis documented for `Köln` and `Rhein-Erft-Kreis` only | Review 52 rows; validate postal/geographic evidence and approve any AGS assignment separately |
+| BNetzA equipment and coordinate profiling | PASS; verified for the Kerpen-Sindorf sample in the September 2026 BNetzA snapshot | Preserve row-level identifier evidence; do not deduplicate by coordinates or claim full-dataset ID uniqueness |
+| BNetzA/BBSR cross-source district KPI | PASS; verified at district grain for `Köln` and `Rhein-Erft-Kreis` | Preserve the explicit two-district mapping and 2025/2026 reference-date qualification; do not treat points per 1,000 residents or points per 100 km² as accessibility or adequacy measures |
+| Typed staging/Core/Power BI promotion | Review only | Separate downstream design and authorization |
+| BBSR analytical model final audit (current disposition) | VERIFIED — IMPLEMENTED AND RUNTIME-VALIDATED | Stage 01 `PASS`; Stage 02 technical safety `PASS` with domain semantics `PENDING_REVIEW`; Stages 03–06 `PASS (SSMS runtime verified)`; typed model is committed for SourceFileId 5 |
+
+The final implementation closeout below supersedes the earlier
+pre-implementation status notes in this roadmap.
+
+Current validation disposition: Stage 01 is `PASS`; Stage 02 technical safety
+is `PASS` with domain semantics `PENDING_REVIEW`; and Stages 03–06 are `PASS
+(SSMS runtime verified)`. The typed model is implemented and its source
+lineage, cardinality, exact text round-trip, numeric sidecars, reconciliation,
+and anti-double-counting checks are retained in the runtime reports.
+| BBSR field-level data-model review | VERIFIED — IMPLEMENTED AND RUNTIME-VALIDATED | Stage 02 coverage and candidate type safety are PASS; the committed three-table model and Stages 05–06 exactness/cardinality gates are retained; semantic domain interpretation remains documented as `PENDING_REVIEW` |
+
+The BBSR validation handoff is now explicitly phased. Pre-implementation
+scripts 01–04 are RAW-only and include the exact-one source identity gate,
+original-value `fl25` precision checks, source keys/cardinality, and a RAW
+double-counting assessment. Post-implementation scripts 05–06 are conditional
+on separate approval and creation of the proposed typed tables; their
+typed-to-RAW lineage, coverage, foreign-key, and materialized-table checks are
+not prerequisites that can be evaluated against absent tables.
+
+The targeted correction to `sql/bbsr_validation/01_fl25_precision_lossless.sql`
+now enforces strict lossless preservation. It adds exact source identity and
+full worksheet/control-lineage gates; the three `fl25` worksheet groups
+(`Administrativ` 10,949, `Gemeindereferenz (inkl. Kreise)` 10,949, and
+`Kreisreferenz` 400) must total exactly 22,298 Data rows. It profiles original
+RAW text before conversion, inspects decimal arithmetic result scales, keeps
+the original text in failure output, and reports exact district differences
+without rounding or tolerance. Its RAW membership check establishes district
+facts independently, distinguishes `NO_REGION` rows from genuine memberships,
+uses an `EXISTS` semi-join for safe totals, and reports naive row/population/
+area multiplication as expected membership evidence. This Stage 01 change has
+already been executed and validated with the retained `30.csv` through `32.csv`
+exports; stage 02 execution is recorded separately below, and no typed-table
+approval is claimed.
+
+The supplied strict stage-01 evidence (`sql/test/30.csv`, `31.csv`, `32.csv`,
+plus the SSMS source/worksheet screenshot) records `SourceFileId = 5`, 3/3
+worksheet groups `PASS`, 22,298 area source rows, zero NULL/blank values, zero
+numeric conversion failures, zero precision-loss failures, and
+`decimal(21,17) = PASS`. The exact district result is 400 rows: 131
+`EXACT_MATCH`, 269 `SOURCE_VALUES_DIFFER`, zero `INVALID_OR_MISSING`, with
+maximum absolute difference `0.00000000000020600`. The regional result is 856
+source rows, 391 genuine membership rows, 465 `NO_REGION` rows, 301 covered
+districts, 90 extra naive-join rows, population overcount `24934121`, and
+exact area overcount `66209.28000000000019600`. Record these separately as
+numeric preservation `PASS`, district comparison `131 MATCH / 269 SOURCE
+DIFFERENCES`, and RAW regional cardinality `PASS`; they do not authorize
+rounding, tolerance, source-value repair, or typed-table promotion.
+
+Validation stage 02 was then executed successfully. Evidence is retained in
+`sql/test/33.csv`, `sql/test/34.csv`, and `sql/test/35.csv`:
+
+| Stage 02 result | Status/value |
+|---|---|
+| Source version | `PASS`; `SourceFileId = 5` |
+| Field coverage | `PASS`; 250/250 positions |
+| Candidate type safety | `PASS`; 250/250 profiles |
+| Total source field occurrences | 1,851,358 |
+| NULL / non-NULL occurrences | 21,862 / 1,829,496 |
+| Explicit blank values | 0 |
+| Reported numeric conversion failures | 0 |
+| Distinct-value domain export | 156,461 rows |
+| Domain semantics | `PENDING_REVIEW`; all 250 profiles |
+
+The corrected source-domain mapping is part of the roadmap gate: `BWK_multi`
+is preserved as text, not Boolean; each municipality worksheet has 18 non-NULL
+values and 10,931 NULL values, including observed values `023`, `042`, and
+`259`. `PLZ_multi` retains `0`/`1` categorical values and `GZ22025` retains
+codes `1`/`4`; Boolean conversion requires documented semantic justification.
+No rounding, truncation, or tolerance rule is permitted for source numerics.
+Stage 02 candidate type safety is technical profiling evidence only; it does not
+prove shortened field-specific `nvarchar` widths or approve final SQL types.
+Exact MaxLength evidence and explicit user approval remain required.
+
+The BBSR implementation, migration result, production import, and review are recorded in
+[`docs/bbsr-source-review.md`](bbsr-source-review.md). It preserves all six
+worksheets and reuses the existing reader, loader, checkpoints, lineage, and
+reconciliation logic. The authoritative production report is
+[`reports/bbsr-import-production-postmigration-20261124.json`](../reports/bbsr-import-production-postmigration-20261124.json).
+It reports 23,178 actual BBSR RAW rows, six worksheets, 120 reconciled
+checkpoints, zero payload mismatches, duplicate coordinates, lineage failures,
+incomplete worksheets, or unknown commit outcomes. The historical failed
+import report remains preserved.
+
+The default original import scope remains exactly four workbooks; BBSR is a
+separate completed RAW scope. The final combined actual RAW counts are
+117,673 BNetzA, 62,181 KBA, and 23,178 BBSR, for 203,032 total RAW rows.
+The existing BNetzA/KBA counts and payload digests are unchanged before and
+after the BBSR write. Typed staging/Core/Power BI promotion remains a separate
+review and authorization gate.
+
+The completed BBSR field-level review is documented in
+[`docs/bbsr-target-model-design.md`](bbsr-target-model-design.md) and
+[`docs/bbsr-field-mapping.md`](bbsr-field-mapping.md). The proposal maps all
+250 tabular source fields to a candidate analytical disposition and preserves
+the metadata-only `Nutzungshinweise` sheet through existing control/RAW
+lineage. It proposes `BbsrMunicipality`, `BbsrDistrict`, and
+`BbsrDistrictRegionMembership` as three candidate tables. Stage 02 candidate
+type safety is `PASS`; domain semantics remain pending for all 250 profiles.
+No table is approved.
+
+### BBSR Stage 04 runtime evidence
+
+Stage 04 completed successfully in SSMS. The retained evidence comprises the
+14 result sets `sql/test/51.csv` through `sql/test/64.csv`, for `SourceFileId =
+5` and registered SHA-256
+`083f7740c3cf2d858c79482e63ca6c7e4680248c5bd6e207ebc9df6ede953525`.
+The SHA check confirms registry equality; it does not recompute the workbook
+SHA-256.
+
+| Stage 04 check | Result |
+|---|---|
+| Execution context and worksheet catalog | `PASS`; six expected and six actual worksheets, all ordinal/name pairs correct, no missing/unexpected worksheets or duplicate IDs/ordinals/names; all six catalog details pass |
+| RAW coverage and source shape | `PASS`; 23,178 RAW rows, 23,154 Data rows, six worksheets, no unexpected worksheet rows, 250 tabular positions, 150 physical RAW positional columns |
+| Source coordinates and lineage | `PASS`; zero coordinate duplicates, 23,178 RAW rows checked, all 15 reported lineage error indicators 0 |
+| Dates and row kinds | `PASS`; `Nutzungshinweise` has 14 rows (10 `Metadata`, 4 `Blank`) and all 14 have `ReferenceDate = 2025-12-31`; five tabular worksheets retain `ReferenceDate = NULL` |
+| Date evidence | `PASS`; `Gebietsstand 31.12.2025` / `2025-12-31` and `Stand 11.09.2026` / `2026-09-11` |
+| Metadata details and reconciliation | 2 date-evidence rows `PASS`; 8 unrelated descriptive rows are expected `REVIEW`; 17 `SourceRowKind` groups reconcile to 23,178 RAW rows |
+
+An older source-review note reported 15 metadata rows. That historical
+discrepancy is preserved, while the current 10 `Metadata` + 4 `Blank`
+classification is supported by the Stage 04 row-kind results, 14-row coverage,
+and all-14-row date checks. The current roadmap status is
+`VERIFIED — IMPLEMENTED AND RUNTIME-VALIDATED` for the approved source
+snapshot.
+
+The independent final audit is recorded in
+[`docs/bbsr-model-final-audit.md`](bbsr-model-final-audit.md). It confirms all
+250 header positions and the sufficiency of the three analytical grains. The
+audit corrections now document the exact comparison-only rules for
+`AAB_NAME`, `N2D_NAME`, and `AAV_NAME`; the observed `fl25` numeric boundary and
+candidate type; the source-preserving `KGN2024` interpretation; and explicit
+`99`/`999` no-region reporting semantics; the corrected Stage 03 regional
+counts and the complete ten-code `KGN2024` observed domain. The model remains `REVISE — AWAITING
+VALIDATION AND USER APPROVAL` because typed SQL lineage, cardinality,
+round-trip, domain-semantic approval, and cross-version checks remain pending.
+No
+DDL, ETL, or Power BI promotion is authorized by the audit.
+
+The completed municipality profiling milestone covers `Administrativ` and
+`Gemeindereferenz (inkl. Kreise)`. Each worksheet has 10,949 Data rows,
+10,949 distinct AGS values, 10,949 distinct ARS values, and zero missing or
+invalid AGS/ARS values. The live FULL OUTER JOIN on AGS returned 10,949 total
+joined rows, 10,949 matched municipalities, zero rows on either side only,
+and zero differing ARS values. This supports a one-to-one AGS join for these
+two 2025 source worksheets only. Other attributes were not compared, and no
+BNetzA/KBA geographic join is approved.
+
+The historical population reconciliation compared municipality-grain
+`Administrativ` rows with district-grain `Kreisreferenz` rows using exact
+`KRS2025` keys and `bev25` sums. Historical evidence showed zero population
+differences; area was compared after four-decimal reporting-scale. That
+historical area result is not an accepted final-model reconciliation rule;
+comparison rounding. Representative results include Köln, Stadt (1
+municipality; 1,025,523 population), Rhein-Erft-Kreis (10; 476,913),
+Rheinisch-Bergischer Kreis (8; 283,775), and Rhein-Sieg-Kreis (19; 603,456).
+This is an aggregate check only and does not establish row-level membership
+correctness, typed lineage, or a BNetzA/KBA geographic join.
+
+The verified preliminary BNetzA/BBSR municipality candidate matching analysis
+is limited to `Köln` and `Rhein-Erft-Kreis` and counts charging-equipment rows,
+not charging points. Across 1,904 rows, 1,852 are exact-name candidates,
+52 need review, there are zero ambiguous exact-name candidates, and overall
+candidate coverage is 97.27%. `Köln` contributes 1,477 total rows, 1,433
+exact-name candidates, 44 needing review, and 14 unmatched name variants;
+`Rhein-Erft-Kreis` contributes 427 total rows, 419 exact-name candidates, 8
+needing review, and 6 unmatched name variants. The BBSR reference year is 2025
+and the BNetzA snapshot is September 2026. These are preliminary candidates,
+not approved AGS assignments; postal addresses and geographic evidence remain
+unvalidated. RAW data remains unchanged.
+
+The verified BNetzA equipment and coordinate profiling covers three
+Kerpen-Sindorf equipment rows with three distinct equipment IDs and six
+declared charging points. All three rows share one coordinate group at six
+decimal places (`50.911672`, `6.683405`). Shared coordinates do not establish
+a single physically verified site; equipment, charging-point, and site counts
+remain distinct measures. The result is not a full-dataset equipment-ID
+uniqueness claim, and coordinates must not be used for deduplication alone.
+
+The verified cross-source district KPIs combine BNetzA September 2026
+`raw.BnetzaRows` with BBSR 2025 `raw.BbsrRows` / `Kreisreferenz` population and
+area.
+The explicit mapping is `Köln` to BBSR `KRS_NAME = Köln, Stadt` and
+`Rhein-Erft-Kreis` to BBSR `KRS_NAME = Rhein-Erft-Kreis`. At district grain,
+`Köln` has 1,477 equipment rows, 2,711 charging points, and population
+1,025,523, producing 2.64 points per 1,000 residents; its 405.02 km² area
+produces 669.35 points per 100 km². `Rhein-Erft-Kreis` has 427 equipment rows,
+781 charging points, and population 476,913, producing 1.64 points per 1,000
+residents; its 704.70 km² area produces 110.83 points per 100 km². Equipment,
+charging points, population, and area are absolute counts or measures; the
+relative calculations are `charging points / population * 1,000` and
+`charging points / area in km² * 100`, each rounded to two decimals.
+
+These KPIs combine a September 2026 BNetzA snapshot with BBSR 2025 population
+and area references (`2025-12-31` / `Gebietsstand 31.12.2025`), so they are not
+same-date measures. They are descriptive two-district density indicators only:
+they do not measure accessibility or adequacy because they omit spatial
+distribution, travel distance, intra-district concentration, availability,
+charging power or speed, utilization and demand, vehicle fleet size, private
+charging, and cross-district travel. No nationwide BNetzA-to-BBSR geographic
+join is approved by this result.
+
+## BBSR final-audit gate status
+
+| Finding | Status | Current disposition |
+|---|---|---|
+| `AAB_NAME`, `N2D_NAME`, `AAV_NAME` | VERIFIED / PROPOSED | Exact counts and comparison-only Unicode/whitespace rules are documented; source values and RAW lineage are preserved |
+| `fl25` precision | VERIFIED / RUNTIME PASS | Source text remains authoritative beside `decimal(21,17)`; strict evidence and Stage 06 record zero numeric failures, with 131 exact matches and 269 genuine source-value differences |
+| `KGN2024` | VERIFIED / PENDING | Original header and 2025 row-2/source metadata are preserved; interpretation of the `2024` suffix remains open |
+| `99` / `999` region codes | VERIFIED / PROPOSED / PENDING | Explicit no-region classifications are distinguished from membership; live report/cardinality enforcement is pending |
+| Stage 03 regional validation | PASS (SSMS runtime verified) | Exports `40.csv` through `50.csv` verify 448/408 rows, 400 district codes per worksheet, exact `NO_REGION` classifications, 296/248 and 95/87 member row/district counts, 46/8 multi-membership districts, maxima 3/2, zero duplicate coordinates/tuples, no conflicts, and the complete ten-code `KGN2024` domain |
+| Stage 04 source lineage/reference dates | PASS (SSMS runtime verified) | Exports `51.csv` through `64.csv` verify source identity, six worksheets, 23,178 RAW / 23,154 Data rows, 250/150 source positions, zero coordinate duplicates, zero lineage indicators, 14 `Nutzungshinweise` rows, NULL tabular dates, both date-evidence checks, expected descriptive-metadata review rows, and 17 reconciled `SourceRowKind` groups |
+| Live typed lineage/cardinality | PASS (SSMS runtime verified) | Stage 05/06 reports verify source-coordinate lineage, composite FKs, uniqueness, exact text/numeric round-trip, and safe grain-aware aggregation |
+| Three-table model | IMPLEMENTED | `dbo.BbsrMunicipality`, `dbo.BbsrDistrict`, and `dbo.BbsrDistrictRegionMembership` are committed by the target-gated migration |
+
+## Final implementation closeout — 2026-11-27 UTC
+
+Migration [`../sql/migrations/20261127_01_create_bbsr_typed_model.sql`](../sql/migrations/20261127_01_create_bbsr_typed_model.sql)
+committed 10,949 municipality rows, 400 district rows, and 856 regional
+membership rows for `SourceFileId=5` and SHA-256
+`083f7740c3cf2d858c79482e63ca6c7e4680248c5bd6e207ebc9df6ede953525`.
+The migration is target-gated and transactional; RAW/ctl remain unchanged.
+Stage 05 and Stage 06 runtime reports both finish `FailureCount=0 PASS`.
+
+Final and overall BBSR model status is `VERIFIED — IMPLEMENTED AND
+RUNTIME-VALIDATED`. The remaining `PENDING_REVIEW` label applies only to
+semantic interpretation of source domains; it does not mean that the verified
+typed schema or its runtime gates are pending.
+
+
+## Hardened post-deployment BBSR validation — 2026-11-27 UTC — v2026-11-27.1
+
+The current evidence files are
+[`../reports/bbsr-stage05-runtime-20261127-hardened.txt`](../reports/bbsr-stage05-runtime-20261127-hardened.txt)
+and
+[`../reports/bbsr-stage06-runtime-20261127-hardened.txt`](../reports/bbsr-stage06-runtime-20261127-hardened.txt).
+The migration's commit occurred before these separate Stage 05/06 checks and
+is preserved as historical fact. No migration rerun or table modification was
+performed.
+
+Stage 05 final `FailureCount=0`, `PASS`. Stage 06 final `FailureCount=0`,
+`PASS_WITH_LINEAGE_LIMITATION`: 157 exact-byte text mappings passed with zero
+mismatches, 250/250 original source positions were covered, and all 856
+membership rows passed row-level derived-field checks. Exact decimal
+aggregation returned 400 source districts, 301 eligible districts, 391
+membership rows, and the known overcounts `24934121` population and
+`66209.28000000000019600` area.
+
+The Stage 06 limitation is structural and documented: the typed tables lack
+canonical RAW-coordinate foreign keys; the one existing district-to-RAW FK is
+for the separate `Bez_KRS` provenance coordinate. RAW/ctl unchanged is inferred
+from the read-only validation operation, not independently proven by snapshots.
+The workbook was not rechecked, so Excel-to-RAW fidelity is not claimed.
+
+## Stage 07 - Independent BBSR Excel-to-RAW Lossless Integrity Audit
+
+Stage 07 completed with overall status `PASS`. The standalone audit script is
+[`../tools/audit_bbsr_excel_to_raw.py`](../tools/audit_bbsr_excel_to_raw.py).
+Evidence is retained in
+[`../reports/bbsr-stage07-excel-to-raw-integrity-audit-20261127.json`](../reports/bbsr-stage07-excel-to-raw-integrity-audit-20261127.json)
+and
+[`../reports/bbsr-stage07-excel-to-raw-integrity-audit-20261127.md`](../reports/bbsr-stage07-excel-to-raw-integrity-audit-20261127.md).
+
+The approved workbook identity passed before and after reading: exact path
+`C:\PowerBI\EVChargingRaw\bbsr\raumgliederungen-referenzen-2025.xlsx`, size
+`8768335` bytes, SHA-256
+`083f7740c3cf2d858c79482e63ca6c7e4680248c5bd6e207ebc9df6ede953525`, and
+`SourceFileId = 5`. The audit compared all six worksheets, `23,178` retained
+rows, `23,154` Data rows, `1,851,872` worksheet-local positions, and
+`3,476,700` RAW storage positions. Exact reader-to-RAW text/UTF-16 comparisons,
+independent OOXML logical/lexical checks, row hashes, presence masks, source
+identifiers, row kinds, dates, and widths all passed with zero mismatches or
+unexplained conversions. The source contained `1,830,006` populated cells,
+`719,223` exact numeric lexemes, and no formulas.
+
+The result does not prove historical RAW/ctl immutability. The three
+previously reported missing canonical RAW-coordinate foreign keys remain a
+separate unresolved limitation.
+
+## Stage 08 - BBSR RAW coordinate FK readiness - 2026-11-27 UTC
+
+The new runtime evidence is
+[`../reports/bbsr-stage08-raw-coordinate-fk-readiness-20261127-runtime.json`](../reports/bbsr-stage08-raw-coordinate-fk-readiness-20261127-runtime.json)
+with a companion Markdown summary. This was a read-only metadata and
+coordinate audit; no database object/data, source workbook, migration, or
+import was modified or rerun.
+
+The actual parent key is the trusted/enabled unique constraint
+`UQ_raw_BbsrRows_SourceCoordinate` on
+`raw.BbsrRows(SourceFileId, SourceWorksheetId, SourceRowNumber)`. Metadata
+confirmed compatible `BIGINT/BIGINT/INT` definitions, `NOT NULL` columns, and
+matching typed clustered primary-key indexes.
+
+| Proposed FK parent | Exact matches | Missing | Duplicate | Invalid | Non-Data RAW | Recommendation |
+|---|---:|---:|---:|---:|---:|---|
+| `dbo.BbsrMunicipality` | 10,949 | 0 | 0 | 0 | 0 | `READY` |
+| `dbo.BbsrDistrict` | 400 | 0 | 0 | 0 | 0 | `READY` |
+| `dbo.BbsrDistrictRegionMembership` | 856 | 0 | 0 | 0 | 0 | `READY` |
+
+The overall state is `READY_FOR_CONSTRAINT_REVIEW`, not Stage 08 `PASS`, and
+all three relationships remain `NOT_IMPLEMENTED`. The existing
+`FK_BbsrDistrict_BezKrsRawCoordinate` is only the separate `Bez_KRS`
+provenance relationship. Trusted creation may take schema/data locks; the
+observed database used read committed with snapshot options off. Preserve
+RAW-first ingestion and typed-before-RAW deletion/source-version retirement
+ordering before authorizing any DDL.
+
+## Stage 09 final evidence reconciliation - 2026-11-27 UTC
+
+Stage 09 is `COMPLETE`. This is a read-only documentation and evidence
+closeout; it does not authorize or execute a migration, import, DDL, or DML.
+
+Evidence checked:
+
+- [`../reports/bbsr-stage07-local-20261127-130601.json`](../reports/bbsr-stage07-local-20261127-130601.json)
+- [`../reports/bbsr-stage07-local-20261127-130601.md`](../reports/bbsr-stage07-local-20261127-130601.md)
+- [`../reports/bbsr-stage08-raw-coordinate-fk-readiness-20261127-local.json`](../reports/bbsr-stage08-raw-coordinate-fk-readiness-20261127-local.json)
+- [`../reports/bbsr-stage08-raw-coordinate-fk-readiness-20261127-local.md`](../reports/bbsr-stage08-raw-coordinate-fk-readiness-20261127-local.md)
+- [`../reports/bbsr-stage09-validation-20261127T125024Z.json`](../reports/bbsr-stage09-validation-20261127T125024Z.json)
+- [`../reports/bbsr-stage09-validation-20261127T125024Z.md`](../reports/bbsr-stage09-validation-20261127T125024Z.md)
+- [`../reports/bbsr-stage09-validation-20261127.json`](../reports/bbsr-stage09-validation-20261127.json)
+- [`../reports/bbsr-stage09-validation-20261127.md`](../reports/bbsr-stage09-validation-20261127.md) (cross-checked because the Stage 07/08 evidence embeds that path)
+
+Stage 07 executed with exit code `0` and overall status `PASS`. Its mandatory
+failure list is empty and all 21 mandatory statuses pass. The approved source
+identity is `SourceFileId = 5`, `raumgliederungen-referenzen-2025.xlsx`,
+`8768335` bytes, SHA-256
+`083f7740c3cf2d858c79482e63ca6c7e4680248c5bd6e207ebc9df6ede953525`.
+Independent checks confirmed `23178` retained rows, `3476700` RAW physical
+positions, `0` reader-to-RAW text mismatches, `0` row-metadata mismatches,
+`0` presence-mask mismatches, `0` row-hash mismatches, and no missing, extra,
+or duplicate RAW coordinates.
+
+Stage 08 executed with exit code `0` and status `EXECUTED`; its overall status
+is `READY_FOR_CONSTRAINT_REVIEW`. All nine named mandatory gates pass,
+`all_mandatory_gates_passed` is true, and the mandatory-failure list is empty.
+Exact canonical-coordinate matches are `10949/10949` for
+`BbsrMunicipality`, `400/400` for `BbsrDistrict`, and `856/856` for
+`BbsrDistrictRegionMembership`; missing, duplicate, invalid, and non-Data
+anomalies are zero. The proposed parent is the unique
+`UQ_raw_BbsrRows_SourceCoordinate` key.
+
+Stage 09 test evidence is `PASS`: 24 negative tests, 155 regression tests,
+and 179 full-suite tests, all with zero failures, errors, or skips. The report
+marks the run read-only with `database_modified = false` and
+`workbook_modified = false`.
+
+The three canonical RAW-coordinate foreign keys remain `NOT IMPLEMENTED`.
+Stage 08 readiness is a constraint-review recommendation, not deployment.
+Historical RAW/ctl immutability remains unproven because these present-day
+read-only checks did not provide before/after historical snapshots. Earlier
+reports and their original timestamps are preserved.
+
+## Stage 10 implementation and live-verification handoff - 2026-12-01 UTC
+
+The approved live SQL result supplied for this stage confirms that the three
+canonical RAW-coordinate foreign keys now exist and are `ENABLED_TRUSTED`:
+
+| Parent table | Constraint | Parent/reference coordinate |
+|---|---|---|
+| `dbo.BbsrMunicipality` | `FK_BbsrMunicipality_RawCoordinate` | `SourceFileId, SourceWorksheetId, SourceRowNumber` -> the same columns on `raw.BbsrRows` |
+| `dbo.BbsrDistrict` | `FK_BbsrDistrict_RawCoordinate` | `SourceFileId, SourceWorksheetId, SourceRowNumber` -> the same columns on `raw.BbsrRows` |
+| `dbo.BbsrDistrictRegionMembership` | `FK_BbsrDistrictRegionMembership_RawCoordinate` | `SourceFileId, SourceWorksheetId, SourceRowNumber` -> the same columns on `raw.BbsrRows` |
+
+The migration was not rerun by this workspace. The Stage 10 SQL verifier is
+read-only and checks the exact names, parent/reference tables, all three
+mapping ordinals, enabled/trusted state, `NOT FOR REPLICATION = false`, and
+`NO ACTION` delete/update behavior through `sys.foreign_keys` and
+`sys.foreign_key_columns`. It also emits orphan and duplicate audits.
+
+The preserved pre-deployment Stage 08/09 counts were RAW retained `23,178`,
+RAW `Data` `23,154`, municipality `10,949`, district `400`, and membership
+`856`, with zero missing references and zero duplicate coordinate groups.
+Because Stage 10 is DDL-only, the expected post-deployment counts are the
+same; the approved-user read-only run must independently record those after
+counts before this stage can be marked complete.
+
+The runner correction is recorded in
+[`../tools/run_bbsr_stage10_migration.ps1`](../tools/run_bbsr_stage10_migration.ps1):
+report-directory initialization no longer evaluates `$PSScriptRoot` in the
+parameter default, and native commands use Windows PowerShell-compatible
+`System.Diagnostics.Process` capture with separate stdout/stderr and the
+actual process exit code. Informational `sqlcmd` stderr therefore does not
+become a false failure, while nonzero exits remain failures and full
+diagnostics are retained. The read-only handoff is
+[`../tools/run_bbsr_stage10_verification.ps1`](../tools/run_bbsr_stage10_verification.ps1).
+
+Offline runner regression tests passed with exit code `0` (`3` tests); the
+complete Python suite passed with exit code `0` (`183` tests). Historical
+Stage 09 evidence remains preserved: `179` tests, exit code `0`. The sandbox
+verification attempt correctly stopped at the identity gate with exit code
+`12`; it did not connect to SQL Server. An approved local run must use:
+
+```powershell
+powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File .\tools\run_bbsr_stage10_verification.ps1
+```
+
+It will create timestamped JSON and text evidence under `reports\`.
+The sandbox-only identity-gate evidence is preserved at
+[`../reports/bbsr-stage10-verification-20261201T123927Z.json`](../reports/bbsr-stage10-verification-20261201T123927Z.json)
+and
+[`../reports/bbsr-stage10-verification-20261201T123927Z.txt`](../reports/bbsr-stage10-verification-20261201T123927Z.txt).
+Until that run succeeds, the remaining limitations are unchanged: historical
+RAW/ctl immutability is not proven by a present-day read-only check, and
+unrelated semantic mapping questions remain unresolved. The Stage 10 final
+At the time of this handoff entry, the Stage 10 final status was pending the
+approved-user evidence; the final result is recorded below.
+
+### Stage 10 final read-only verification - 2026-12-01 13:24:42 UTC
+
+The corrected verifier was executed under `ws2025\saeed` against local
+`ws2025\SQLEXPRESS` over Shared Memory. It returned SQLCMD exit code `0`,
+reported `Status = PASS`, and the runner reported
+`BBSR_TECHNICAL_SEPARATION_COMPLETE`. The worksheet catalog passed with
+explicit `Latin1_General_100_BIN2` comparisons on both sides of each textual
+set comparison; no `-W` or `-h` option is combined with the preserved `-y 0`
+and `-Y 0` options.
+
+The live evidence records RAW retained `23,178`, RAW `Data` `23,154`,
+municipality `10,949`, district `400`, and membership `856`. The approved
+source SHA-256 matched as `varbinary(32)` for `SourceFileId = 5`; the report's
+uppercase hexadecimal display is only formatting. All three canonical
+coordinate FKs are enabled and trusted with the exact three-column mappings,
+zero orphan coordinates, and zero duplicate coordinate groups. The runner
+records `read_only = true`, `database_modified = false`, and
+`migration_executed = false`.
+
+Final evidence: [`bbsr-stage10-verification-20261201T132442Z.json`](../reports/bbsr-stage10-verification-20261201T132442Z.json)
+and [`bbsr-stage10-verification-20261201T132442Z.txt`](../reports/bbsr-stage10-verification-20261201T132442Z.txt).
+The earlier blocked, failed, and pre-deployment reports remain preserved. The
+complete automated suite passed with `186` tests and one safety skip; the
+focused Stage 10 module passed with `6` tests and one safety skip.
