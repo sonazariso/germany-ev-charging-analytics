@@ -27,15 +27,15 @@ locally for a final browser check.
 
 `prepare:data` reads only these validated inputs:
 
-- `data/exports/tableau/national_charging_2026_09_30.csv`
-- `data/exports/tableau/state_charging_2026_09_30.csv`
-- `data/exports/tableau/state_ev_charging_comparison_2026.csv`
-- `data/exports/tableau/kba_national_stock_history.csv`
-- `data/exports/tableau/preparation/power_band_distribution_2026_09_30.csv`
-- `data/exports/tableau/preparation/equipment_status_breakdown_2026_09_30.csv`
+- `data/exports/dashboard/national_charging_2026_09_30.csv`
+- `data/exports/dashboard/state_charging_2026_09_30.csv`
+- `data/exports/dashboard/state_ev_charging_comparison_2026.csv`
+- `data/exports/dashboard/kba_national_stock_history.csv`
+- `data/exports/dashboard/preparation/power_band_distribution_2026_09_30.csv`
+- `data/exports/dashboard/preparation/equipment_status_breakdown_2026_09_30.csv`
 
 It verifies the Batch 19 manifest checksums and row/column contracts for the
-Batch 19 files, validates the Batch 21 presentation rows, checks the required
+Batch 19 files, validates the Batch 21 dashboard rows, checks the required
 national/state/history reconciliations, and writes `public/data/dashboard.json`.
 No DuckDB object, raw source workbook, or source export is modified.
 

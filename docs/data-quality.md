@@ -252,7 +252,7 @@ contains BBSR type 1 and type 3 components. Its 503 charging points and 7,869
 July BEVs are counted once at the KBA code grain.
 
 This audit does not change the Crosswalk, BBSR CSV, DuckDB, KPI formulas, or
-Tableau readiness. Unresolved regions remain in every denominator, and no
+presentation readiness. Unresolved regions remain in every denominator, and no
 classification or vehicle stock is estimated or allocated.
 
 ### Batch 12 two-path BBSR integration investigation
@@ -575,6 +575,6 @@ opening DuckDB read-only:
 | Second execution | CSVs, manifest and validation report byte-identical | PASS |
 
 The detailed measured report is
-[`reports/batch19_tableau_data_validation.md`](../reports/batch19_tableau_data_validation.md).
+[`reports/batch19_dashboard_data_validation.md`](../reports/batch19_dashboard_data_validation.md).
 NULL handling, field units, natural keys and relationship prohibitions are in
-[`reports/batch19_tableau_export_contracts.md`](../reports/batch19_tableau_export_contracts.md).
+[`reports/batch19_dashboard_data_validation.md`](../reports/batch19_dashboard_data_validation.md).

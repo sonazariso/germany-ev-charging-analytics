@@ -365,27 +365,6 @@ to the operational Crosswalk:
 
 This model is recommended only; it is not implemented by Batch 11.
 
-## 12. Limitations for Tableau reporting
-
-- Do not add a BBSR urban/rural filter or category KPI to the current Tableau
-  layer.
-- The 2025 BBSR CSV may be shown as a separate reference artifact, but it must
-  not be joined to KBA rows through the prefix candidate fields.
-- If the audit is exposed for internal review, label it
-  `NON_OPERATIONAL_BBSR_KBA_COMPATIBILITY_AUDIT` and show source vintages and
-  issue flags beside every row.
-- Do not present the coverage table as a production BBSR KPI; it is an audit of
-  whether such a KPI could be supported.
-- Preserve the current KBA label
-  `Trier / Trier-Saarburg (gemeinsamer Zulassungsbezirk)` and keep its 7,869
-  July BEVs and 503 points at combined KBA-registration-region grain.
-- Any future category comparison needs a compatible post-change BBSR vintage
-  or owner-approved conversion for Hanau/Main-Kinzig, plus a defensible
-  treatment of shared Trier stock.
-
-No formula or denominator in [`docs/kpi-catalog.md`](../docs/kpi-catalog.md) was
-rewritten or promoted by this audit.
-
 ## 13. Decisions requiring owner approval
 
 Before production geographic integration, the owner must approve:
@@ -398,7 +377,7 @@ Before production geographic integration, the owner must approve:
   an independently supported allocation method is approved;
 - whether any `EXACT` or `HOMOGENEOUS_COMPOSITE` promotion is allowed after new
   evidence is supplied;
-- any BBSR category KPI, Tableau enrichment, or public reporting.
+- any BBSR category KPI, presentation enrichment, or public reporting.
 
 BBSR-to-KBA integration is **NOT IMPLEMENTED**.
 

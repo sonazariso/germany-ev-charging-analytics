@@ -1697,7 +1697,7 @@ def render_report(
             "",
             "The KBA tables are published stock aggregates with alternative worksheet grains. The FZ 27.15 region is a KBA registration region, not automatically a Kreis; the 400-region passenger-car denominator excludes the national `Sonstige` residual. FZ 27.16/27.17 ownership fields contain missing numeric cells after parsing source dots, and municipality names are not global IDs. No BBSR integration, Trier allocation, charging-demand interpretation, or causal analysis was performed.",
             "",
-            "The next approved analytical step should be review of the Batch 15 findings and denominator choices, followed by an owner-approved decision on whether a dated, product-specific KBA compatibility bridge is warranted. Batch 16 and Tableau work remain outside this batch.",
+            "The next approved analytical step should be review of the Batch 15 findings and denominator choices, followed by an owner-approved decision on whether a dated, product-specific KBA compatibility bridge is warranted. Batch 16 and dashboard work remain outside this batch.",
             "",
         ]
     )

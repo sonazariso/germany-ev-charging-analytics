@@ -13,7 +13,7 @@ Intended users are:
 - Data and BI analysts learning reproducible source-to-dashboard workflows.
 - Analysts assessing regional charging infrastructure readiness.
 - Portfolio reviewers evaluating data modeling, validation, and communication quality.
-- Future Tableau users who need a compact, well-documented extract rather than a live local database.
+- Future presentation users who need a compact, well-documented extract rather than a live local database.
 
 The analytical value is a traceable bridge from official workbooks to validated measures, with enough raw detail to investigate exceptions without rebuilding the sources.
 
@@ -38,7 +38,7 @@ The analytical value is a traceable bridge from official workbooks to validated 
 - A versioned BNetzA-to-KBA district crosswalk in CSV form.
 - A separately versioned BBSR four-category administrative/Kreisregion reference, without direct KBA assignment.
 - Read-only batch analysis and documentation.
-- Future Tableau Public reporting after the model and KPIs are approved.
+- Future presentation Public reporting after the model and KPIs are approved.
 
 ## Explicit exclusions
 
@@ -74,7 +74,7 @@ The analytical value is a traceable bridge from official workbooks to validated 
 - Equipment, point, and vehicle grains are not conflated.
 - Every KPI has a formula, denominator, date, grain, status, and limitation.
 - Provisional mappings are visibly separated from local-snapshot observations.
-- Documentation does not claim Tableau or BBSR-to-KBA enrichment completion; it distinguishes the official BBSR 2025 baseline from the non-official Batch 13.1 owner scenario.
+- Documentation does not claim presentation or BBSR-to-KBA enrichment completion; it distinguishes the official BBSR 2025 baseline from the non-official Batch 13.1 owner scenario.
 - No raw workbook, DuckDB database, virtual environment, secret, remote, or upload is included in the local baseline commit.
 - Validation failures and unresolved issues remain visible.
 
@@ -82,4 +82,4 @@ The analytical value is a traceable bridge from official workbooks to validated 
 
 Batch 04 is the documentation and local-Git phase. The current database and crosswalk are read-only inputs to the documentation; no permanent geographic DuckDB objects are created here.
 
-Planned features are approval of a dated BBSR/KBA compatibility layer, further KPI validation, Tableau extract preparation, dashboard development, final licensing review, and eventual publication after explicit approval. Batch 10 completed the separate BBSR reference build; Batch 13 completed the official source-grain charging-only layer; Batch 13.1 completed the separate owner scenario. Direct KBA enrichment remains excluded pending approval.
+Planned features are approval of a dated BBSR/KBA compatibility layer, further KPI validation, presentation extract preparation, dashboard development, final licensing review, and eventual publication after explicit approval. Batch 10 completed the separate BBSR reference build; Batch 13 completed the official source-grain charging-only layer; Batch 13.1 completed the separate owner scenario. Direct KBA enrichment remains excluded pending approval.

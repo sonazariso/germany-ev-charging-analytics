@@ -369,7 +369,7 @@ candidate screen. They are not evidence of 399 verified BBSR classifications.
 | Reproducibility | High: local source tables, BBSR CSV, explicit identity rule, dates, and deterministic audit output. | Reproducible as a no-go audit, but a production bridge remains missing. |
 | Analytical value | Useful for descriptive charging counts by administrative source geography and BBSR reference type. | Useful for gap analysis and future bridge validation; not ready for BBSR KPIs. |
 | Complexity | Moderate; requires a separate source-grain enrichment and vintage flags. | High; requires a product-specific dated bridge and mixed/composite rules. |
-| Tableau suitability | Conditional for an internal/non-operational source-grain view; no production BBSR filter yet. | Not suitable for a production BBSR category view; show audit status only. |
+| presentation suitability | Conditional for an internal/non-operational source-grain view; no production BBSR filter yet. | Not suitable for a production BBSR category view; show audit status only. |
 | Remaining approval requirements | Approve the non-operational charging-only use and whether a future source-grain reference may be designed. | Approve a dated KBA bridge, post-2026 BBSR vintage treatment, Hanau rule, and Trier no-allocation rule before any integration. |
 
 ## 12. Recommendations
@@ -385,7 +385,7 @@ BNetzA administrative source grain. The minimum safeguards are:
 - expose `VERIFIED_COMPATIBLE`, `CONDITIONAL_VINTAGE`, and `UNRESOLVED` rows;
 - do not infer AGS, ARS, or KBA equivalence from the candidate fields;
 - do not join vehicle stock or calculate BBSR BEV ratios through this path; and
-- obtain owner approval before creating any permanent DuckDB view or Tableau
+- obtain owner approval before creating any permanent DuckDB view or presentation
   enrichment.
 
 The safe current interpretation is **descriptive charging infrastructure by
@@ -441,7 +441,7 @@ No part of this proposed model was created in Batch 12.
    pre-2026 or cross-vintage regional trend.
 6. Approve any new source download, including exact URL, size, purpose, source
    date, and owner approval, before it is added to the evidence set.
-7. Approve any future DuckDB object, Tableau enrichment, or BBSR KPI separately;
+7. Approve any future DuckDB object, presentation enrichment, or BBSR KPI separately;
    none is authorized by this batch.
 
 ## 15. Validation and reproducibility

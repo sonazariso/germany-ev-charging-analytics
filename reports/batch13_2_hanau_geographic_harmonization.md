@@ -206,7 +206,7 @@ Commands used:
 ```
 
 The existing official and scenario objects, KBA objects, Crosswalk, raw data,
-and KBA vehicle stock remain unchanged. No remote, upload, Tableau enrichment,
+and KBA vehicle stock remain unchanged. No remote, upload, presentation enrichment,
 KBA stock join, or Trier stock allocation was performed.
 
 ## Remaining limitations

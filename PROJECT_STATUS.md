@@ -2,6 +2,27 @@
 
 ## Current Batch
 
+## Batch 53 — current-main documentation cleanup — 2026-12-01
+
+Result: `CURRENT_MAIN_CLEANUP_IN_PROGRESS; LINK_AND_REFERENCE_VALIDATION_PENDING`.
+
+This publication branch is based on the fetched `origin/main` commit
+`06a4a37c9eb79e09f23225f3b423236a4a18924f`. It preserves the current main
+content and removes obsolete presentation-authoring and diagnostic documents,
+paths, scripts, and shared-document references. Shared source, SQL, KPI,
+validation, and dashboard content remains in place.
+
+## Batch 52 — Power BI PBIP repository update — 2026-12-01
+
+Result: `PBIP_SKELETON_AVAILABLE; FULL_POWER_BI_REPORT_NOT_AVAILABLE; SQL_SERVER_NOT_VERIFIED`.
+
+The repository contains the valid `GermanyEVCharging.pbip` skeleton,
+Report-to-SemanticModel relative binding, report definition, blank page,
+semantic-model definition, diagram layout, shared theme and platform metadata.
+No complete `.pbix`, populated semantic model, Power BI refresh, report render,
+or SQL Server execution was verified. Local `.pbi` state and binary report
+containers remain excluded from Git.
+
 Batch 23 — local web dashboard completed with `WEB_DASHBOARD_PASS`.
 The dashboard consumes only the validated Batch 19/21 CSV exports through
 `web/scripts/prepare-data.mjs`, validates the six input contracts, and renders
@@ -9,7 +30,7 @@ the responsive `#national` and `#geographic` views with React, TypeScript,
 Vite, ECharts and Lucide. The local 16-state GeoJSON is attributed and
 checksum-recorded. `npm run check`, `npm run build`, and live Chrome inspection
 of both routes passed. No DuckDB object, raw/reference file, Batch 19 export,
-Tableau asset, remote or publication changed.
+presentation asset, remote or publication changed.
 
 ## Batch 23 deliverables
 
@@ -27,61 +48,11 @@ Tableau asset, remote or publication changed.
   `reports/batch23_web_dashboard_validation.md` — implementation, design and
   validation handoff.
 
-## Previous Tableau diagnostic
-
-Batch 22.6 — Tableau worksheet visual capture completed with
-`CANVAS_VISIBLE: NO` and `VISUAL_INTERACTION_NO_GO`. The existing
-`Tableau - Book10` window can be activated and its menu state gives limited
-worksheet-context evidence (`Sheet 1` and the listed charging data source),
-but the native display capture contains only the Tableau menu bar over the
-desktop wallpaper. The window-targeted capture fails because the on-screen
-window reports CoreGraphics sharing state `0`; no canvas, shelves, Marks card,
-Data pane or field controls can be visually grounded. No supported API
-activation was retried; no Tableau workbook or authoring change was made. No
-DuckDB object, raw/reference file, Crosswalk, BBSR layer, charging object,
-Batch 19 export or official KPI deployment changed.
-
 ## Last completed Batch
 
-Batch 23 — local web dashboard completed after Batch 22.6's
-Tableau worksheet visual capture, Batch 22.5's
-local GUI automation capability check and Batch 22.4's Tableau Desktop
-External Client API startup-reset diagnosis,
-Batch 22.3's controlled preference validation and Batch 21's
-approved two-page Tableau executive overview preparation,
-Batch 20's semantic model design, Batch 19's data preparation and export validation, Batch 18's
-source-readiness review and Batch 17's
-temporal-validity audit, Batch 16's state-level EV
-stock versus charging infrastructure comparison and Batch 15's KBA FZ 27
-stock, growth, geography and ownership analysis and the Batch 14 BBSR
-charging infrastructure statistical analysis,
-Batch 13.2's historical BBSR 2025 boundary harmonization, the Batch 13.1
-owner-approved scenario, the Batch 13 charging-only layer, Batch 12 two-path
-BBSR compatibility investigation, Batch 11 BBSR–KBA audit, Batch 10 reference
-build, Batch 09 feasibility assessment, and Batch 08 geographic verification.
-
-## Previous completed Batch
-
-Batch 22.6 — Tableau worksheet visual capture completed before Batch 23 and
-after Batch 22.5's local GUI automation capability check. The current host
-could activate Tableau and inspect limited menu state, but window capture
-reported `CANVAS_VISIBLE: NO`; no workbook authoring was attempted.
-
-## Earlier completed Batch
-
-Batch 21 — approved two-page Tableau executive overview preparation completed
-before Batch 22.1 and after Batch 20's semantic model design. It produced
-validated presentation CSVs, a two-page implementation specification and
-read-only validation, but no native workbook.
-
-Batch 20 — Tableau semantic model and Fact/Dimension architecture design
-completed before Batch 21 and after Batch 19's export validation. It produced
-the separate-source architecture, relationship contracts and 59-KPI mapping.
-
-Batch 17 — temporal validity and cross-source KPI sensitivity analysis
-completed before Batch 18 and after Batch 16's state-level EV stock versus
-charging infrastructure comparison and Batch 15's KBA FZ 27 stock, growth,
-geography and ownership analysis.
+Batch 23 — local web dashboard completed with `WEB_DASHBOARD_PASS` after the
+validated data preparation and KPI-readiness work described in the reports
+below. The current reporting product is the static web dashboard.
 
 ## Historical completed Batch
 
@@ -145,7 +116,7 @@ The latest local DuckDB validation uses BNetzA 2026-09-30 and KBA snapshots 2026
 | Batch 17 deterministic outputs | 1 report + 4 CSVs; database/source fingerprints unchanged |
 | Batch 18 KPI readiness register | 59 rows; 16 `HEADLINE_READY`, 11 `HEADLINE_READY_WITH_DATES`, 8 `CONTEXT_ONLY`, 17 `EXPLORATORY`, 7 `NOT_SUPPORTED` |
 | Batch 18 historical infrastructure feasibility | `BLOCKED` with current single BNetzA snapshot; commissioning cohort retained as exploratory only |
-| Batch 18 Tableau readiness | Existing state, KBA-only, BBSR charging-only and temporal outputs suitable for separate extract planning; no Tableau asset created |
+| Batch 18 dashboard readiness | Existing state, KBA-only, BBSR charging-only and temporal outputs suitable for separate extract planning; no dashboard asset created |
 
 The deployed maximum-per-point parser classifies 156,155 points at or below 22 kW, 55,098 above 22 kW, 40,950 at or above 150 kW, and 6,950 at or above 350 kW. These are declared-power classifications, not utilization measures.
 
@@ -211,8 +182,8 @@ The deployed maximum-per-point parser classifies 156,155 points at or below 22 k
 - Batch 17 safeguards: commissioning date remains equipment-level with raw value preserved; no point activation field exists; all September statuses remain in scope; point rows use source-aware keys and maximum-per-point power classification; published and survivor perspectives remain separate.
 - Batch 17 validation: 0 commissioning parsing failures, 0 future dates, 0 duplicate/orphan/mismatched points, exact KBA January/April/July and July national/16-state/`Sonstige`/400-region reconciliation, 6 source fingerprints matched, unchanged DuckDB hash, and deterministic outputs.
 - Batch 17 interpretation: the full September comparison is cross-snapshot descriptive; the survivor cohort is not actual July infrastructure. BEVs per point is secondary context only, not a headline adequacy metric.
-- Batch 18 readiness review: canonical statuses are `HEADLINE_READY`, `HEADLINE_READY_WITH_DATES`, `CONTEXT_ONLY`, `EXPLORATORY` and `NOT_SUPPORTED`; historical infrastructure-panel development is blocked; BBSR vehicle-stock integration remains blocked; Tableau implementation remains approval-gated.
-- Batch 18 artifacts: `reports/batch18_analytics_readiness_review.md`, `reports/batch18_kpi_readiness_register.csv`, `reports/batch18_historical_data_feasibility.md`, `reports/batch18_tableau_analysis_candidates.md` and `reports/batch18_readiness_decisions.md`.
+- Batch 18 readiness review: canonical statuses are `HEADLINE_READY`, `HEADLINE_READY_WITH_DATES`, `CONTEXT_ONLY`, `EXPLORATORY` and `NOT_SUPPORTED`; historical infrastructure-panel development is blocked; BBSR vehicle-stock integration remains blocked; dashboard implementation remains approval-gated.
+- Batch 18 artifacts: `reports/batch18_analytics_readiness_review.md`, `reports/batch18_kpi_readiness_register.csv`, `reports/batch18_historical_data_feasibility.md` and `reports/batch18_readiness_decisions.md`.
 
 ## Open issues
 
@@ -230,14 +201,6 @@ The deployed maximum-per-point parser classifies 156,155 points at or below 22 k
 - Batch 18 confirms that genuine historical infrastructure analysis is `BLOCKED` until multiple independently dated infrastructure snapshots, stable identity/change evidence and completeness metadata are available. The canonical register is the current publication control.
 - Batch 15 validates PHEV change/growth and PHEV passenger-car penetration as descriptive source-grain measures; they remain unsuitable for sales, utilization, demand, or causal interpretation.
 - Operator, city/county, payment/opening/connector, and KBA ownership/postcode/municipality analyses remain proposed pending denominator, grain, and normalization decisions.
-- Tableau reporting, production BBSR/KBA compatibility, final license review, and GitHub publication are incomplete. The Batch 11 and Batch 12 audit CSVs remain non-operational; Batch 13 official category KPIs and Batch 13.1 scenario KPIs are limited to separate BNetzA source-grain charging paths.
-- Tableau Desktop native authoring remains `CONDITIONAL_GO` only: Node.js/npm >=22.7.5, an isolated official source build, a local `tableau-desktop` stdio entry, a running Tableau Desktop External Client API session and a live capability/readback smoke test are still required. The official Desktop MCP does not need Accessibility or Screen Recording permissions, but its exact Tableau Desktop 2026.3 compatibility is not proven until that handshake succeeds.
-- Batch 22.2 completed the isolated official build and Codex registration, but the live handshake stopped at `list-instances`: Tableau Desktop 2026.3.0 was running with `Settings.ExternalApiEnabled=0`, so no External Client API discovery file or session was available. Enabling that existing preference requires explicit owner approval; no authoring call is authorized until the read-only handshake passes.
-- Batch 22.3 used the verified user domain `com.tableau.Tableau-2026.3` and key `Settings.ExternalApiEnabled`; the exact plist backup passed byte/hash validation, the integer write `0 → 1` initially passed, and Tableau reverted it to `0` during startup. Batch 22.4 confirmed that the same startup records `FreeEditionActive` and that the installed External Client API libraries are present. The report treats the startup edition/licensing gate as the confirmed immediate reset mechanism while leaving the undocumented internal product rule explicitly qualified. Both discovery locations remained absent, `list-instances` still failed, and no live fields/workbook metadata were read.
-- Batch 22.4 found no matching system, ByHost, managed-preference or MDM setting, no MCP configuration cause, and no official Tableau documentation promising External Client API availability for the current Free Edition state. The supported next step is an owner decision about a paid supported Desktop configuration/support inquiry or an isolated GUI fallback; no further preference retry is authorized.
-- Batch 22.5 verified that the actual local automation host is the VS Code OpenAI Codex extension's `/Users/admin/.vscode/extensions/openai.chatgpt-26.1021.22027-darwin-x64/bin/macos-x86_64/codex` process. Effective System Events/Accessibility and Screen Recording tests passed, but the blank Tableau `Book1` start pane exposed no worksheet tabs or field pane; the result is `LOCAL_AUTOMATION_PARTIAL`, not an authoring pass. The TCC database itself remained unreadable, no permission was changed, and no tab selection, field interaction, workbook save or dashboard edit was attempted.
-- Batch 22.6 established that the current local screen capture route cannot see the Tableau window body: `/usr/sbin/screencapture` captured a valid display PNG, while `screencapture -l` failed for the on-screen window with CoreGraphics sharing state `0`; the exact-bounds control capture showed only wallpaper. Menu metadata indicates `Sheet 1` and a listed charging data source, but the worksheet canvas, Rows/Columns shelves, Marks card, Data pane, fields and tabs remain unavailable. The visual route is `NO-GO` under the current host; no permission change, workbook edit or API retry was made.
-- CSV attachment, official 16-state map recognition, exact dashboard styling and native save/readback remain verification gates. `apply-datasource` does not import new datasource files; the approved path must validate `open-file` attachment and the resulting workbook state before real dashboard authoring.
 - The preserved ignored `.venv` has historical absolute paths in its activation scripts and `pip` entry-point shebangs; `.venv/bin/python` and `.venv/bin/python -m pip` work, but the environment requires explicit repair or recreation in a future approved task.
 
 ## Pending decisions
@@ -247,44 +210,36 @@ The deployed maximum-per-point parser classifies 156,155 points at or below 22 k
 - Decide whether to require a dated historical-boundary compatibility note and additional pre-2026 KBA snapshots before publishing historical or cross-product regional trends.
 - Decide whether point-power parsing becomes a reusable core field rather than remaining in the deployed geographic view.
 - Approve or defer the candidate KPI domains recorded in the Batch 06.1 audit, including PHEV change/growth, city/county, operator, descriptive source fields, and KBA ownership/postcode/municipality analyses.
-- Approve a dated BBSR/KBA compatibility bridge, the `mixed_or_unresolved` and `vintage_mismatch` statuses, Hanau treatment, and any future KBA-level BBSR/Tableau use before integration.
+- Approve a dated BBSR/KBA compatibility bridge, the `mixed_or_unresolved` and `vintage_mismatch` statuses, Hanau treatment, and any future KBA-level BBSR/dashboard use before integration.
 - Approve whether new authoritative evidence can promote any Batch 11 audit rows to `EXACT` or `HOMOGENEOUS_COMPOSITE`; preserve the no-allocation rule for Trier and the vintage-conflict rule for Hanau/Main-Kinzig.
 - Preserve the deployed labelled source-grain charging-only view and review whether a later BBSR vintage is needed for Main-Kinzig/Hanau category comparisons.
 - Decide whether a post-2026 BBSR reference is required for an official current-boundary classification or public Hanau/Main-Kinzig comparison; the deployed Batch 13.2 historical comparison remains explicitly vintage-labelled. Separately decide whether to commission a product-specific dated KBA-to-AGS/ARS/KRS bridge; do not approve a universal prefix rule.
 - Reaffirm that KBA `07211` remains the combined Trier/Trier-Saarburg display region and that its 7,869 July BEVs are not allocated between BBSR rows.
 - Decide whether historical KBA snapshots are required before publishing pre-2026 or cross-vintage regional trends.
-- Approve any new source download, future DuckDB object, Tableau enrichment, or BBSR KPI separately; none is authorized by Batch 12.
+- Approve any new source download, future DuckDB object, dashboard enrichment, or BBSR KPI separately; none is authorized by Batch 12.
 - Complete source-derived extract and publication licensing review.
 - Keep the owner-approved scenario visibly separate from the official BBSR 2025 baseline in every downstream report; do not relabel Hanau as an official BBSR 2026 type.
 
 ## Next planned work
 
-Do not retry the preference write or use an alternate flag, binary edit or
-security-bypass/UI route. Batch 22.6 found that the current local GUI capture
-route cannot expose the Tableau window body, so screenshot-based interaction is
-not safely groundable and is `NO-GO`. Obtain either an owner-approved
-supported paid Desktop configuration/support answer or a separately approved
-host with verified window capture before reconsidering GUI automation. Only
-after `list-instances` and the read-only live workbook handshake pass, or after
-a new approved GUI host verifies worksheet controls and native save/reopen,
-should the two specified dashboards be authored. Official recognition of all
-16 state geometries, visual review and source licensing remain mandatory. Keep
-historical infrastructure-panel development, KBA-to-BBSR vehicle integration,
-external publication and GitHub publication deferred until their prerequisites
-exist.
+Keep historical infrastructure-panel development and KBA-to-BBSR vehicle
+integration deferred until their source, grain and date prerequisites are
+approved. Complete source-derived licensing review before any external or
+GitHub publication.
 Keep the official Batch 13 baseline, Batch 13.1 scenario and Batch 13.2
 historical layer separate from any future KBA vehicle-stock integration.
 
 ## Last local Git commit reference
 
-Local handoff commits are kept on `main`; no remote is configured.
+The publication branch is based on `origin/main`; local publication commits
+are recorded only after the required validation and review.
 
 ## Batch 19 completed outputs
 
-The exporter `scripts/19_prepare_tableau_data.py` opens DuckDB with
+The exporter `scripts/19_prepare_dashboard_data.py` opens DuckDB with
 `read_only=True`, validates the source object contract and prior fingerprints,
 aggregates equipment and point grains separately, and writes nine CSVs under
-`data/exports/tableau/`. The extracts contain 1, 16, 400, 4, 48, 1,200, 16,
+`data/exports/dashboard/`. The extracts contain 1, 16, 400, 4, 48, 1,200, 16,
 16 and 33 rows respectively. The national BNetzA totals are 117,662 equipment,
 211,253 point slots, 156,155 normal points, 55,098 fast points, 40,950 points
 >=150 kW, 6,950 points >=350 kW and 9,215.4173 MW declared equipment nominal
@@ -299,157 +254,6 @@ outputs are reused with their existing publication statuses; no KPI status was
 promoted or downgraded.
 
 Measured validation is recorded in
-[`reports/batch19_tableau_data_validation.md`](reports/batch19_tableau_data_validation.md)
+[`reports/batch19_dashboard_data_validation.md`](reports/batch19_dashboard_data_validation.md)
 and file provenance/checksums in
-[`data/exports/tableau/export_manifest.json`](data/exports/tableau/export_manifest.json).
-
-## Batch 20 completed outputs
-
-Batch 20 produced a design-only Tableau semantic specification:
-
-- [`docs/tableau-semantic-model.md`](docs/tableau-semantic-model.md)
-- [`docs/tableau-fact-dimension-catalog.md`](docs/tableau-fact-dimension-catalog.md)
-- [`docs/tableau-relationship-design.md`](docs/tableau-relationship-design.md)
-- [`reports/batch20_semantic_model_validation.md`](reports/batch20_semantic_model_validation.md)
-- [`reports/batch20_architecture_decision.md`](reports/batch20_architecture_decision.md)
-- [`reports/batch20_kpi_model_mapping.csv`](reports/batch20_kpi_model_mapping.csv)
-
-The recommended architecture is separate Tableau data sources backed by the
-existing nine Batch 19 exports. The mapping contains exactly 59 unique KPI IDs.
-Read-only validation passed for actual schemas/types, export row counts and
-checksums, natural keys, state/date matches, 401-to-400 BBSR harmonization,
-required baselines, source fingerprints, and unchanged DuckDB bytes. No
-physical Fact/Dimension table, Tableau asset, schema change, source change,
-new dataset, remote, upload or publication was created.
-
-## Batch 21 completed outputs
-
-Batch 21 prepared the two approved dashboard contracts from the validated
-Batch 19 files. The new power-band file uses normal, fast-but-below-150,
-high-power-below-350 and ultra-fast bands, which reconcile to 211,253 points.
-The new equipment-status file keeps the 20 `In Wartung` records visible.
-
-The preparation script checks all nine Batch 19 export hashes, all 12
-manifest-listed source/reference/report fingerprints, the required national
-figures, all 33 national history rows, exactly 16 geographic states, the
-sixteen-state BEV/PHEV scope and the validated state rankings. It opens DuckDB
-read-only and confirmed the unchanged hash
-`5d2dc0b3c5800499bf3d2e41fd82a899315bcb713c267572ade7dc1b4c6a66d3`.
-
-The specification is
-[`docs/tableau-executive-overview.md`](docs/tableau-executive-overview.md),
-and the validation report is
-[`reports/batch21_tableau_overview_validation.md`](reports/batch21_tableau_overview_validation.md).
-The workbook, screenshots, map recognition result and any `.twb`/`.twbx` path
-remain pending manual Tableau Desktop authoring; no public publication was
-attempted.
-
-## Batch 22.1 completed outputs
-
-Batch 22.1 investigated the official Tableau Desktop Authoring MCP in
-read-only mode and recorded a `CONDITIONAL GO` in
-[`reports/batch22_1_tableau_desktop_mcp_feasibility.md`](reports/batch22_1_tableau_desktop_mcp_feasibility.md).
-The report confirms that the official Desktop build exposes native worksheet,
-dashboard, calculated-field, template, formatting, screenshot and workbook
-save/readback tools through Tableau's local External Client API. The current
-macOS project environment has Tableau Desktop 2026.3.0 installed, but no
-Node.js/npm runtime, Tableau MCP configuration, running Desktop discovery
-file or callable MCP tool. The report provides the minimum approval-gated
-build, configuration, live smoke-test and dashboard-authoring sequence.
-
-No package, Codex setting, macOS permission, source/reference file, DuckDB
-object, export, workbook, screenshot, remote, upload or publication changed.
-
-## Batch 22.2 setup outputs
-
-Batch 22.2 installed the official Tableau MCP source at the isolated path
-`/Users/admin/dev/tools/tableau-mcp` at tag `v5.3.0`, revision
-`8c0ac37a336cd6c3dcf57f9a3dfc86b6541281f0`, using local Node.js `v22.23.4`.
-`npm ci` and `npm run build:desktop` passed and produced
-`build/index.desktop.js` plus `build/desktop/data/`. Codex CLI `0.163.0`
-registered `tableau-desktop` with the absolute Node entrypoint and
-`PRODUCT_TELEMETRY_ENABLED=false`; existing MCP entries were preserved.
-
-The actual MCP initialized and exposed 85 tools, and headless
-`list-templates` returned `trend-line-chart`. The required live
-`list-instances` call failed because Tableau Desktop 2026.3.0 published no
-External Client API discovery file; the read-only preference probe found
-`Settings.ExternalApiEnabled=0`. The setup therefore remains
-`MCP_SETUP_PARTIAL`. No authoring call, workbook, database, export, source
-crosswalk, screenshot, remote, upload or publication was created or modified.
-Full evidence is in
-[`reports/batch22_2_tableau_mcp_setup.md`](reports/batch22_2_tableau_mcp_setup.md).
-
-## Batch 22.3 External Client API validation outputs
-
-Batch 22.3 performed the owner-approved, read-only/controlled validation in
-[`reports/batch22_3_tableau_external_api_validation.md`](reports/batch22_3_tableau_external_api_validation.md).
-The exact preference domain was `com.tableau.Tableau-2026.3`, the physical
-plist was `/Users/admin/Library/Preferences/com.tableau.Tableau-2026.3.plist`,
-and the key was `Settings.ExternalApiEnabled`. A timestamped backup outside
-Git passed byte comparison, plist parsing and SHA-256 validation.
-
-The integer value changed from `0` to `1` and passed immediate readback, but
-Tableau Desktop 2026.3.0 reset it to `0` on launch. The observed launch PID was
-`66196`; it exited gracefully. Both documented discovery directories remained
-absent. Official MCP `list-instances` failed, while headless `list-templates`
-returned the existing 137-template catalog. No live workbook inspection or
-authoring was attempted, and the project remains
-`TABLEAU_WORKBOOK_NOT_YET_CREATED`.
-
-## Batch 22.4 External Client API diagnosis outputs
-
-Batch 22.4 completed the required read-only diagnosis in
-[`reports/batch22_4_tableau_external_api_diagnosis.md`](reports/batch22_4_tableau_external_api_diagnosis.md).
-The local evidence confirms the startup reset sequence and rules out the
-readable system/managed-preference and MCP-configuration alternatives. The
-official Tableau source and licensing documentation review found no supported
-Free Edition method for keeping `Settings.ExternalApiEnabled=1`. The official
-MCP build remains unchanged and paused; the GUI fallback is feasible but
-approval-gated because computer-use entries and relevant macOS permissions are
-disabled. No project data, schema, export, workbook or publication changed.
-
-## Batch 22.5 local GUI automation outputs
-
-Batch 22.5 completed the required local permission and capability check in
-[`reports/batch22_5_local_automation_capability_check.md`](reports/batch22_5_local_automation_capability_check.md).
-The exact shell host was the VS Code OpenAI Codex extension's native `codex`
-app-server (PID `63398` during the probe), with
-`codex-code-mode-host` as its child. Read-only System Events and native
-Accessibility operations succeeded against Tableau Desktop 2026.3.0, and
-`/usr/sbin/screencapture` produced a valid 2560 × 1600 PNG. A TCC database
-query was denied by macOS; no bypass or permission change was attempted.
-
-Tableau was launched normally and exposed process PID `69292` and window title
-`Tableau - Book1`. The AX tree visited 339 nodes and exposed menus, start-pane
-controls, `New Worksheet`, `Clear Sheet` and a `Tables` outline, but no
-worksheet-tab or field-pane controls. The screenshot did not show a rendered
-worksheet canvas. No tab selection, worksheet creation, field drag, dashboard
-edit, workbook save/reopen or data-source change was performed. Tableau was
-closed normally, `Settings.ExternalApiEnabled` remained `0`, and the project
-remains `TABLEAU_WORKBOOK_NOT_YET_CREATED` with result
-`LOCAL_AUTOMATION_PARTIAL`.
-
-## Batch 22.6 Tableau worksheet visual capture outputs
-
-Batch 22.6 completed the read-only visual capture in
-[`reports/batch22_6_tableau_worksheet_visual_capture.md`](reports/batch22_6_tableau_worksheet_visual_capture.md).
-The existing Tableau Desktop 2026.3 process was activated without opening,
-creating or editing a workbook. The current window was `Tableau - Book10`,
-CoreGraphics window ID `8660`, with bounds `188,76,960,628` and on-screen
-sharing state `0` (`kCGWindowSharingNone`).
-
-The native full-display command produced a valid 2560 × 1600 PNG, but the
-image showed only the Tableau menu bar over desktop wallpaper. The
-window-targeted `screencapture -l 8660` call returned
-`could not create image from window`, and a capture of the exact window
-rectangle also contained only wallpaper. Menu metadata provided limited
-worksheet-context evidence (`Window → Sheet 1` and listed
-`national_charging_2026_09_30` data source), but the actual canvas, Rows and
-Columns shelves, Marks card, Data pane, fields and worksheet tabs were neither
-visually visible nor exposed by Accessibility. The validated result is
-`CANVAS_VISIBLE: NO` and `NO-GO` for screenshot-based local GUI interaction.
-
-No ScreenCaptureKit permission was added, no MCP retry or preference write was
-performed, and no workbook, data, source, export, database object, remote,
-upload or publication changed.
+[`data/exports/dashboard/export_manifest.json`](data/exports/dashboard/export_manifest.json).

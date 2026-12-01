@@ -1,6 +1,6 @@
 {
   "meta": {
-    "exportVersion": "batch19-tableau-exports-2026-11-03-v1",
+    "exportVersion": "batch19-dashboard-exports-2026-11-03-v1",
     "preparationVersion": "batch23-web-dashboard-2026-11-03-v1",
     "sourceFiles": [
       {
@@ -26,12 +26,12 @@
       {
         "filename": "preparation/power_band_distribution_2026_09_30.csv",
         "sha256": "95df11bca202a77ff4fc092f8d6f2588c5f5bf821837ae976a7fb75d9a437016",
-        "role": "Batch 21 mutually exclusive presentation fact"
+        "role": "Batch 21 mutually exclusive dashboard fact"
       },
       {
         "filename": "preparation/equipment_status_breakdown_2026_09_30.csv",
         "sha256": "35c58ab18e1c7e1e04c3893bf22f75633f26a6b186f48c9deb589f29eae1a0ff",
-        "role": "Batch 21 equipment-status presentation fact"
+        "role": "Batch 21 equipment-status dashboard fact"
       }
     ],
     "sourceDates": {

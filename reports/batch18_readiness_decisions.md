@@ -4,7 +4,7 @@
 
 **Decision scope:** analytical publication readiness and next-step
 recommendations. These decisions do not approve a new dashboard design, data
-source, DuckDB object, Tableau asset or external publication.
+source, DuckDB object, presentation asset or external publication.
 
 ## Decision vocabulary
 
@@ -170,31 +170,7 @@ ownership composition as supporting context, and (6) temporal sensitivity as
 a methods page. Defer genuine historical evolution.
 
 **Evidence:** The candidate-by-candidate assessment is in
-[Batch 18 Tableau analysis candidates](batch18_tableau_analysis_candidates.md).
-
-### D11 — Tableau page recommendation
-
-**Type:** `RECOMMENDATION`
-
-**Decision:** If the owner approves implementation, use five practical pages:
-
-1. **Published register:** national/state equipment, point slots and declared
-   power mix at `2026-09-30`.
-2. **Geographic composition:** state profile plus historical BBSR charging-only
-   composition, with separate count/share views.
-3. **Registered EV stock:** national/state/KBA registration-region BEV/PHEV
-   stock, penetration and change across KBA dates.
-4. **Cross-source context:** state count comparison and secondary ratios with
-   both dates, no adequacy language.
-5. **Methods and limits:** temporal sensitivity, survivor warning, geographic
-   caveats and unsupported-claim guardrails.
-
-Optional: a compact ownership-context page. Deferred: historical evolution,
-BBSR vehicle-stock page, utilization/demand page, and any adequacy scorecard.
-
-**Evidence:** The source matrix and candidate analysis are in
-[Batch 18 Tableau analysis candidates](batch18_tableau_analysis_candidates.md).
-This is a recommendation, not owner approval of dashboard designs.
+[Batch 18 KPI readiness register](batch18_kpi_readiness_register.csv).
 
 ### D12 — Next implementation boundary
 
@@ -213,7 +189,7 @@ and [reproducibility guidance](../docs/reproducibility.md).
 ## Owner approval boundary
 
 Batch 18 records recommendations and publication controls. It does not claim
-that the project owner approved the five-page Tableau narrative, any extract,
+that the project owner approved the five-page presentation narrative, any extract,
 any new data source or any Batch 19 implementation. Explicit approval is still
 required before those actions.
 
@@ -224,7 +200,7 @@ Do not implement this scope automatically. If approved, Batch 19 should:
 1. confirm the canonical KPI register and page narrative;
 2. design and validate separate, source-date-labelled extract files from the
    existing outputs;
-3. test grain, join and caveat behavior in a local Tableau proof of concept;
+3. test grain, join and caveat behavior in a local presentation proof of concept;
 4. perform the pending source-license/attribution review; and
 5. leave historical infrastructure and KBA-to-BBSR vehicle integration
    deferred unless their separate prerequisites are approved and met.
