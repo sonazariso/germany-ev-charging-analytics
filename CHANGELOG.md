@@ -2,6 +2,29 @@
 
 This changelog records project milestones and local repository changes. Historical Batch 01–03 entries describe work evidenced by local reports; they do not imply historical Git commits or inferred dates.
 
+## 2026-12-01 — Batch 52 Power BI PBIP repository inventory
+
+- Inventoried the valid `GermanyEVCharging.pbip` skeleton, its Report-to-
+  SemanticModel relative reference, the blank Report page, the empty TMDL
+  model, the empty model diagram, and the shared theme resource.
+- Added only repository-eligible PBIP definitions; excluded local `.pbi`
+  settings/editor state and `cache.abf` from Git, and added ignore rules for
+  Power BI local state and binary `.pbix` containers.
+- Recorded that no complete `.pbix` or fuller Germany PBIP project was
+  available in the inspected local search roots. Power BI loading, refresh,
+  rendering, and execution remain unverified; no SQL Server connection or
+  execution evidence was found.
+- Confirmed that no active Tableau workbook, extract, or `Analytics`
+  directory exists in the current tree. Historical Tableau design/diagnostic
+  records and shared analytical files were preserved; no push, upload, or
+  remote synchronization occurred.
+- Removed the obsolete active `tableau` directory probe from
+  `scripts/00_storage_check.py`; historical Tableau lineage and archive
+  references remain unchanged.
+- Added `docs/powerbi-pbip-status.md` and updated the README, architecture,
+  and project status without changing KPI definitions, schemas, SQL, source
+  workbooks, DuckDB objects, or validated exports.
+
 ## 2026-11-11 — Batch 51 Report 05 form accessibility
 
 - Added stable unique `id` and meaningful `name` attributes to Report 05’s

@@ -2,6 +2,42 @@
 
 ## Current Batch
 
+## Batch 52 — Power BI PBIP repository inventory and Tableau boundary — 2026-12-01
+
+Result: `PBIP_SKELETON_INVENTORIED; FULL_POWER_BI_REPORT_NOT_AVAILABLE; SQL_SERVER_NOT_VERIFIED; TABLEAU_RUNTIME_CLEANUP_NOT_APPLICABLE`.
+
+This Batch verified the `origin` destination, inspected the pre-existing local
+worktree, created the local branch `batch52-powerbi-repository-update`, and
+preserved all pre-existing user changes, including the manual `README.md`
+state and the untracked Power BI/reporting work. No reset, clean, stash,
+bulk-add, fetch, push, upload, or remote synchronization was performed.
+
+The repository contains the valid PBIP skeleton
+`GermanyEVCharging.pbip`, `GermanyEVCharging.Report/`, and
+`GermanyEVCharging.SemanticModel/`. The root PBIP points to the Report and
+`definition.pbir` points to the Semantic Model by relative path. JSON syntax
+validation passed. The Report has one blank page, the Semantic Model has no
+tables or source expressions, and the diagram has no table nodes. The local
+`.pbi` settings/editor state and `cache.abf` remain outside Git. No complete
+`.pbix` or fuller Germany PBIP project was available in the inspected local
+search roots; Power BI load, refresh, render, and execution are therefore not
+verified.
+
+No SQL Server connection, connector, credential, load log, or successful
+execution evidence was found. The active verified path remains read-only
+DuckDB → validated exports → static React/TypeScript/Vite/ECharts dashboard.
+
+The current tree has no Tableau workbook, extract, or active `Analytics`
+directory. Existing Tableau design/diagnostic documents and historical
+references remain archive evidence; no shared source, SQL, KPI, export, or
+data-quality file was removed. The former `data/exports/tableau/` path appears
+only in historical migration documentation and is not an active dependency.
+
+Batch 52 does not change KPI definitions, denominators, grains, schemas,
+source workbooks, DuckDB objects, SQL logic, or validated exports. The exact
+inventory and availability boundary are recorded in
+[`docs/powerbi-pbip-status.md`](docs/powerbi-pbip-status.md).
+
 ## Batch 51 — Report 05 form accessibility / Chrome Issues — 2026-11-11
 
 Result: `LOCAL_IMPLEMENTATION_VALIDATED; CANDIDATE_SYNC_VALIDATED; BROWSER_QA_UNVERIFIED; RELEASE_NO_GO`.

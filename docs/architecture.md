@@ -9,6 +9,23 @@ static React/TypeScript/Vite application built from validated CSV exports; it
 does not connect to DuckDB, raw workbooks, or an external API. Original
 workbooks remain under `data/raw` and are not changed by ingestion scripts.
 
+## Power BI PBIP repository boundary
+
+The repository also contains a valid Power BI project skeleton in
+`GermanyEVCharging.pbip`, `GermanyEVCharging.Report/`, and
+`GermanyEVCharging.SemanticModel/`. The root PBIP points to the Report, and
+`definition.pbir` points to the Semantic Model through a relative path. The
+current Report has one blank page and the current TMDL model has no tables or
+data-source expressions. This PBIP is therefore preserved as an inventoried
+project artifact, not treated as a runnable or complete Power BI delivery.
+
+No complete `.pbix` or fuller Germany PBIP source was available in the local
+search roots used for this batch. The local `.pbi` settings/cache are excluded
+from Git. No SQL Server connector, connection, data load, or report execution
+was verified; the active architecture remains DuckDB plus the static web
+dashboard described below. This boundary does not change the KPI definitions,
+source grains, SQL, or validated exports.
+
 ~~~mermaid
 flowchart LR
     A[Official XLSX sources] --> B[config/sources.json]

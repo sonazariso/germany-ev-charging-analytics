@@ -57,6 +57,21 @@ The state-level KBA FZ 27.2 total labelled Deutschland is 2,365,047 BEVs for Jul
 - GitHub Pages as the owner-controlled static-hosting target; the workflow is
   manual-only and the first public deployment is verified in Batch 41.
 
+## Power BI PBIP repository status
+
+The repository contains a syntactically valid Power BI project skeleton at
+`GermanyEVCharging.pbip`, with `GermanyEVCharging.Report` linked to
+`GermanyEVCharging.SemanticModel` by the relative PBIP/Report definitions. The
+current Report definition contains one blank page and the Semantic Model
+definition contains no tables, columns, measures, partitions, relationships,
+or data-source expressions. No complete `.pbix` file or fuller Germany PBIP
+project was found in the available local search roots, so Power BI report
+execution and data loading are not verified. Local `.pbi` settings/cache are
+excluded from Git. No SQL Server connection, load, or execution evidence was
+found; the verified analytical storage remains read-only DuckDB and the
+supported runtime remains the static web dashboard. See
+[`docs/powerbi-pbip-status.md`](docs/powerbi-pbip-status.md).
+
 ## Current reports and routes
 
 The active application contains exactly six reports. Navigation is hash-based,

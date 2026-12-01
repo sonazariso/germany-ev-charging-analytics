@@ -31,6 +31,10 @@ data/tmp/
 .data_cache/
 *.tmp
 
+# Power BI local state and binary report containers
+**/.pbi/
+*.pbix
+
 # Web dashboard dependencies and build output
 web/node_modules/
 web/dist/
