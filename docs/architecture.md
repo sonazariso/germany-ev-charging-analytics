@@ -63,8 +63,7 @@ deterministic JSON → React/TypeScript/Vite/ECharts → a manually dispatched
 GitHub Pages artifact. The browser never queries DuckDB. Batch 06 deployed the
 approved geographic reference table and analytics views to the local DuckDB
 file; the crosswalk mappings remain partly provisional and are not an official
-boundary gazetteer. Tableau design/diagnostic work from Batches 20–22 is
-historical archival evidence only and is not a current dependency.
+boundary gazetteer.
 
 Batch 27.1 maintains the static web presentation path. It starts from the
 validated Batch 19/21 CSV contracts under `data/exports/dashboard/`, validates
@@ -91,7 +90,7 @@ The active browser reports are `/#national` (National Summary), `/#geographic`
 `/#ev-adoption` (Regional EV Adoption Dynamics). Their
 input contracts, KPI formulas, dates, and limitations are documented in
 [`web-user-guide.md`](web-user-guide.md). No report connects to DuckDB at
-runtime or presents a Tableau workbook.
+runtime.
 
 ## Source and ingestion stages
 
@@ -184,7 +183,7 @@ current BBSR artifact was
 `raumgliederungen-referenzen-2025.xlsx` at geographic stand 31.12.2025. Its
 `Kreisreferenz` sheet contains 400 administrative Kreis rows and 362 Kreisregion
 keys. It was not a KBA registration-region table and, at that batch boundary,
-was not yet in the source manifest, DuckDB, Crosswalk, or Tableau path.
+was not yet in the source manifest, DuckDB, or Crosswalk.
 
 The recommended future architecture is a separate versioned BBSR KRS/Kreisregion
 reference plus an explicit KBA compatibility relation. The compatibility relation
@@ -342,141 +341,3 @@ The final implementation must add source-date keys, preserve unmapped/provisiona
 - The latest infrastructure and vehicle dates are not contemporaneous.
 - No utilization or energy-delivery tables exist.
 - The deployed state view is source-aware; future multi-snapshot loading must retain the (source_id, excel_row) equipment key and rerun the validation suite.
-
-## Historical presentation archive — Batches 20–22
-
-The following sections preserve historical Tableau design, validation, and
-local-authoring diagnostics for lineage. They are not the current delivery
-architecture, not runtime dependencies, and not an active roadmap.
-
-### Batch 20 — historical semantic model design (2026-11-03)
-
-Batch 20 records a design-only semantic layer over the nine validated Batch 19
-CSV exports. Its historical proposal used separate Tableau subject sources for
-charging infrastructure, charging-only historical BBSR, KBA stock, a fixed
-state EV/charging comparison, and temporal sensitivity. No physical
-Fact/Dimension tables or Tableau assets were created, and this proposal is not
-used by the current web product.
-
-```mermaid
-flowchart TB
-    D[(DuckDB analytical layer<br/>read-only)] --> E[Batch 19 manifest and nine CSV contracts]
-    E --> C[Charging subject<br/>national and state facts]
-    E --> B[BBSR subject<br/>400 historical target units and four types]
-    E --> K[KBA subject<br/>state, registration-region, national history]
-    E --> X[Pre-combined state comparison<br/>fixed July/September dates]
-    E --> T[Temporal sensitivity<br/>published versus survivor]
-    DS[DimState] -. explicit state grain only .-> C
-    DS -.-> K
-    DS -.-> X
-    DS -.-> T
-    DB[DimBBSRRegion and DimBBSRSettlementType] -. historical vintage only .-> B
-    DK[DimKBAStockDate] -. KBA role only .-> K
-    DC[DimChargingSnapshot] -. BNetzA role only .-> C
-    DC -.-> B
-    DC -.-> X
-```
-
-The full fact/dimension catalog is in
-[`docs/tableau-fact-dimension-catalog.md`](tableau-fact-dimension-catalog.md),
-and relationship contracts are in
-[`docs/tableau-relationship-design.md`](tableau-relationship-design.md).
-The model does not treat nine exports as nine tables that must be joined: each
-file remains an analytical subject at its validated grain. National charging
-is not a seventeenth state; BBSR 400 historical units are not KBA 400
-registration regions; and the state comparison/temporal files remain
-pre-combined facts.
-
-The Batch 20 validation report records the actual object columns/types,
-natural-key checks, 1,734 export rows, baseline reconciliations, 401-to-400
-BBSR harmonization, 16-state/date matches, and unchanged source/database
-fingerprints. The architecture decision recommends the separate-source model
-over a multi-fact relationship model until stable shared keys and date-role
-contracts are implemented in a separately approved batch.
-
-### Batch 21 — historical executive-overview preparation
-
-Batch 21 recorded a presentation layer over the Batch 19 contracts. The
-preparation script reads the manifest-listed exports and opens DuckDB
-read-only for the equipment-status counts. It writes two small CSVs under
-`data/exports/dashboard/preparation/`: one four-row mutually exclusive power-band
-file and one two-row equipment-status file. It does not add a DuckDB relation,
-alter an export, or create a Fact-to-Fact join.
-
-The historical two-dashboard specification used six separate Tableau subject sources: national
-charging, power bands, national KBA history, equipment status, state charging,
-and the fixed state comparison. The geographic map is allowed only through
-Tableau's official Bundesland geographic recognition; fabricated boundaries or
-image-derived state values are prohibited. The full worksheet/source contract
-is in [`docs/tableau-executive-overview.md`](tableau-executive-overview.md),
-and validation is in
-[`reports/batch21_dashboard_overview_validation.md`](../reports/batch21_dashboard_overview_validation.md).
-
-Batch 22.1 recorded a conditional native-authoring feasibility result. It
-evaluated driving a Desktop instance through the External Client API rather
-than Accessibility or Screen Recording. No `.twb`, `.twbx`, extract, or
-screenshot was added to the project. See
-[`reports/batch22_1_tableau_desktop_mcp_feasibility.md`](../reports/batch22_1_tableau_desktop_mcp_feasibility.md).
-
-### Batch 22.2 — historical Desktop MCP setup result
-
-The isolated official Tableau MCP `v5.3.0` source build and local Codex stdio
-registration are now present outside the analytical project. The Desktop
-bundle initializes and exposes the expected authoring/readback tool surface;
-headless template discovery also passes. The live integration remains
-`MCP_SETUP_PARTIAL` because Tableau Desktop 2026.3.0 was running with
-`Settings.ExternalApiEnabled=0`, so it publishes no External Client API
-discovery file. No native workbook authoring was added to the project or made a
-release dependency. No project data, export, workbook, or database object is
-part of this historical bridge state.
-
-### Batch 22.3 — historical External Client API validation result
-
-Batch 22.3 verified the exact macOS user preference domain and backed up only
-the Tableau 2026.3 plist outside Git. The owner-approved integer write to
-`Settings.ExternalApiEnabled` read back as `1` before launch, but Tableau
-Desktop reverted it to `0` during startup. The local startup evidence records
-`FreeEditionActive`; the batch treats this as an observed limitation signal,
-not an undocumented license claim. No External Client API discovery file or
-listener appeared, so the official Desktop MCP could not inspect a live
-workbook. This result did not alter the active web architecture or create a
-delivery dependency. See
-[`reports/batch22_3_tableau_external_api_validation.md`](../reports/batch22_3_tableau_external_api_validation.md).
-
-### Batch 22.4 — historical External Client API diagnosis result
-
-The local startup-reset diagnosis is complete. Tableau Desktop 2026.3.0
-accepts the pre-launch integer preference write, then initializes the runtime
-as `FreeEditionActive`, restores `Settings.ExternalApiEnabled=0`, and
-publishes no External Client API discovery file. User/system/managed preference
-precedence, MDM state, MCP configuration and missing API libraries were not
-the cause in the inspected installation. The precise internal edition rule is
-not published and remains qualified as an inference from the correlated
-startup evidence.
-
-The official MCP source and Tableau licensing documentation do not establish a
-supported Free Edition method for keeping the External Client API enabled. The
-diagnostic is retained as historical evidence only; no paid Desktop branch,
-GUI fallback, Tableau workbook, data source, export, DuckDB object, or KPI
-contract was added.
-
-See [`reports/batch22_4_tableau_external_api_diagnosis.md`](../reports/batch22_4_tableau_external_api_diagnosis.md).
-
-### Batch 22.5 — historical local GUI automation capability check
-
-The local GUI fallback was tested read-only through the VS Code OpenAI Codex
-extension's native `codex` app-server. System Events and macOS Accessibility
-could read Tableau Desktop 2026.3.0's process, focused window, menus and
-start-pane controls, and the built-in screen-capture primitive produced a
-valid 2560 × 1600 PNG. The TCC database itself was protected; no permission
-was changed or bypassed.
-
-The blank `Tableau - Book1` window did not expose a named worksheet-tab strip
-or field pane in the 339-node AX tree, and the screenshot did not show a
-rendered worksheet canvas. The result is `LOCAL_AUTOMATION_PARTIAL`: host and
-permission prerequisites are operational, but field interaction, worksheet
-selection, dashboard layout, native save/reopen and workbook readback remain
-untested. No Tableau workbook or project data was added; this route is not part
-of the current product.
-
-See [`reports/batch22_5_local_automation_capability_check.md`](../reports/batch22_5_local_automation_capability_check.md).

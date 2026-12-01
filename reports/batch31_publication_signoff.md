@@ -76,7 +76,7 @@ guarantee or a substitute for owner review.
 
 | Commit | Exact risk classification | Evidence and implication |
 |---|---|---|
-| `37176d4` | `PERSONAL/MACHINE-LOCAL_PATH_EXPOSURE` | Tableau/MCP operational documentation contains local user-library, tool, and configuration locations; no credential-pattern hit. |
+| `37176d4` | `PERSONAL/MACHINE-LOCAL_PATH_EXPOSURE` | presentation/MCP operational documentation contains local user-library, tool, and configuration locations; no credential-pattern hit. |
 | `70f071f` | `PERSONAL/MACHINE-LOCAL_PATH_EXPOSURE` | GUI capability documentation contains local process, extension, and tool locations; no credential-pattern hit. |
 | `6a66c10` | `PERSONAL/MACHINE-LOCAL_PATH_EXPOSURE` | Batch 24 visual-refinement documentation contains local project/capture locations; no credential-pattern hit. |
 | `d2f0371` | `SANITIZATION_HISTORY_POINT` | The current publication documentation records sanitization, while its parent remains reachable with earlier path strings. It is not itself evidence of a credential. |

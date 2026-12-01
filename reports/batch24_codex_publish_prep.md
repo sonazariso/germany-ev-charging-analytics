@@ -101,7 +101,7 @@ The Pages build was staged under a matching local directory and served at
 ### KPI and fingerprint boundary
 
 No KPI, formula, denominator, grain, source date, geographic mapping, DuckDB
-object, raw workbook, Batch 19 export or Tableau asset was changed. The
+object, raw workbook, Batch 19 export or presentation asset was changed. The
 dashboard artifact remained the deterministic Batch 24 preparation output:
 
 - equipment `117,662`; points `211,253`;
@@ -126,7 +126,7 @@ commits identified by the supplied Batch 24 audit remain reachable:
 
 | Commit | Exposure |
 |---|---|
-| `37176d4` | Tableau diagnostic documentation exposed local user-library, tool and configuration locations. |
+| `37176d4` | presentation diagnostic documentation exposed local user-library, tool and configuration locations. |
 | `70f071f` | GUI-capability documentation exposed local process, extension and tool locations. |
 | `6a66c10` | Web visual-refinement documentation exposed local project/capture locations. |
 | `d2f0371` | Publication documentation recorded sanitization changes; parent history still retains earlier path strings. |

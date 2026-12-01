@@ -45,16 +45,6 @@ not an active runtime dependency. The verified analytical path remains
 read-only DuckDB → validated dashboard exports → static React/TypeScript/Vite/
 ECharts dashboard.
 
-## Tableau boundary
-
-The current tree contains no Tableau workbook, extract, or active `Analytics`
-directory. Existing `docs/tableau-*` files and historical Tableau reports are
-retained as archive evidence because they document prior design, validation,
-and diagnostic work. No shared source, SQL, KPI, export, or data-quality file
-was removed merely because it mentions Tableau. Historical references to the
-former `data/exports/tableau/` path describe the completed Batch 25 migration;
-they are not active runtime dependencies.
-
 No new approved architecture decision or KPI definition was made in this
 batch. Accordingly, `docs/decisions.md`, `docs/kpi-catalog.md`, and
 `docs/data-dictionary.md` were not semantically changed.

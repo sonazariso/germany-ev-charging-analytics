@@ -526,7 +526,7 @@ Batch 18 fixes the geographic meaning of the candidate portfolio:
   supported. The strict verified KBA-to-BBSR coverage remains zero.
 
 The source-date, grain and join-risk matrix is in the historical
-[`reports/batch18_tableau_analysis_candidates.md`](../reports/batch18_tableau_analysis_candidates.md).
+[`reports/batch18_kpi_readiness_register.csv`](../reports/batch18_kpi_readiness_register.csv).
 
 ## Batch 19 export geography rules
 
@@ -547,7 +547,7 @@ charging-only historical target reconstruction, not an official 2026 Hanau
 classification and not a KBA bridge.
 
 The active contracts and measured validation are in
-[`reports/batch19_tableau_export_contracts.md`](../reports/batch19_tableau_export_contracts.md)
+[`reports/batch19_dashboard_data_validation.md`](../reports/batch19_dashboard_data_validation.md)
 and [`reports/batch19_dashboard_data_validation.md`](../reports/batch19_dashboard_data_validation.md).
 
 ## Batch 23 web-dashboard state map

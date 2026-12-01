@@ -18,7 +18,7 @@ The design keeps exact values, dates, source grain and caveats close to the
 visuals. It is deliberately descriptive and does not imply infrastructure
 adequacy or utilization. Batches 25–27.1 changed the web presentation and export
 path only; the data preparation contract and KPI formulas remain those
-validated in Batches 19–24. No browser query reaches DuckDB, and no Tableau
+validated in Batches 19–24. No browser query reaches DuckDB, and no
 artifact is required by the current product.
 
 ## Visual system

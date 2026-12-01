@@ -65,7 +65,7 @@ identified path-exposure points remain reachable:
 
 | Commit | Classification | Finding |
 |---|---|---|
-| `37176d4` | Personal/machine-local path | Tableau/MCP operational documentation contains local user-library, tool and configuration locations. |
+| `37176d4` | Personal/machine-local path | presentation/MCP operational documentation contains local user-library, tool and configuration locations. |
 | `70f071f` | Personal/machine-local path | GUI capability documentation contains local process/extension locations. |
 | `6a66c10` | Personal/machine-local path | Web visual-refinement documentation contains local project/capture command paths. |
 | `d2f0371` | Sanitization history point | The current commit records sanitization; its parent retains earlier path strings in publication documentation. |

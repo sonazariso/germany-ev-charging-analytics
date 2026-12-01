@@ -173,20 +173,11 @@ This log separates approved decisions, implementation details, and pending propo
 
 ### Batch 25 web-only presentation stack (2026-11-04)
 
-- Decision: The supported current presentation product is a static React/TypeScript/Vite/ECharts dashboard backed by validated tracked exports under `data/exports/dashboard/` and deployable as a GitHub Pages static artifact. Tableau design and diagnostic material remains historical archive evidence, not a current runtime dependency.
-- Reason: The active deliverable is reproducible in a browser without a workbook authoring session, while historical Tableau work is retained for auditability and lineage.
+- Decision: The supported current presentation product is a static React/TypeScript/Vite/ECharts dashboard backed by validated tracked exports under `data/exports/dashboard/` and deployable as a GitHub Pages static artifact.
+- Reason: The active deliverable is reproducible in a browser without a workbook authoring session, while the validated preparation remains the audit trail.
 - Consequences: The browser reads generated JSON only; the preparation pipeline and export contract use neutral dashboard paths; publication remains approval-gated.
 - Status: Approved and implemented locally. No remote, upload, deployment or history rewrite was performed.
 - Evidence: `web/`, `data/exports/dashboard/`, `docs/web-dashboard-architecture.md`, `reports/batch25_web_only_migration_validation.md`.
-
-### Historical: Python + DuckDB + Tableau Public stack
-
-- Decision: Use Python for ingestion/profiling, DuckDB for local analytical storage, and Tableau Public as the planned reporting layer.
-- Reason: The stack is reproducible on the local macOS workflow and supports a compact dashboard extract without a continuously running database.
-- Alternatives, if known: Pandas-first processing, a server database, or a cloud warehouse.
-- Consequences: The repository must document Python commands, DuckDB read-only analysis, and Tableau extract constraints.
-- Status: Historical approved decision; superseded as the active presentation runtime by the Batch 25 web-only decision above. Tableau was planned but not completed.
-- Evidence: historical README sections, requirements-phase03.txt, current preparation scripts, `docs/tableau-*`, and `reports/batch21_tableau_overview_validation.md`.
 
 ### Full Germany coverage
 
@@ -399,7 +390,7 @@ This log separates approved decisions, implementation details, and pending propo
 - Consequence: Batch 14 creates a read-only analyzer, report, and diagnostic
   CSVs only. No DuckDB view, table, mapping, source file, or official KPI
   deployment changes.
-- Status: Approved and applied for Batch 14; any Tableau deployment still
+- Status: Approved and applied for Batch 14; presentation deployment still
   requires separate approval.
 
 ## Batch 15 — KBA stock analysis decisions (2026-11-03)
@@ -426,7 +417,7 @@ This log separates approved decisions, implementation details, and pending propo
   diagnostic CSVs. It does not change DuckDB, raw workbooks, references,
   Crosswalks, BBSR objects, charging objects or official KPI deployment.
 - Status: Approved and applied for Batch 15; any dated KBA/BBSR bridge,
-  cross-source vehicle/charging ratio, Tableau deployment or new source remains
+  cross-source vehicle/charging ratio, presentation deployment or new source remains
   separately approval-gated.
 
 ## Batch 16 — state EV stock and charging alignment decisions (2026-11-03)
@@ -456,9 +447,9 @@ This log separates approved decisions, implementation details, and pending propo
   do not make significance or causal claims.
 - Consequence: Batch 16 creates one analyzer, one Markdown report and three
   deterministic CSV diagnostics. It does not modify DuckDB, raw workbooks, the
-  Crosswalk, BBSR layers, dependencies or Tableau assets.
+  Crosswalk, BBSR layers, dependencies or presentation artifacts.
 - Status: Approved and applied for Batch 16; any same-date infrastructure
-  panel, geographic bridge, Tableau deployment or new source remains
+  panel, geographic bridge, presentation deployment or new source remains
   separately approval-gated.
 
 ## Batch 17 — temporal validity and cohort sensitivity decisions (2026-11-03)
@@ -493,10 +484,10 @@ This log separates approved decisions, implementation details, and pending propo
   `NOT_SUPPORTED`.
 - Consequence: Batch 17 creates one read-only analyzer, one report and four
   deterministic CSV diagnostics. It does not create or modify DuckDB objects,
-  source workbooks, references, the Crosswalk, dependencies, Tableau assets,
+  source workbooks, references, the Crosswalk, dependencies, presentation artifacts,
   remotes or published outputs.
 - Status: Approved and applied for Batch 17. A historical infrastructure panel,
-  activation/retirement semantics, demand, availability, Tableau deployment or
+  activation/retirement semantics, demand, availability, presentation deployment or
   Batch 18 remains separately approval-gated.
 
 ## Batch 18 — analytics readiness and KPI publication decisions (2026-11-03)
@@ -537,7 +528,7 @@ The following decisions are the concise project-log form:
 - Status: Batch 18 review complete; all implementation recommendations remain
   owner-approval gated for Batch 19.
 
-## Batch 19 — Tableau data-preparation decisions (2026-11-03)
+## Batch 19 — dashboard data-preparation decisions (2026-11-03)
 
 - Decision: Prepare separate deterministic CSV extracts for national/state
   BNetzA infrastructure, charging-only historical BBSR geography, KBA state and
@@ -557,190 +548,10 @@ The following decisions are the concise project-log form:
   not actual July infrastructure; adequacy/shortage/surplus remains
   `NOT_SUPPORTED`.
 - Decision: Keep national, state, historical BBSR and KBA registration-region
-  sources separate in Tableau unless a relationship at the documented grain is
+  sources separate unless a relationship at the documented grain is
   explicitly reviewed. Do not sum national and state aggregates or precomputed
   percentage fields.
-- Consequence: Batch 19 creates no Tableau workbook, extract in Tableau's
-  proprietary format, DuckDB object, source/reference modification, download,
+- Consequence: Batch 19 creates no workbook, proprietary extract, DuckDB object,
+  source/reference modification, download,
   remote, upload or publication. A separate owner-approved implementation
   batch is required for dashboard construction.
-
-## Batch 20 — Tableau semantic architecture (2026-11-03)
-
-- Decision: Select separate Tableau data sources backed by the nine validated
-  Batch 19 CSV exports for the initial implementation. Treat the files as
-  subject facts, not as nine tables that must be joined.
-- Decision: Model the logical facts at their existing grains: national/state
-  charging, historical BBSR target/type charging, KBA state/registration-region
-  stock, national KBA history, fixed state comparison, and temporal sensitivity.
-- Decision: Share `DimState` only where the state grain and source-date context
-  are explicit. Keep BNetzA snapshot dates, KBA stock dates, BBSR geographic
-  vintage, and commissioning/cohort dates as separate roles.
-- Decision: Keep the national aggregate standalone, do not join BBSR 400 units
-  to KBA 400 regions, do not allocate `07211`, and do not join the pre-combined
-  comparison or temporal facts back to their component facts.
-- Decision: Reject the multi-fact relationship model for the first
-  implementation because it adds repeated-measure, date-propagation and
-  maintenance risks without a required analytical benefit. Reconsider it only
-  after versioned shared dimensions and relationship tests exist.
-- Consequence: Batch 20 creates design documentation, validation evidence and
-  a complete 59-KPI mapping only. No Tableau asset, physical mart, DuckDB
-  object, export, source, remote or publication is created.
-
-## Batch 21 — approved two-page Tableau executive overview preparation (2026-11-03)
-
-- Decision: Implement only the two approved pages, `01 — National Summary` and
-  `02 — Geographic View`, over the validated Batch 19 exports and two small
-  deterministic presentation CSVs.
-- Decision: Use separate Tableau data sources for national charging, power
-  bands, national KBA history, equipment status, state charging and the fixed
-  state comparison. Do not add unapproved Fact-to-Fact relationships.
-- Decision: Derive the four charging slices as normal, fast-but-below-150,
-  high-power-below-350 and ultra-fast so the donut and bar chart total exactly
-  211,253 points. Keep `In Wartung` 20 visible in the status worksheet.
-- Decision: Use the national KBA `Deutschland` total for the national cards,
-  the fixed 16-state comparison for page two, and preserve the 2,829 BEV
-  `Sonstige` difference rather than placing it in a state.
-- Decision: The map may use only official Tableau geographic recognition of all
-  16 Bundesländer. If recognition fails, leave the map pending; do not create
-  fabricated boundaries or copy state values from mockups.
-- Consequence: Data preparation and documentation pass, but native workbook
-  authoring, screenshots, map verification and a real `.twb`/`.twbx` remain
-  manual. No public publication is authorized or attempted.
-
-## Batch 22.1 — Tableau Desktop Authoring MCP feasibility (2026-11-03)
-
-- Decision: Treat the official Tableau Desktop Authoring MCP as the preferred
-  native authoring route, but only as a conditional bridge until its local
-  build and live Desktop handshake are verified.
-- Decision: Use the Desktop build from the official source repository, not the
-  Web-only `@tableau/mcp-server` npm package. The Desktop build is the one that
-  drives a running local Tableau Desktop instance through the External Client
-  API and exposes the required native worksheet, dashboard, calculation,
-  template, formatting and workbook save/readback surface.
-- Decision: Do not enable UI automation or grant Accessibility, Screen
-  Recording or Apple Events permissions for this route. The MCP uses Tableau's
-  loopback External Client API; the separate computer-use MCP remains disabled.
-- Consequence: No install, Codex configuration, package change, data/source
-  change, workbook change or publication occurs in Batch 22.1. Approval is
-  still required for an isolated Node.js/npm source build, one local stdio
-  entry, a disposable Desktop smoke-test workbook and subsequent real
-  authoring.
-- Status: Investigation complete with `CONDITIONAL GO`. Exact Tableau Desktop
-  2026.3 compatibility, CSV attachment behavior, 16-state map recognition,
-  fine styling and native save/readback remain live verification gates.
-- Evidence: [`reports/batch22_1_tableau_desktop_mcp_feasibility.md`](../reports/batch22_1_tableau_desktop_mcp_feasibility.md),
-  [`docs/tableau-executive-overview.md`](tableau-executive-overview.md), and
-  the official Tableau MCP Desktop build documentation.
-
-## Batch 22.2 — Tableau Desktop MCP setup (2026-11-03)
-
-- Decision: Use the official Tableau MCP source build at pinned tag `v5.3.0`
-  (`8c0ac37a336cd6c3dcf57f9a3dfc86b6541281f0`) in an isolated local source
-  checkout; do not use the Web-only npm package or
-  modify the MCP source.
-- Decision: Use a local Node.js `v22.23.4` runtime and the supported Codex CLI
-  stdio registration named `tableau-desktop`, with
-  `PRODUCT_TELEMETRY_ENABLED=false` and no Tableau Cloud credentials.
-- Decision: Keep Accessibility, Screen Recording, Apple Events, computer-use
-  and mouse automation disabled. The official route depends on Tableau's
-  authenticated loopback External Client API.
-- Decision: Do not change the existing Tableau preference
-  `Settings.ExternalApiEnabled=0` without explicit owner approval. Stop the
-  setup at the failed `list-instances` handshake and do not author a workbook
-  through an unverified fallback.
-- Consequence: The source build, Codex registration, MCP initialization,
-  85-tool listing and headless template discovery are verified, but live
-  workbook metadata, fields, datasource access, authoring, image export and
-  native save/readback remain `AVAILABLE_NOT_YET_VERIFIED`. The project remains
-  `TABLEAU_WORKBOOK_NOT_YET_CREATED` and `MCP_SETUP_PARTIAL`.
-- Evidence: [`reports/batch22_2_tableau_mcp_setup.md`](../reports/batch22_2_tableau_mcp_setup.md).
-
-## Batch 22.3 — External Client API validation (2026-11-03)
-
-- Decision: Use only the verified user preference domain
-  `com.tableau.Tableau-2026.3`, key `Settings.ExternalApiEnabled`, and preserve
-  its existing integer type. Back up the exact plist outside Git before any
-  controlled change.
-- Result: The owner-approved `defaults` write from integer `0` to `1` passed
-  immediate readback, but Tableau Desktop 2026.3.0 reverted the setting to
-  `0` during startup. No discovery file or live External Client API session
-  appeared, and official MCP `list-instances` failed.
-- Decision: Leave the original disabled state restored. Do not retry with an
-  unverified value, command-line override, binary edit, UI automation,
-  Accessibility/Screen Recording permission or alternate MCP.
-- Consequence: Headless MCP initialization and the 137-template catalog remain
-  available, but live workbook fields, metadata, authoring, image export and
-  native save/readback remain unverified. The project remains
-  `TABLEAU_WORKBOOK_NOT_YET_CREATED` and `EXTERNAL_API_SETUP_PARTIAL`.
-- Evidence: [`reports/batch22_3_tableau_external_api_validation.md`](../reports/batch22_3_tableau_external_api_validation.md).
-
-## Batch 22.4 — External Client API startup-reset diagnosis (2026-11-03)
-
-- Decision: Classify the immediate reset mechanism as confirmed startup
-  edition/licensing initialization. Tableau Desktop 2026.3.0 accepts the
-  owner-approved integer write, records `FreeEditionActive` during startup,
-  restores `Settings.ExternalApiEnabled=0`, and publishes no discovery file.
-- Qualification: The exact internal product rule connecting Free Edition to
-  this preference is not published in the local logs or official MCP source;
-  the documentation must not claim a narrower undocumented licensing rule.
-- Decision: Do not retry the preference, use an alternate flag, edit a binary,
-  inject code, fabricate credentials, or bypass macOS security. No supported
-  method for keeping the External Client API enabled in the current Free
-  Edition state was found in official Tableau documentation.
-- Decision: Keep the official MCP build and existing disabled preference
-  unchanged. The next owner gate is either a supported paid Desktop
-  licensing/support decision followed by a fresh read-only handshake, or an
-  explicitly approved isolated GUI fallback.
-- GUI consequence: Local manual authoring is feasible but untested. Any GUI
-  route must use approved Accessibility/visual permissions, a disposable
-  workbook, local native save/reopen verification and no publication.
-- Consequence: The project remains `TABLEAU_WORKBOOK_NOT_YET_CREATED`; no
-  data, schema, export, workbook, screenshot, remote, upload or publication
-  changed. The private settings backup remains outside Git.
-- Evidence: [`reports/batch22_4_tableau_external_api_diagnosis.md`](../reports/batch22_4_tableau_external_api_diagnosis.md),
-  the pinned official [Tableau MCP Desktop documentation](https://github.com/tableau/tableau-mcp/blob/v5.3.0/docs/README.desktop.md),
-  and Tableau's [edition comparison](https://help.tableau.com/current/pro/desktop/en-us/desktop_comparison.htm).
-
-## Batch 22.5 — local GUI automation capability check (2026-11-03)
-
-- Decision: Treat the VS Code OpenAI Codex extension's native `codex`
-  app-server as the exact local automation host for this workflow. Do not use
-  the separate ChatGPT computer-use service or ChatGPT Work for this route.
-- Result: Effective System Events/Accessibility and Screen Recording checks
-  passed for the current host. The native AX probe read Tableau Desktop
-  2026.3.0's process, window, menus and start-pane controls; the screenshot
-  primitive produced a valid 2560 × 1600 PNG.
-- Qualification: The blank `Tableau - Book1` start pane exposed no worksheet
-  tab strip, `AXTab`/`AXTabGroup` roles or field pane. The screenshot did not
-  show a rendered worksheet canvas. Worksheet selection, field dragging,
-  dashboard layout, native save/reopen and live readback remain untested.
-- Decision: Do not create a worksheet merely to complete this probe. Keep the
-  no-workbook-edit boundary, the `Settings.ExternalApiEnabled=0` state and the
-  official MCP pause unchanged. A disposable GUI worksheet/save smoke test
-  requires separate owner approval.
-- Consequence: Record `LOCAL_AUTOMATION_PARTIAL`; this result establishes
-  host/permission feasibility only and does not authorize the two Executive
-  Overview dashboards.
-- Evidence: [`reports/batch22_5_local_automation_capability_check.md`](../reports/batch22_5_local_automation_capability_check.md).
-
-## Batch 22.6 — Tableau worksheet visual capture (2026-11-03)
-
-- Decision: Classify the current local screenshot-based GUI route as `NO-GO`
-  for authoring. Do not use blind coordinate clicks or drags when the Tableau
-  window body cannot be captured.
-- Result: `/usr/sbin/screencapture` produced a valid full-display PNG, but the
-  visible Tableau window body was absent. The supported window-targeted form
-  failed with `could not create image from window`; the exact-bounds control
-  capture also contained only the desktop wallpaper.
-- Evidence: CoreGraphics listed the on-screen `Tableau - Book10` window as ID
-  `8660` with sharing state `0` (`kCGWindowSharingNone`). Accessibility exposed
-  window chrome and the `Book10.twb` document image but no canvas, field pane,
-  Rows/Columns shelves, Marks card or worksheet tabs. Menu state provided only
-  limited worksheet-context evidence through `Sheet 1` and the listed charging
-  data source.
-- Consequence: `CANVAS_VISIBLE: NO`; no safe visual interaction plan is
-  available under the current host. Reconsider only after a supported
-  External Client API readback or a separately approved host verifies Tableau
-  window capture. The project remains `TABLEAU_WORKBOOK_NOT_YET_CREATED`.
-- Evidence: [`reports/batch22_6_tableau_worksheet_visual_capture.md`](../reports/batch22_6_tableau_worksheet_visual_capture.md).

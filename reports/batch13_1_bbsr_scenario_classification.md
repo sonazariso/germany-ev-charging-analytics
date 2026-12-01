@@ -16,7 +16,7 @@ The scenario is explicitly labelled:
   charging-only summary that applies two owner overrides. Neither override is
   marked `VERIFIED_COMPATIBLE` or `official_bbsr_verification = true`.
 
-No KBA vehicle stock, BEV/PHEV measure, Tableau object, or Trier stock
+No KBA vehicle stock, BEV/PHEV measure, presentation object, or Trier stock
 allocation was added.
 
 ## 2. Backup verification
@@ -197,4 +197,4 @@ was added, and nothing was pushed, uploaded, or published.
 - The BNetzA register is not exhaustive, and declared power is not utilization
   or delivered energy.
 - This batch does not implement KBA–BBSR integration, vehicle-stock KPIs by
-  scenario category, Tableau work, or any new source download.
+  scenario category, presentation work, or any new source download.

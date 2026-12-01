@@ -8,11 +8,11 @@ This report records the deterministic presentation preparation for the approved 
 
 - Approved pages: `01 — National Summary` and `02 — Geographic View`.
 - The active presentation product is the React/TypeScript/Vite/ECharts dashboard; native workbook authoring is not part of the current stack.
-- No workbook XML, `.twb`, `.twbx`, extract, remote, upload or publication was created.
+- No workbook, extract, remote, upload or publication was created.
 
 ## Inputs and immutability
 
-- Batch 19 export version: `batch19-tableau-exports-2026-11-03-v1`.
+- Batch 19 export version: `historical Batch 19 export identifier`.
 - Batch 19 exports checked: 9; all manifest row counts, column counts and SHA-256 values matched.
 - Manifest-listed raw/reference/report fingerprints checked: 12; all matched.
 - DuckDB opened read-only; SHA-256 before/after status inspection: `5d2dc0b3c5800499bf3d2e41fd82a899315bcb713c267572ade7dc1b4c6a66d3` / `5d2dc0b3c5800499bf3d2e41fd82a899315bcb713c267572ade7dc1b4c6a66d3`.

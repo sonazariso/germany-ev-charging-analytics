@@ -117,7 +117,7 @@ and confirmed 16 states, 33 KBA observations and four mutually exclusive
 bands. The production build passed with only the existing non-blocking ECharts
 chunk-size advisory.
 
-No raw/reference file, Batch 19 export, DuckDB object, Tableau asset, KPI
+No raw/reference file, Batch 19 export, DuckDB object, presentation asset, KPI
 formula, remote, upload or publication changed.
 
 ## Publication-readiness addendum

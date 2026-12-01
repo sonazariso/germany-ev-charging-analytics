@@ -299,7 +299,7 @@ publication tooling; it is not evidence for the Batch 27.1 redesign.
 Batch 25.1 finalized the active stack as Python/DuckDB → validated dashboard CSV
 exports → deterministic JSON → React/TypeScript/Vite/ECharts → manual GitHub
 Pages. The neutral export directory is `data/exports/dashboard/`; historical
-Tableau design and diagnostic records remain archived evidence only. Batch 27.1
+Historical presentation design and diagnostic records remain archived evidence only. Batch 27.1
 keeps the four local routes, including the status-only `#fleet-charging` view;
 this is still local evidence and is not a deployment claim.
 
@@ -381,7 +381,7 @@ path-change commits identified by the Batch 24 audit remain reachable:
 
 | Commit | Exposure class | Assessment |
 |---|---|---|
-| `37176d4` | Tableau diagnostics | Local user-library, tool and configuration locations in operational documentation. |
+| `37176d4` | Historical diagnostics | Local user-library, tool and configuration locations in operational documentation. |
 | `70f071f` | GUI capability check | Local process, extension and tool locations in the capability report and status notes. |
 | `6a66c10` | Web visual refinement | Local project/capture locations in Batch 24 visual-refinement documentation. |
 | `d2f0371` | Publication documentation | Sanitization changes are visible in history; parent blobs retain the earlier path strings. |

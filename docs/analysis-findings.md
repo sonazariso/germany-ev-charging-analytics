@@ -333,7 +333,7 @@ passenger-car stock dated `2026-07-01` and the BNetzA Ladesäulenregister dated
 `2026-09-30`. It aggregates equipment, point, status and declared-power
 measures to one row per state before joining one KBA vehicle row per state. It
 does not use BBSR, the KBA district Crosswalk, a Trier allocation, a new
-DuckDB object or a Tableau asset.
+DuckDB object or a presentation artifact.
 
 ### Reconciliation and benchmarks
 
@@ -518,9 +518,9 @@ composition as supporting context. Defer genuine historical evolution and
 BBSR vehicle-stock integration until their prerequisites are approved and
 available.
 
-The complete candidate assessments, source grains and join risks are in
-[`reports/batch18_tableau_analysis_candidates.md`](../reports/batch18_tableau_analysis_candidates.md);
-the decision register is in
+The complete readiness register and decision record are in
+[`reports/batch18_kpi_readiness_register.csv`](../reports/batch18_kpi_readiness_register.csv)
+and
 [`reports/batch18_readiness_decisions.md`](../reports/batch18_readiness_decisions.md).
 
 ## Batch 19 export findings

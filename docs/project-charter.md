@@ -74,7 +74,7 @@ The analytical value is a traceable bridge from official workbooks to validated 
 - Equipment, point, and vehicle grains are not conflated.
 - Every KPI has a formula, denominator, date, grain, status, and limitation.
 - Provisional mappings are visibly separated from local-snapshot observations.
-- Documentation distinguishes the web-only current product, the historical Tableau design evidence, and the official BBSR 2025 baseline from the non-official Batch 13.1 owner scenario.
+- Documentation distinguishes the web-only current product, the official BBSR 2025 baseline, and the non-official Batch 13.1 owner scenario.
 - No raw workbook, DuckDB database, virtual environment, secret, remote, or upload is included in the local baseline commit.
 - Validation failures and unresolved issues remain visible.
 
@@ -82,4 +82,4 @@ The analytical value is a traceable bridge from official workbooks to validated 
 
 Batch 04 is the documentation and local-Git phase. The current database and crosswalk are read-only inputs to the documentation; no permanent geographic DuckDB objects are created here.
 
-Planned features are approval of a dated BBSR/KBA compatibility layer, further KPI validation, web dashboard QA, final licensing review, and eventual GitHub Pages publication after explicit approval. Batch 10 completed the separate BBSR reference build; Batch 13 completed the official source-grain charging-only layer; Batch 13.1 completed the separate owner scenario. Direct KBA enrichment remains excluded pending approval. Tableau design/diagnostic material is historical archive only and is not a future delivery target.
+Planned features are approval of a dated BBSR/KBA compatibility layer, further KPI validation, web dashboard QA, final licensing review, and eventual GitHub Pages publication after explicit approval. Batch 10 completed the separate BBSR reference build; Batch 13 completed the official source-grain charging-only layer; Batch 13.1 completed the separate owner scenario. Direct KBA enrichment remains excluded pending approval.

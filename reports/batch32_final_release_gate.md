@@ -31,7 +31,7 @@ HTTP 404 during this check, so no official live URL is claimed.
 ## Actual four reports and local route links
 
 These route names and hash fragments are read from `web/src/App.tsx`, not
-inferred from historical Tableau material. A hash fragment is not evidence
+inferred from historical presentation material. A hash fragment is not evidence
 that a public site is deployed.
 
 | Report | Local route fragment | Local Pages-base smoke URL | Current contract |
@@ -136,7 +136,7 @@ The five reachable exposure classes are:
 
 | Commit | Classification | Consequence |
 |---|---|---|
-| `37176d4` | Personal/machine-local Tableau/MCP paths | The strings remain in reachable public history and in any clone containing that history. |
+| `37176d4` | Personal/machine-local presentation/MCP paths | The strings remain in reachable public history and in any clone containing that history. |
 | `70f071f` | Personal/machine-local GUI capability paths | Same persistence; no credential-format hit was found. |
 | `6a66c10` | Personal/machine-local visual-QA paths | Same persistence; current working-tree redaction cannot change old blobs. |
 | `d2f0371` | Sanitization history point | The parent remains reachable with earlier path strings. |

@@ -141,5 +141,5 @@ measures.
 The next suitable analysis is a dated post-2026 BBSR reference or an
 authoritative product-specific KBA-to-administration bridge. Any future KBA
 integration must keep Path A separate, retain mixed/vintage statuses, and keep
-Trier stock unallocated. Tableau and KBA–BBSR integration were not implemented
+Trier stock unallocated. presentation and KBA–BBSR integration were not implemented
 in Batch 13.

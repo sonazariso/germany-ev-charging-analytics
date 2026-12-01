@@ -58,7 +58,7 @@ This batch did **not**:
 
 - download the complete INKAR database;
 - add BBSR to `config/sources.json`;
-- copy BBSR data into the repository, DuckDB, Crosswalk, or Tableau extract;
+- copy BBSR data into the repository, DuckDB, Crosswalk, or presentation extract;
 - create a BBSR table, view, KPI formula, allocation, or classification value;
 - modify the BNetzA/KBA source workbooks or the private Persian KPI document.
 
@@ -258,7 +258,7 @@ or `SAARBRUECKEN,STADTVERB.` must not be used as name-only keys.
 
 ## 7. Integration strategies
 
-| Strategy | Geographic correctness | Information loss | Double-counting risk | Completeness and reproducibility | Tableau usability | Mixed-type handling |
+| Strategy | Geographic correctness | Information loss | Double-counting risk | Completeness and reproducibility | presentation usability | Mixed-type handling |
 |---|---|---|---|---|---|---|
 | **A. Direct BBSR type → KBA code** | Low for current evidence; fails on Hanau vintage and Trier mixed geography | High; hides administrative components | High if the 401 source rows are joined before aggregation | Simple but not defensible; depends on an undocumented code pattern | Simple filter, misleading when mixed | Cannot represent mixed/unresolved without a hidden exception |
 | **B. Administrative BBSR/Destatis bridge → controlled KBA aggregation** | Highest if the bridge is authoritative and dated | Moderate; KBA detail can be retained, but category rollups need a rule | Manageable if component rows are aggregated before stock joins | Reproducible after source/effective-date validation; more complex | Usable with bridge/status fields | Can retain component types and suppress incompatible KBA rollups |
@@ -360,31 +360,8 @@ The BBSR workbook's usage sheet states **Datenlizenz Deutschland – Namensnennu
 The [official license text](https://www.govdata.de/dl-de/by-2-0) requires the
 provider name, license notice/link, and dataset URI where those details are
 provided. Changes or derived work must be identified as changed. Any future
-Tableau extract or public report must also retain the existing BNetzA and KBA
+presentation extract or public report must also retain the existing BNetzA and KBA
 attributions and review combined-source redistribution terms before publication.
-
-## 12. Tableau benefits and limitations
-
-### Benefits
-
-- Four classes are understandable as a dashboard filter and can support a clear
-  urban/rural comparison.
-- The BBSR reference table provides explicit versions, Kreisregion keys, and
-  German labels rather than requiring a name-normalization heuristic.
-- A separate BBSR dimension can preserve classification detail while the existing
-  KBA registration-region model remains auditable.
-
-### Limitations
-
-- A KBA registration region is not automatically a BBSR Kreis or Kreisregion.
-- The current BBSR 2025 vintage is not compatible with the 2026 Hanau boundary
-  without a new reference or conversion.
-- Trier must display as a combined registration region with mixed BBSR components;
-  a single category color would be misleading.
-- BNetzA is a published register and KBA stock dates are not contemporaneous with
-  the 2026-09-30 infrastructure snapshot.
-- Historical trends require a fixed typology vintage or approved Umsteigeschlüssel;
-  annual BBSR revisions can change the reference dimension.
 
 ## 13. Recommendation and implementation gate
 
@@ -403,7 +380,7 @@ the full INKAR database:
 - approve the mixed/unresolved treatment and exact Trier display label;
 - approve whether any category-level vehicle measure may use an allocation method;
 - approve the proposed reference/compatibility model and validation suite;
-- approve the planned BBSR KPI candidates and Tableau presentation.
+- approve the planned BBSR KPI candidates and presentation presentation.
 
 ## 14. Owner approvals required before implementation
 
@@ -419,7 +396,7 @@ The following are implementation gates for a future batch:
    comparison.
 5. Approve any allocation method before it is used; absent that approval, the
    shared Trier stock remains one combined KBA value.
-6. Approve the minimal data model, source attribution, and Tableau display behavior.
+6. Approve the minimal data model, source attribution, and presentation display behavior.
 
 ## 15. Batch 09 conclusion
 

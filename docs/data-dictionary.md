@@ -399,8 +399,8 @@ be summed across its three KBA dates.
 
 ## Batch 19 dashboard export schemas
 
-Batch 19 writes the machine-readable dashboard extracts described in the historical
-[`reports/batch19_tableau_export_contracts.md`](../reports/batch19_tableau_export_contracts.md).
+Batch 19 writes the machine-readable dashboard extracts described in the
+[`reports/batch19_dashboard_data_validation.md`](../reports/batch19_dashboard_data_validation.md).
 The CSVs are outputs, not new DuckDB relations. They retain explicit dates and
 grains:
 
@@ -533,9 +533,8 @@ the CSV exports. `core.charging_equipment` and `core.charging_point` remain
 separate; equipment nominal power must be aggregated before any point-level
 relationship.
 
-See the [Batch 20 Fact/Dimension catalog](tableau-fact-dimension-catalog.md)
-for actual DuckDB types, attributes, vintage semantics, null rules and related
-facts. See the [relationship design](tableau-relationship-design.md) for
+See the [KPI catalog](kpi-catalog.md) and [data sources](data-sources.md) for
+actual DuckDB types, attributes, vintage semantics, null rules, related facts,
 cardinality, filter behavior, expected unmatched records and prohibited paths.
 
 ## Batch 21 dashboard presentation contracts

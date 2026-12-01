@@ -95,7 +95,7 @@ The BBSR rows are historical-geography labels at `2025-12-31` applied to BNetzA 
 
 ## 9. Cross-dataset compatibility
 
-Permitted relationships are documented in `reports/batch19_tableau_export_contracts.md`: state charging to KBA state stock only with an explicit selected KBA date and visible date mismatch; KBA state rows to KBA state rows on `(state_name, kba_reference_date)`; KBA registration-region rows only on `(kba_registration_region_code, kba_reference_date)`; and BBSR charging extracts internally on validated BBSR type/code keys. No BBSR-to-KBA relationship is permitted.
+Permitted relationships are documented in `reports/batch19_dashboard_data_validation.md`: state charging to KBA state stock only with an explicit selected KBA date and visible date mismatch; KBA state rows to KBA state rows on `(state_name, kba_reference_date)`; KBA registration-region rows only on `(kba_registration_region_code, kba_reference_date)`; and BBSR charging extracts internally on validated BBSR type/code keys. No BBSR-to-KBA relationship is permitted.
 
 The state comparison carries BNetzA `2026-09-30` and KBA `2026-07-01` separately and labels BEVs-per-point `CONTEXT_ONLY`. Fast/HPC per-1,000-BEV measures and the share gap are `EXPLORATORY_SENSITIVITY`; none is an adequacy, shortage, surplus, demand, utilization, or accessibility measure.
 

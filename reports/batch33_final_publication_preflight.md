@@ -46,7 +46,7 @@ than hidden.
 ## Four verified report routes
 
 The route names and hash handling are read from `web/src/App.tsx:10-18,48-50`
-and the rendered local pages, not inferred from historical Tableau material.
+and the rendered local pages, not inferred from historical presentation material.
 
 | Report | Code route | Local loopback URL | LAN QA URL |
 |---|---|---|---|
