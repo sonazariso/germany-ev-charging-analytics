@@ -1282,12 +1282,12 @@ def render_report(result: Mapping[str, Any]) -> str:
             ],
         ),
         "",
-        "## KPI evaluation for future Tableau work",
+        "## KPI evaluation for future dashboard work",
         "",
-        "The candidates below are evaluated for a future Tableau layer only. Batch 14 deploys no KPI views and no dashboard. BBSR-based BEV-to-charger ratios are intentionally excluded.",
+        "The candidates below are evaluated for a future dashboard layer only. Batch 14 deploys no KPI views and no dashboard. BBSR-based BEV-to-charger ratios are intentionally excluded.",
         "",
         markdown_table(
-            ["Candidate", "Status", "Definition / numerator / denominator", "Source", "Grain and time", "Added value and Tableau suitability", "Main risk"],
+            ["Candidate", "Status", "Definition / numerator / denominator", "Source", "Grain and time", "Added value and dashboard suitability", "Main risk"],
             [
                 ["BBSR category point count and national share", "VALIDATED", "Charging points; points / all 211,253 points", "Harmonized district/type views over core point rows", "BBSR 2025 target; BNetzA 2026-09-30", "High; simple bars/maps and tooltips", "Absolute scale can be mistaken for access"],
                 ["BBSR category equipment count and national share", "VALIDATED", "Equipment rows; equipment / all 117,662 rows", "Harmonized district/type views over core equipment rows", "BBSR 2025 target; BNetzA 2026-09-30", "High as a separate equipment-grain context", "Equipment is not point count"],
@@ -1301,7 +1301,7 @@ def render_report(result: Mapping[str, Any]) -> str:
             ],
         ),
         "",
-        "Recommended small Tableau set: category point count/share, fast count/share, nested >=150 and >=350 kW count/share, and a distribution view showing median/P10/P90 unit metrics. Keep nominal power and concentration as context panels and show the source dates and historical-boundary caveat on every sheet.",
+        "Recommended small dashboard set: category point count/share, fast count/share, nested >=150 and >=350 kW count/share, and a distribution view showing median/P10/P90 unit metrics. Keep nominal power and concentration as context panels and show the source dates and historical-boundary caveat on every view.",
         "",
         "## Limitations and analytical opportunities",
         "",
@@ -1330,7 +1330,7 @@ def render_report(result: Mapping[str, Any]) -> str:
         ".venv/bin/python scripts/14_analyze_bbsr_charging_patterns.py --json",
         "```",
         "",
-        "The next approved step should be review of the analytical findings and KPI definitions. Tableau dashboard development or BBSR/KBA vehicle-stock integration remains outside Batch 14.",
+        "The next approved step should be review of the analytical findings and KPI definitions. Dashboard development or BBSR/KBA vehicle-stock integration remains outside Batch 14.",
         "",
     ]
     return "\n".join(lines)

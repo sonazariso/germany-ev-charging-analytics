@@ -528,7 +528,7 @@ in
 
 ## Batch 14 statistical KPI evaluation
 
-Batch 14 evaluates future Tableau candidates from the harmonized layer without
+Batch 14 evaluates future presentation candidates from the harmonized layer without
 deploying new database views. All candidates retain the BNetzA infrastructure
 date `2026-09-30`, the BBSR historical stand `2025-12-31`, and the 400-unit
 historical target grain unless stated otherwise.
@@ -545,7 +545,7 @@ historical target grain unless stated otherwise.
 | Declared equipment nominal power | `VALIDATED` | Sum equipment nominal kW / 1,000 | Harmonized district view over core equipment rows | MW; category or unit | Nominal power is not delivered energy or simultaneous capacity |
 | BBSR-based BEV-to-charger ratio | `UNSUPPORTED` | Would require a valid dated BBSR/KBA bridge | No approved BBSR/KBA source bridge | No approved current grain | KBA stock is intentionally excluded from Batch 14 |
 
-The recommended initial Tableau set is category point count/share, fast
+The recommended initial presentation set is category point count/share, fast
 count/share, nested high-power count/share, and a distribution view with
 P10/median/P90 context. The descriptive metrics must not be labelled as
 coverage, demand, utilization, accessibility, or causality measures.
@@ -604,7 +604,7 @@ new DuckDB KPI objects:
 
 The complete formulas, columns, reconciliation fields and limitations are in
 [`reports/batch15_kba_ev_stock_analysis.md`](../reports/batch15_kba_ev_stock_analysis.md).
-The recommended Tableau set is limited to validated stock/penetration/change
+The recommended presentation set is limited to validated stock/penetration/change
 measures plus clearly labelled exploratory distributions. No measure implies
 charging demand, utilization, access, quality, or causality.
 
@@ -613,7 +613,7 @@ charging demand, utilization, access, quality, or causality.
 Batch 16 adds a state-level candidate set without creating permanent DuckDB
 KPI views. KBA values use `2026-07-01`; BNetzA values use `2026-09-30`.
 
-| KPI | Formula | Numerator | Denominator | Unit | Source | Grain | Status | Interpretation / limitation | Tableau suitability |
+| KPI | Formula | Numerator | Denominator | Unit | Source | Grain | Status | Interpretation / limitation | presentation suitability |
 |---|---|---|---|---|---|---|---|---|---|
 | State BEV stock | `SUM(Elektro (BEV))` | Registered BEV passenger cars | None | Vehicles | KBA FZ 27.2 | 16 states | VALIDATED | Stock, not sales or demand | Recommended |
 | State PHEV stock | `SUM(darunter Plug-in)` | Registered PHEV passenger cars | None | Vehicles | KBA FZ 27.2 | 16 states | VALIDATED | Nested under `Hybrid insgesamt`; never add to the total fuel rows | Recommended |
@@ -631,7 +631,7 @@ KPI views. KBA values use `2026-07-01`; BNetzA values use `2026-09-30`.
 | State Pearson/Spearman associations | Correlation across state rows | Selected state metric | Selected state metric | Coefficient | KBA + BNetzA | 16 states | EXPLORATORY | Small cross-section; scale and denominators; no causality | Analyst diagnostic |
 | Adequacy/shortage/surplus | No defensible formula | — | — | Unsupported | Requires sessions/demand/availability/service standard | Not supported | UNSUPPORTED | Current sources cannot measure the concept | Do not deploy |
 
-The recommended concise Tableau set is state BEV stock, passenger-car stock,
+The recommended concise presentation set is state BEV stock, passenger-car stock,
 BEV penetration, registered points, fast/HPC counts and shares, and nominal MW
 as context. Any cross-source ratio must show both reference dates and remain
 exploratory. A ratio must not be used to label a state adequately or
@@ -646,7 +646,7 @@ They are 91 days apart. The published comparison is labelled
 **CROSS-SNAPSHOT DESCRIPTIVE COMPARISON**. The cohort is labelled
 **RETROSPECTIVE SEPTEMBER-SURVIVOR COHORT — NOT ACTUAL JULY INFRASTRUCTURE**.
 
-| Candidate cross-source KPI | Formula | Published denominator | Survivor sensitivity | Batch 17 status | Tableau recommendation |
+| Candidate cross-source KPI | Formula | Published denominator | Survivor sensitivity | Batch 17 status | presentation recommendation |
 |---|---|---|---|---|---|
 | BEVs per registered charging point | KBA BEV stock / BNetzA populated point rows | September 2026 BNetzA points | 11.181938 → 11.446796 BEVs/point; +2.37% | `CONTEXT_ONLY` | Secondary contextual KPI with both dates; not a headline or adequacy gauge |
 | Registered points per 1,000 BEVs | 1,000 × points / KBA BEV stock | July 2026 KBA BEVs | Inverse date/cohort sensitivity | `CONTEXT_ONLY` | Context table paired with absolute counts |
@@ -674,7 +674,7 @@ geographic, BBSR, vehicle-stock, ownership, state-comparison and temporal
 domains. The machine-readable register contains 59 deterministic rows and
 stores, for each row, the English/German name, exact formula, numerator,
 denominator, unit, datasets, fields/objects, geographic grain, dates, source
-scope, limitations, interpretation controls, publication status and Tableau
+scope, limitations, interpretation controls, publication status and presentation
 treatment.
 
 | Publication status | Count | Practical meaning |
@@ -696,7 +696,7 @@ shortage and surplus are `NOT_SUPPORTED`.
 
 The full formulas and source objects are in
 [`reports/batch18_kpi_readiness_register.csv`](../reports/batch18_kpi_readiness_register.csv).
-The decision rationale, Tableau page recommendation and unresolved blockers
+The decision rationale, presentation page recommendation and unresolved blockers
 are in [`reports/batch18_readiness_decisions.md`](../reports/batch18_readiness_decisions.md).
 
 ## Batch 19 export publication map
@@ -714,26 +714,10 @@ contracts; it does not change the canonical readiness register or its counts.
 | Published-versus-survivor state sensitivity | KBA July denominator + September register and inclusive July cutoff | `EXPLORATORY_SENSITIVITY`; survivor is not actual July infrastructure |
 
 All exported shares are numeric calculations from aggregated numerators and
-denominators; Tableau must not sum them. Cross-source ratios remain descriptive
+denominators; presentation must not sum them. Cross-source ratios remain descriptive
 and cannot be presented as adequacy, shortage, surplus, demand, utilization or
 accessibility measures. The full field contracts and permitted relationships
-are in [`reports/batch19_tableau_export_contracts.md`](../reports/batch19_tableau_export_contracts.md).
-
-## Batch 20 semantic-model mapping
-
-Batch 20 does not change the canonical definitions or publication statuses. It
-maps every one of the 59 Batch 18 IDs to a logical fact, dimension contract,
-exact grain, formula, calculation location, filter behavior, source date, risk,
-and implementation-readiness state:
-
-[`reports/batch20_kpi_model_mapping.csv`](../reports/batch20_kpi_model_mapping.csv)
-
-The mapping keeps `HEADLINE_READY`, `HEADLINE_READY_WITH_DATES`,
-`CONTEXT_ONLY`, `EXPLORATORY`, and `NOT_SUPPORTED` unchanged. It also applies
-the Batch 20 rule that ratios and shares use aggregated numerator and
-denominator fields rather than averaged percentages. Unsupported KPIs remain
-`NOT_IMPLEMENTABLE`; a source field's existence does not promote an
-unsupported interpretation.
+are in [`reports/batch19_dashboard_data_validation.md`](../reports/batch19_dashboard_data_validation.md).
 
 ## Batch 21 executive overview publication mapping
 
@@ -755,7 +739,7 @@ The page-two state rankings are descriptive and use the validated 16-state
 scope. No BBSR vehicle KPI, adequacy/shortage/surplus KPI, utilization KPI,
 historical infrastructure KPI or unapproved denominator is introduced. The
 worksheet-level implementation is in
-[`docs/tableau-executive-overview.md`](tableau-executive-overview.md).
+[`docs/web-dashboard-design.md`](web-dashboard-design.md).
 
 ## Batch 23 web-dashboard binding
 

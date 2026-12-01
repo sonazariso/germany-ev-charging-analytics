@@ -6,7 +6,7 @@ This portfolio project builds a reproducible, Germany-wide analytical foundation
 
 The analytical core is a validated local DuckDB model with a still-provisional KBA geographic layer, separate source-grain BBSR charging-only layers, the Batch 18 KPI readiness register, and validated Batch 19/21 export contracts. Batch 13.2 corrects the Kassel city/county join only in its new layer and aggregates Hanau with the remaining Main-Kinzig source row; the official baseline, Trier treatment, and source dates remain preserved.
 
-The current runnable presentation layer is a static React/TypeScript/Vite/ECharts dashboard with `#national`, `#geographic`, `#urban-rural`, `#fleet-charging`, `#ev-adoption`, and `#operators` views plus the unnumbered `#quality` Data Quality & Methodology section. The Geographic View includes a charging-only historical BBSR district drill-down without district geometry or a BEV ratio. Report 05 adds dated regional EV adoption dynamics from the validated KBA state snapshots. Report 07 adds a privacy-safe charging-operator landscape from exact raw labels at state/date grain; individual and uncertain labels are grouped under `Withheld individual operators`, and raw labels are not treated as legal entities. It reads only validated tracked exports plus a locally attributed 16-state GeoJSON asset. The shell uses the exact recolored icon under `web/public/` as its project mark; there is no image hero/banner in the active runtime. Tableau design and diagnostic records remain historical archive evidence and are not part of the supported current stack. Batch 46 prepared the independent sanitized candidate at `../germany-ev-charging-analytics-release-candidate-20261105`, commit `9981819f07771440f51c67d3ab5d6b1c9423c03f`; it contains all six approved reports and the quality appendix but has not been pushed or deployed. The earlier four-route public baseline remains recorded at [the canonical dashboard URL](https://sonazariso.github.io/germany-ev-charging-dashboard/) and in [the Batch 41 release report](reports/batch41_release_verification.md).
+The current runnable dashboard is a static React/TypeScript/Vite/ECharts application with `#national`, `#geographic`, `#urban-rural`, `#fleet-charging`, `#ev-adoption`, and `#operators` views plus the unnumbered `#quality` Data Quality & Methodology section. The Geographic View includes a charging-only historical BBSR district drill-down without district geometry or a BEV ratio. Report 05 adds dated regional EV adoption dynamics from the validated KBA state snapshots. Report 07 adds a privacy-safe charging-operator landscape from exact raw labels at state/date grain; individual and uncertain labels are grouped under `Withheld individual operators`, and raw labels are not treated as legal entities. It reads only validated tracked exports plus a locally attributed 16-state GeoJSON asset. The shell uses the exact recolored icon under `web/public/` as its project mark; there is no image hero/banner in the active runtime. Historical design and diagnostic records are not part of the supported current stack. The earlier four-route public baseline remains recorded at the [canonical dashboard URL](https://sonazariso.github.io/germany-ev-charging-dashboard/).
 
 ## Why this matters
 
@@ -74,7 +74,7 @@ path.
 
 The browser reads the generated `web/public/data/dashboard.json`; it does not
 connect to DuckDB, raw workbooks, or an external API. Full interaction and
-limitation guidance is in the [dashboard user guide](docs/web-user-guide.md).
+limitation guidance is in the [reproducibility guide](docs/reproducibility.md).
 
 ## Publication status — Batch 41 verified on 2026-11-05
 
@@ -92,8 +92,8 @@ limitation guidance is in the [dashboard user guide](docs/web-user-guide.md).
   the patched `echarts@6.1.0` is a major upgrade and remains an owner-approval
   decision. `npm ci`, check/build, root/Pages HTTP smoke tests and browser QA
   passed; `npm audit fix --force` was not run. See the
-  [dependency inventory](docs/dependency-inventory.md) and [Batch 29 report](reports/batch29_dependency_security_validation.md).
-- **GitHub Desktop:** the owner-controlled push, Pages settings, manual dispatch, and post-deployment URL verification are documented in [the deployment guide](docs/deployment-github-pages.md). No push, dispatch, upload, or deployment was performed.
+  The dependency inventory and Batch 29 report are not tracked in this publication branch.
+- **GitHub Desktop:** push, Pages settings, manual dispatch, and post-deployment URL verification remain owner-controlled. No push, dispatch, upload, or deployment was performed.
 
 ## Architecture and data flow
 
@@ -158,9 +158,9 @@ Batch 23 established the local web dashboard described in [docs/web-dashboard-de
 
 Batch 25 adds the third local web view, `#urban-rural`, titled “Urban vs. Rural Charging Infrastructure.” It uses the authoritative historical BBSR 2025 target-unit harmonization with the BNetzA 2026-09-30 charging register, preserves the 400-unit/401-source-component reconciliation, derives four mutually exclusive point-power bands in the frontend preparation contract, and keeps the Hanau/Main-Kinzig, Kassel and Trier boundary notes visible. The page is a descriptive charging-only comparison; it does not join KBA stock, claim adequacy, or change DuckDB, raw workbooks, reference exports or the existing executive pages.
 
-Batch 25.1 removes the shared photographic hero/banner and its unused asset, keeps compact report titles, source-date pills and methodology notes, and tightens shared spacing so the first KPI/chart content appears earlier at 100% desktop scale. It records the Report 04 design boundary later superseded and implemented by Batch 27.1; the measured layout evidence and before/after captures are in [the Batch 25.1 visual QA report](reports/batch25_1_visual_qa.md).
+Batch 25.1 removes the shared photographic hero/banner and its unused asset, keeps compact report titles, source-date pills and methodology notes, and tightens shared spacing so the first KPI/chart content appears earlier at 100% desktop scale. It records the Report 04 design boundary later superseded and implemented by Batch 27.1; the measured layout evidence and before/after captures are not tracked in this publication branch.
 
-Batch 27.1 supersedes the Batch 27 simulator design in [Report 04](docs/report04_fleet_charging_design.md). The compact `#fleet-charging` page now derives the 16-state baseline from the validated state contracts, shows BEV share, charging-point share and their percentage-point difference, toggles to the dated `CONTEXT_ONLY` BEVs-per-point ratio, and excludes `Deutschland` and `Sonstige`. The old simulator validation remains historical; no target input, scenario chart, proposed-addition calculation, map, BBSR vehicle join, official threshold, raw export, DuckDB object, or investment recommendation is active.
+Batch 27.1 supersedes the Batch 27 simulator design in the historical Report 04 record. The compact `#fleet-charging` page now derives the 16-state baseline from the validated state contracts, shows BEV share, charging-point share and their percentage-point difference, toggles to the dated `CONTEXT_ONLY` BEVs-per-point ratio, and excludes `Deutschland` and `Sonstige`. The old simulator validation remains historical; no target input, scenario chart, proposed-addition calculation, map, BBSR vehicle join, official threshold, raw export, DuckDB object, or investment recommendation is active.
 
 Batch 44 adds Report 05 at the local `#ev-adoption` route. It reads the existing validated `kba_state_ev_stock_2026.csv` contract and the official national history, validates 16 states × three KBA dates, derives interval and January-to-July stock changes, penetration and contribution measures, and keeps official Germany plus the `Sonstige` residual separate from the 16-state scope.
 
@@ -168,7 +168,7 @@ Batch 45 adds Report 07 at the local `#operators` route. It prepares the exact r
 
 The current neutral-path preparation records are [`reports/batch19_dashboard_data_validation.md`](reports/batch19_dashboard_data_validation.md) and [`reports/batch21_dashboard_overview_validation.md`](reports/batch21_dashboard_overview_validation.md). The immutable export-version string retains its historical Batch 19 lineage for reproducibility.
 
-Remaining analytical work includes a dated BBSR/KBA compatibility bridge, KBA-level BBSR classification, and genuine historical infrastructure-panel development. Batch 12 Path B remains at zero strict verified KBA regions; Batch 18 explicitly marks historical infrastructure-panel development blocked until multiple dated snapshots and identity/change evidence exist. The historical Tableau experiments remain archived evidence, not a current implementation target. The first public dashboard release is verified; its source notices, owner-confirmed route availability boundary, and maintenance items are recorded in Batch 41.
+Remaining analytical work includes a dated BBSR/KBA compatibility bridge, KBA-level BBSR classification, and genuine historical infrastructure-panel development. Batch 12 Path B remains at zero strict verified KBA regions; Batch 18 explicitly marks historical infrastructure-panel development blocked until multiple dated snapshots and identity/change evidence exist. The historical presentation experiments remain archived evidence, not a current implementation target. The first public dashboard release is verified; its source notices, owner-confirmed route availability boundary, and maintenance items are recorded in Batch 41.
 
 ## Reproducibility
 
@@ -254,7 +254,7 @@ web/          Batch 25 React/TypeScript dashboard and deterministic data prep
               (including public/data and public/branding assets)
 ~~~
 
-The local DuckDB database, virtual environment, raw workbooks, temporary files, and uncontrolled CSV exports are excluded from version control. See [.gitignore](.gitignore), [the security policy](SECURITY.md), and [the release checklist](docs/release-checklist.md).
+The local DuckDB database, virtual environment, raw workbooks, temporary files, and uncontrolled CSV exports are excluded from version control. See [.gitignore](.gitignore); security and release controls remain owner-reviewed before publication.
 
 ## Documentation index
 
@@ -262,20 +262,7 @@ The local DuckDB database, virtual environment, raw workbooks, temporary files, 
 - [Architecture](docs/architecture.md)
 - [Web dashboard architecture](docs/web-dashboard-architecture.md)
 - [Web dashboard design](docs/web-dashboard-design.md)
-- [Web setup and reproducibility](docs/setup.md)
-- [Web user guide](docs/web-user-guide.md)
-- [Regional EV adoption methodology](docs/regional-adoption-methodology.md)
-- [GitHub Pages boundary](docs/github-pages.md)
-- [GitHub Pages deployment guide](docs/deployment-github-pages.md)
-- [Publication readiness](docs/publication-readiness.md)
-- [Release checklist](docs/release-checklist.md)
-- [Contributing](CONTRIBUTING.md)
-- [Security](SECURITY.md)
-- [KPI summary and readiness boundary](docs/kpi-summary.md)
-- [Limitations](docs/limitations.md)
 - [Data sources](docs/data-sources.md)
-- [Attribution](docs/attribution.md)
-- [License and reuse decision](docs/license-choice.md)
 - [Data dictionary](docs/data-dictionary.md)
 - [KPI catalog](docs/kpi-catalog.md)
 - [Geographic methodology](docs/geographic-methodology.md)
@@ -283,44 +270,13 @@ The local DuckDB database, virtual environment, raw workbooks, temporary files, 
 - [Data quality](docs/data-quality.md)
 - [Analysis findings](docs/analysis-findings.md)
 - [Reproducibility](docs/reproducibility.md)
-- [Web dependency inventory](docs/dependency-inventory.md)
 - [Roadmap](docs/roadmap.md)
 - [Decision log](docs/decisions.md)
 - [Batch 18 analytics readiness review](reports/batch18_analytics_readiness_review.md)
 - [Batch 18 KPI readiness register](reports/batch18_kpi_readiness_register.csv)
 - [Batch 18 historical data feasibility](reports/batch18_historical_data_feasibility.md)
-- [Batch 18 Tableau analysis candidates](reports/batch18_tableau_analysis_candidates.md)
 - [Batch 18 readiness decisions](reports/batch18_readiness_decisions.md)
-- [Batch 20 semantic model](docs/tableau-semantic-model.md)
-- [Batch 20 fact/dimension catalog](docs/tableau-fact-dimension-catalog.md)
-- [Batch 20 relationship design](docs/tableau-relationship-design.md)
-- [Batch 20 semantic-model validation](reports/batch20_semantic_model_validation.md)
-- [Batch 20 architecture decision](reports/batch20_architecture_decision.md)
-- [Batch 20 KPI model mapping](reports/batch20_kpi_model_mapping.csv)
-- [Batch 22.1 Tableau Desktop MCP feasibility](reports/batch22_1_tableau_desktop_mcp_feasibility.md)
-- [Batch 22.2 Tableau Desktop MCP setup](reports/batch22_2_tableau_mcp_setup.md)
-- [Batch 22.3 Tableau External Client API validation](reports/batch22_3_tableau_external_api_validation.md)
-- [Batch 22.4 Tableau External Client API diagnosis](reports/batch22_4_tableau_external_api_diagnosis.md)
-- [Batch 22.5 local Tableau GUI automation capability check](reports/batch22_5_local_automation_capability_check.md)
-- [Batch 22.6 Tableau worksheet visual capture](reports/batch22_6_tableau_worksheet_visual_capture.md)
 - [Batch 23 web dashboard validation](reports/batch23_web_dashboard_validation.md)
-- [Batch 24 visual refinement/readiness](reports/batch24_web_visual_refinement.md)
-- [Batch 24 publication prep and Pages subpath validation](reports/batch24_codex_publish_prep.md)
-- [Batch 25 web-only migration validation](reports/batch25_web_only_migration_validation.md)
-- [Batch 25 urban/rural dashboard validation](reports/batch25_urban_rural_dashboard_validation.md)
-- [Batch 25.1 visual and interaction QA](reports/batch25_1_visual_qa.md)
-- [Report 04 fleet and charging status-only contract](docs/report04_fleet_charging_design.md)
-- [Batch 27 Report 04 dashboard validation](reports/batch27_fleet_charging_dashboard_validation.md)
-- [Batch 27.1 Report 04 status-only validation](reports/batch27_1_fleet_charging_status_only_validation.md)
-- [Batch 28 GitHub publication-readiness audit](reports/batch28_publication_readiness.md)
-- [Batch 29 dependency security validation](reports/batch29_dependency_security_validation.md)
-- [Batch 41 public release verification](reports/batch41_release_verification.md)
-- [Batch 44 Report 05 regional EV adoption](reports/batch44_regional_ev_adoption.md)
-- [Batch 45 Report 07 charging operator landscape](reports/batch45_charging_operator_landscape.md)
-- [Report 07 operator landscape methodology](docs/operator-landscape-methodology.md)
-- [Publication readiness](docs/publication-readiness.md)
-- [GitHub Pages deployment boundary](docs/github-pages.md)
-- [Release checklist](docs/release-checklist.md)
 - [GitHub publication checklist](docs/github-publication-checklist.md)
 - [Phase validation reports](reports/phase01_data_profile.md), [Phase 02 schema inspection](reports/phase02_schema_inspection.md), [Phase 03 DuckDB validation](reports/phase03_duckdb_validation.md), [Batch 03 crosswalk validation](reports/batch03_crosswalk_validation.md), [Batch 06 geographic deployment](reports/batch06_geographic_deployment.md), [Batch 06.1 KPI documentation audit](reports/batch06-1_kpi_documentation_audit.md), [Batch 09 BBSR feasibility](reports/batch09_bbsr_feasibility.md), [Batch 10 BBSR reference validation](reports/batch10_bbsr_reference_validation.md), [Batch 11 BBSR/KBA compatibility audit](reports/batch11_bbsr_kba_compatibility.md), [Batch 12 two-path BBSR investigation](reports/batch12_bbsr_integration_paths.md), [Batch 13 BBSR charging-only deployment](reports/batch13_bbsr_charging_deployment.md), [Batch 13.1 owner-approved scenario](reports/batch13_1_bbsr_scenario_classification.md), [Batch 13.2 historical harmonization](reports/batch13_2_hanau_geographic_harmonization.md), [Batch 14 BBSR charging analysis](reports/batch14_bbsr_charging_analysis.md), [Batch 15 KBA EV stock analysis](reports/batch15_kba_ev_stock_analysis.md), [Batch 16 state EV/charging alignment](reports/batch16_state_ev_charging_alignment.md), and [Batch 17 temporal KPI validity](reports/batch17_temporal_kpi_validity.md)
 
@@ -347,24 +303,19 @@ The current roadmap is web-only: maintain the validated Python/DuckDB pipeline,
 neutral dashboard exports, deterministic JSON preparation, React/ECharts QA and
 the manual GitHub Pages release path. The first public dashboard release is
 verified; a dated KBA-to-BBSR bridge and a genuine historical infrastructure
-panel remain separate future decisions. Batch 20–22 Tableau work is
-retained as historical design and diagnostic evidence; it is not a supported
-current reporting product.
+panel remain separate future decisions. The static web dashboard is the
+supported current reporting product.
 The current BBSR layer remains source-grain and must not be reinterpreted as
 KBA integration.
 
-Project code is covered by the existing [MIT license](LICENSE). Official source data retain the licenses and attribution requirements declared in the source manifest; redistribution of derived extracts, identifiers, coordinates, screenshots, and final publication rights require the separate review in [license-choice.md](docs/license-choice.md) and [attribution.md](docs/attribution.md).
-
-The following Batch 19–22 sections are retained as historical evidence. Their
-original batch names and decisions remain factual, but the current product uses
-the neutral dashboard export path and the web-only stack above.
+Project code is covered by the existing [MIT license](LICENSE). Official source data retain the licenses and attribution requirements declared in the source manifest; redistribution of derived extracts, identifiers, coordinates, screenshots, and final publication rights require separate license and attribution review.
 
 ## Batch 19 validated dashboard exports
 
 Batch 19 prepared and independently validated nine deterministic CSV extracts
 under `data/exports/dashboard/`, plus the export manifest and validation report.
-Batch 25 moved these files from the historical `data/exports/tableau/` path
-without changing any CSV bytes or SHA-256 values:
+The files remain under the neutral dashboard export path without changing their
+CSV bytes or SHA-256 values:
 
 - National and 16-state BNetzA infrastructure at `2026-09-30`.
 - Charging-only BBSR historical district/type extracts using the `2025-12-31`
@@ -376,144 +327,18 @@ without changing any CSV bytes or SHA-256 values:
 - The optional validated 33-observation national KBA history.
 
 The export contracts are in
-[`reports/batch19_tableau_export_contracts.md`](reports/batch19_tableau_export_contracts.md),
+[`reports/batch19_dashboard_data_validation.md`](reports/batch19_dashboard_data_validation.md),
 the deterministic inventory is in
 [`data/exports/dashboard/export_manifest.json`](data/exports/dashboard/export_manifest.json),
 and measured checks are in
-[`reports/batch19_tableau_data_validation.md`](reports/batch19_tableau_data_validation.md).
+[`reports/batch19_dashboard_data_validation.md`](reports/batch19_dashboard_data_validation.md).
 This batch did not create a workbook or browser backend. State cross-source ratios remain
 contextual or exploratory, BBSR remains charging-only, and the 2025 BBSR
 geography must not be narrated as 2025 infrastructure.
-
-## Historical Batch 20 semantic model
-
-Batch 20 designs the Tableau semantic layer without implementing it. The
-recommended initial architecture uses separate subject data sources backed by
-the nine validated Batch 19 exports: charging infrastructure, historical BBSR
-charging-only analysis, KBA stock, the fixed state EV/charging comparison, and
-temporal sensitivity. The model keeps equipment and point grains separate,
-preserves BNetzA/KBA/BBSR date roles, and prohibits direct BBSR-to-KBA vehicle
-relationships.
-
-The [semantic model](docs/tableau-semantic-model.md),
-[fact/dimension catalog](docs/tableau-fact-dimension-catalog.md), and
-[relationship design](docs/tableau-relationship-design.md) document exact
-grains, keys, attributes, measures, cardinality assumptions, filter paths and
-future implementation prerequisites. The [validation report](reports/batch20_semantic_model_validation.md)
-records the 1,734-row manifest checks, required baseline reconciliations,
-401-to-400 BBSR harmonization, 59-KPI mapping completeness and unchanged
-DuckDB/source fingerprints. No Tableau workbook, extract, physical mart,
-schema change, export change, remote, or publication was created.
-
-## Historical Batch 21 executive-overview preparation
-
-Batch 21 prepared the owner-approved two-page executive overview without
-modifying the nine Batch 19 exports, DuckDB, raw workbooks, references or
-crosswalks. It adds two deterministic presentation contracts:
-
-- [`scripts/21_prepare_dashboard_overview.py`](scripts/21_prepare_dashboard_overview.py)
-  validates the manifest, all listed source/reference fingerprints, national
-  and 16-state scopes, the 33 actual national KBA observations, state ranks,
-  equipment statuses and DuckDB immutability.
-- [`data/exports/dashboard/preparation/power_band_distribution_2026_09_30.csv`](data/exports/dashboard/preparation/power_band_distribution_2026_09_30.csv)
-  contains the four mutually exclusive bands 156,155 / 14,148 / 34,000 /
-  6,950, totalling 211,253 points.
-- [`data/exports/dashboard/preparation/equipment_status_breakdown_2026_09_30.csv`](data/exports/dashboard/preparation/equipment_status_breakdown_2026_09_30.csv)
-  contains `In Betrieb` 117,642 and `In Wartung` 20.
-- [`docs/tableau-executive-overview.md`](docs/tableau-executive-overview.md)
-  contains exact worksheet mappings, design tokens, dashboard assembly and
-  manual Tableau Desktop verification instructions.
-- [`reports/batch21_tableau_overview_validation.md`](reports/batch21_tableau_overview_validation.md)
-  records `DATA_PREPARATION_PASS`, all input hashes and the unchanged DuckDB
-  hash.
-
-The historical workbook remains `TABLEAU_WORKBOOK_NOT_YET_CREATED`; no
-`.twb`, `.twbx`, screenshot, remote, upload or publication is claimed. This is
-archival evidence and not a current product blocker.
-
-## Batch 22.1 Tableau Desktop Authoring MCP feasibility
-
-Batch 22.1 investigated the official Tableau Desktop Authoring MCP in
-read-only mode. It is a `CONDITIONAL GO`: the official Desktop build exposes
-the native authoring surface needed for worksheets, dashboards, calculated
-fields, templates, screenshots and workbook save/readback through Tableau's
-local External Client API, but the local Node.js/npm runtime, isolated source
-build, Codex MCP entry and live Tableau Desktop 2026.3 handshake are not yet
-approved or verified.
-
-The full [feasibility report](reports/batch22_1_tableau_desktop_mcp_feasibility.md)
-records the exact minimum build and verification plan. No package, setting,
-data, workbook, screenshot, remote, upload or publication changed.
-
-## Batch 22.2 Tableau Desktop Authoring MCP setup
-
-Batch 22.2 completed the approved isolated official source build and Codex
-registration. Node.js `v22.23.4` is installed under the local tools root, the
-pinned Tableau MCP `v5.3.0` source build is in an isolated local checkout, and
-`tableau-desktop` is registered as a
-local stdio server with telemetry disabled. The MCP initialized and exposed 85
-tools; headless template discovery passed.
-
-The result is `MCP_SETUP_PARTIAL`, not a live authoring pass. Tableau Desktop
-2026.3.0 was running, but `list-instances` could not find an External Client
-API discovery file because `Settings.ExternalApiEnabled=0`. Changing that
-existing preference requires explicit owner approval. No authoring tool,
-workbook, database, export, source crosswalk or publication was changed. See
-[`reports/batch22_2_tableau_mcp_setup.md`](reports/batch22_2_tableau_mcp_setup.md).
-
-## Batch 22.3 Tableau Desktop External Client API validation
-
-Batch 22.3 used the owner-approved, exact user preference domain and backed up
-the verified plist outside Git. `Settings.ExternalApiEnabled` was an integer
-`0`; the controlled `defaults write` changed it to `1` and immediate readback
-passed. Tableau Desktop 2026.3.0 then reverted the value to `0` during startup,
-recorded `FreeEditionActive` in its local startup log, and published no
-External Client API discovery file. The official MCP `list-instances` check
-therefore remained blocked; headless `list-templates` still passed. No
-workbook, data source, export, database or security permission changed. Full
-evidence is in
-[`reports/batch22_3_tableau_external_api_validation.md`](reports/batch22_3_tableau_external_api_validation.md).
-
-## Batch 22.4 Tableau External Client API diagnosis
-
-Batch 22.4 completed the required read-only diagnosis after Tableau Desktop
-2026.3.0 reverted the owner-approved API preference during startup. The
-immediate reset mechanism is confirmed: Tableau initializes the installed
-runtime as `FreeEditionActive`, restores `Settings.ExternalApiEnabled=0`, and
-publishes no External Client API discovery file. No managed/system preference,
-MDM policy, MCP configuration or missing API library explains the result.
-
-No official Tableau source reviewed documents a supported way to keep this API
-enabled in the current Free Edition state. The safe recommendation is to stop
-preference retries and obtain either an owner-approved supported paid Desktop
-configuration/support answer or an explicitly approved isolated GUI fallback.
-The GUI fallback is feasible for local authoring but has not been executed; the
-computer-use entries remain disabled. The workbook, data model and KPI
-contracts remain unchanged. See
-[`reports/batch22_4_tableau_external_api_diagnosis.md`](reports/batch22_4_tableau_external_api_diagnosis.md).
-
-## Batch 22.6 Tableau worksheet visual capture
-
-Batch 22.6 activated the existing Tableau Desktop window without editing its
-workbook and compared a native full-display capture with a native window
-capture. The full-display capture succeeded at 2560 × 1600, but only the
-Tableau menu bar appeared over the desktop wallpaper. Window-targeted capture
-failed with `could not create image from window`; CoreGraphics reported the
-on-screen window's sharing state as `0` (`kCGWindowSharingNone`), and an
-exact-bounds control capture also showed only wallpaper.
-
-Menu metadata indicated a limited worksheet context (`Sheet 1` and active
-`national_charging_2026_09_30` data source), but the worksheet canvas,
-Rows/Columns shelves, Marks card, Data pane, fields and tabs were not visible
-or exposed by Accessibility. The result is `CANVAS_VISIBLE: NO` and `NO-GO`
-for screenshot-based local GUI interaction. No workbook, data, permission,
-preference, MCP configuration, remote, upload or publication changed. See
-[`reports/batch22_6_tableau_worksheet_visual_capture.md`](reports/batch22_6_tableau_worksheet_visual_capture.md).
 
 ## Batch 25 urban/rural dashboard
 
 The local dashboard now includes `#urban-rural`, “Urban vs. Rural Charging
 Infrastructure,” with the validated 400-unit/401-source-component BBSR
 charging-only comparison, exclusive power-band derivation, linked selection,
-limitations and exact-size visual evidence in
-[`reports/batch25_urban_rural_dashboard_validation.md`](reports/batch25_urban_rural_dashboard_validation.md).
+limitations and exact-size visual evidence, which are not tracked in this publication branch.

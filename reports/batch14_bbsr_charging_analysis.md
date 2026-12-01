@@ -251,11 +251,11 @@ The rankings are descriptive outlier screens. They do not rank district quality,
 | EV stock or demand explains infrastructure mix | KBA stock is intentionally excluded from this batch | NOT TESTABLE | Approved, date-compatible vehicle and demand data with a valid geography bridge |
 | Higher fast share means better accessibility | No utilization, queue, uptime, or service-coverage measure | UNSUPPORTED | Availability, sessions, queue time, reliability, and accessibility denominators |
 
-## KPI evaluation for future Tableau work
+## KPI publication evaluation
 
-The candidates below are evaluated for a future Tableau layer only. Batch 14 deploys no KPI views and no dashboard. BBSR-based BEV-to-charger ratios are intentionally excluded.
+The candidates below are evaluated for a future presentation layer only. Batch 14 deploys no KPI views and no dashboard. BBSR-based BEV-to-charger ratios are intentionally excluded.
 
-| Candidate | Status | Definition / numerator / denominator | Source | Grain and time | Added value and Tableau suitability | Main risk |
+| Candidate | Status | Definition / numerator / denominator | Source | Grain and time | Added value and presentation suitability | Main risk |
 |---|---|---|---|---|---|---|
 | BBSR category point count and national share | VALIDATED | Charging points; points / all 211,253 points | Harmonized district/type views over core point rows | BBSR 2025 target; BNetzA 2026-09-30 | High; simple bars/maps and tooltips | Absolute scale can be mistaken for access |
 | BBSR category equipment count and national share | VALIDATED | Equipment rows; equipment / all 117,662 rows | Harmonized district/type views over core equipment rows | BBSR 2025 target; BNetzA 2026-09-30 | High as a separate equipment-grain context | Equipment is not point count |
@@ -267,7 +267,7 @@ The candidates below are evaluated for a future Tableau layer only. Batch 14 dep
 | Declared nominal equipment power | VALIDATED | Sum equipment nominal kW / 1,000 | Harmonized district view over core equipment rows | BBSR target and BNetzA snapshot | Medium as capacity context | Not delivered energy or simultaneous capacity |
 | BBSR-based BEV-to-charger ratio | UNSUPPORTED | Would require KBA-to-BBSR classification and compatible dates | No approved BBSR/KBA source bridge | No approved current grain | Do not include | No valid BBSR/KBA bridge in this batch |
 
-Recommended small Tableau set: category point count/share, fast count/share, nested >=150 and >=350 kW count/share, and a distribution view showing median/P10/P90 unit metrics. Keep nominal power and concentration as context panels and show the source dates and historical-boundary caveat on every sheet.
+Recommended small presentation set: category point count/share, fast count/share, nested >=150 and >=350 kW count/share, and a distribution view showing median/P10/P90 unit metrics. Keep nominal power and concentration as context panels and show the source dates and historical-boundary caveat on every sheet.
 
 ## Limitations and analytical opportunities
 
@@ -318,4 +318,4 @@ Run from the repository root:
 .venv/bin/python scripts/14_analyze_bbsr_charging_patterns.py --json
 ```
 
-The next approved step should be review of the analytical findings and KPI definitions. Tableau dashboard development or BBSR/KBA vehicle-stock integration remains outside Batch 14.
+The next approved step should be review of the analytical findings and KPI definitions. presentation dashboard development or BBSR/KBA vehicle-stock integration remains outside Batch 14.

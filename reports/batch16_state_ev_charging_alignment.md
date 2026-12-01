@@ -215,11 +215,11 @@ Additional safeguards:
 - State comparisons are not district-level geographic harmonization. No BBSR classification, Trier allocation or KBA district crosswalk is used here.
 - January/April/July KBA trends from Batch 15 are background only. This report does not repeat September infrastructure across those dates to claim infrastructure growth.
 
-## 11. KPI evaluation for Tableau
+## 11. KPI publication evaluation
 
 The statuses below apply to the state-level candidate KPI as used in this batch. `VALIDATED` means the source fields, formula, grain and reconciliation passed the local checks; it does not mean the source is exhaustive. Cross-source ratios are `EXPLORATORY` because the snapshot dates differ and the register is not a census.
 
-| KPI | Status | Formula / numerator / denominator | Unit | Source | Grain | Reference dates | Interpretation | Known limitation | Tableau suitability |
+| KPI | Status | Formula / numerator / denominator | Unit | Source | Grain | Reference dates | Interpretation | Known limitation | presentation suitability |
 |---|---|---|---|---|---|---|---|---|---|
 | BEV stock | VALIDATED | SUM `Elektro (BEV)` passenger cars | Registered vehicles | KBA FZ 27.2 / `core.kba_state_fuel_stock` | State | 2026-07-01 | Observed registered BEV stock | Not sales, demand or utilization | Recommended primary KPI |
 | PHEV stock | VALIDATED | SUM `darunter Plug-in` passenger cars | Registered vehicles | KBA FZ 27.2 / `core.kba_state_fuel_stock` | State | 2026-07-01 | Observed registered PHEV stock | Nested detail under Hybrid insgesamt | Recommended supporting KPI |
@@ -238,7 +238,7 @@ The statuses below apply to the state-level candidate KPI as used in this batch.
 | State correlations | EXPLORATORY | Pearson/Spearman across 16 state rows | Correlation coefficient | KBA + BNetzA | 16-state cross-section | KBA 2026-07-01; BNetzA 2026-09-30 | Descriptive association | Small n, scale/denominator effects, no causality | Analyst diagnostic; not a headline tile |
 | Adequacy, shortage or surplus | UNSUPPORTED | No defensible numerator/denominator from current sources | Not defined | No sessions, demand, availability or service standard | Not supported | Not supported | Cannot be measured here | Requires new approved data and a standard | Do not deploy |
 
-Recommended concise Tableau set: state BEV stock, total passenger cars, BEV penetration, registered charging points, fast-point share/count, >=150 kW count/share and nominal MW as context. If cross-source ratios are shown, expose both reference dates and label them exploratory; do not label any state adequately or inadequately supplied from these ratios alone.
+Recommended concise presentation set: state BEV stock, total passenger cars, BEV penetration, registered charging points, fast-point share/count, >=150 kW count/share and nominal MW as context. If cross-source ratios are shown, expose both reference dates and label them exploratory; do not label any state adequately or inadequately supplied from these ratios alone.
 
 ## 12. Future analytical opportunities
 
@@ -246,9 +246,9 @@ Recommended concise Tableau set: state BEV stock, total passenger cars, BEV pene
 - Add an owner-approved, product-specific geographic bridge only if a compatible KBA administrative geography is required; preserve the no-allocation rule for Trier.
 - Evaluate population, employment, traffic, motorway and fleet denominators at compatible dates and geography, with separate validation for each.
 - Add charging sessions, energy, availability or utilization data before discussing demand or access.
-- Revisit Tableau extracts only after the denominator/date and source-licensing review is complete.
+- Revisit presentation extracts only after the denominator/date and source-licensing review is complete.
 
-Batch 17 and any Tableau dashboard implementation remain outside this batch and require owner approval.
+Batch 17 and any presentation dashboard implementation remain outside this batch and require owner approval.
 
 ## 13. Validation results
 
@@ -294,4 +294,4 @@ Run from the repository root:
 .venv/bin/python scripts/16_analyze_state_ev_charging_alignment.py --json
 ```
 
-The recommended next step is owner review of the state-level denominator and date treatment, followed by a decision on whether a same-date infrastructure panel or a product-specific geographic bridge is worth pursuing. Do not treat the current ratios as adequacy measures and do not begin Tableau implementation until those choices are approved.
+The recommended next step is owner review of the state-level denominator and date treatment, followed by a decision on whether a same-date infrastructure panel or a product-specific geographic bridge is worth pursuing. Do not treat the current ratios as adequacy measures and do not begin presentation implementation until those choices are approved.

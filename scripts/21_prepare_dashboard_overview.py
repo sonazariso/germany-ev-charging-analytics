@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Batch 21: prepare the approved two-page Tableau executive overview.
+"""Batch 21: prepare the approved two-page dashboard overview.
 
 The script reads the nine validated Batch 19 exports and inspects the existing
 DuckDB database read-only for the published equipment-status breakdown.  It
-creates only two small presentation-shaped CSVs:
+creates only two small dashboard-shaped CSVs:
 
 * ``power_band_distribution_2026_09_30.csv`` with four mutually exclusive
   charging-power bands; and
@@ -15,7 +15,7 @@ DuckDB file, raw workbooks, reference files and crosswalk are never written.
 
 Run from the repository root::
 
-    .venv/bin/python scripts/21_prepare_tableau_overview.py
+    .venv/bin/python scripts/21_prepare_dashboard_overview.py
 
 No execution timestamp is written, so repeated runs can be compared by hash.
 """
@@ -35,10 +35,10 @@ import duckdb
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DATABASE = ROOT / "data/analytics/ev_charging.duckdb"
-DEFAULT_EXPORT_DIR = ROOT / "data/exports/tableau"
+DEFAULT_EXPORT_DIR = ROOT / "data/exports/dashboard"
 DEFAULT_PREPARATION_DIR = DEFAULT_EXPORT_DIR / "preparation"
-DEFAULT_REPORT = ROOT / "reports/batch21_tableau_overview_validation.md"
-EXPECTED_EXPORT_VERSION = "batch19-tableau-exports-2026-11-03-v1"
+DEFAULT_REPORT = ROOT / "reports/batch21_dashboard_overview_validation.md"
+EXPECTED_EXPORT_VERSION = "batch19-dashboard-exports-2026-11-03-v1"
 INFRASTRUCTURE_DATE = "2026-09-30"
 KBA_PRIMARY_DATE = "2026-07-01"
 NATIONAL_HISTORY_FILE = "kba_national_stock_history.csv"
@@ -398,18 +398,17 @@ def build_report(
     output_hashes: Mapping[str, str],
 ) -> str:
     lines = [
-        "# Batch 21 — Tableau executive overview validation",
+        "# Batch 21 — dashboard overview validation",
         "",
         "**Status: DATA_PREPARATION_PASS**",
         "",
-        "This report records the deterministic presentation preparation for the approved two-page Tableau executive overview. It does not claim that a Tableau workbook was created.",
+        "This report records the deterministic data preparation for the approved two-page dashboard overview. It does not claim that a report runtime or publication was created.",
         "",
         "## Scope and implementation capability",
         "",
         "- Approved pages: `01 — National Summary` and `02 — Geographic View`.",
-        "- Tableau Desktop 2026.3 is installed locally, but no approved Tableau authoring MCP, computer-use bridge, `tableau` CLI or `tabcmd` executable was available to this session.",
-        "- The workbook remains **TABLEAU_WORKBOOK_NOT_YET_CREATED**. Native Desktop worksheet and dashboard instructions are in `docs/tableau-executive-overview.md`.",
-        "- No workbook XML, `.twb`, `.twbx`, extract, remote, upload or publication was created.",
+        "- Report rendering, browser screenshots and remote publication are outside this deterministic data-preparation step.",
+        "- The validated outputs remain CSV contracts for the static web dashboard; no proprietary report container or remote upload was created.",
         "",
         "## Inputs and immutability",
         "",
@@ -454,7 +453,7 @@ def build_report(
             "",
             "The state comparison remains a fixed, pre-combined 16-state fact at KBA 2026-07-01 versus BNetzA 2026-09-30. No state charging row was joined to multiple KBA dates. `Deutschland` and `Sonstige` remain outside the 16-state geographic view.",
             "",
-            "## Derived presentation contracts",
+            "## Derived dashboard contracts",
             "",
             "### Mutually exclusive charging-power bands",
             "",
@@ -484,7 +483,7 @@ def build_report(
     lines.extend(
         [
             "",
-            "The small `In Wartung` category remains visible as a labelled row; any Tableau bar axis must start at zero and must not use a truncated axis or broken scale.",
+            "The small `In Wartung` category remains visible as a labelled row; any dashboard bar axis must start at zero and must not use a truncated axis or broken scale.",
             "",
             "## Derived output hashes",
             "",
@@ -498,8 +497,7 @@ def build_report(
             "",
             "## Remaining verification",
             "",
-            "- Native Tableau Desktop assembly, official geographic recognition of all 16 states, dashboard screenshots and visual clipping checks remain manual because no approved authoring bridge was available.",
-            "- The owner must save the verified workbook as a real `.twb` and optionally `.twbx`; the repository must not receive a claimed workbook path until Tableau Desktop opens and verifies it.",
+            "- Browser rendering, visual clipping checks and any external publication require a separate validation step.",
             "- No external publication was attempted or authorized.",
             "",
         ]
@@ -508,7 +506,7 @@ def build_report(
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Prepare Batch 21 Tableau overview data contracts")
+    parser = argparse.ArgumentParser(description="Prepare Batch 21 dashboard overview data contracts")
     parser.add_argument("--database", type=Path, default=DEFAULT_DATABASE)
     parser.add_argument("--export-dir", type=Path, default=DEFAULT_EXPORT_DIR)
     parser.add_argument("--preparation-dir", type=Path, default=DEFAULT_PREPARATION_DIR)

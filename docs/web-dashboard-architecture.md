@@ -2,7 +2,7 @@
 
 ## Status and boundary
 
-Batch 23 adds a local, static web dashboard for the validated Batch 19 Tableau
+Batch 23 adds a local, static web dashboard for the validated Batch 19 presentation
 export contracts and Batch 21 presentation preparation. It is a presentation
 layer, not a replacement for the DuckDB model and not a new analytical source.
 The browser does not connect to DuckDB, the official workbooks, or an external

@@ -3,7 +3,7 @@
 Status as of 2026-11-20 UTC: the approved SchemaTest full import and the
 separate production RAW import are complete, and both independent
 reconciliations are `PASS`. The preserved SchemaTest report is
-[`reports/full-original-source-import.json`](../reports/full-original-source-import.json),
+`reports/full-original-source-import.json` (not tracked in this publication branch),
 SHA-256
 `09f695c3db9799624144df2ffadc6c32912f1a2f67a814566ee670f2ea3077bf`.
 
@@ -37,7 +37,7 @@ preserving `1` on a genuine failure. The full offline Python suite is
 
 The reconciled result above is the SchemaTest evidence. Production is closed
 separately below; BBSR remains a separate source scope and is review-ready in
-[`docs/bbsr-source-review.md`](bbsr-source-review.md).
+`docs/bbsr-source-review.md` (not tracked in this publication branch).
 
 ## Read-only resource measurement
 
@@ -147,7 +147,7 @@ on the write session. Production TLS uses normal certificate validation and
 does not use `TrustServerCertificate=yes`.
 
 The offline preparation report is
-[`reports/production-raw-import.json`](../reports/production-raw-import.json).
+`reports/production-raw-import.json` (not tracked in this publication branch).
 It derives fresh batch-200 boundaries from the four current source scans:
 4 source files, 61 worksheets, 940 checkpoints, 179,854 RAW rows, and
 180,932 expected total database records. No production connection or write was
@@ -159,9 +159,9 @@ the approved Windows identity.
 The first production attempt reached ODBC Driver 18 but failed before
 authentication with SQLSTATE `08001` because the local server certificate chain
 was not trusted. Its report remains byte-for-byte unchanged at
-[`reports/production-raw-import.json`](../reports/production-raw-import.json),
+`reports/production-raw-import.json`,
 and its preserved archive is
-[`reports/archive/production-raw-import/production-raw-import.json`](../reports/archive/production-raw-import/production-raw-import.json).
+`reports/archive/production-raw-import/production-raw-import.json` (these local evidence files are not tracked in this publication branch).
 The preserved SHA-256 is
 `b16a39f85bbcb442c4702c23b20668f62ed39d2eaaed65a18d20d708ca08e89c`.
 
@@ -176,7 +176,7 @@ and independent read-only reconciliation. Normal certificate validation remains
 the default, there is no automatic fallback, and remote targets are rejected.
 
 The separate retry report is
-[`reports/production-raw-import-retry1.json`](../reports/production-raw-import-retry1.json).
+`reports/production-raw-import-retry1.json` (not tracked in this publication branch).
 It is the preserved successful production execution report. The exact command
 used from the approved `ws2025\saeed` identity was:
 
@@ -199,7 +199,7 @@ remain active. No SQL was executed by Codex for this documentation closeout.
 ## Production RAW import closeout (2026-11-20)
 
 The successful live production report is
-[`reports/production-raw-import-retry1.json`](../reports/production-raw-import-retry1.json),
+`reports/production-raw-import-retry1.json` (not tracked in this publication branch),
 SHA-256
 `ca3b5af76e627e0eabab294bcb39eb316a9828913e7a2985814cff68c1329186`.
 It records `status=PASS`, `phase_status=FULL_ORIGINAL_IMPORT_EXECUTED`,
@@ -228,5 +228,5 @@ targets are rejected. No certificate or trust-store change was made.
 
 Production RAW ingestion is now closed. The immediate next review is the
 BBSR source and minimal extension proposal in
-[`docs/bbsr-source-review.md`](bbsr-source-review.md); it does not authorize a
+`docs/bbsr-source-review.md` (not tracked in this publication branch); it does not authorize a
 BBSR schema deployment or load.

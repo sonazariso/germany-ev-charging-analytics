@@ -12,7 +12,7 @@ were inspected in Chrome at:
 - `http://127.0.0.1:4173/#national`
 - `http://127.0.0.1:4173/#geographic`
 
-No remote publication, upload, Tableau workbook, DuckDB write, source change,
+No remote publication, upload, presentation workbook, DuckDB write, source change,
 or reference-crosswalk change was performed.
 
 ## Inputs and provenance

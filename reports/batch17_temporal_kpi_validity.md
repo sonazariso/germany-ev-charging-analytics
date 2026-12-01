@@ -177,7 +177,7 @@ Perspective B retains September point rows attached to equipment commissioned on
 | Schleswig-Holstein | 4,276 | 7,897 | 2,213 | 1,627 | 338 | 11.10 | 90.12 | 25.25 |
 | Thüringen | 2,288 | 4,157 | 1,615 | 1,263 | 207 | 7.70 | 129.80 | 50.43 |
 
-A point associated with an equipment record commissioned before July is not proof that that same point existed, was accessible, or was operational in July. The cohort should not be labelled `July infrastructure` in Tableau or future extracts.
+A point associated with an equipment record commissioned before July is not proof that that same point existed, was accessible, or was operational in July. The cohort should not be labelled `July infrastructure` in presentation or future extracts.
 
 ## 7. State-level sensitivity comparisons
 
@@ -236,7 +236,7 @@ The following interpretations are not supported by the current data:
 - Interpreting the January/April fixed-denominator illustration as January/April infrastructure. It changes the KBA vehicle numerator while intentionally holding the September denominator fixed.
 - Interpreting stock changes as new registrations or sales, or assigning causal explanations to state differences without additional approved evidence.
 
-## 11. Evaluation of candidate Tableau KPIs
+## 11. Evaluation of candidate KPIs
 
 The decisions below use the requested statuses `HEADLINE_READY_WITH_DATES`, `CONTEXT_ONLY`, `EXPLORATORY_SENSITIVITY` and `NOT_SUPPORTED`. No cross-source ratio is promoted to a same-day adequacy metric. The observed single-source counts remain valid with their source dates, but that does not transfer to a demand or adequacy interpretation.
 
@@ -327,7 +327,7 @@ This is a vehicle-numerator sensitivity illustration only. The September point d
 
 ## 15. Recommended next analytical step
 
-If the owner wants a stronger temporal KPI, obtain or approve a genuinely dated infrastructure panel with historical point/equipment identity, activation/retirement semantics and operational availability fields, then pair it with a compatible KBA stock date. Until then, keep the published cross-snapshot comparison contextual and the survivor cohort exploratory. Do not begin Tableau development or Batch 18 without owner approval.
+If the owner wants a stronger temporal KPI, obtain or approve a genuinely dated infrastructure panel with historical point/equipment identity, activation/retirement semantics and operational availability fields, then pair it with a compatible KBA stock date. Until then, keep the published cross-snapshot comparison contextual and the survivor cohort exploratory. Do not begin presentation development or Batch 18 without owner approval.
 
 ## Reproducible outputs
 

@@ -2,6 +2,13 @@
 
 This changelog records project milestones and local repository changes. Historical Batch 01–03 entries describe work evidenced by local reports; they do not imply historical Git commits or inferred dates.
 
+## 2026-12-01 — Batch 53 current-main cleanup and Power BI PBIP update
+
+- Added the tracked Power BI PBIP platform metadata and repository status note while preserving the current-main PBIP definitions.
+- Removed dedicated legacy authoring and diagnostic documentation, neutralized shared documentation references, and retained source, SQL, KPI, and web-dashboard evidence.
+- Renamed retained export, validation-report, and preparation-script paths to neutral dashboard terminology.
+- Recorded that the PBIP skeleton is available, but a complete report container, refresh, rendering, publication, and SQL Server execution remain unverified.
+
 ## 2026-11-03 — Batch 23 local web dashboard
 
 - Added the local React/TypeScript/Vite dashboard under `web/` with `#national`
@@ -21,85 +28,27 @@ This changelog records project milestones and local repository changes. Historic
   roadmap documentation.
 - Passed data preparation, TypeScript, Vite production build and local Chrome
   inspection of both routes. The ECharts chunk-size notice is non-blocking.
-  No DuckDB object, source/reference file, Batch 19 export, Tableau asset,
+  No DuckDB object, source/reference file, Batch 19 export, dashboard asset,
   remote, upload or publication changed.
-
-## 2026-11-03 — Batch 22.6 Tableau worksheet visual capture
-
-- Added [`reports/batch22_6_tableau_worksheet_visual_capture.md`](reports/batch22_6_tableau_worksheet_visual_capture.md), documenting the read-only activation of the existing `Tableau - Book10` window, full-display capture, native window-targeted capture failure, exact-bounds control capture, Accessibility/menu inspection and ScreenCaptureKit fallback result.
-- Validated `CANVAS_VISIBLE: NO`: `/usr/sbin/screencapture` produced a valid 2560 × 1600 display PNG, but the Tableau window body was absent; CoreGraphics reported the on-screen window's sharing state as `0` (`kCGWindowSharingNone`), and `screencapture -l` returned `could not create image from window`.
-- Recorded limited worksheet-context evidence (`Window → Sheet 1` and listed `national_charging_2026_09_30` data source) without claiming visual canvas visibility. Rows/Columns shelves, Marks card, Data pane, fields and worksheet tabs remain unavailable for safe visual grounding; recommendation is `NO-GO` for the current local GUI capture route.
-- Updated the project status, roadmap, reproducibility guide, Tableau handoff, root README, decision log and private Persian reference outside Git. No workbook, worksheet, data source, preference, permission, MCP configuration, source, export, database object, remote, upload or publication changed.
-
-## 2026-11-03 — Batch 22.5 Local Tableau GUI automation capability check
-
-- Added [`reports/batch22_5_local_automation_capability_check.md`](reports/batch22_5_local_automation_capability_check.md), documenting the exact VS Code/Codex automation host, built-in macOS automation options, effective Accessibility/Screen Recording/Automation results, Tableau window detection, Accessibility-tree findings, screenshot test and safe cleanup.
-- Recorded `LOCAL_AUTOMATION_PARTIAL`: the current VS Code Codex host can read Tableau UI state and capture the screen, but the blank `Tableau - Book1` start pane exposed no worksheet-tab strip or field pane, so tab selection, field dragging, dashboard layout and native save/reopen remain untested.
-- Updated the project status, architecture, decision log, roadmap and Tableau handoff. No ChatGPT Work/CUA operation, permission change, MCP retry, preference write, workbook, datasource, source, export, database object, remote, upload or publication changed.
-
-## 2026-11-03 — Batch 22.4 Tableau External Client API diagnosis
-
-- Added [`reports/batch22_4_tableau_external_api_diagnosis.md`](reports/batch22_4_tableau_external_api_diagnosis.md), documenting the read-only source, preference, plist-precedence, startup-log, discovery and official-documentation evidence.
-- Confirmed the immediate startup reset sequence: Tableau Desktop 2026.3.0 initializes `FreeEditionActive`, restores `Settings.ExternalApiEnabled=0`, and publishes no External Client API discovery file. The exact undocumented internal product rule is explicitly qualified.
-- Recorded that no supported Free Edition method for keeping this API enabled was found. Preference retries, binary changes, credential fabrication and security bypasses remain prohibited; a supported paid Desktop decision or approved GUI fallback is the next owner gate.
-- Updated the README, project status, architecture, decision log, roadmap and Tableau handoff documentation. No project data, schema, export, workbook, screenshot, remote, upload or publication changed.
-
-## 2026-11-03 — Batch 22.3 (partial)
-
-- Added [`reports/batch22_3_tableau_external_api_validation.md`](reports/batch22_3_tableau_external_api_validation.md), documenting the exact Tableau preference domain, validated backup, enablement attempt, restart, discovery checks, MCP results, rollback and blocker.
-- The owner-approved `Settings.ExternalApiEnabled` integer write read back as `1` immediately, but Tableau Desktop 2026.3.0 reverted it to `0` during startup. No External Client API discovery file or live Desktop session appeared; headless template discovery remained available.
-- Recorded `EXTERNAL_API_SETUP_PARTIAL`. No authoring tool, workbook, database, CSV export, source crosswalk, screenshot, remote, upload or publication changed.
-
-## 2026-11-03 — Batch 22.2 (partial)
-
-- Added [`reports/batch22_2_tableau_mcp_setup.md`](reports/batch22_2_tableau_mcp_setup.md), documenting the official Tableau MCP `v5.3.0` source build, local Node.js runtime, Codex stdio registration, tool discovery and the blocked live Desktop handshake.
-- Completed `npm ci`, `npm run build:desktop`, and the headless MCP initialize/tools/template checks. The live `list-instances` check stopped because Tableau Desktop 2026.3.0 has `Settings.ExternalApiEnabled=0` and publishes no External Client API discovery file.
-- Recorded `MCP_SETUP_PARTIAL`; no authoring call, workbook, database, export, source crosswalk, screenshot, remote, upload or publication changed. No local documentation commit was created because the live validation did not pass.
-
-## 2026-11-03 — Batch 22.1
-
-- Added [`reports/batch22_1_tableau_desktop_mcp_feasibility.md`](reports/batch22_1_tableau_desktop_mcp_feasibility.md), a read-only investigation of the official Tableau Desktop Authoring MCP, its native worksheet/dashboard/calculation/template/save surface, macOS External Client API behavior, local runtime/configuration state, compatibility uncertainty and limitations for the two approved dashboards.
-- Recorded a `CONDITIONAL GO`: the official Desktop MCP is the preferred native authoring route, but Node.js/npm >=22.7.5, an isolated source build, one local Codex stdio entry, a running Tableau Desktop 2026.3 session and a live capability/readback smoke test still require approval.
-- Updated the Tableau executive-overview specification, Tableau handoff README, architecture, decision log, project status and root README with the conditional route, safety boundaries and exact verification sequence.
-- Confirmed that no package, Codex setting, macOS permission, database object, source/reference file, Tableau workbook, screenshot, remote, upload or publication changed.
-
-## 2026-11-03 — Batch 21
-
-- Added `scripts/21_prepare_tableau_overview.py`, a deterministic read-only preparation and validation script for the approved `01 — National Summary` and `02 — Geographic View` dashboards.
-- Added the mutually exclusive four-band presentation contract at `data/exports/tableau/preparation/power_band_distribution_2026_09_30.csv` and the published equipment-status contract at `data/exports/tableau/preparation/equipment_status_breakdown_2026_09_30.csv`.
-- Added `docs/tableau-executive-overview.md` with exact source files, worksheet definitions, fields, aggregations, calculations, design tokens, dashboard geometry, geographic safeguards and manual Tableau Desktop steps.
-- Added `reports/batch21_tableau_overview_validation.md` with `DATA_PREPARATION_PASS`, source/export checksums, national and 16-state reconciliations, actual 33-row KBA history validation, derived hashes and screenshot/workbook status.
-- Confirmed 117,662 equipment, 211,253 points, all four mutually exclusive power bands, 9,215.4173 MW, national July BEV/PHEV 2,365,047/1,226,863, sixteen-state July BEV/PHEV 2,362,218/1,225,241, and the 2,829 `Sonstige` BEV distinction.
-- Confirmed no Batch 19 CSV, DuckDB, raw source, reference crosswalk, backup, remote, upload or publication changed. Tableau Desktop is installed, but no approved authoring bridge was available; no `.twb`, `.twbx` or screenshot is claimed.
-- Updated the README, project status, architecture, Tableau semantic/relationship documents, KPI catalog, data dictionary, decisions, roadmap, reproducibility guide, data-source notes, Tableau handoff README and the private Persian reference outside Git.
-
-## 2026-11-03 — Batch 20
-
-- Added the design-only Tableau semantic model specification in `docs/tableau-semantic-model.md`, with separate subject models, date roles, measure behavior, alternative-model evaluation, and future implementation prerequisites.
-- Added `docs/tableau-fact-dimension-catalog.md` and `docs/tableau-relationship-design.md`, including logical fact/dimension grains, actual source keys and fields, relationship contracts, cardinality assumptions, filter paths, and Mermaid diagrams.
-- Added `reports/batch20_kpi_model_mapping.csv` with exactly one mapping row for each of the 59 Batch 18 KPI IDs, preserving publication status and documenting facts, dimensions, formula, calculation location, filters, dates, risks, and readiness.
-- Added `reports/batch20_semantic_model_validation.md` and `reports/batch20_architecture_decision.md` with measured export/key/reconciliation/fingerprint validation and the recommendation to use separate validated Tableau data sources initially.
-- Updated the README, architecture, data dictionary, KPI catalog, decision log, roadmap, reproducibility guide, and project status. Updated the private Persian reference outside the repository with the Batch 20 fact/dimension and relationship guidance.
-- Confirmed no DuckDB object/schema/data, Batch 19 CSV, raw source, Crosswalk, Tableau asset, dependency, dataset, remote, or upload changed. No private Persian file is tracked or staged.
 
 ## 2026-11-03 — Batch 19
 
-- Added `scripts/19_prepare_tableau_data.py`, a deterministic read-only exporter that inspects required DuckDB objects, protects approved source fingerprints, keeps equipment and point grains separate, validates expected grains, and fails on unsafe or missing inputs.
-- Added nine Tableau-ready CSVs under `data/exports/tableau/`: national/state charging, historical BBSR district/type charging, KBA state/registration-region stock, the validated state comparison, temporal sensitivity, and the optional 33-observation national KBA history.
-- Added `data/exports/tableau/export_manifest.json`, `reports/batch19_tableau_export_contracts.md`, and `reports/batch19_tableau_data_validation.md` with row grains, keys, columns, dates, checksums, publication statuses, relationship rules, measured reconciliation and limitations.
+- Added `scripts/19_prepare_dashboard_data.py`, a deterministic read-only exporter that inspects required DuckDB objects, protects approved source fingerprints, keeps equipment and point grains separate, validates expected grains, and fails on unsafe or missing inputs.
+- Added nine dashboard-ready CSVs under `data/exports/dashboard/`: national/state charging, historical BBSR district/type charging, KBA state/registration-region stock, the validated state comparison, temporal sensitivity, and the optional 33-observation national KBA history.
+- Added `data/exports/dashboard/export_manifest.json` and `reports/batch19_dashboard_data_validation.md` with row grains, keys, columns, dates, checksums, publication statuses, relationship rules, measured reconciliation and limitations.
 - Validated 117,662 equipment records, 211,253 point slots, all power bands, 9,215.4173 MW, 16 states, 400 BBSR historical units from 401 source components, 48 KBA state/date rows, 1,200 KBA registration-region/date rows, 16 temporal rows and 33 national-history rows.
 - Preserved Hanau/Main-Kinzig historical consolidation, corrected Kassel city category, separate Trier charging components, and the no-allocation rule for KBA `07211`. No KBA stock was joined to BBSR.
-- Confirmed the DuckDB SHA-256 remained `5d2dc0b3c5800499bf3d2e41fd82a899315bcb713c267572ade7dc1b4c6a66d3`, all approved input fingerprints matched, and the second export execution was byte-identical. No dependency, dataset, DuckDB object, source workbook, reference table, remote, upload, Tableau asset or publication changed.
+- Confirmed the DuckDB SHA-256 remained `5d2dc0b3c5800499bf3d2e41fd82a899315bcb713c267572ade7dc1b4c6a66d3`, all approved input fingerprints matched, and the second export execution was byte-identical. No dependency, dataset, DuckDB object, source workbook, reference table, remote, upload, dashboard asset or publication changed.
 - Updated the English documentation and private Persian KPI catalog outside Git. Existing canonical KPI readiness statuses remain unchanged.
 
 ## 2026-11-03 — Batch 18
 
-- Added `reports/batch18_analytics_readiness_review.md`, `reports/batch18_kpi_readiness_register.csv`, `reports/batch18_historical_data_feasibility.md`, `reports/batch18_tableau_analysis_candidates.md`, and `reports/batch18_readiness_decisions.md`.
+- Added `reports/batch18_analytics_readiness_review.md`, `reports/batch18_kpi_readiness_register.csv`, `reports/batch18_historical_data_feasibility.md`, and `reports/batch18_readiness_decisions.md`.
 - Consolidated the validated Batches 01–17 evidence into a deterministic 59-row KPI readiness register with `HEADLINE_READY`, `HEADLINE_READY_WITH_DATES`, `CONTEXT_ONLY`, `EXPLORATORY`, and `NOT_SUPPORTED` statuses.
 - Preserved the distinction between equipment records, populated charging-point slots, declared maximum connector-power classes, KBA registered stock, BBSR historical target geography, and the published-register coverage limitation.
 - Decided that BEVs per registered charging point is `CONTEXT_ONLY`, temporal survivor-cohort metrics are `EXPLORATORY`, and adequacy/shortage/surplus, utilization, demand and causal claims are `NOT_SUPPORTED`.
 - Decided that genuine historical infrastructure-panel development is `BLOCKED` with the current single BNetzA snapshot; documented the multiple-snapshot, identity, removal, attribute-history and completeness prerequisites without implementing a panel.
-- Documented the supported Tableau source grains, state/KBA/BBSR join risks, five-page question-led narrative recommendation, distinctive analytical candidates and deferred work. No Tableau asset or extract was created.
+- Documented the supported source grains, state/KBA/BBSR join risks, five-page question-led narrative recommendation, distinctive analytical candidates and deferred work. No dashboard asset or extract was created.
 - Updated the README, KPI catalog, data sources, data dictionary, data quality, analysis findings, geographic methodology, decisions, roadmap, reproducibility guide, project status and the private Persian KPI catalog outside Git.
 - Verified the required Batch 17 commit `ed0320fc956ad5da733bf933c88dec22dcb7f4c7`, clean initial worktree, absent remote, unchanged source/reference fingerprints, read-only DuckDB access and unchanged database hash. No dependency, dataset, raw source, reference crosswalk or remote publication changed.
 
@@ -110,7 +59,7 @@ This changelog records project milestones and local repository changes. Historic
 - Audited the actual equipment-level commissioning-date field and preserved raw values: 117,662 nonblank values, 0 parsing failures, 0 future dates, 2,762 equipment and 4,888 point rows after the inclusive 2026-07-01 cutoff, and 80 equipment records exactly on the cutoff.
 - Reconciled the full 2026-09-30 publication with the retrospective September-survivor cohort: 117,662 equipment / 211,253 points published versus 114,900 equipment / 206,365 retained survivor points; maximum-per-point bands and all equipment statuses remain visible.
 - Documented the 91-day KBA/BNetzA mismatch, the absence of point-level activation dates, state ranking/outlier sensitivity, fixed-September vehicle-stock illustration, unsupported historical interpretations, and chart warning labels. BEVs per point is `CONTEXT_ONLY` secondary context; power/ranking/share/correlation comparisons are `EXPLORATORY_SENSITIVITY`; adequacy/shortage/surplus is `NOT_SUPPORTED`.
-- Validated exact KBA January/April/July and July national/16-state/`Sonstige`/400-region scopes, source-aware point integrity, six source fingerprints, unchanged DuckDB bytes, and deterministic outputs. No source workbook, Crosswalk, DuckDB object, dependency, remote, upload, Tableau asset, or publication changed.
+- Validated exact KBA January/April/July and July national/16-state/`Sonstige`/400-region scopes, source-aware point integrity, six source fingerprints, unchanged DuckDB bytes, and deterministic outputs. No source workbook, Crosswalk, DuckDB object, dependency, remote, upload, dashboard asset, or publication changed.
 - Updated the README, findings, KPI catalog, data quality, data sources, geographic methodology, decision log, roadmap, project status, reproducibility documentation, and the private Persian KPI catalog outside Git.
 
 ## 2026-11-03 — Batch 16
@@ -119,7 +68,7 @@ This changelog records project milestones and local repository changes. Historic
 - Added `reports/batch16_state_ev_charging_alignment.md`, `reports/batch16_state_comparison.csv`, `reports/batch16_national_reconciliation.csv`, and `reports/batch16_state_associations.csv` with the complete state KPI comparison, national/16-state/`Sonstige`/400-region reconciliation, outlier tables, descriptive Pearson/Spearman associations, denominator safeguards, KPI evaluation, and source fingerprints.
 - Reconciled 117,662 equipment records, 211,253 declared/populated points, 156,155 normal points, 55,098 fast points, 40,950 points >=150 kW, 6,950 points >=350 kW, and 9,215.4173 MW; reconciled July KBA national, 16-state, `Sonstige`, and 400-region passenger-car/BEV/PHEV totals.
 - Documented the primary 16-state benchmark of 2,362,218 BEVs / 211,253 registered points = 11.18 BEVs per point and kept the published-national 2,365,047-BEV benchmark separate because it includes 2,829 `Sonstige` BEVs.
-- Verified exactly 16 state joins, maximum-per-point power definitions, equipment statuses, safe ratio denominators, unchanged source fingerprints, unchanged DuckDB bytes, and byte-identical second-run outputs. No DuckDB object, raw workbook, geographic Crosswalk, BBSR layer, dependency, remote, upload, Tableau asset, or publication changed.
+- Verified exactly 16 state joins, maximum-per-point power definitions, equipment statuses, safe ratio denominators, unchanged source fingerprints, unchanged DuckDB bytes, and byte-identical second-run outputs. No DuckDB object, raw workbook, geographic Crosswalk, BBSR layer, dependency, remote, upload, dashboard asset, or publication changed.
 - Updated the English README, findings, KPI catalog, data-quality, geographic-methodology, decision, roadmap and project-status documentation, plus the private Persian KPI catalog outside Git.
 
 ## 2026-11-03 — Batch 15
@@ -137,7 +86,7 @@ This changelog records project milestones and local repository changes. Historic
 - Added `reports/batch14_bbsr_charging_analysis.md`, `reports/batch14_bbsr_type_metrics.csv`, and `reports/batch14_bbsr_district_metrics.csv` with category KPIs, distributions, weighted/unweighted comparisons, concentration statistics, outlier screens, evidence labels, KPI evaluation, source fingerprints, and validation results.
 - Validated 400 historical BBSR target units from 401 BNetzA source components; reconciled 117,662 equipment rows, 211,253 points, all four power bands, and 9,215.4173 MW of declared equipment nominal power.
 - Documented that type 2 has the largest absolute point/fast-point totals while type 4 has the highest within-category fast share; the national weighted fast share is 26.08% versus a 31.25% unweighted unit mean.
-- Recommended a small future Tableau set and explicitly excluded BBSR-based BEV-to-charger ratios, accessibility, utilization, and causal interpretations. No DuckDB table/view, raw data, reference, Crosswalk, KBA object, dependency, or source file changed.
+- Recommended a small future presentation set and explicitly excluded BBSR-based BEV-to-charger ratios, accessibility, utilization, and causal interpretations. No DuckDB table/view, raw data, reference, Crosswalk, KBA object, dependency, or source file changed.
 - Updated English findings, KPI, data-quality, decision, reproducibility, roadmap, README, and project-status documentation plus the private Persian KPI catalog outside Git. No remote was added and nothing was uploaded or published.
 
 ## Historical project milestones before the local Git baseline
@@ -153,7 +102,7 @@ This changelog records project milestones and local repository changes. Historic
 ## 2026-11-02 — Batch 04
 
 - Added professional English project documentation under docs/.
-- Reworked README.md into a GitHub-ready landing page without claiming Tableau or BBSR completion.
+- Reworked README.md into a GitHub-ready landing page without claiming presentation or BBSR completion.
 - Added AGENTS.md, PROJECT_STATUS.md, and this changelog.
 - Updated .gitignore for local databases, raw sources, temporary data, uncontrolled exports, and internal working notes while allowing the curated crosswalk.
 - Added local Git metadata and prepared the first reviewed baseline commit.
@@ -265,7 +214,7 @@ This changelog records project milestones and local repository changes. Historic
 - Deployed only `reference.bnetza_bbsr_owner_override_2026`, `analytics.charging_by_bbsr_district_2026_scenario`, and `analytics.charging_by_bbsr_type_2026_scenario`. The official BBSR 2025 CSV, original bridge, Crosswalk, raw/core data, and Batch 13 baseline views remain unchanged.
 - Applied Hanau's category 1 as `OWNER_APPROVED_SCENARIO` and Main-Kinzig's category 2 as `HISTORICAL_BBSR_CARRY_FORWARD`; both remain `official_bbsr_verification = false` and are not labelled `VERIFIED_COMPATIBLE`.
 - Reclassified the database-derived 585 equipment records and 991 charging points from the official baseline `UNCLASSIFIED` group into scenario categories 1 and 2. The scenario covers 401 districts with zero unclassified districts and reconciles all national charging totals.
-- Added `reports/batch13_1_bbsr_scenario_classification.md` and updated the English documentation plus the private Persian KPI reference outside the Git worktree. No KBA stock integration, Trier allocation, Tableau work, remote, upload, or publication was performed.
+- Added `reports/batch13_1_bbsr_scenario_classification.md` and updated the English documentation plus the private Persian KPI reference outside the Git worktree. No KBA stock integration, Trier allocation, presentation work, remote, upload, or publication was performed.
 
 ## 2026-11-02 — Batch 13.2
 

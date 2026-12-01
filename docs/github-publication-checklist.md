@@ -27,9 +27,9 @@ This checklist prepares a future publication review. Nothing in Batch 04 publish
 - [ ] BNetzA CC BY 4.0 attribution is present where required.
 - [ ] KBA Datenlizenz Deutschland – Namensnennung 2.0 attribution is present where required.
 - [ ] Code license and source-data licenses are kept distinct.
-- [ ] Source-derived extracts, identifiers, coordinates, screenshots, and Tableau publication rights are reviewed.
+- [ ] Source-derived extracts, identifiers, coordinates, screenshots, and presentation publication rights are reviewed.
 - [ ] BBSR Datenlizenz Deutschland – Namensnennung – Version 2.0 attribution and change notice are retained for the tracked derived reference.
-- [ ] Any future BBSR/KBA enrichment or Tableau publication license is reviewed before use.
+- [ ] Any future BBSR/KBA enrichment or presentation publication license is reviewed before use.
 
 ## Code and dependency review
 

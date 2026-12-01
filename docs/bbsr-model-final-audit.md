@@ -13,10 +13,10 @@ Status: `VERIFIED — IMPLEMENTED AND RUNTIME-VALIDATED` (2026-11-27 UTC)
 
 This is an independent final audit of:
 
-- [`bbsr-target-model-design.md`](bbsr-target-model-design.md)
-- [`bbsr-field-mapping.md`](bbsr-field-mapping.md)
-- [`bbsr-source-review.md`](bbsr-source-review.md)
-- [`project-roadmap.md`](project-roadmap.md)
+- Historical source-design inputs (`bbsr-target-model-design.md`,
+  `bbsr-field-mapping.md`, `bbsr-source-review.md`, and `project-roadmap.md`)
+  are not tracked in this publication branch; the audit record below is
+  preserved.
 
 The original audit was prepared before typed promotion. The final closeout
 below records the subsequently authorized schema deployment; it did not
@@ -416,7 +416,7 @@ The former inline batch is retired from the execution instructions. It used a
 single-row source lookup and combined RAW and typed checks, so it could both
 silently select an identity and make validation depend on tables that were not
 approved for creation. The executable hand-off is only the six-script pack in
-[`../sql/bbsr_validation/README.md`](../sql/bbsr_validation/README.md): scripts
+`sql/bbsr_validation/README.md` (not tracked in this publication branch): scripts
 01–04 are pre-implementation RAW/source gates, while scripts 05–06 are
 post-implementation typed gates. Every script has an exact-one source identity
 fail-fast and every result must be recorded as `PASS` or `FAIL`, not inferred
@@ -511,7 +511,7 @@ typed double-counting results are retained in the Stage 05/06 runtime reports.
 **VERIFIED — IMPLEMENTED AND RUNTIME-VALIDATED.**
 
 The committed model is the three-table projection implemented by
-[`../sql/migrations/20261127_01_create_bbsr_typed_model.sql`](../sql/migrations/20261127_01_create_bbsr_typed_model.sql):
+`sql/migrations/20261127_01_create_bbsr_typed_model.sql` (not tracked in this publication branch):
 10,949 municipalities, 400 districts, and 856 regional rows. It is bound to
 the approved `SourceFileId=5` workbook and exact SHA-256
 `083f7740c3cf2d858c79482e63ca6c7e4680248c5bd6e207ebc9df6ede953525`.
@@ -526,9 +526,9 @@ of the pre-deployment state, not the current implementation status.
 
 The original Stage 05/06 runtime reports remain preserved. The superseding
 read-only evidence is
-[`../reports/bbsr-stage05-runtime-20261127-hardened.txt`](../reports/bbsr-stage05-runtime-20261127-hardened.txt)
+`reports/bbsr-stage05-runtime-20261127-hardened.txt` (not tracked in this publication branch)
 and
-[`../reports/bbsr-stage06-runtime-20261127-hardened.txt`](../reports/bbsr-stage06-runtime-20261127-hardened.txt).
+`reports/bbsr-stage06-runtime-20261127-hardened.txt` (not tracked in this publication branch).
 The migration committed before these separate runtime checks; this closeout
 does not rewrite that historical execution order.
 
@@ -556,9 +556,9 @@ read-only task and Excel-to-RAW fidelity was not independently rechecked.
 ## Stage 07 independent Excel-to-RAW audit - 2026-11-27 UTC
 
 Stage 07 is `PASS`. The new evidence is
-[`../reports/bbsr-stage07-excel-to-raw-integrity-audit-20261127.json`](../reports/bbsr-stage07-excel-to-raw-integrity-audit-20261127.json)
+`reports/bbsr-stage07-excel-to-raw-integrity-audit-20261127.json` (not tracked in this publication branch)
 and
-[`../reports/bbsr-stage07-excel-to-raw-integrity-audit-20261127.md`](../reports/bbsr-stage07-excel-to-raw-integrity-audit-20261127.md).
+`reports/bbsr-stage07-excel-to-raw-integrity-audit-20261127.md` (not tracked in this publication branch).
 It independently inspected the original OOXML and compared it with the
 existing reader output and `GermanyEVCharging` RAW state. The exact source was
 `C:\PowerBI\EVChargingRaw\bbsr\raumgliederungen-referenzen-2025.xlsx`,
@@ -584,7 +584,7 @@ RAW-coordinate foreign keys remain a separate unresolved limitation.
 ## Stage 08 - RAW coordinate foreign-key readiness audit - 2026-11-27 UTC
 
 The runtime evidence is
-[`../reports/bbsr-stage08-raw-coordinate-fk-readiness-20261127-runtime.json`](../reports/bbsr-stage08-raw-coordinate-fk-readiness-20261127-runtime.json)
+`reports/bbsr-stage08-raw-coordinate-fk-readiness-20261127-runtime.json` (not tracked in this publication branch)
 with the companion Markdown report. This was a SELECT-only metadata and
 coordinate audit against `GermanyEVCharging`; it performed no DDL, DML,
 migration, or import.
@@ -615,14 +615,14 @@ closeout; it does not authorize or execute a migration, import, DDL, or DML.
 
 Evidence checked:
 
-- [`../reports/bbsr-stage07-local-20261127-130601.json`](../reports/bbsr-stage07-local-20261127-130601.json)
-- [`../reports/bbsr-stage07-local-20261127-130601.md`](../reports/bbsr-stage07-local-20261127-130601.md)
-- [`../reports/bbsr-stage08-raw-coordinate-fk-readiness-20261127-local.json`](../reports/bbsr-stage08-raw-coordinate-fk-readiness-20261127-local.json)
-- [`../reports/bbsr-stage08-raw-coordinate-fk-readiness-20261127-local.md`](../reports/bbsr-stage08-raw-coordinate-fk-readiness-20261127-local.md)
-- [`../reports/bbsr-stage09-validation-20261127T125024Z.json`](../reports/bbsr-stage09-validation-20261127T125024Z.json)
-- [`../reports/bbsr-stage09-validation-20261127T125024Z.md`](../reports/bbsr-stage09-validation-20261127T125024Z.md)
-- [`../reports/bbsr-stage09-validation-20261127.json`](../reports/bbsr-stage09-validation-20261127.json)
-- [`../reports/bbsr-stage09-validation-20261127.md`](../reports/bbsr-stage09-validation-20261127.md) (cross-checked because the Stage 07/08 evidence embeds that path)
+- `reports/bbsr-stage07-local-20261127-130601.json`
+- `reports/bbsr-stage07-local-20261127-130601.md`
+- `reports/bbsr-stage08-raw-coordinate-fk-readiness-20261127-local.json`
+- `reports/bbsr-stage08-raw-coordinate-fk-readiness-20261127-local.md`
+- `reports/bbsr-stage09-validation-20261127T125024Z.json`
+- `reports/bbsr-stage09-validation-20261127T125024Z.md`
+- `reports/bbsr-stage09-validation-20261127.json`
+- `reports/bbsr-stage09-validation-20261127.md` (cross-checked because the Stage 07/08 evidence embeds that path; none is tracked in this publication branch)
 
 Stage 07 executed with exit code `0` and overall status `PASS`. Its mandatory
 failure list is empty and all 21 mandatory statuses pass. The approved source

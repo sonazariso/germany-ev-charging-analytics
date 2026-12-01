@@ -22,14 +22,14 @@ This roadmap distinguishes established work from planned work. A planned item is
 - Batch 13: deployed the approved source-grain BBSR charging-only bridge and category views with 399 verified classifications, two visible unclassified districts, full charging reconciliation, and no KBA stock integration.
 - Batch 13.1: deployed the separate owner-approved Hanau/Main-Kinzig analytical scenario with a two-row override reference, 401 classified source districts, zero scenario-unclassified districts, and no change to the official Batch 13 baseline.
 - Batch 13.2: audited the BBSR 68-versus-67 discrepancy, corrected the Kassel city/county join only in a new layer, and deployed a historical Hanau/Main-Kinzig BBSR 2025 harmonization with 401 source components, 400 target units, and full national reconciliation.
-- Batch 14: completed a read-only statistical analysis of the harmonized BBSR charging layer, including category KPIs, within-unit distributions, weighted/unweighted comparisons, concentration/outlier screens, evidence-labelled interpretations, and future Tableau KPI evaluation. No database objects were changed.
+- Batch 14: completed a read-only statistical analysis of the harmonized BBSR charging layer, including category KPIs, within-unit distributions, weighted/unweighted comparisons, concentration/outlier screens, evidence-labelled interpretations, and future presentation KPI evaluation. No database objects were changed.
 - Batch 15: completed a read-only KBA FZ 27 stock, growth, geography, ownership, worksheet-capability and historical-series analysis with deterministic outputs and explicit national/state/`Sonstige`/400-region scopes.
 - Batch 16: completed a read-only 16-state comparison of KBA July 2026 passenger-car stock versus BNetzA September 2026 charging infrastructure, with deterministic reconciliation, cross-source ratios, outlier screens, descriptive correlations and KPI evaluation. No database objects were changed.
 - Batch 17: completed a read-only temporal-validity audit of the Batch 16 cross-source KPIs, including commissioning-date quality, published-versus-survivor cohort sensitivity, 16-state ranking/outlier comparison, fixed-denominator vehicle-stock illustration and KPI publication decisions. No database objects were changed.
-- Batch 18: completed the source-readiness review, canonical 59-row KPI register, historical-panel feasibility decision, Tableau candidate assessment, concise narrative recommendation and decision register. No database objects, source files, Tableau assets or new datasets were changed.
+- Batch 18: completed the source-readiness review, canonical 59-row KPI register, historical-panel feasibility decision, presentation candidate assessment, concise narrative recommendation and decision register. No database objects, source files, presentation assets or new datasets were changed.
 - Batch 23: completed the local static web dashboard, deterministic JSON
   preparation, local 16-state map integration, responsive two-page design and
-  browser validation. No database objects, source files, Tableau assets or
+  browser validation. No database objects, source files, presentation assets or
   remote publication were changed.
 
 These are project milestones supported by local artifacts. They are not historical Git commits unless a local commit is explicitly identified in the handoff.
@@ -73,7 +73,7 @@ These are project milestones supported by local artifacts. They are not historic
 - [x] Independently explain the 68-versus-67 discrepancy, document official Hanau boundary evidence, and deploy the historical BBSR 2025 target-unit harmonization without changing Batch 13, Batch 13.1, KBA, or Crosswalk objects.
 - [x] Run the Batch 14 read-only harmonized-layer analysis and produce the report plus deterministic type/district diagnostic CSVs.
 - [x] Reconcile Batch 14 national totals, source fingerprints, duplicate/orphan checks, category counts, and maximum-per-point power bands.
-- [x] Evaluate and recommend a small future Tableau KPI set without deploying views or BBSR/KBA ratios.
+- [x] Evaluate and recommend a small future presentation KPI set without deploying views or BBSR/KBA ratios.
 - [x] Run Batch 15 read-only KBA FZ 27 stock, growth, geography, ownership, worksheet-capability and historical-series analysis with deterministic CSV/report outputs.
 - [x] Reconcile national, 16-state, `Sonstige` and 400 KBA-region passenger-car/BEV/PHEV scopes; preserve Trier `07211` as one shared registration region.
 - [x] Document FZ 27.5 owner residuals, FZ 27.16/27.17 alternative grains, national quarterly history, and the exploratory 1,000-BEV percentage-growth threshold.
@@ -85,10 +85,10 @@ These are project milestones supported by local artifacts. They are not historic
 - [x] Document the distinction between published cross-snapshot comparison, retrospective September-survivor cohort and unavailable true historical infrastructure snapshots.
 - [x] Decide that BEVs per point is secondary `CONTEXT_ONLY`, power-normalized/share/ranking/correlation measures are `EXPLORATORY_SENSITIVITY`, and adequacy/shortage/surplus is `NOT_SUPPORTED`.
 - [ ] Approve a dated BBSR/KBA compatibility bridge before any KBA-level BBSR classification or vehicle-stock ratio.
-- [ ] Decide whether a post-2026 BBSR vintage, a product-specific KBA bridge, historical KBA snapshots, or future Tableau work is required; no universal prefix rule or Trier allocation is approved.
-- [x] Review Batch 15 findings and complete the Batch 16 state-level denominator/date review before any Tableau implementation.
+- [ ] Decide whether a post-2026 BBSR vintage, a product-specific KBA bridge, historical KBA snapshots, or future presentation work is required; no universal prefix rule or Trier allocation is approved.
+- [x] Review Batch 15 findings and complete the Batch 16 state-level denominator/date review before any presentation implementation.
 - [ ] Approve whether a contemporaneous infrastructure panel or product-specific geographic bridge is needed for future cross-source trends.
-- [ ] Prepare compact Tableau extracts and source-date metadata.
+- [ ] Prepare compact presentation extracts and source-date metadata.
 - [ ] Develop a Germany-wide overview and selected drill-down dashboard.
 - [ ] Complete code, dependency, data, licensing, and screenshot review.
 - [ ] Obtain explicit user approval for any remote or GitHub publication.
@@ -99,8 +99,8 @@ These are project milestones supported by local artifacts. They are not historic
 - [x] Separate headline-ready, date-labelled, context-only, exploratory and unsupported measures.
 - [x] Confirm the supported state, KBA registration-region, BNetzA source-grain and historical BBSR charging-only geographies.
 - [x] Decide that genuine historical infrastructure-panel development is `BLOCKED` with the current single BNetzA snapshot.
-- [x] Identify Tableau-ready source outputs, grain relationships, dates and join risks without creating Tableau assets.
-- [x] Recommend a question-led Tableau narrative while keeping dashboard implementation owner-approval gated.
+- [x] Identify presentation-ready source outputs, grain relationships, dates and join risks without creating presentation assets.
+- [x] Recommend a question-led presentation narrative while keeping dashboard implementation owner-approval gated.
 - [ ] Obtain explicit owner approval before implementing any Batch 19 extract or dashboard work.
 
 ## Batch 19 completion
@@ -118,125 +118,7 @@ These are project milestones supported by local artifacts. They are not historic
   immutability.
 
 Batch 19 did not create a historical infrastructure panel, add a KBA-to-BBSR
-vehicle join, download new data, build Tableau assets or publish remotely.
-
-## Batch 20 completion
-
-- [x] Inventory the nine Batch 19 exports using manifest filenames, actual
-  columns, data types and measured row counts.
-- [x] Design separate logical Fact/Dimension models for charging, historical
-  BBSR charging, KBA stock, state comparison and temporal sensitivity.
-- [x] Evaluate and reject the initial multi-fact relationship model in favor of
-  separate subject data sources.
-- [x] Document relationship keys, cardinality assumptions, valid/invalid filter
-  paths, date roles, geographic exceptions and duplicate-measure safeguards.
-- [x] Map all 59 Batch 18 KPI IDs to facts, dimensions, formulas, calculation
-  locations, filters, dates, risks and readiness.
-- [x] Run read-only key, relationship, reconciliation, manifest, fingerprint,
-  documentation and DuckDB immutability checks.
-- [x] Update the English design documentation and the private Persian
-  reference outside Git.
-
-Batch 20 did not create physical Fact/Dimension tables, Tableau workbooks or
-extracts, schema changes, source changes, new datasets, or a KBA-to-BBSR
-vehicle bridge.
-
-## Next decision-gated stage
-
-Batch 21 implemented the separate Tableau subject-source preparation and
-quality gates from the existing exports. Batches 22.5 and 22.6 tested the
-local GUI route and established that the current host can activate Tableau and
-capture the display, but cannot capture the Tableau window body or expose
-worksheet controls needed for safe visual interaction. The local screenshot
-route is therefore `NO-GO`. The remaining handoff requires either a supported
-Desktop External Client API configuration or a separately approved host with
-verified window capture before manual authoring, official 16-state map
-recognition, screenshot checks, owner review and saving a verified local
-workbook. Keep physical marts, historical infrastructure, KBA-to-BBSR vehicle
-integration, adequacy interpretation and remote publication outside scope
-until their prerequisites and permissions are separately approved.
-
-## Batch 21 completion
-
-- [x] Validate the actual Batch 19 manifest, all nine export headers/rows/
-  checksums and all manifest-listed source/reference fingerprints.
-- [x] Reconcile national equipment, points, nested power thresholds, nominal
-  MW, national KBA July stock, 16-state KBA July stock, and the `Sonstige`
-  distinction.
-- [x] Create deterministic four-band power-mix and equipment-status CSVs with
-  source documentation and hashes.
-- [x] Write the two-page Tableau implementation specification with field
-  mappings, aggregations, calculations, colors, layout and manual steps.
-- [x] Confirm read-only DuckDB access and unchanged database/source/export
-  fingerprints.
-- [ ] Build and open the actual Tableau workbook in Tableau Desktop.
-- [ ] Verify all 16 official map geometries and capture final screenshots.
-- [ ] Review licensing and obtain separate approval before any publication.
-
-## Batch 22.3 external authoring bridge status
-
-- [x] Verify the exact Tableau 2026.3 user preference domain, key, value type
-  and physical plist.
-- [x] Back up and validate the exact preference file outside Git.
-- [x] Attempt the owner-approved integer enablement and graceful restart.
-- [x] Run the actual MCP `list-instances` and headless `list-templates` checks.
-- [x] Restore the original disabled preference after Tableau reverted the
-  enablement during startup.
-- [ ] Establish an officially supported Desktop configuration that keeps the
-  External Client API enabled and produces a live discovery file.
-- [ ] Run live workbook field/metadata readback before authoring either
-  Executive Overview dashboard.
-
-## Batch 22.4 external authoring bridge diagnosis
-
-- [x] Confirm the startup reset sequence after the owner-approved preference
-  write and graceful launch.
-- [x] Correlate the reset with the local `FreeEditionActive` startup state and
-  verify that the API libraries are present.
-- [x] Check user, system, ByHost, managed-preference, MDM, MCP-config and
-  discovery-file alternatives without changing them.
-- [x] Review the pinned official MCP contract and official Tableau licensing,
-  edition and release documentation.
-- [x] Document the supported-activation finding, GUI fallback feasibility,
-  privacy/permission constraints and least-interaction owner decision.
-- [ ] Obtain an owner-approved supported paid Desktop configuration/support
-  answer, or approve an isolated GUI host with the required macOS permissions.
-- [ ] Run the live MCP handshake or the disposable GUI native-save smoke test;
-  do not author the two dashboards before one path passes its readback gates.
-
-## Batch 22.5 local GUI automation capability check
-
-- [x] Identify the exact VS Code/Codex process hosting local shell automation.
-- [x] Verify effective System Events/Accessibility and Screen Recording
-  capabilities without changing macOS privacy settings.
-- [x] Detect the running Tableau Desktop process and accessible window title.
-- [x] Inspect the bounded native Accessibility tree and record the exposed
-  start-pane controls.
-- [x] Test the built-in screenshot command and clean up its temporary output.
-- [x] Close the disposable blank Tableau window without saving a workbook.
-- [ ] Verify actual worksheet tabs, field-pane controls, field interaction,
-  dashboard layout and native save/reopen in an explicitly approved GUI smoke
-  test.
-- [ ] Do not author the two Executive Overview dashboards until a supported
-  MCP handshake or disposable GUI smoke test passes its readback gates.
-
-## Batch 22.6 Tableau worksheet visual capture
-
-- [x] Read the Batch 22.5 report and current project status before the probe.
-- [x] Activate the existing Tableau Desktop window without editing the
-  workbook.
-- [x] Capture the full visible display with native `/usr/sbin/screencapture`.
-- [x] Attempt native window-targeted capture and capture the exact window
-  rectangle as a control.
-- [x] Compare the captures and inspect the bounded Accessibility/menu state.
-- [x] Record the exact limitation: the on-screen Tableau window reports
-  CoreGraphics sharing state `0`, so its body is omitted from capture.
-- [x] Record `CANVAS_VISIBLE: NO` and `NO-GO` for screenshot-based local GUI
-  interaction; update the English and private Persian documentation.
-- [ ] Obtain a supported API readback or a separately approved host with
-  verified Tableau-window capture before reconsidering visual automation.
-- [ ] Do not author the two Executive Overview dashboards through blind
-  coordinate interaction.
+vehicle join, download new data, build presentation assets or publish remotely.
 
 ## Batch 23 local web dashboard
 
@@ -255,4 +137,4 @@ until their prerequisites and permissions are separately approved.
 - [x] Run TypeScript checks, the Vite production build and live browser QA for
   both routes; record the result as `WEB_DASHBOARD_PASS`.
 - [ ] Decide separately whether to publish the local dashboard or create the
-  native Tableau workbook; neither is implied by Batch 23.
+  native presentation workbook; neither is implied by Batch 23.

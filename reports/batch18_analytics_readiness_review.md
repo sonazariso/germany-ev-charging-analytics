@@ -1,17 +1,17 @@
 # Batch 18 — analytics readiness review
 
 **Batch status:** `PASS` — source readiness, KPI publication decisions,
-historical feasibility, Tableau candidates and decision register completed.
+historical feasibility, presentation candidates and decision register completed.
 
 **Review date:** `2026-11-03`
 
 **Scope:** read-only evidence review and documentation. No DuckDB object, raw
-workbook, reference crosswalk, Tableau asset, dependency, download or remote
+workbook, reference crosswalk, presentation asset, dependency, download or remote
 was added or changed.
 
 ## 1. Executive conclusion
 
-The project is ready for a carefully bounded descriptive Tableau portfolio, not
+The project is ready for a carefully bounded descriptive presentation portfolio, not
 for an adequacy dashboard or a historical infrastructure panel. The strongest
 current story is the contrast between absolute registered charging supply and
 declared-power composition, supported by a separate state-level EV-stock
@@ -112,7 +112,7 @@ classification.
 
 The following are the most defensible primary measures for the portfolio. The
 register contains the exact formulas, numerators, denominators, fields, scope,
-limitations and Tableau treatments.
+limitations and presentation treatments.
 
 ### Infrastructure headline group
 
@@ -184,56 +184,6 @@ current evidence:
   `07211` Trier-Saarburg;
 - a universal KBA registration-code = AGS/ARS/KRS/BBSR equivalence.
 
-## 7. Source readiness for Tableau
-
-The detailed source matrix, grain and join rules are in
-[`batch18_tableau_analysis_candidates.md`](batch18_tableau_analysis_candidates.md).
-The immediately useful source families are:
-
-1. `reports/batch16_state_comparison.csv` for one-row-per-state paired
-   profiles, with both source dates.
-2. `reports/batch15_kba_national_trends.csv` and
-   `reports/batch15_kba_state_metrics.csv` for KBA-only stock and penetration
-   trends.
-3. `reports/batch15_kba_district_metrics.csv` for KBA registration-region
-   vehicle analysis, without BBSR joins.
-4. `reports/batch14_bbsr_district_metrics.csv` and
-   `reports/batch14_bbsr_type_metrics.csv` for charging-only historical BBSR
-   composition.
-5. `reports/batch15_kba_ownership_metrics.csv` for context-only ownership
-   composition.
-6. `reports/batch17_state_temporal_sensitivity.csv` and
-   `reports/batch17_equipment_commissioning_cohorts.csv` for exploratory
-   temporal sensitivity, not historical stock.
-
-These outputs are suitable for extract design. They still require an approved
-Tableau preparation step, license/attribution review, source-date metadata and
-deliberate separation of relationships. No dashboard or extract was created
-in Batch 18.
-
-## 8. Proposed Tableau narrative
-
-The recommended story is question-led:
-
-1. **How large is the published German public-charging register?** Show
-   equipment versus point-slot counts and declared-power bands at the
-   September snapshot.
-2. **How does declared charging composition vary by geography?** Show the
-   state profile and the BBSR historical-target composition, keeping absolute
-   volume separate from within-group power shares.
-3. **How is registered EV ownership distributed?** Show KBA BEV/PHEV stock,
-   passenger-car penetration and stock change at the national/state/KBA
-   registration-region grains.
-4. **What can a state-level comparison legitimately show?** Pair counts and
-   date-labelled composition; keep ratios contextual and associations
-   exploratory.
-5. **Why can the portfolio not claim adequacy or historical evolution?** Show
-   the temporal sensitivity and the missing evidence required for a panel.
-
-The page-level recommendation and optional/deferred pages are recorded in the
-[Batch 18 decision register](batch18_readiness_decisions.md), so the current
-batch does not silently approve a dashboard design.
-
 ## 9. Validation and invariants
 
 The Batch 18 read-only verification found:
@@ -255,7 +205,7 @@ resolution, source-fingerprint recheck and `git diff --check`.
 
 ## 10. Most defensible next implementation step
 
-After explicit owner approval, prepare compact, source-date-labelled Tableau
+After explicit owner approval, prepare compact, source-date-labelled presentation
 extracts from the existing state, KBA-only, BBSR charging-only and temporal
 sensitivity outputs. Keep the extract families separate and do not create a
 historical panel or BBSR vehicle join. A future Batch 19 should first validate

@@ -100,10 +100,10 @@ All commands passed. A second deployment-script run also passed and validated ex
 - The BNetzA register is not exhaustive; declared power is not utilization, energy delivery, availability, reliability, or queue time.
 - The 400-district KBA total differs from the state-level Deutschland total because of the documented Sonstige/reporting-structure reconciliation.
 - One BNetzA coordinate remains outside the broad Germany bounding check.
-- Tableau, BBSR assessment, final licensing review, and publication remain out of scope.
+- presentation, BBSR assessment, final licensing review, and publication remain out of scope.
 
 ## Next recommended analytical step
 
-Complete independent authoritative review of the provisional crosswalk and shared Trier treatment before using the combined view for public-facing regional rankings or Tableau extracts.
+Complete independent authoritative review of the provisional crosswalk and shared Trier treatment before using the combined view for public-facing regional rankings or presentation extracts.
 
 No Git remote was added and nothing was uploaded or published.

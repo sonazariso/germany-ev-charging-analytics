@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "GermanyEVCharging"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "ee9e2e19-eef2-4c61-8912-5f65005ae3a5"
+  }
+}

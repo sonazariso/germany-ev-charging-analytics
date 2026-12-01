@@ -1,19 +1,18 @@
-# Batch 21 — Tableau executive overview validation
+# Batch 21 — dashboard overview validation
 
 **Status: DATA_PREPARATION_PASS**
 
-This report records the deterministic presentation preparation for the approved two-page Tableau executive overview. It does not claim that a Tableau workbook was created.
+This report records the deterministic data preparation for the approved two-page dashboard overview. It does not claim that a report runtime or publication was created.
 
 ## Scope and implementation capability
 
 - Approved pages: `01 — National Summary` and `02 — Geographic View`.
-- Tableau Desktop 2026.3 is installed locally, but no approved Tableau authoring MCP, computer-use bridge, `tableau` CLI or `tabcmd` executable was available to this session.
-- The workbook remains **TABLEAU_WORKBOOK_NOT_YET_CREATED**. Native Desktop worksheet and dashboard instructions are in `docs/tableau-executive-overview.md`.
-- No workbook XML, `.twb`, `.twbx`, extract, remote, upload or publication was created.
+- Report rendering, browser screenshots and remote publication are outside this deterministic data-preparation step.
+- The validated outputs remain CSV contracts for the static web dashboard; no proprietary report container or remote upload was created.
 
 ## Inputs and immutability
 
-- Batch 19 export version: `batch19-tableau-exports-2026-11-03-v1`.
+- Batch 19 export version: `historical Batch 19 export identifier`.
 - Batch 19 exports checked: 9; all manifest row counts, column counts and SHA-256 values matched.
 - Manifest-listed raw/reference/report fingerprints checked: 12; all matched.
 - DuckDB opened read-only; SHA-256 before/after status inspection: `5d2dc0b3c5800499bf3d2e41fd82a899315bcb713c267572ade7dc1b4c6a66d3` / `5d2dc0b3c5800499bf3d2e41fd82a899315bcb713c267572ade7dc1b4c6a66d3`.
@@ -59,7 +58,7 @@ All requested national infrastructure measures matched: 117,662 equipment; 211,2
 
 The state comparison remains a fixed, pre-combined 16-state fact at KBA 2026-07-01 versus BNetzA 2026-09-30. No state charging row was joined to multiple KBA dates. `Deutschland` and `Sonstige` remain outside the 16-state geographic view.
 
-## Derived presentation contracts
+## Derived dashboard contracts
 
 ### Mutually exclusive charging-power bands
 
@@ -79,17 +78,16 @@ The four bands total exactly 211,253 points. The derived rows use the national e
 | 1 | In Betrieb | 117,642 | 99.9830021587% |
 | 2 | In Wartung | 20 | 0.0169978413% |
 
-The small `In Wartung` category remains visible as a labelled row; any Tableau bar axis must start at zero and must not use a truncated axis or broken scale.
+The small `In Wartung` category remains visible as a labelled row; any dashboard bar axis must start at zero and must not use a truncated axis or broken scale.
 
 ## Derived output hashes
 
 | File | SHA-256 |
 |---|---|
-| `data/exports/tableau/preparation/equipment_status_breakdown_2026_09_30.csv` | `35c58ab18e1c7e1e04c3893bf22f75633f26a6b186f48c9deb589f29eae1a0ff` |
-| `data/exports/tableau/preparation/power_band_distribution_2026_09_30.csv` | `95df11bca202a77ff4fc092f8d6f2588c5f5bf821837ae976a7fb75d9a437016` |
+| `data/exports/dashboard/preparation/equipment_status_breakdown_2026_09_30.csv` | `35c58ab18e1c7e1e04c3893bf22f75633f26a6b186f48c9deb589f29eae1a0ff` |
+| `data/exports/dashboard/preparation/power_band_distribution_2026_09_30.csv` | `95df11bca202a77ff4fc092f8d6f2588c5f5bf821837ae976a7fb75d9a437016` |
 
 ## Remaining verification
 
-- Native Tableau Desktop assembly, official geographic recognition of all 16 states, dashboard screenshots and visual clipping checks remain manual because no approved authoring bridge was available.
-- The owner must save the verified workbook as a real `.twb` and optionally `.twbx`; the repository must not receive a claimed workbook path until Tableau Desktop opens and verifies it.
+- Browser rendering, visual clipping checks and any external publication require a separate validation step.
 - No external publication was attempted or authorized.

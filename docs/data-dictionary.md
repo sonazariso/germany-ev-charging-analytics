@@ -382,7 +382,7 @@ assessment is:
 
 | Output | Grain | Rule |
 |---|---|---|
-| `reports/batch18_kpi_readiness_register.csv` | One row per stable KPI/candidate ID | 59 rows; 19 fields; canonical publication status, exact formula, numerator/denominator, source scope, grain, dates and Tableau treatment. |
+| `reports/batch18_kpi_readiness_register.csv` | One row per stable KPI/candidate ID | 59 rows; 19 fields; canonical publication status, exact formula, numerator/denominator, source scope, grain, dates and presentation treatment. |
 | `reports/batch14_bbsr_district_metrics.csv` | One historical BBSR target unit | 400 rows; charging-only; BNetzA `2026-09-30` applied to BBSR stand `2025-12-31`. |
 | `reports/batch14_bbsr_type_metrics.csv` | One historical BBSR type | Four rows; category totals and within-category declared-power shares. |
 | `reports/batch16_state_comparison.csv` | One federal state | 16 state rows; KBA `2026-07-01` and BNetzA `2026-09-30` carried together. |
@@ -397,10 +397,10 @@ component count/name and both source dates and contain no KBA vehicle measure.
 The repeated infrastructure values in the existing combined KBA view must not
 be summed across its three KBA dates.
 
-## Batch 19 Tableau export schemas
+## Batch 19 presentation export schemas
 
 Batch 19 writes the machine-readable extracts described in
-[`reports/batch19_tableau_export_contracts.md`](../reports/batch19_tableau_export_contracts.md).
+[`reports/batch19_dashboard_data_validation.md`](../reports/batch19_dashboard_data_validation.md).
 The CSVs are outputs, not new DuckDB relations. They retain explicit dates and
 grains:
 
@@ -423,43 +423,3 @@ state rows, and keep PHEV as nested `darunter Plug-in` detail. The BBSR exports
 include historical BBSR identifiers, source-component provenance and both
 geographic/infrastructure dates; they contain no KBA vehicle fields. Blank
 cells are NULLs, not zeros.
-
-## Batch 20 semantic fact and dimension contracts
-
-Batch 20 adds no DuckDB schema. It documents logical Tableau facts and
-dimensions over the existing exports. The current fact grains are Germany ×
-BNetzA snapshot, state × BNetzA snapshot, historical BBSR target × BNetzA
-snapshot × BBSR vintage, BBSR type × the same date roles, KBA state or
-registration region × KBA date, national stock date, fixed state comparison,
-and fixed temporal sensitivity context.
-
-Actual source keys remain the current fields: `state_name`,
-`historical_bbsr_administrative_district_code`,
-`bbsr_settlement_type_code`, `kba_registration_region_code`,
-`kba_reference_date`, `stock_date`, and `bnetza_reference_date`. Candidate
-surrogate keys are explicitly conceptual and have not been added to DuckDB or
-the CSV exports. `core.charging_equipment` and `core.charging_point` remain
-separate; equipment nominal power must be aggregated before any point-level
-relationship.
-
-See the [Batch 20 Fact/Dimension catalog](tableau-fact-dimension-catalog.md)
-for actual DuckDB types, attributes, vintage semantics, null rules and related
-facts. See the [relationship design](tableau-relationship-design.md) for
-cardinality, filter behavior, expected unmatched records and prohibited paths.
-
-## Batch 21 Tableau presentation contracts
-
-Batch 21 adds two derived CSV contracts under
-`data/exports/tableau/preparation/`. They are presentation shapes, not DuckDB
-tables and not replacements for the Batch 19 exports.
-
-| File | Grain / key | Fields and units | Derivation |
-|---|---|---|---|
-| `power_band_distribution_2026_09_30.csv` | one row per mutually exclusive power band; `power_band_order` | `power_band`, `bnetza_reference_date`, `charging_point_count` (point slots), `charging_point_share_pct` (percentage points) | normal = normal; fast <150 = fast - >=150; high power <350 = >=150 - >=350; ultra-fast = >=350 |
-| `equipment_status_breakdown_2026_09_30.csv` | one row per published equipment status; `status_order` | `equipment_status`, `bnetza_reference_date`, `equipment_count` (equipment records), `equipment_share_pct` (percentage points) | read-only `COUNT(*)` grouped by `core.charging_equipment.status` |
-
-The four power bands total exactly 211,253 and do not treat nested threshold
-counts as independent categories. The status file contains `In Betrieb`
-117,642 and `In Wartung` 20. The script and measured validation are in
-[`scripts/21_prepare_tableau_overview.py`](../scripts/21_prepare_tableau_overview.py)
-and [`reports/batch21_tableau_overview_validation.md`](../reports/batch21_tableau_overview_validation.md).

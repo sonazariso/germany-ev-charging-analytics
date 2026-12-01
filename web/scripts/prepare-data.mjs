@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url'
 const scriptDir = dirname(fileURLToPath(import.meta.url))
 const webRoot = resolve(scriptDir, '..')
 const repoRoot = resolve(webRoot, '..')
-const exportRoot = join(repoRoot, 'data', 'exports', 'tableau')
+const exportRoot = join(repoRoot, 'data', 'exports', 'dashboard')
 const preparationRoot = join(exportRoot, 'preparation')
 const manifestPath = join(exportRoot, 'export_manifest.json')
 
@@ -248,8 +248,8 @@ const sourceFiles = [
   { filename: 'state_charging_2026_09_30.csv', sha256: stateChargingFile.sha256, role: 'Batch 19 state charging fact' },
   { filename: 'state_ev_charging_comparison_2026.csv', sha256: stateComparisonFile.sha256, role: 'Batch 19 pre-combined state comparison fact' },
   { filename: 'kba_national_stock_history.csv', sha256: historyFile.sha256, role: 'Batch 19 national KBA history fact' },
-  { filename: 'preparation/power_band_distribution_2026_09_30.csv', sha256: powerBandFile.sha256, role: 'Batch 21 mutually exclusive presentation fact' },
-  { filename: 'preparation/equipment_status_breakdown_2026_09_30.csv', sha256: statusFile.sha256, role: 'Batch 21 equipment-status presentation fact' },
+  { filename: 'preparation/power_band_distribution_2026_09_30.csv', sha256: powerBandFile.sha256, role: 'Batch 21 mutually exclusive dashboard fact' },
+  { filename: 'preparation/equipment_status_breakdown_2026_09_30.csv', sha256: statusFile.sha256, role: 'Batch 21 equipment-status dashboard fact' },
 ]
 
 const dashboard = {

@@ -20,7 +20,7 @@ def main():
     print(f"Disk free on volume: {usage.free / GB:.2f} GiB")
     print(f"Disk total: {usage.total / GB:.2f} GiB")
     print(f"Current project size: {size(ROOT) / GB:.3f} GiB")
-    for rel in ("data/raw", "data/staging", "data/analytics", "data/tmp", "data/profiles", "tableau"):
+    for rel in ("data/raw", "data/staging", "data/analytics", "data/tmp", "data/profiles"):
         print(f"  {rel:<16}: {size(ROOT / rel) / GB:.4f} GiB")
     if usage.free < 5 * GB:
         print("WARNING: Less than 5 GiB free. Remove old temp files / free space before large ETL.")
