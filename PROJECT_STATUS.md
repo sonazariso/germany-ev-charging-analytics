@@ -2,14 +2,14 @@
 
 ## Current Batch
 
-## Batch 53 — current-main documentation cleanup — 2026-12-01
+## Batch 53 — current-main publication cleanup completed — 2026-12-01
 
-Result: `CURRENT_MAIN_CLEANUP_IN_PROGRESS; LINK_AND_REFERENCE_VALIDATION_PENDING`.
+Result: `PR_1_MERGED; CURRENT_MAIN_CLEANUP_COMPLETE; LINKS_AND_REFERENCES_VALIDATED`.
 
-This publication branch is based on the fetched `origin/main` commit
-`06a4a37c9eb79e09f23225f3b423236a4a18924f`. It preserves the current main
-content and removes obsolete presentation-authoring and diagnostic documents,
-paths, scripts, and shared-document references. Shared source, SQL, KPI,
+PR #1 from `batch52-powerbi-publish` was merged into `main` as commit
+`2dd3021b1c86b24264940d59ec8914a4ebdbd501`. The complete cleanup was applied
+to the current main content. Final tracked-document, link-target, and
+code/SQL/config reference checks passed, and shared source, SQL, KPI,
 validation, and dashboard content remains in place.
 
 ## Batch 52 — Power BI PBIP repository update — 2026-12-01
@@ -23,7 +23,8 @@ No complete `.pbix`, populated semantic model, Power BI refresh, report render,
 or SQL Server execution was verified. Local `.pbi` state and binary report
 containers remain excluded from Git.
 
-Batch 23 — local web dashboard completed with `WEB_DASHBOARD_PASS`.
+Historical Batch 23 — local web dashboard implementation stage completed with
+`WEB_DASHBOARD_PASS`.
 The dashboard consumes only the validated Batch 19/21 CSV exports through
 `web/scripts/prepare-data.mjs`, validates the six input contracts, and renders
 the responsive `#national` and `#geographic` views with React, TypeScript,
@@ -32,7 +33,7 @@ checksum-recorded. `npm run check`, `npm run build`, and live Chrome inspection
 of both routes passed. No DuckDB object, raw/reference file, Batch 19 export,
 presentation asset, remote or publication changed.
 
-## Batch 23 deliverables
+## Historical Batch 23 deliverables
 
 - `web/` — Vite/React/TypeScript application with two dashboard pages,
   interactive charts, local map, keyboard-accessible state selection and
@@ -50,7 +51,8 @@ presentation asset, remote or publication changed.
 
 ## Last completed Batch
 
-Batch 23 — local web dashboard completed with `WEB_DASHBOARD_PASS` after the
+Historical Batch 23 — local web dashboard implementation stage completed with
+`WEB_DASHBOARD_PASS` after the
 validated data preparation and KPI-readiness work described in the reports
 below. The current reporting product is the static web dashboard.
 
