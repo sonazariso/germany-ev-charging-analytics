@@ -1,0 +1,31 @@
+{
+  "status": "BNETZA_TYPED_READY_FOR_APPROVED_DEPLOYMENT",
+  "readiness_contract": "EXACT_SINGLE_BNETZA_READONLY_SOURCE_READINESS_PASS_RECORD",
+  "runner_repair_evidence": "reports/bnetza-runner-repair-20261207T144259Z.json",
+  "database_connection_attempted": false,
+  "writes_performed": false,
+  "migration_invoked": false,
+  "focused_runner_tests": "12/12",
+  "focused_bnetza_tests": "12/12",
+  "negative_contract_tests": "23/23",
+  "focused_kba_tests": "37/37",
+  "complete_unittest": "235/235",
+  "sql_parser_evidence": {
+    "report": "reports/bnetza-sql-parser-20261207.json",
+    "parser": "TSql170Parser",
+    "parser_errors": 0,
+    "sql_files_unchanged": true
+  },
+  "source_readiness": {
+    "raw_rows": 117673,
+    "data_rows": 117662,
+    "non_data_rows": 11,
+    "populated_cells": 2797764,
+    "total_point_slots": 705972,
+    "populated_slots": 211253,
+    "declared_points": 211253,
+    "reported_mismatches": 0
+  },
+  "remaining_blocker": "Live SQL is permitted only under ws2025\\saeed; this repair did not connect or deploy.",
+  "required_operator_command": ".\\tools\\deploy_bnetza_typed_model.ps1"
+}

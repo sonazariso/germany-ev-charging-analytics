@@ -1,0 +1,113 @@
+{
+  "status": "BNETZA_TYPED_READY_FOR_APPROVED_DEPLOYMENT",
+  "audit": "BNETZA_TYPED_COLLATION_REPAIR",
+  "generated_utc": "2026-12-07T15:43:13Z",
+  "database_connection_attempted": false,
+  "migration_executed": false,
+  "writes_attempted": false,
+  "writes_performed": false,
+  "zero_database_writes_confirmed": true,
+  "historical_failed_deployment": {
+    "report": "reports/bnetza-typed-deployment-20261207T153216Z.json",
+    "stdout": "reports/bnetza-migration-20261207T153216Z.stdout.txt",
+    "stderr": "reports/bnetza-migration-20261207T153216Z.stderr.txt",
+    "exit_code": 1,
+    "reported_sql_server_line": 538,
+    "error": "Msg 468: Cannot resolve the collation conflict between SQL_Latin1_General_CP1_CI_AS and Latin1_General_100_BIN2 in the not equal to operation.",
+    "rollback_state": "PASS_TARGETS_ABSENT",
+    "successful_commit": false,
+    "evidence_preserved": true
+  },
+  "root_cause": {
+    "reported_line_context": "The reported line 538 is the IF EXISTS lineage-validation block; the original offending comparison in that block was e.SourceRowKind <> r.SourceRowKind.",
+    "original_expression": "e.SourceRowKind <> r.SourceRowKind",
+    "original_expression_file_line": 547,
+    "typed_operand_origin": "dbo.BnetzaEquipmentObservation.SourceRowKind is varchar(20) COLLATE Latin1_General_100_BIN2; the analogous point-slot column has the same declaration.",
+    "raw_operand_origin": "raw.BnetzaRows.SourceRowKind is varchar(20) without a column COLLATE clause and therefore inherits the database collation SQL_Latin1_General_CP1_CI_AS.",
+    "second_same_defect_expression": "p.SourceRowKind <> r.SourceRowKind",
+    "second_expression_file_line": 563,
+    "comparison_semantics": "The intended typed lineage comparison is exact, case-sensitive BIN2 comparison; implicit column collations cannot be reconciled by SQL Server when the two columns are compared directly."
+  },
+  "repair": {
+    "changed_file": "sql/migrations/20261207_01_create_bnetza_typed_model.sql",
+    "expressions": [
+      {
+        "original": "e.SourceRowKind <> r.SourceRowKind",
+        "corrected": "e.SourceRowKind <> r.SourceRowKind COLLATE Latin1_General_100_BIN2",
+        "reason": "Explicitly applies the already-declared target BIN2 semantics to the RAW expression without changing either stored value or column definition."
+      },
+      {
+        "original": "p.SourceRowKind <> r.SourceRowKind",
+        "corrected": "p.SourceRowKind <> r.SourceRowKind COLLATE Latin1_General_100_BIN2",
+        "reason": "The analogous slot-lineage guard has the same mixed implicit collations and receives the same minimal correction."
+      }
+    ],
+    "schema_changed": false,
+    "target_cardinality_changed": false,
+    "raw_ctl_hash_presence_mask_or_source_identity_changed": false,
+    "database_default_substitution": false,
+    "source_values_transformed": false
+  },
+  "reviewed_comparisons": {
+    "source_identity_explicit_bin2": "PASS",
+    "source_hash_algorithm_explicit_bin2": "PASS",
+    "worksheet_name_explicit_bin2": "PASS",
+    "source_and_target_identifier_checks_binary": "PASS",
+    "presence_mask_and_row_hash_checks_binary": "PASS",
+    "equipment_and_slot_text_checks_binary": "PASS",
+    "raw_only_and_typed_only_literal_checks": "NO_CROSS_COLLATION_CONFLICT",
+    "remaining_runtime_risk": "Static inspection cannot prove runtime binding against the live SQL Server catalog; approved deployment must still use the guarded migration and independent read-only validator."
+  },
+  "verification": {
+    "tsql170_parser": {
+      "status": "PASS",
+      "parser": "TSql170Parser",
+      "file_count": 6,
+      "parser_errors": 0,
+      "database_connection_attempted": false,
+      "writes_performed": false
+    },
+    "focused_bnetza_unittest": {
+      "status": "PASS",
+      "test_count": 14,
+      "passed": 14,
+      "failed": 0,
+      "exit_code": 0
+    },
+    "negative_contract_tests": {
+      "status": "PASS",
+      "test_count": 23,
+      "passed": 23,
+      "failed": 0,
+      "exit_code": 0,
+      "report": "reports/bnetza-negative-tests-collation-repair-20261207.json"
+    },
+    "full_unittest_regression": {
+      "status": "PASS",
+      "test_count": 237,
+      "passed": 237,
+      "failed": 0,
+      "exit_code": 0
+    },
+    "offline_collation_contract": {
+      "status": "PASS",
+      "checks": [
+        "Both RAW-to-typed SourceRowKind inequality guards have explicit BIN2 collation.",
+        "No DATABASE_DEFAULT substitution was introduced.",
+        "Cross-table source text validation remains varbinary plus DATALENGTH based."
+      ]
+    }
+  },
+  "sha256": {
+    "sql/migrations/20261207_01_create_bnetza_typed_model.sql": "204272a6eaaf36af40f164a8e25189f84006133ccc27a924c46478540d0d2455",
+    "tests/test_bnetza_typed_separation_static.py": "7ab001a3d0c14657b25c783e03d49fbc2073c0f969f0c35ef508a3bfa54baa73",
+    "reports/bnetza-negative-tests-collation-repair-20261207.json": "ad4b101fd525260936c19dcb69f16f8638f39bd482bb78b579587dd12f9c50a3"
+  },
+  "documentation_updates": [
+    "docs/bnetza-typed-model-separation.md",
+    "docs/project-roadmap.md",
+    "reports/bnetza-deployment-readiness-20261207.json",
+    "reports/bnetza-mac-transfer-manifest-20261207.md"
+  ],
+  "scope": "Offline repair only. No live SQL connection, migration execution, DDL, DML, deployment retry, Git push, RAW, CTL, KBA, BBSR, workbook, or Power BI change was performed."
+}

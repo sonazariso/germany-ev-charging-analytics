@@ -120,6 +120,29 @@ The current local database is data/analytics/ev_charging.duckdb. It contains fou
 
 All columns are nullable according to the current DuckDB information schema. Nullability in this document therefore describes the database definition; the quality section reports observed null or exception counts.
 
+## SQL Server BNetzA typed separation (Batch 54)
+
+The verified BNetzA SQL Server migration adds a lossless typed separation while
+leaving existing `raw.*`, `ctl.*`, BBSR, KBA, and dashboard/export objects
+unchanged. The source-coordinate grain is authoritative:
+`(SourceFileId, SourceWorksheetId, SourceRowNumber)`. The Mac integration
+contains the definitions and handoff evidence; no SQL Server connection or
+migration execution was performed on Mac.
+
+| Object | Grain | Important fields and rules |
+|---|---|---|
+| `dbo.BnetzaEquipmentObservation` | One row per approved RAW `Data` source coordinate | Source version, worksheet, row number, source identifier, source-row SHA-256, six-byte presence mask, original control reference date, and the 23 lossless equipment-position text values (`col_a`–`col_w`) |
+| `dbo.BnetzaPointSlotOccurrence` | Six fixed slot rows per equipment source coordinate | Four lossless source texts for each slot (`col_x`–`col_au`), source-position ordinals 24–47, and the same lineage metadata; empty slots are retained |
+| `dbo.vBnetzaPopulatedPointSlot` | Read-only classification of a point-slot occurrence | Includes a slot when any of its four texts is non-empty after trimming for classification only; stored source values are unchanged |
+
+The migration and complete 47-position mapping are documented in
+[`sql/migrations/20261207_01_create_bnetza_typed_model.sql`](../sql/migrations/20261207_01_create_bnetza_typed_model.sql)
+and [`docs/bnetza-typed-model-separation.md`](bnetza-typed-model-separation.md).
+The typed model keeps original text authoritative: it does not add numeric,
+date, geolocation, connector, or other parsed sidecars. Equipment records,
+point-slot occurrences, connector values, and physical charging equipment
+remain distinct concepts.
+
 ## Raw schemas
 
 ### raw.bnetza_rows

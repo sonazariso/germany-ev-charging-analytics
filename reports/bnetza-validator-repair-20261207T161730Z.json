@@ -1,0 +1,119 @@
+{
+  "status": "BNETZA_TYPED_DEPLOYMENT_COMMITTED_PENDING_VALIDATION",
+  "audit": "BNETZA_INDEPENDENT_VALIDATOR_LINEAGE_REPAIR",
+  "generated_utc": "2026-12-07T16:17:30Z",
+  "database_connection_attempted": false,
+  "migration_reexecuted": false,
+  "ddl_or_dml_executed": false,
+  "writes_performed": false,
+  "zero_database_writes_confirmed": true,
+  "historical_failed_validation": {
+    "deployment_report": "reports/bnetza-typed-deployment-20261207T155053Z.json",
+    "validator_stdout": "reports/bnetza-validator-20261207T155053Z.stdout.txt",
+    "validator_stderr": "reports/bnetza-validator-20261207T155053Z.stderr.txt",
+    "migration_commit_preserved": true,
+    "independent_checks_passed": 21,
+    "independent_checks_total": 22,
+    "equipment_lineage_mismatch_count": 11,
+    "raw_row_kind_counts": {
+      "Blank": 3,
+      "Data": 117662,
+      "Header": 2,
+      "Metadata": 6
+    },
+    "all_data_rows_have_matching_typed_equipment": true,
+    "evidence_preserved": true
+  },
+  "root_cause": {
+    "original_sql_expression": "SELECT @EquipmentLineageMismatchCount = COUNT_BIG(*) FROM dbo.BnetzaEquipmentObservation AS e FULL OUTER JOIN raw.BnetzaRows AS r ON r.SourceFileId = e.SourceFileId AND r.SourceWorksheetId = e.SourceWorksheetId AND r.SourceRowNumber = e.SourceRowNumber WHERE (e.SourceFileId IS NULL AND r.SourceRowKind = 'Data') OR (r.SourceFileId IS NULL) OR e.SourceRowKind <> 'Data' OR CONVERT(varbinary(max), e.SourceIdentifier) <> CONVERT(varbinary(max), r.SourceIdentifier) OR DATALENGTH(e.SourceColumnPresenceMask) <> DATALENGTH(r.SourceColumnPresenceMask) OR CONVERT(varbinary(max), e.SourceColumnPresenceMask) <> CONVERT(varbinary(max), r.SourceColumnPresenceMask) OR DATALENGTH(e.SourceRowSha256) <> DATALENGTH(r.SourceRowSha256) OR CONVERT(varbinary(max), e.SourceRowSha256) <> CONVERT(varbinary(max), r.SourceRowSha256) OR r.SourceFileId IS NOT NULL AND (r.SourceFileId <> @SourceId OR r.SourceWorksheetId <> @SheetId OR r.SourceRowKind <> 'Data');",
+    "confirmed_cause": "The RAW side of the equipment FULL OUTER JOIN included all 117673 retained rows. The typed-only and comparison predicates therefore evaluated the 11 intentional non-Data RAW rows even though the typed equipment model contains only Data rows.",
+    "not_a_typed_data_mismatch": true,
+    "not_a_hash_or_presence_mismatch": true
+  },
+  "repair": {
+    "changed_file": "sql/bnetza_validation/01_validate_bnetza_typed_model.sql",
+    "corrected_sql_expression": ";WITH RawDataRows AS ( SELECT r.* FROM raw.BnetzaRows AS r WHERE r.SourceRowKind = 'Data' ) SELECT @EquipmentLineageMismatchCount = COUNT_BIG(*) FROM dbo.BnetzaEquipmentObservation AS e FULL OUTER JOIN RawDataRows AS r ON r.SourceFileId = e.SourceFileId AND r.SourceWorksheetId = e.SourceWorksheetId AND r.SourceRowNumber = e.SourceRowNumber WHERE (e.SourceFileId IS NULL) OR (r.SourceFileId IS NULL) OR e.SourceRowKind <> 'Data' OR CONVERT(varbinary(max), e.SourceIdentifier) <> CONVERT(varbinary(max), r.SourceIdentifier) OR DATALENGTH(e.SourceColumnPresenceMask) <> DATALENGTH(r.SourceColumnPresenceMask) OR CONVERT(varbinary(max), e.SourceColumnPresenceMask) <> CONVERT(varbinary(max), r.SourceColumnPresenceMask) OR DATALENGTH(e.SourceRowSha256) <> DATALENGTH(r.SourceRowSha256) OR CONVERT(varbinary(max), e.SourceRowSha256) <> CONVERT(varbinary(max), r.SourceRowSha256) OR r.SourceFileId IS NOT NULL AND (r.SourceFileId <> @SourceId OR r.SourceWorksheetId <> @SheetId OR r.SourceRowKind <> 'Data');",
+    "raw_filter_location": "RawDataRows CTE, before the FULL OUTER JOIN",
+    "bidirectional_detection_preserved": true,
+    "post_full_join_row_filter_added": false,
+    "mismatch_subtraction_added": false,
+    "preserved_contract": [
+      "BIN2 and binary comparisons",
+      "NULL and empty-text handling",
+      "source coordinates",
+      "source row kind checks for typed rows",
+      "presence masks",
+      "row hashes",
+      "all 47 source fields",
+      "equipment and point-slot lineage checks"
+    ]
+  },
+  "verification": {
+    "validator_lineage_regressions": {
+      "status": "PASS",
+      "case_count": 6,
+      "cases": [
+        "valid Data-only lineage",
+        "missing typed Data row",
+        "extra typed row",
+        "incorrect source coordinate",
+        "incorrect source row kind",
+        "non-Data RAW rows intentionally excluded"
+      ]
+    },
+    "focused_bnetza_unittest": {
+      "status": "PASS",
+      "test_count": 15,
+      "passed": 15,
+      "failed": 0,
+      "exit_code": 0
+    },
+    "runner_fixture_tests": {
+      "status": "PASS",
+      "test_count": 12,
+      "passed": 12,
+      "failed": 0,
+      "database_connection_attempted": false,
+      "writes_performed": false,
+      "migration_invoked": false
+    },
+    "negative_contract_tests": {
+      "status": "PASS",
+      "test_count": 23,
+      "passed": 23,
+      "failed": 0,
+      "exit_code": 0,
+      "report": "reports/bnetza-negative-tests-validator-repair-20261207T161642Z.json"
+    },
+    "tsql170parser": {
+      "status": "PASS",
+      "file_count": 6,
+      "parser_errors": 0,
+      "database_connection_attempted": false
+    },
+    "full_unittest_regression": {
+      "status": "PASS",
+      "test_count": 238,
+      "passed": 238,
+      "failed": 0,
+      "exit_code": 0
+    }
+  },
+  "sha256": {
+    "sql/bnetza_validation/01_validate_bnetza_typed_model.sql": "8602713dd54ab7cdd44c1115a85b9fe9d89a802fe21e41a24ee399fd39f35fc8",
+    "tests/test_bnetza_typed_separation_static.py": "bf62dddfdce74788c2693fc02609c34aaf574b4522b2f02e32720b8981151b98",
+    "reports/bnetza-negative-tests-validator-repair-20261207T161642Z.json": "57b29708ed440992b67b81c369ed20bae3911d32a9d02d9acd283f496919134a"
+  },
+  "changed_files": [
+    "sql/bnetza_validation/01_validate_bnetza_typed_model.sql",
+    "tests/test_bnetza_typed_separation_static.py",
+    "docs/bnetza-typed-model-separation.md",
+    "docs/project-roadmap.md",
+    "reports/bnetza-validator-repair-20261207T161730Z.json",
+    "reports/bnetza-negative-tests-validator-repair-20261207T161642Z.json",
+    "reports/bnetza-negative-tests-static-recheck.json",
+    "reports/bnetza-mac-transfer-manifest-20261207.md"
+  ],
+  "scope": "Offline validator repair and evidence only. Existing failed deployment evidence is preserved. No live database connection, migration retry, DDL, DML, RAW, CTL, BBSR, KBA, workbook, Power BI change, or Git push was performed.",
+  "technical_separation_completion_claim": false
+}

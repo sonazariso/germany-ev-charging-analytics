@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "audit_name": "BNETZA_TYPED_SQL_SCRIPTDOM_PARSE",
+  "parser": "TSql170Parser",
+  "database_connection_attempted": false,
+  "writes_performed": false,
+  "file_count": 6,
+  "files": [
+    {"path": "sql\\migrations\\20261207_01_create_bnetza_typed_model.sql", "parser_errors": 0, "errors": []},
+    {"path": "sql\\bnetza_validation\\00_bnetza_source_readiness.sql", "parser_errors": 0, "errors": []},
+    {"path": "sql\\bnetza_validation\\01_validate_bnetza_typed_model.sql", "parser_errors": 0, "errors": []},
+    {"path": "sql\\bnetza_validation\\02_diagnose_bnetza_position_slot.sql", "parser_errors": 0, "errors": []},
+    {"path": "sql\\bnetza_validation\\03_bnetza_raw_baseline.sql", "parser_errors": 0, "errors": []},
+    {"path": "sql\\bnetza_validation\\04_verify_bnetza_rollback_state.sql", "parser_errors": 0, "errors": []}
+  ]
+}

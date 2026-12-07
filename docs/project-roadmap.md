@@ -30,11 +30,12 @@ remain independent source facts, original source text stays in RAW, and typed
 conversion requires proof of exact preservation. The earlier four-decimal
 comparison is historical evidence only and is not a final-model rule.
 
-Status as of 2026-12-06 UTC.
+Status as of 2026-12-07 UTC.
 
 | Workstream | Status | Next gate |
 |---|---|---|
 | BNetzA/KBA XML-first reader and RAW loader | PASS | Maintain the validated contract |
+| BNetzA typed separation | `BNETZA_TECHNICAL_SEPARATION_COMPLETE` | Preserve the final migration and independent-validation evidence; do not rerun the committed migration. Downstream staging/Core/Power BI promotion remains separate. |
 | KBA FZ27 lossless typed separation | `KBA_TECHNICAL_SEPARATION_COMPLETE` | Preserve the committed migration and final live evidence; do not rerun migration. |
 | SchemaTest full original-source import | PASS and closed | Preserve the report; do not rerun |
 | Production BNetzA/KBA RAW import | PASS and closed | Preserve live report and TLS exception evidence |
@@ -593,3 +594,148 @@ migration SQL, validator SQL, diagnostics, tests, RAW/CTL tables, committed
 typed tables, and source Excel files were not changed during this documentation
 closeout. The complete transfer and evidence inventory is in
 [`../reports/kba-postcommit-validation-20261206.md`](../reports/kba-postcommit-validation-20261206.md).
+
+## BNetzA lossless RAW-to-typed separation handoff - 2026-12-07 UTC
+
+The BNetzA September 2026 source audit and typed-model package are prepared
+offline with status `BNETZA_TYPED_READY_FOR_APPROVED_DEPLOYMENT`. The approved
+source is `C:\PowerBI\EVChargingRaw\bnetza\Ladesaeulenregister_BNetzA_2026-09-30.xlsx`
+with SHA-256
+`1e82c1734b17e17e51092a0f9460a5e204888569fb12aa5940b30e9cdb726342`.
+The independent source audit records 117,673 retained RAW-shaped rows,
+117,662 Data rows, 2,797,764 populated cells, 705,972 fixed six-slot
+occurrences, and 211,253 populated point slots. The complete 47-position
+source-to-typed mapping is documented in
+[`bnetza-typed-model-separation.md`](bnetza-typed-model-separation.md).
+
+The prepared migration creates only `dbo.BnetzaEquipmentObservation`,
+`dbo.BnetzaPointSlotOccurrence`, and
+`dbo.vBnetzaPopulatedPointSlot`. All target values remain nullable
+`nvarchar(max)` source text; source coordinates, row hashes, presence masks,
+worksheet metadata, and the original six slot groups are preserved. Existing
+RAW, CTL, BBSR, and KBA objects/data are not modified, and no BBSR/KBA
+migration is rerun.
+
+The source audit, ScriptDom parse, 10 focused static tests, 23 synthetic
+negative contract tests, and the complete 233-test shared unittest suite pass
+offline. The historical KBA documentation assertion was corrected by restoring
+the historically accurate `REVIEW_REQUIRED` marker in
+`docs/kba-numeric-sidecar-diagnostic.md`; the original failed-run report remains
+preserved as historical evidence. Live SQL execution and independent
+post-commit validation remain pending because the current identity is
+`ws2025\\codexsandboxoffline`; the runner permits live work only as
+`ws2025\\saeed`. No technical-completion claim is made until the approved live
+deployment and independent validator both pass.
+
+## BNetzA deployment runner repair - 2026-12-07 UTC
+
+The BNetzA runner review findings are closed in the offline package. The
+readiness parser now matches the exact terminal
+`BNETZA_READONLY_SOURCE_READINESS PASS` data row, requires SQL exit code zero,
+and rejects missing, duplicate, malformed, explicit FAIL, contradictory, and
+unrelated PASS output before the migration call. The JSON reporting path now
+normalizes captured text, centralizes evidence serialization, preserves stdout
+and stderr separately, and provides diagnostic fallback JSON without masking
+the original SQL/readiness failure.
+
+Runner fixtures pass `12/12`, focused BNetzA tests pass `12/12`, negative
+contract tests pass `23/23`, focused KBA tests pass `37/37`, and the complete
+repository suite passes `235/235`. Existing six-file BNetzA SQL parser evidence
+remains zero-error and all six SQL SHA-256 values are unchanged. The repair
+evidence is [`../reports/bnetza-runner-repair-20261207T144259Z.json`](../reports/bnetza-runner-repair-20261207T144259Z.json).
+
+Status remains `BNETZA_TYPED_READY_FOR_APPROVED_DEPLOYMENT`: no SQL connection,
+migration, DDL, DML, workbook, RAW, CTL, BBSR, KBA, or Power BI change was
+made. Live execution and independent post-commit validation remain pending
+under the approved `ws2025\\saeed` identity. The exact operator command is
+`.\tools\deploy_bnetza_typed_model.ps1`.
+
+## BNetzA SQL Server collation-error repair - 2026-12-07 UTC
+
+The historical BNetzA deployment attempt under the approved identity returned
+Msg 468 at reported SQL Server line `538`, did not commit, and passed the
+rollback absence check. The original deployment report and migration
+stdout/stderr remain preserved. The exact cause was the cross-table
+`SourceRowKind` inequality between typed columns declared
+`Latin1_General_100_BIN2` and RAW columns inheriting
+`SQL_Latin1_General_CP1_CI_AS`.
+
+The migration now applies the smallest expression-level correction to both
+lineage guards:
+
+```sql
+e.SourceRowKind <> r.SourceRowKind COLLATE Latin1_General_100_BIN2
+p.SourceRowKind <> r.SourceRowKind COLLATE Latin1_General_100_BIN2
+```
+
+The correction preserves exact case-sensitive source comparison semantics and
+does not change column types, schemas, keys, cardinalities, source values,
+RAW/CTL data, hashes, presence masks, transaction guards, or resource guards.
+No global `DATABASE_DEFAULT` replacement was made. The six-file
+`TSql170Parser` validation passes with zero errors; focused BNetzA tests pass
+`14/14`, negative contracts pass `23/23`, and the full offline unittest suite
+passes `237/237`.
+
+The timestamped repair report is
+[`../reports/bnetza-collation-repair-20261207T154313Z.json`](../reports/bnetza-collation-repair-20261207T154313Z.json),
+and the updated readiness report is
+[`../reports/bnetza-deployment-readiness-20261207.json`](../reports/bnetza-deployment-readiness-20261207.json).
+This is an offline repair state only: `BNETZA_TYPED_READY_FOR_APPROVED_DEPLOYMENT`.
+It is not a technical-separation completion claim. No migration execution,
+retry, database write, or Git push was performed during the repair.
+
+## BNetzA independent post-commit validator repair - 2026-12-07 UTC
+
+The migration commit is preserved, and the independent validator’s original
+post-commit evidence recorded `21/22` checks passed with the only failure being
+`EquipmentLineageMismatchCount = 11`. The 11 rows were the intentional
+non-Data RAW rows: 3 Blank, 2 Header, and 6 Metadata. All 117,662 Data rows
+had matching typed equipment records.
+
+The defect was in the validator’s source relation, which joined
+`dbo.BnetzaEquipmentObservation` directly to all `raw.BnetzaRows` rows. The
+repair adds a `RawDataRows` CTE with `r.SourceRowKind = 'Data'` before the
+equipment `FULL OUTER JOIN`. Bidirectional missing/unexpected detection and
+the exact binary/BIN2, NULL, hash, presence-mask, coordinate, and 47-field
+contracts remain intact. The repair report is
+[`../reports/bnetza-validator-repair-20261207T161730Z.json`](../reports/bnetza-validator-repair-20261207T161730Z.json),
+and the new validator SHA-256 is
+`8602713dd54ab7cdd44c1115a85b9fe9d89a802fe21e41a24ee399fd39f35fc8`.
+
+Offline gates pass: focused BNetzA `15/15`, runner fixtures `12/12`, negative
+contracts `23/23`, TSql170Parser `0` errors across six SQL files, and full
+unittest regression `238/238`. No database connection, DDL, DML, migration
+retry, RAW/CTL/BBSR/KBA modification, or Git push occurred. That section
+records the pre-final state and is superseded by the closeout below.
+
+## BNetzA technical separation final closeout - 2026-12-07 UTC
+
+`BNETZA_TECHNICAL_SEPARATION_COMPLETE` is now supported by the preserved
+approved-user migration commit and a separate successful independent validator
+event. The migration ran under `ws2025\saeed`, exited `0`, emitted
+`COMMITTED_PENDING_INDEPENDENT_VALIDATION`, and has final SHA-256
+`204272a6eaaf36af40f164a8e25189f84006133ccc27a924c46478540d0d2455`.
+The independent validator then exited `0` with `BNETZA_TYPED_VALIDATION PASS`
+and SHA-256
+`8602713dd54ab7cdd44c1115a85b9fe9d89a802fe21e41a24ee399fd39f35fc8`.
+
+Final verified counts are 117,673 RAW rows, 117,662 RAW Data rows, 117,662
+equipment observations, 705,972 point-slot occurrences, and 211,253 populated
+point slots against 211,253 declared charging points. All reported source-text,
+lineage, presence-mask, view-classification, duplicate-key, orphan,
+source-metadata, foreign-key, and slot-mapping mismatch counts are zero.
+The final RAW payload and CTL fingerprints exactly match the preserved
+pre-migration baseline: `190DD24D760B6735E08A5788EE444BE06C70C3DA3769EDB05D4752BC71026236`
+and `F07B780EB117991866A3926EECA2B95D6D256E0A58392321486060FE61BE0FE6`.
+
+The final technical report is
+[`../reports/bnetza-final-technical-separation-20261207T163132Z.md`](../reports/bnetza-final-technical-separation-20261207T163132Z.md),
+and the final readiness record is
+[`../reports/bnetza-deployment-readiness-final-20261207T163132Z.json`](../reports/bnetza-deployment-readiness-final-20261207T163132Z.json).
+The validator's printed row-hash and presence-mask chain lines are documented
+as literal SQL `PRINT` constants; they are not claimed as independently
+recomputed by that final validator. The closeout verifies the fingerprints,
+counts, and all validator mismatch gates independently reported by the final
+PASS record. No database connection or write was performed while producing
+this documentation closeout, and all earlier failed deployment and test
+evidence remains preserved.

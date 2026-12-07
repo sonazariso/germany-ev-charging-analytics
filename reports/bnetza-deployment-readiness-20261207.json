@@ -1,0 +1,86 @@
+{
+  "status": "BNETZA_TYPED_READY_FOR_APPROVED_DEPLOYMENT",
+  "generated_utc": "2026-12-07T15:43:13Z",
+  "database_connection_attempted": false,
+  "writes_attempted": false,
+  "writes_performed": false,
+  "approved_identity": "ws2025\\saeed",
+  "actual_identity": "ws2025\\CodexSandboxOffline",
+  "server": "lpc:.\\SQLEXPRESS",
+  "database": "GermanyEVCharging",
+  "source_identity": {
+    "path": "C:\\PowerBI\\EVChargingRaw\\bnetza\\Ladesaeulenregister_BNetzA_2026-09-30.xlsx",
+    "expected_sha256": "1e82c1734b17e17e51092a0f9460a5e204888569fb12aa5940b30e9cdb726342",
+    "observed_sha256": "1e82c1734b17e17e51092a0f9460a5e204888569fb12aa5940b30e9cdb726342",
+    "status": "PASS"
+  },
+  "source_audit": {
+    "report": "reports/bnetza-source-audit-20261207.json",
+    "status": "PASS",
+    "database_connection_attempted": false,
+    "writes_performed": false
+  },
+  "regression_verification": {
+    "historical_failure_report": "reports/bnetza-full-test-run-20261207.json",
+    "corrected_report": "reports/bnetza-full-test-run-20261207-corrected.json",
+    "status": "PASS",
+    "total_tests": 233,
+    "passed": 233,
+    "failed": 0,
+    "exit_code": 0,
+    "root_cause": "The pre-existing KBA documentation assertion expected the historically appropriate REVIEW_REQUIRED marker, but docs/kba-numeric-sidecar-diagnostic.md omitted it.",
+    "correction": "Restored the historical REVIEW_REQUIRED marker without changing KBA migration SQL, committed KBA data, or production data."
+  },
+  "focused_verification": {
+    "kba_tests": {
+      "command": "C:\\Users\\saeed\\AppData\\Local\\Python\\bin\\python.exe -m unittest tests.test_kba_separation tests.test_kba_typed_model_static tests.test_kba_numeric_validation_static -v",
+      "passed": 37,
+      "failed": 0,
+      "exit_code": 0
+    },
+    "bnetza_tests": {
+      "command": "C:\\Users\\saeed\\AppData\\Local\\Python\\bin\\python.exe -m unittest tests.test_bnetza_typed_separation_static -v",
+      "passed": 14,
+      "failed": 0,
+      "exit_code": 0
+    },
+    "negative_contract_tests": {
+      "report": "reports/bnetza-negative-tests-collation-repair-20261207.json",
+      "passed": 23,
+      "failed": 0,
+      "exit_code": 0
+    },
+    "sql_parser_evidence": {
+      "report": "reports/bnetza-sql-parser-20261207.json",
+      "parser": "TSql170Parser",
+      "parser_errors": 0,
+      "database_connection_attempted": false
+    }
+  },
+  "collation_repair": {
+    "status": "PASS_OFFLINE",
+    "report": "reports/bnetza-collation-repair-20261207T154313Z.json",
+    "historical_failed_deployment_report": "reports/bnetza-typed-deployment-20261207T153216Z.json",
+    "historical_migration_exit_code": 1,
+    "historical_error": "Msg 468 at reported SQL Server line 538; typed and RAW SourceRowKind columns had implicit Latin1_General_100_BIN2 and SQL_Latin1_General_CP1_CI_AS collations.",
+    "corrected_expressions": 2,
+    "migration_executed_during_repair": false,
+    "database_connection_attempted_during_repair": false,
+    "writes_performed_during_repair": false,
+    "updated_migration_sha256": "204272a6eaaf36af40f164a8e25189f84006133ccc27a924c46478540d0d2455"
+  },
+  "scripts": {
+    "readiness": "sql/bnetza_validation/00_bnetza_source_readiness.sql",
+    "baseline": "sql/bnetza_validation/03_bnetza_raw_baseline.sql",
+    "migration": "sql/migrations/20261207_01_create_bnetza_typed_model.sql",
+    "validator": "sql/bnetza_validation/01_validate_bnetza_typed_model.sql",
+    "diagnostic": "sql/bnetza_validation/02_diagnose_bnetza_position_slot.sql",
+    "rollback": "sql/bnetza_validation/04_verify_bnetza_rollback_state.sql"
+  },
+  "blockers": [
+    "Live SQL is refused because the current Windows identity is not ws2025\\saeed.",
+    "The historical approved-identity attempt failed with Msg 468 and rolled back with PASS_TARGETS_ABSENT; its report and stdout/stderr evidence are preserved.",
+    "The corrected migration and independent post-commit validator were not executed during this offline repair."
+  ],
+  "required_operator_command": ".\\tools\\deploy_bnetza_typed_model.ps1"
+}

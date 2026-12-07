@@ -1,0 +1,3 @@
+Changed database context to 'GermanyEVCharging'.
+Msg 468, Level 16, State 9, Server ws2025\SQLEXPRESS, Line 538
+Cannot resolve the collation conflict between "SQL_Latin1_General_CP1_CI_AS" and "Latin1_General_100_BIN2" in the not equal to operation.
