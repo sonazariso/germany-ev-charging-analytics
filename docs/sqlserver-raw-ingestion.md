@@ -6,11 +6,11 @@ integration, and the approved four-workbook full original-source import are
 closed; the historical operator exit-code discrepancy is documented separately
 in [`docs/full-original-source-import-closure.md`](full-original-source-import-closure.md).
 Earlier connection and syntax-failure notes remain historical context; see
-[`docs/sql-loader-connection-validation.md`](sql-loader-connection-validation.md).
+`docs/sql-loader-connection-validation.md` *(OWNER_REVIEW HRAW-19: Mac-local historical artifact; not proposed for publication in this merge.)*.
 The separately approved BBSR production RAW import is also closed `PASS` with
 phase status `BBSR_IMPORT_RECONCILED`; its actual combined RAW total is 203,032
 rows and its reconciliation evidence is recorded in
-[`reports/bbsr-import-production-postmigration-20261124.json`](../reports/bbsr-import-production-postmigration-20261124.json).
+`reports/bbsr-import-production-postmigration-20261124.json` *(KEEP_LOCAL_AND_USE_TEXT_REFERENCE HRAW-04: historical Mac-local evidence; not proposed for publication in this merge.)*.
 
 ## Phase 1C-B1 read-only validation result
 
@@ -41,9 +41,9 @@ keys, `30/30 PASS` check constraints, and zero rows in all nine tables. This
 evidence is recorded as supplied evidence, not as execution of the new runner.
 
 The SELECT-only catalog script is
-[`sql/test/04_validate_schematest_catalog_readonly.sql`](../sql/test/04_validate_schematest_catalog_readonly.sql).
+`sql/test/04_validate_schematest_catalog_readonly.sql` *(KEEP_LOCAL_AND_USE_TEXT_REFERENCE HRAW-13: historical Mac-local validation artifact; not proposed for publication in this merge.)*.
 The executable runner is
-[`tools/validate_adapter_readonly.py`](../tools/validate_adapter_readonly.py).
+`tools/validate_adapter_readonly.py` *(KEEP_LOCAL_AND_USE_TEXT_REFERENCE HRAW-15: historical Mac-local validator artifact; not proposed for publication in this merge.)*.
 It reuses the real adapter and identity gate, compares detailed catalog
 metadata to the reviewed DDL contract, validates registrations and all nine
 row counts, and closes the connection reliably. A first execution under the
@@ -105,7 +105,7 @@ No service, database, or network configuration was changed.
 - The Phase 1C-A run performed no SQL source registration or raw insert. It did perform the separate read-only loader DRY-RUN; no live loader execution occurred.
 - The Phase 1C-B1 adapter/configuration tests and mock runner tests passed `48/48`; no automated test opened SQL Server.
 - The exact pending manual command is `& 'C:\Users\saeed\AppData\Local\Python\pythoncore-3.13-64\python.exe' tools\validate_adapter_readonly.py`, to be run under `ws2025\saeed`.
-- The verified definition-level comparison is now recorded below and in [`docs/schema-comparison-results.md`](schema-comparison-results.md). It closes schema validation; it does not validate ingestion.
+- The verified definition-level comparison is now recorded below and in `docs/schema-comparison-results.md` *(KEEP_LOCAL_AND_USE_TEXT_REFERENCE HRAW-18: historical Mac-local result artifact; not proposed for publication in this merge.)*. It closes schema validation; it does not validate ingestion.
 
 The static DDL comparison found that the production and SchemaTest DDL files are identical after normalizing only the target database name and the SchemaTest fail-fast guard. The verified read-only catalog comparison now confirms the deployed schema definitions also match for the seven reported categories. Production import remains out of scope until the separate ingestion gates pass.
 
@@ -123,11 +123,11 @@ The supplied verified database results compare production `GermanyEVCharging` wi
 | Index Definitions | `PASS` | 0 |
 | Column Collation / Computed Columns | `PASS` | 0 |
 
-This closes the schema-validation milestone: the compared catalog definitions are equivalent for these seven areas. It does not prove that the approved XLSX files were read correctly, that source hashes were verified at load time, that 47 BNetzA or 15 KBA positions were preserved, that all 60 KBA worksheets were retained, or that any raw rows were inserted and reconciled. Those are ingestion-validation gates and remain open. The complete result record, scope, and evidence boundary are in [`docs/schema-comparison-results.md`](schema-comparison-results.md).
+This closes the schema-validation milestone: the compared catalog definitions are equivalent for these seven areas. It does not prove that the approved XLSX files were read correctly, that source hashes were verified at load time, that 47 BNetzA or 15 KBA positions were preserved, that all 60 KBA worksheets were retained, or that any raw rows were inserted and reconciled. Those are ingestion-validation gates and remain open. The complete result record, scope, and evidence boundary are in `docs/schema-comparison-results.md` *(KEEP_LOCAL_AND_USE_TEXT_REFERENCE HRAW-18: historical Mac-local result artifact; not proposed for publication in this merge.)*.
 
 ## Schema comparison collation remediation
 
-The original runtime attempt to execute [`sql/test/03_compare_schema_definitions.sql`](../sql/test/03_compare_schema_definitions.sql) failed with `Msg 4191, Level 16, State 9, Line 118: Cannot resolve collation conflict for not equal to operation.` The exact failing expression was the primary-key definition comparison:
+The original runtime attempt to execute `sql/test/03_compare_schema_definitions.sql` *(KEEP_LOCAL_AND_USE_TEXT_REFERENCE HRAW-12: historical Mac-local SQL artifact; not proposed for publication in this merge.)* failed with `Msg 4191, Level 16, State 9, Line 118: Cannot resolve collation conflict for not equal to operation.` The exact failing expression was the primary-key definition comparison:
 
 ```sql
 ISNULL(p.DefinitionText, CONVERT(nvarchar(max), N'<NULL>'))
@@ -144,7 +144,7 @@ Static correction is complete, and the verified seven-category result now closes
 
 ## SQL Server `Msg 209` alias-resolution audit
 
-The static audit addressed the reported `Msg 209, Level 16: Ambiguous column name 'object_id'` at the four Production expressions originally reported at lines 689, 700, 704, and 714 of [`sql/test/03_compare_schema_definitions.sql`](../sql/test/03_compare_schema_definitions.sql). The same query shape existed in the SchemaTest branch at lines 762, 773, 777, and 787 and was corrected symmetrically.
+The static audit addressed the reported `Msg 209, Level 16: Ambiguous column name 'object_id'` at the four Production expressions originally reported at lines 689, 700, 704, and 714 of `sql/test/03_compare_schema_definitions.sql` *(KEEP_LOCAL_AND_USE_TEXT_REFERENCE HRAW-12: historical Mac-local SQL artifact; not proposed for publication in this merge.)*. The same query shape existed in the SchemaTest branch at lines 762, 773, 777, and 787 and was corrected symmetrically.
 
 Root cause: each key-column CTE joined `sys.index_columns ic` to `sys.columns c`. Both catalog views expose `object_id`, so the unqualified `object_id` in the CTE `SELECT` list and `GROUP BY` was ambiguous. `ic.object_id` is the correct semantic key because the CTE aggregates rows from `sys.index_columns` and later joins those aggregates to the corresponding index by `(object_id, index_id)`; `c.object_id` is used only to resolve the column name. `index_id` was also qualified for consistent scope binding, although only `sys.index_columns` supplied that name in these scopes.
 
@@ -169,7 +169,7 @@ The next runtime attempt exposed `Msg 8120, Level 16, State 1, Line 288`: `Germa
 
 The root cause was that the FK query correctly grouped one result row per foreign key while aggregating the multi-column `sys.foreign_key_columns` mapping, but also projected the referenced index's database-local numeric `key_index_id`. Adding that number to `GROUP BY` would remove the immediate error but would incorrectly compare physical catalog identifiers across databases.
 
-The exact correction in [`sql/test/03_compare_schema_definitions.sql`](../sql/test/03_compare_schema_definitions.sql) is symmetric in both database branches:
+The exact correction in `sql/test/03_compare_schema_definitions.sql` *(KEEP_LOCAL_AND_USE_TEXT_REFERENCE HRAW-12: historical Mac-local SQL artifact; not proposed for publication in this merge.)* is symmetric in both database branches:
 
 - Added `ProductionReferencedKeys` and `SchemaTestReferencedKeys` grouped catalog CTEs that aggregate ordered referenced index columns and retain candidate-key semantics (`is_unique`, primary-key/unique-constraint flags, disabled state, filter state, and filter definition).
 - Joined each FK to its referenced key using `key_index_id` only as an intra-database lookup.
@@ -183,12 +183,12 @@ The explicit `Latin1_General_100_BIN2` collation corrections remain in place, al
 The following files were read completely for this audit:
 
 - [`sql/01_create_raw_schema.sql`](../sql/01_create_raw_schema.sql)
-- [`sql/test/01_create_raw_schema_schematest.sql`](../sql/test/01_create_raw_schema_schematest.sql)
+- `sql/test/01_create_raw_schema_schematest.sql` *(KEEP_LOCAL_AND_USE_TEXT_REFERENCE HRAW-11: historical Mac-local SQL artifact; not proposed for publication in this merge.)*
 - [`sql/02_validate_raw_ingestion.sql`](../sql/02_validate_raw_ingestion.sql)
 - [`docs/sqlserver-raw-ingestion.md`](sqlserver-raw-ingestion.md)
-- [`docs/raw-loader-design.md`](raw-loader-design.md)
+- `docs/raw-loader-design.md` *(OWNER_REVIEW HRAW-17: Mac-local historical design artifact; not proposed for publication in this merge.)*
 
-The comparison artifact is [`sql/test/03_compare_schema_definitions.sql`](../sql/test/03_compare_schema_definitions.sql). It is strictly read-only and compares catalog definitions rather than object counts. It covers primary-key and unique-key column order, foreign-key mappings and actions, check/default definitions, disabled/untrusted status, index keys and included columns, and column collation/computed definitions. The verified result supplied for this milestone reports all seven categories as `PASS` with zero differences; this documentation update did not execute the script.
+The comparison artifact is `sql/test/03_compare_schema_definitions.sql` *(KEEP_LOCAL_AND_USE_TEXT_REFERENCE HRAW-12: historical Mac-local SQL artifact; not proposed for publication in this merge.)*. It is strictly read-only and compares catalog definitions rather than object counts. It covers primary-key and unique-key column order, foreign-key mappings and actions, check/default definitions, disabled/untrusted status, index keys and included columns, and column collation/computed definitions. The verified result supplied for this milestone reports all seven categories as `PASS` with zero differences; this documentation update did not execute the script.
 
 Static audit result: the nine-table DDL shape is internally consistent with the documented 47 BNetzA positional columns, 15 KBA positional columns, six-byte/two-byte presence masks, lineage foreign keys, and source-coordinate unique keys. The Phase 1C-A foundation now implements the specified mappings, parameterized commands, target gate, mock transactions, checkpoint lineage, retries, and conflicts; SQL Server/ODBC behavior remains unverified until SchemaTest integration.
 
@@ -228,7 +228,7 @@ These blockers are design/release blockers, not evidence that the deployed schem
 
 ### Remaining verification gates
 
-1. **Schema equivalence — complete:** retain the seven-category result record in [`docs/schema-comparison-results.md`](schema-comparison-results.md); no new DDL is required by this milestone.
+1. **Schema equivalence — complete:** retain the seven-category result record in `docs/schema-comparison-results.md` *(KEEP_LOCAL_AND_USE_TEXT_REFERENCE HRAW-18: historical Mac-local result artifact; not proposed for publication in this merge.)*; no new DDL is required by this milestone.
 2. Resolve the approved local ODBC/TLS endpoint, rerun the identity gate, and execute the SELECT-only catalog script; record actual table, constraint, column, index/default, registration, and nine-table row-count results.
 3. Implement the XML-first reader and unit tests for the locked source-identifier, path-hash, row-hash, cell-presence, formula/cache, Unicode, width, row-number, worksheet-order, and date-system rules.
 4. Benchmark bounded-memory reading on an 8 GB environment and measure SQL Server Express file/log growth, batch size, timeout, and retry behavior.
@@ -277,7 +277,7 @@ The positional sequence is:
 
 `col_a`, `col_b`, `col_c`, `col_d`, `col_e`, `col_f`, `col_g`, `col_h`, `col_i`, `col_j`, `col_k`, `col_l`, `col_m`, `col_n`, `col_o`, `col_p`, `col_q`, `col_r`, `col_s`, `col_t`, `col_u`, `col_v`, `col_w`, `col_x`, `col_y`, `col_z`, `col_aa`, `col_ab`, `col_ac`, `col_ad`, `col_ae`, `col_af`, `col_ag`, `col_ah`, `col_ai`, `col_aj`, `col_ak`, `col_al`, `col_am`, `col_an`, `col_ao`, `col_ap`, `col_aq`, `col_ar`, `col_as`, `col_at`, `col_au`.
 
-`SourceIdentifier` is the coordinate-derived lineage token defined in [`docs/raw-loader-design.md`](raw-loader-design.md), not a claimed business key. The immutable deduplication coordinate is `(SourceFileId, SourceWorksheetId, SourceRowNumber)`; no source column is silently mapped into the identifier.
+`SourceIdentifier` is the coordinate-derived lineage token defined in `docs/raw-loader-design.md` *(OWNER_REVIEW HRAW-17: Mac-local historical design artifact; not proposed for publication in this merge.)*, not a claimed business key. The immutable deduplication coordinate is `(SourceFileId, SourceWorksheetId, SourceRowNumber)`; no source column is silently mapped into the identifier.
 
 ### KBA FZ27
 
@@ -378,7 +378,7 @@ Historical source versions remain valid records. Counts must always use the four
 
 The previously recorded inventory in each database is nine primary keys, 14 unique constraints, 11 foreign keys, and 30 check constraints across nine tables; this audit did not rerun the inventory query. The DDL contains compact source-coordinate unique constraints on both raw tables, unique source-system/hash identity, unique worksheet name/ordinal per file, composite work-item lineage constraints, and checkpoint sequence/row uniqueness. Raw rows retain the original composite lineage foreign key and add a checkpoint/work-item foreign key. Check constraints enforce source-system codes, SHA-256 lengths, nonnegative counters, positive row coordinates, allowed row kinds, and mask/hash lengths.
 
-The inventory count is not a definition comparison. The verified seven-category result in [`docs/schema-comparison-results.md`](schema-comparison-results.md) compares actual key columns, foreign-key columns and referenced columns, unique indexes/constraints, default/check expressions, disabled/untrusted status, index definitions, and column collation/computed metadata. The zero-difference result closes schema validation; it does not replace ingestion validation.
+The inventory count is not a definition comparison. The verified seven-category result in `docs/schema-comparison-results.md` *(KEEP_LOCAL_AND_USE_TEXT_REFERENCE HRAW-18: historical Mac-local result artifact; not proposed for publication in this merge.)* compares actual key columns, foreign-key columns and referenced columns, unique indexes/constraints, default/check expressions, disabled/untrusted status, index definitions, and column collation/computed metadata. The zero-difference result closes schema validation; it does not replace ingestion validation.
 
 The DDL is create-if-absent rather than a migration framework. If any table already exists with an older definition, especially without `IngestionCheckpointId`, the difference must be reviewed and migrated explicitly; the script does not alter an existing object.
 
@@ -395,7 +395,7 @@ The DDL is create-if-absent rather than a migration framework. If any table alre
 ## Historical next steps before full-import closeout
 
 1. Treat the verified schema comparison as complete; do not modify production DDL for this milestone.
-2. Review [`docs/raw-loader-design.md`](raw-loader-design.md), including its locked reader decisions, target-database safety gate, first implementation slice, and unresolved risks.
+2. Review `docs/raw-loader-design.md` *(OWNER_REVIEW HRAW-17: Mac-local historical design artifact; not proposed for publication in this merge.)*, including its locked reader decisions, target-database safety gate, first implementation slice, and unresolved risks.
 3. Run the existing reader tests, mock loader tests, and connection-safety tests under the pinned Python runtime; the current suite completed with `48/48` tests passing.
 4. Run a DRY-RUN against each approved workbook, reconcile every workbook and worksheet independently, and resolve all failures before any write. The Phase 1C-A approved-source run completed `PASS` with `117,662` BNetzA data rows, `60` KBA worksheets, four matching file hashes, zero errors, and no database connection.
 5. Load each workbook independently into SchemaTest and run the validator against its approved `SourceFileId` only after reader qualification.
@@ -417,7 +417,7 @@ still requires manual execution before Phase 1C-B1 can close:
 - Check constraints: 30
 - Raw source rows: 0
 
-The test DDL script is [`sql/test/01_create_raw_schema_schematest.sql`](../sql/test/01_create_raw_schema_schematest.sql). It is a static SchemaTest copy of the raw-schema DDL whose execution target is `GermanyEVCharging_SchemaTest`, so the schema can be reviewed or tested separately from production. The test deployment is complete; no source data has been imported.
+The test DDL script is `sql/test/01_create_raw_schema_schematest.sql` *(KEEP_LOCAL_AND_USE_TEXT_REFERENCE HRAW-11: historical Mac-local SQL artifact; not proposed for publication in this merge.)*. It is a static SchemaTest copy of the raw-schema DDL whose execution target is `GermanyEVCharging_SchemaTest`, so the schema can be reviewed or tested separately from production. The test deployment is complete; no source data has been imported.
 
 ## Phase 1C-B1 metadata contract correction
 
@@ -598,7 +598,7 @@ open-build and open-row-export wording before the next write gate.
 ## Final Phase 1C-B1 closure and limited B2 handoff
 
 The final evidence report is
-[`reports/phase-1c-b1-final.json`](../reports/phase-1c-b1-final.json). It
+`reports/phase-1c-b1-final.json` *(KEEP_LOCAL_AND_USE_TEXT_REFERENCE HRAW-06: historical Mac-local evidence; not proposed for publication in this merge.)*. It
 records the approved target, live result provenance, all catalog totals,
 `sqlserver-check-metadata-v1` binding, local `64/64` mock tests, and the fact
 that no writes, DDL, production access, source changes, Power BI changes, or
@@ -610,7 +610,7 @@ worksheet with one header and one data row. Expected first-load counts are
 `102` BNetzA raw rows, `2` KBA raw rows, two source registrations at each
 metadata layer, two work items, and two checkpoints. Passing this sample does
 not complete any full worksheet or workbook. The detailed plan and command are
-in [`docs/limited-schematest-import-plan.md`](limited-schematest-import-plan.md).
+in `docs/limited-schematest-import-plan.md` *(OWNER_REVIEW HRAW-16: Mac-local historical plan with unresolved local dependencies; not proposed for publication in this merge.)*.
 ## Final B1 evidence and full-ingestion metadata handling
 
 The final Results1.csv and Results2.csv evidence supersedes the earlier
@@ -650,7 +650,7 @@ checkpoints at batch size 200.
 The bounded path leaves existing work-item and batch status `Running` and
 cannot claim full completion. Future full ingestion re-verifies the source
 hash and resumes after the committed source boundary. The dry-run report is
-[`reports/limited-original-source-dry-run.json`](../reports/limited-original-source-dry-run.json);
+`reports/limited-original-source-dry-run.json` *(KEEP_LOCAL_AND_USE_TEXT_REFERENCE HRAW-05: historical Mac-local evidence; not proposed for publication in this merge.)*;
 no SQL connection or DML occurred, and the full Python suite passes `86/86`.
 ## Phase 1C-B2 original-source safety correction (2026-11-19)
 
@@ -733,10 +733,10 @@ successful evidence report is
 Payload round-trip equality, recomputed row-hash and presence-mask chains,
 lineage, checkpoint state, and duplicate-coordinate checks pass. Historical
 successful and failed evidence remains preserved and is indexed in
-[`reports/phase-1c-b2-final.json`](../reports/phase-1c-b2-final.json). Full
+`reports/phase-1c-b2-final.json` *(KEEP_LOCAL_AND_USE_TEXT_REFERENCE HRAW-07: historical Mac-local evidence; not proposed for publication in this merge.)*. Full
 BNetzA coverage, the other 19 KBA worksheets, and the rollback integration
 test remain outstanding. The rollback test is planned only in
-[`docs/transaction-rollback-test-plan.md`](transaction-rollback-test-plan.md)
+`docs/transaction-rollback-test-plan.md` *(OWNER_REVIEW HRAW-20: Mac-local historical plan with unresolved fixture dependencies; not proposed for publication in this merge.)*
 and has not been executed.
 
 No live SQL connection was opened by Codex; phase status remains
@@ -787,7 +787,7 @@ Next manual read-only command:
 The validated SchemaTest state was preserved as the clone source, and the
 transaction-test destination `GermanyEVCharging_TransactionTest` has now
 passed the guarded read-only validation. Evidence is
-[`07_validate_transactiontest_clone_readonly5.csv`](../sql/test/07_validate_transactiontest_clone_readonly5.csv)
+`sql/test/07_validate_transactiontest_clone_readonly5.csv` *(OWNER_REVIEW HRAW-14: historical CSV is missing from the Mac checkout; it is not proposed for publication in this merge.)*
 with 56/56 checks PASS and zero differences. No production access, SchemaTest
 modification, database reset, or live transaction integration execution
 occurred during this handoff.
@@ -803,7 +803,7 @@ preserved completion and the exit-code correction are recorded in
 The transaction integration gate is now `PASS` and closed as
 `TRANSACTION_INTEGRATION_COMPLETED`; the next handoff is
 `READY_FOR_FULL_IMPORT`. The authoritative report is
-[`reports/transaction-integration-final.json`](../reports/transaction-integration-final.json),
+`reports/transaction-integration-final.json` *(KEEP_LOCAL_AND_USE_TEXT_REFERENCE HRAW-10: historical Mac-local evidence; not proposed for publication in this merge.)*,
 SHA-256
 `f1f7775855a5300b904b3f68678d7256cae6faac5f4f4491b82c56a79e2bff9c`.
 It confirms 166 records, 143 RAW rows (111 BNetzA and 32 KBA), three
@@ -900,7 +900,7 @@ connections use normal certificate validation; `TrustServerCertificate=yes`
 and `sqlcmd -C` are not used.
 
 The offline preparation report is
-[`reports/production-raw-import.json`](../reports/production-raw-import.json).
+`reports/production-raw-import.json` *(KEEP_LOCAL_AND_USE_TEXT_REFERENCE HRAW-09: canonical historical Mac-local evidence; not proposed for publication in this merge.)*.
 It derives fresh checkpoint/control counts from the current scans and retains
 the exact operator command. The independent post-import read-only validation
 uses the original workbook files and checks payloads, hashes, masks, rows,
@@ -912,9 +912,9 @@ duplicates, and unknown commit outcomes.
 The initial production attempt failed before authentication with SQLSTATE
 `08001` because ODBC Driver 18 did not trust the local SQL Server certificate.
 The original report is preserved without content changes in
-[`reports/archive/production-raw-import/production-raw-import.json`](../reports/archive/production-raw-import/production-raw-import.json);
+`reports/archive/production-raw-import/production-raw-import.json` *(HRAW-01 archive duplicate maps to canonical HRAW-09 `reports/production-raw-import.json`; neither historical artifact is proposed for publication in this merge.)*;
 the separate retry artifact is
-[`reports/production-raw-import-retry1.json`](../reports/production-raw-import-retry1.json).
+`reports/production-raw-import-retry1.json` *(KEEP_LOCAL_AND_USE_TEXT_REFERENCE HRAW-08: historical Mac-local evidence; not proposed for publication in this merge.)*.
 
 The approved temporary exception is available only through
 `--trust-local-server-certificate`. It preserves `Encrypt=yes`, adds
@@ -934,7 +934,7 @@ documented in the closure and in the retry report.
 The preceding B9/B10 sections preserve the preparation and TLS-correction
 history. The approved retry completed live with `EXIT_CODE: 0`. The
 authoritative report is
-[`reports/production-raw-import-retry1.json`](../reports/production-raw-import-retry1.json),
+`reports/production-raw-import-retry1.json` *(KEEP_LOCAL_AND_USE_TEXT_REFERENCE HRAW-08: historical Mac-local evidence; not proposed for publication in this merge.)*,
 SHA-256
 `ca3b5af76e627e0eabab294bcb39eb316a9828913e7a2985814cff68c1329186`.
 It records `PASS` for production preflight and independent validation, all four
@@ -957,7 +957,7 @@ The migration adds `raw.BbsrRows` with 150 `nvarchar(max)` positions (`col_a` th
 
 At batch size 200, checkpoint boundaries are derived from the actual worksheet counts: `1 + 55 + 55 + 3 + 3 + 3 = 120`. The six source registrations add 23,314 database records in total, so the expected post-import database record count is 204,246. These are preparation values; no live BBSR write was performed.
 
-Use the two execution procedures in the BBSR runner/report: SchemaTest migration and import with independent reconciliation first, then production migration and import only after SchemaTest validation and explicit operator authorization. The full dry-run report is [`reports/bbsr-import-dry-run.json`](../reports/bbsr-import-dry-run.json), and its final offline status is `BBSR_READY_FOR_LIVE_IMPORT`.
+Use the two execution procedures in the BBSR runner/report: SchemaTest migration and import with independent reconciliation first, then production migration and import only after SchemaTest validation and explicit operator authorization. The full dry-run report is `reports/bbsr-import-dry-run.json` *(KEEP_LOCAL_AND_USE_TEXT_REFERENCE HRAW-02: historical Mac-local evidence; not proposed for publication in this merge.)*, and its final offline status is `BBSR_READY_FOR_LIVE_IMPORT`.
 
 ## BBSR production import closeout (2026-11-24)
 
@@ -978,7 +978,7 @@ payload digests are unchanged before and after the write:
 
 The planned database-record totals in the earlier dry-run are not treated as
 actual measurements. The historical failed production report remains at
-[`reports/bbsr-import-production-20261124.json`](../reports/bbsr-import-production-20261124.json).
+`reports/bbsr-import-production-20261124.json` *(KEEP_LOCAL_AND_USE_TEXT_REFERENCE HRAW-03: historical Mac-local evidence; not proposed for publication in this merge.)*.
 
 ## BNetzA RAW-to-typed separation preparation - 2026-12-07 UTC
 

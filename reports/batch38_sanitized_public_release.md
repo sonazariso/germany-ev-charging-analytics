@@ -4,7 +4,7 @@ Date: 2026-11-05
 Result: `RELEASE_NO_GO`
 
 This report records the Batch 38 release-candidate work requested in
-[`prompts/38.md`](../prompts/38.md). No GitHub push, Pages dispatch, upload,
+`prompts/38.md` *(KEEP_LOCAL_AND_USE_TEXT_REFERENCE: ignored local prompt; not proposed for publication.)*. No GitHub push, Pages dispatch, upload,
 deployment, new remote, force push, or history rewrite was performed.
 
 ## Decision boundary
