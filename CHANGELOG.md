@@ -2,6 +2,20 @@
 
 This changelog records project milestones and local repository changes. Historical Batch 01–03 entries describe work evidenced by local reports; they do not imply historical Git commits or inferred dates.
 
+## 2026-12-07 — Repository architecture reconciliation
+
+- Reconciled the development history with the default-branch RAW baseline in
+  an isolated integration worktree, preserving both histories without force
+  reset or blind overwrite.
+- Restored authentic BBSR/RAW migration, validator, runner, and audit sources
+  whose SHA-256 values match the available Windows project workspace. No SQL
+  migration or database write was executed.
+- Repaired tracked Markdown links and converted local-only/unavailable
+  historical evidence references to explicit non-clickable inventory entries.
+- Documented the verified SQL Server RAW/BBSR/KBA typed lane alongside the
+  existing DuckDB-to-static-web dashboard lane. Power BI remains a skeleton;
+  full SQL reporting parity and Power BI delivery remain future gates.
+
 ## 2026-12-01 — Batch 53 legacy presentation archive removal
 
 - Removed 17 tracked legacy presentation-authoring and diagnostic documents,

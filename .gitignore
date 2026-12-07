@@ -43,7 +43,6 @@ web/dist/
 reports/CSV Archive/
 reports/csv/
 *.hyper
-*.twb~
 
 # Generated source previews containing raw sample fields; keep approved
 # inventories and aggregate validation JSON explicit below.

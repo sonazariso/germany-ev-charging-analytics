@@ -1,15 +1,38 @@
 # Architecture
 
+## Repository reconciliation status — 2026-12-07
+
+The repository has three distinct architecture lanes. They share provenance
+and documentation but are not interchangeable:
+
+| Lane | Current verified state | Boundary that remains open |
+|---|---|---|
+| SQL Server source and typed data | Recorded production RAW evidence and independently validated BBSR/KBA typed stages are preserved. BBSR evidence covers 10,949 municipalities, 400 districts, and 856 regional memberships; KBA evidence records 61,193 observations, 917,895 field occurrences, and zero genuine mismatches. | No claim is made that the full DuckDB analytical/reporting layer has been replaced, and this reconciliation performs no SQL deployment or database write. |
+| DuckDB and static web dashboard | DuckDB remains the active local analytical/export path. `scripts/03_build_duckdb.py`, the validated export scripts, and the React/TypeScript/Vite/ECharts application remain the current dashboard implementation. | No claim is made that the browser reads SQL Server directly or that the SQL Server typed stages provide dashboard KPI parity. |
+| Power BI PBIP | The repository contains a valid project skeleton with one blank page and an empty TMDL semantic model. | SQL connector/query definitions, tables, measures, relationships, visuals, refresh, Desktop rendering, and report parity are not implemented or verified. |
+
+There are no current tracked Tableau artifacts. Historical Tableau documents
+remain observable in Git history only; they are not reintroduced as active
+architecture. The full reconciliation record is in
+[`docs/repository-reconciliation-audit-20261207.md`](repository-reconciliation-audit-20261207.md).
+
 ## Current architecture
 
-The project has two separate local layers. The analytical layer is a
+The dashboard lane has two separate local layers. Its analytical layer is a
 file-based Python/DuckDB workflow whose database is inspected read-only during
-analysis. The current runnable presentation layer is a deterministic,
-static React/TypeScript/Vite application built from validated CSV exports; it
-does not connect to DuckDB, raw workbooks, or an external API. Original
-workbooks remain under `data/raw` and are not changed by ingestion scripts.
+analysis. Its current runnable presentation layer is a deterministic, static
+React/TypeScript/Vite application built from validated CSV exports; it does not
+connect to DuckDB, raw workbooks, or an external API. The parallel SQL Server
+source/typed lane is a separately validated repository and production-evidence
+boundary, not a browser runtime dependency. Original workbooks remain under
+`data/raw` and are not changed by ingestion scripts.
 
-## Power BI PBIP repository boundary
+## Historical 2026-12-01 Power BI PBIP repository boundary
+
+The statements in this section are retained as the dated 2026-12-01
+inventory. The 2026-12-07 reconciliation above supersedes only its SQL Server
+availability wording for the narrowly validated RAW/BBSR/KBA stages; it does
+not change the Power BI skeleton conclusion.
 
 The repository also contains a valid Power BI project skeleton in
 `GermanyEVCharging.pbip`, `GermanyEVCharging.Report/`, and

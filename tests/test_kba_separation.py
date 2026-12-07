@@ -9,7 +9,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-REPORT_PATH = ROOT / "reports" / "kba-analytical-source-inventory.json"
+REPORT_PATH = ROOT / "reports" / "kba-analytical-source-inventory-20261201T173216Z.json"
 MIGRATION_PATH = ROOT / "sql" / "migrations" / "20261201_02_create_kba_typed_model.sql"
 VALIDATOR_PATH = ROOT / "sql" / "kba_validation" / "01_validate_kba_typed_model.sql"
 RUNNER_PATH = ROOT / "tools" / "run_kba_typed_model.ps1"
@@ -63,7 +63,8 @@ class KbaSeparationTests(unittest.TestCase):
                 "populated_cells": 450990,
                 "null_cell_occurrences": 481725,
                 "empty_string_occurrences": 9,
-                "suppression_marker_occurrences": 22015,
+                "suppression_marker_occurrences": 11155,
+                "raw_data_suppression_marker_occurrences": 10860,
                 "positional_fields": 15,
                 "field_occurrences": 917895,
             },

@@ -10,7 +10,7 @@
     "core.kba_district_ev_stock": "BASE TABLE",
     "core.kba_state_fuel_stock": "BASE TABLE"
   },
-  "export_version": "batch19-tableau-exports-2026-11-03-v1",
+  "export_version": "batch19-dashboard-exports-2026-11-03-v1",
   "exports": [
     {
       "column_count": 14,

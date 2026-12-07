@@ -97,7 +97,7 @@ stock, and do not support BEV-per-point ratios by BBSR category.
 ## Backup and deployment evidence
 
 The verified pre-deployment backup is
-[data/backups/ev_charging_pre_batch13_20261102_222612.duckdb](../data/backups/ev_charging_pre_batch13_20261102_222612.duckdb)
+`data/backups/ev_charging_pre_batch13_20261102_222612.duckdb` (ignored local backup; not tracked in this publication branch)
 (ignored by Git), size 39,858,176 bytes, SHA-256
 `19753969b21a581fba79cd4fcff8d46cf7afa3354c27cb0bfce33db0f6ad4d43`.
 No WAL or conflicting open database handle was detected. The backup was opened

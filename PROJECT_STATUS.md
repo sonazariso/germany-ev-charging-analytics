@@ -2,6 +2,26 @@
 
 ## Current Batch
 
+## Repository reconciliation — 2026-12-07
+
+Result: `PR_READY_MAIN_PENDING` for the bounded repository reconciliation.
+
+The isolated integration worktree reconciles the diverged development and
+default-branch histories without rewriting either ref. It restores the
+authentic BBSR/RAW reproducibility SQL and tools whose hashes match the
+available Windows project workspace, repairs the tracked Markdown link set,
+and records the three-lane architecture: verified SQL Server RAW/BBSR/KBA
+typed evidence, the still-active DuckDB-to-static-web dashboard path, and the
+unimplemented Power BI PBIP skeleton. The reconciliation does not execute SQL,
+rerun migrations, re-import source data, add Tableau artifacts, or claim full
+SQL reporting or Power BI completion.
+
+The old 2026-12-01 `SQL_SERVER_NOT_VERIFIED` wording below remains as dated
+historical inventory. It is superseded only for the narrowly validated SQL
+Server RAW/BBSR/KBA stages by the recorded 2026-12-06 evidence. The default
+`main` branch remains unchanged until review and merge of the integration
+branch. See [`docs/repository-reconciliation-audit-20261207.md`](docs/repository-reconciliation-audit-20261207.md).
+
 ## Batch 53 — remove legacy presentation archive — 2026-12-01
 
 Result: `LEGACY_PRESENTATION_ARCHIVE_REMOVED; SHARED_DOCS_RECONCILED; VALIDATED`.
@@ -394,7 +414,7 @@ ECharts 5.6.0 risk before 2026-12-04.
 
 ## Batch 39 — resolve public release blockers — 2026-11-05
 
-Batch 39 applied the owner decisions from [`prompts/39.md`](prompts/39.md) and
+Batch 39 applied the owner decisions from `prompts/39.md` (local-only prompt; not published in this repository) and
 recorded the evidence in
 [`reports/batch39_public_release_blockers.md`](reports/batch39_public_release_blockers.md).
 The result is `RELEASE_NO_GO` for publication, with the independent sanitized

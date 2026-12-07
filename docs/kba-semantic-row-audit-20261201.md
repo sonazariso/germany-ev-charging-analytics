@@ -7,7 +7,7 @@ Evidence:
 
 - [source inventory](../reports/kba-analytical-source-inventory-20261201T173216Z.json)
 - [independent semantic reconciliation](../reports/kba-semantic-reconciliation-20261201T173558Z.json)
-- [historical full-source RAW evidence](../reports/full-original-source-import.json)
+- `reports/full-original-source-import.json` (local-only evidence; retained outside public Git)
 
 ## Reconciled totals
 

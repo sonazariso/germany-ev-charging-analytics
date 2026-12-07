@@ -2,9 +2,25 @@
 
 ## Nationwide public-charging infrastructure versus registered electric-vehicle stock
 
+## Repository architecture status — 2026-12-07
+
+The repository now records three deliberately separate lanes. The SQL Server
+lane contains recorded, independently validated production RAW evidence and
+the bounded lossless BBSR/KBA typed stages; the current dashboard/export lane
+continues to use DuckDB and deterministic CSV/JSON outputs; and the Power BI
+PBIP remains a valid but empty project skeleton. These facts do not establish
+an end-to-end SQL Server reporting replacement or a completed Power BI model.
+The BBSR typed evidence covers 10,949 municipalities, 400 districts, and 856
+regional memberships. The KBA typed closeout remains bounded by
+`KBA_TECHNICAL_SEPARATION_COMPLETE`, 61,193 observations, 917,895 field
+occurrences, and zero genuine mismatches. No migration or database write was
+performed during this repository reconciliation. The detailed source recovery,
+link classification, branch reconciliation, and remaining gates are recorded
+in [`docs/repository-reconciliation-audit-20261207.md`](docs/repository-reconciliation-audit-20261207.md).
+
 This portfolio project builds a reproducible, Germany-wide analytical foundation for comparing the published public-charging register with registered passenger-car stock. It preserves the original BNetzA, KBA, and separately versioned BBSR reference workbooks, separates charging equipment from charging points, and keeps snapshot dates visible throughout the workflow.
 
-The analytical core is a validated local DuckDB model with a still-provisional KBA geographic layer, separate source-grain BBSR charging-only layers, the Batch 18 KPI readiness register, and validated Batch 19/21 export contracts. Batch 13.2 corrects the Kassel city/county join only in its new layer and aggregates Hanau with the remaining Main-Kinzig source row; the official baseline, Trier treatment, and source dates remain preserved.
+The current dashboard/export analytical lane is a validated local DuckDB model with a still-provisional KBA geographic layer, separate source-grain BBSR charging-only layers, the Batch 18 KPI readiness register, and validated Batch 19/21 export contracts. The parallel SQL Server lane is documented separately above and does not replace this DuckDB export path. Batch 13.2 corrects the Kassel city/county join only in its new layer and aggregates Hanau with the remaining Main-Kinzig source row; the official baseline, Trier treatment, and source dates remain preserved.
 
 The current runnable presentation layer is a static React/TypeScript/Vite/ECharts dashboard with `#national`, `#geographic`, `#urban-rural`, `#fleet-charging`, `#ev-adoption`, and `#operators` views plus the unnumbered `#quality` Data Quality & Methodology section. The Geographic View includes a charging-only historical BBSR district drill-down without district geometry or a BEV ratio. Report 05 adds dated regional EV adoption dynamics from the validated KBA state snapshots. Report 07 adds a privacy-safe charging-operator landscape from exact raw labels at state/date grain; individual and uncertain labels are grouped under `Withheld individual operators`, and raw labels are not treated as legal entities. It reads only validated tracked exports plus a locally attributed 16-state GeoJSON asset. The shell uses the exact recolored icon under `web/public/` as its project mark; there is no image hero/banner in the active runtime. Batch 46 prepared the independent sanitized candidate at `../germany-ev-charging-analytics-release-candidate-20261105`, commit `9981819f07771440f51c67d3ab5d6b1c9423c03f`; it contains all six approved reports and the quality appendix but has not been pushed or deployed. The earlier four-route public baseline remains recorded at [the canonical dashboard URL](https://sonazariso.github.io/germany-ev-charging-dashboard/) and in [the Batch 41 release report](reports/batch41_release_verification.md).
 

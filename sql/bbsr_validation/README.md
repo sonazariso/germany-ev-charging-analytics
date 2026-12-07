@@ -304,7 +304,7 @@ executed successfully; field safety passed, while domain semantics remain
 
 This section supersedes earlier pre-implementation and approval-pending
 language in this document. The migration
-[`../sql/migrations/20261127_01_create_bbsr_typed_model.sql`](../sql/migrations/20261127_01_create_bbsr_typed_model.sql)
+[`../migrations/20261127_01_create_bbsr_typed_model.sql`](../migrations/20261127_01_create_bbsr_typed_model.sql)
 committed one transactional deployment from the approved immutable RAW slice:
 
 | Table | Rows | Grain | Source worksheet(s) |
@@ -349,8 +349,8 @@ the migration or any table.
 
 Runtime evidence:
 
-- [`../reports/bbsr-stage05-runtime-20261127-hardened.txt`](../reports/bbsr-stage05-runtime-20261127-hardened.txt)
-- [`../reports/bbsr-stage06-runtime-20261127-hardened.txt`](../reports/bbsr-stage06-runtime-20261127-hardened.txt)
+- `reports/bbsr-stage05-runtime-20261127-hardened.txt` (historical evidence unavailable; no substitute fabricated)
+- `reports/bbsr-stage06-runtime-20261127-hardened.txt` (historical evidence unavailable; no substitute fabricated)
 
 Stage 05 final result: `FailureCount=0`, `PASS`. Stage 06 final result:
 `FailureCount=0`, `PASS_WITH_LINEAGE_LIMITATION`.
@@ -397,9 +397,9 @@ Stage 07 is `PASS` for the present-day read-only source-to-RAW comparison.
 The standalone implementation is
 [`../../tools/audit_bbsr_excel_to_raw.py`](../../tools/audit_bbsr_excel_to_raw.py).
 Evidence is retained in
-[`../../reports/bbsr-stage07-excel-to-raw-integrity-audit-20261127.json`](../../reports/bbsr-stage07-excel-to-raw-integrity-audit-20261127.json)
+`reports/bbsr-stage07-excel-to-raw-integrity-audit-20261127.json` (local-only evidence; retained outside public Git)
 and
-[`../../reports/bbsr-stage07-excel-to-raw-integrity-audit-20261127.md`](../../reports/bbsr-stage07-excel-to-raw-integrity-audit-20261127.md).
+`reports/bbsr-stage07-excel-to-raw-integrity-audit-20261127.md` (local-only evidence; retained outside public Git).
 
 The exact approved workbook was verified at
 `C:\PowerBI\EVChargingRaw\bbsr\raumgliederungen-referenzen-2025.xlsx`,
@@ -431,7 +431,7 @@ unresolved limitation.
 ## Stage 08 - RAW coordinate FK readiness - 2026-11-27 UTC
 
 The new read-only runtime report is
-[`../../reports/bbsr-stage08-raw-coordinate-fk-readiness-20261127-runtime.json`](../../reports/bbsr-stage08-raw-coordinate-fk-readiness-20261127-runtime.json)
+`reports/bbsr-stage08-raw-coordinate-fk-readiness-20261127-runtime.json` (local-only evidence; retained outside public Git)
 with the companion Markdown summary. It inspected live SQL Server metadata,
 trusted/disabled FK state, exact typed-to-RAW coordinates, and locking options;
 it issued no DDL/DML and did not rerun a migration or import.
@@ -464,14 +464,14 @@ closeout; it does not authorize or execute a migration, import, DDL, or DML.
 
 Evidence checked:
 
-- [`../../reports/bbsr-stage07-local-20261127-130601.json`](../../reports/bbsr-stage07-local-20261127-130601.json)
-- [`../../reports/bbsr-stage07-local-20261127-130601.md`](../../reports/bbsr-stage07-local-20261127-130601.md)
-- [`../../reports/bbsr-stage08-raw-coordinate-fk-readiness-20261127-local.json`](../../reports/bbsr-stage08-raw-coordinate-fk-readiness-20261127-local.json)
-- [`../../reports/bbsr-stage08-raw-coordinate-fk-readiness-20261127-local.md`](../../reports/bbsr-stage08-raw-coordinate-fk-readiness-20261127-local.md)
-- [`../../reports/bbsr-stage09-validation-20261127T125024Z.json`](../../reports/bbsr-stage09-validation-20261127T125024Z.json)
-- [`../../reports/bbsr-stage09-validation-20261127T125024Z.md`](../../reports/bbsr-stage09-validation-20261127T125024Z.md)
-- [`../../reports/bbsr-stage09-validation-20261127.json`](../../reports/bbsr-stage09-validation-20261127.json)
-- [`../../reports/bbsr-stage09-validation-20261127.md`](../../reports/bbsr-stage09-validation-20261127.md) (cross-checked because the Stage 07/08 evidence embeds that path)
+- `reports/bbsr-stage07-local-20261127-130601.json` (local-only evidence; retained outside public Git)
+- `reports/bbsr-stage07-local-20261127-130601.md` (local-only evidence; retained outside public Git)
+- `reports/bbsr-stage08-raw-coordinate-fk-readiness-20261127-local.json` (local-only evidence; retained outside public Git)
+- `reports/bbsr-stage08-raw-coordinate-fk-readiness-20261127-local.md` (local-only evidence; retained outside public Git)
+- `reports/bbsr-stage09-validation-20261127T125024Z.json` (local-only evidence; retained outside public Git)
+- `reports/bbsr-stage09-validation-20261127T125024Z.md` (local-only evidence; retained outside public Git)
+- `reports/bbsr-stage09-validation-20261127.json` (local-only evidence; retained outside public Git)
+- `reports/bbsr-stage09-validation-20261127.md` (local-only evidence; retained outside public Git) (cross-checked because the Stage 07/08 evidence embeds that path)
 
 Stage 07 executed with exit code `0` and overall status `PASS`. Its mandatory
 failure list is empty and all 21 mandatory statuses pass. The approved source
@@ -549,9 +549,9 @@ powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File .\tools\
 
 It will create timestamped JSON and text evidence under `reports\`.
 The sandbox-only identity-gate evidence is preserved at
-[`../../reports/bbsr-stage10-verification-20261201T123927Z.json`](../../reports/bbsr-stage10-verification-20261201T123927Z.json)
+`reports/bbsr-stage10-verification-20261201T123927Z.json` (historical evidence unavailable; no substitute fabricated)
 and
-[`../../reports/bbsr-stage10-verification-20261201T123927Z.txt`](../../reports/bbsr-stage10-verification-20261201T123927Z.txt).
+`reports/bbsr-stage10-verification-20261201T123927Z.txt` (historical evidence unavailable; no substitute fabricated).
 Until that run succeeds, the remaining limitations are unchanged: historical
 RAW/ctl immutability is not proven by a present-day read-only check, and
 unrelated semantic mapping questions remain unresolved. The Stage 10 final

@@ -1,5 +1,23 @@
 # Reproducibility
 
+## Superseding repository reconciliation — 2026-12-07
+
+Reproducibility has two verified data paths with different responsibilities.
+Recorded SQL Server evidence covers production RAW and the bounded lossless
+BBSR/KBA typed stages; the existing DuckDB-to-CSV/JSON path remains the
+reproducible source for the current static web dashboard. The Power BI PBIP is
+only a skeleton and is not a reproducible report runtime. No SQL migration,
+database write, source re-import, or Power BI fabrication is part of this
+reconciliation.
+
+The recovered BBSR migration, RAW extension, read-only Stage 01–06 validators,
+and source-audit/runner files are authentic byte-matched copies from the
+available Windows project workspace. Historical reports that remain outside
+the public tree are marked as local-only or unavailable in the affected
+documents rather than replaced with fabricated evidence. See
+[`docs/repository-reconciliation-audit-20261207.md`](repository-reconciliation-audit-20261207.md)
+for the exact inventory and branch status.
+
 ## Batch 42 public release boundary — 2026-11-05
 
 The verified public repository is a sanitized dashboard snapshot containing

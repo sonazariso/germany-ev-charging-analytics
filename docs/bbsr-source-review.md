@@ -13,7 +13,7 @@ visible.
 Status: BBSR production RAW import, source reconciliation, and the field-level
 analytical model are `PASS — IMPLEMENTED AND RUNTIME-VALIDATED` as of
 2026-11-27 UTC. The authoritative import closeout is
-[`reports/bbsr-import-production-postmigration-20261124.json`](../reports/bbsr-import-production-postmigration-20261124.json);
+`reports/bbsr-import-production-postmigration-20261124.json` (local-only evidence; retained outside public Git);
 the final phase status is `BBSR_IMPORT_RECONCILED`.
 
 The BBSR manifest, reader/loader extension, target-gated migration, runner,
@@ -50,8 +50,8 @@ committed three tables from `raw.BbsrRows` without mutating RAW or ctl:
 `083f7740c3cf2d858c79482e63ca6c7e4680248c5bd6e207ebc9df6ede953525`.
 
 The runtime reports are
-[`../reports/bbsr-stage05-runtime.txt`](../reports/bbsr-stage05-runtime.txt)
-and [`../reports/bbsr-stage06-runtime.txt`](../reports/bbsr-stage06-runtime.txt).
+`reports/bbsr-stage05-runtime.txt` (local-only evidence; retained outside public Git)
+and `reports/bbsr-stage06-runtime.txt` (local-only evidence; retained outside public Git).
 They record source-coordinate and source-version lineage, composite FKs,
 region cardinality 296/152 and 95/313 MEMBER/NO_REGION outcomes, 157 exact
 text fields with zero mismatches, zero numeric sidecar failures, and a passing
@@ -567,7 +567,7 @@ source registrations, and zero BBSR data rows.
 This was the schema-only production checkpoint before the data import:
 existing BNetzA/KBA records were preserved at their verified preflight counts
 and no BBSR data had yet been imported. The historical failed import report
-[`reports/bbsr-import-production-20261124.json`](../reports/bbsr-import-production-20261124.json)
+`reports/bbsr-import-production-20261124.json` (local-only evidence; retained outside public Git)
 is preserved unchanged. The migration status at that checkpoint was
 `MIGRATION_PASS`; the subsequent import and reconciliation are recorded below.
 
@@ -613,7 +613,7 @@ unrelated descriptive rows are reported separately.
 Implementation evidence:
 
 - Runner: [`tools/run_bbsr_import.py`](../tools/run_bbsr_import.py)
-- Dry-run report: [`reports/bbsr-import-dry-run.json`](../reports/bbsr-import-dry-run.json)
+- Dry-run report: `reports/bbsr-import-dry-run.json` (local-only evidence; retained outside public Git)
 - Migration: [`sql/migrations/20261120_01_add_bbsr_raw.sql`](../sql/migrations/20261120_01_add_bbsr_raw.sql)
 - Focused tests: 7 passed; complete offline suite: 155/155 passed.
 - Offline migration guard validation: `PASS`; exact observed SQL Server OR
@@ -628,7 +628,7 @@ Implementation evidence:
 The authorized production import completed with `status=PASS`,
 `phase_status=BBSR_IMPORT_RECONCILED`, `commit_outcome=CONFIRMED`, and
 `unknown_commit_outcome=false`. The authoritative report is
-[`reports/bbsr-import-production-postmigration-20261124.json`](../reports/bbsr-import-production-postmigration-20261124.json),
+`reports/bbsr-import-production-postmigration-20261124.json` (local-only evidence; retained outside public Git),
 SHA-256
 `f671f2267591e1aef68b7f961666005100727ecd9feb3fb7f4abba0ef62c9a70`.
 
@@ -669,7 +669,7 @@ The dry-run fields `expected_new_database_records=23,314` and
 `expected_total_database_records=204,246` remain planned values and are not
 reported here as measured database totals. The earlier failed report remains
 preserved at
-[`reports/bbsr-import-production-20261124.json`](../reports/bbsr-import-production-20261124.json);
+`reports/bbsr-import-production-20261124.json` (local-only evidence; retained outside public Git);
 no report was overwritten or deleted. The report's retained
 `sql_validation.status=PENDING_SSMS_PARSE` is preparation metadata; the live
 `schema_gate` and post-write reconciliation passed, so it is not a remaining
@@ -867,9 +867,9 @@ not establish accessibility or adequacy.
 
 The post-deployment validators were executed read-only against the committed
 tables. Evidence is retained in
-[`../reports/bbsr-stage05-runtime-20261127-hardened.txt`](../reports/bbsr-stage05-runtime-20261127-hardened.txt)
+`reports/bbsr-stage05-runtime-20261127-hardened.txt` (local-only evidence; retained outside public Git)
 and
-[`../reports/bbsr-stage06-runtime-20261127-hardened.txt`](../reports/bbsr-stage06-runtime-20261127-hardened.txt).
+`reports/bbsr-stage06-runtime-20261127-hardened.txt` (local-only evidence; retained outside public Git).
 The migration had already committed before this separate Stage 05/06 runtime
 acceptance validation and was not rerun.
 
@@ -899,9 +899,9 @@ so this task does not independently prove Excel-to-RAW fidelity.
 
 The original workbook was independently rechecked in the new Stage 07 audit.
 The evidence is retained in
-[`../reports/bbsr-stage07-excel-to-raw-integrity-audit-20261127.json`](../reports/bbsr-stage07-excel-to-raw-integrity-audit-20261127.json)
+`reports/bbsr-stage07-excel-to-raw-integrity-audit-20261127.json` (local-only evidence; retained outside public Git)
 and
-[`../reports/bbsr-stage07-excel-to-raw-integrity-audit-20261127.md`](../reports/bbsr-stage07-excel-to-raw-integrity-audit-20261127.md).
+`reports/bbsr-stage07-excel-to-raw-integrity-audit-20261127.md` (local-only evidence; retained outside public Git).
 The exact path was
 `C:\PowerBI\EVChargingRaw\bbsr\raumgliederungen-referenzen-2025.xlsx`; its
 size was `8768335` bytes and its SHA-256 was
@@ -925,9 +925,9 @@ remain a separate unresolved limitation.
 ## Stage 08 - RAW coordinate foreign-key readiness audit - 2026-11-27 UTC
 
 New runtime evidence is retained at
-[`../reports/bbsr-stage08-raw-coordinate-fk-readiness-20261127-runtime.json`](../reports/bbsr-stage08-raw-coordinate-fk-readiness-20261127-runtime.json)
+`reports/bbsr-stage08-raw-coordinate-fk-readiness-20261127-runtime.json` (local-only evidence; retained outside public Git)
 and
-[`../reports/bbsr-stage08-raw-coordinate-fk-readiness-20261127-runtime.md`](../reports/bbsr-stage08-raw-coordinate-fk-readiness-20261127-runtime.md).
+`reports/bbsr-stage08-raw-coordinate-fk-readiness-20261127-runtime.md` (local-only evidence; retained outside public Git).
 The audit used the existing production read-only connection and made no
 persistent database or source-data changes.
 
@@ -958,14 +958,14 @@ closeout; it does not authorize or execute a migration, import, DDL, or DML.
 
 Evidence checked:
 
-- [`../reports/bbsr-stage07-local-20261127-130601.json`](../reports/bbsr-stage07-local-20261127-130601.json)
-- [`../reports/bbsr-stage07-local-20261127-130601.md`](../reports/bbsr-stage07-local-20261127-130601.md)
-- [`../reports/bbsr-stage08-raw-coordinate-fk-readiness-20261127-local.json`](../reports/bbsr-stage08-raw-coordinate-fk-readiness-20261127-local.json)
-- [`../reports/bbsr-stage08-raw-coordinate-fk-readiness-20261127-local.md`](../reports/bbsr-stage08-raw-coordinate-fk-readiness-20261127-local.md)
-- [`../reports/bbsr-stage09-validation-20261127T125024Z.json`](../reports/bbsr-stage09-validation-20261127T125024Z.json)
-- [`../reports/bbsr-stage09-validation-20261127T125024Z.md`](../reports/bbsr-stage09-validation-20261127T125024Z.md)
-- [`../reports/bbsr-stage09-validation-20261127.json`](../reports/bbsr-stage09-validation-20261127.json)
-- [`../reports/bbsr-stage09-validation-20261127.md`](../reports/bbsr-stage09-validation-20261127.md) (cross-checked because the Stage 07/08 evidence embeds that path)
+- `reports/bbsr-stage07-local-20261127-130601.json` (local-only evidence; retained outside public Git)
+- `reports/bbsr-stage07-local-20261127-130601.md` (local-only evidence; retained outside public Git)
+- `reports/bbsr-stage08-raw-coordinate-fk-readiness-20261127-local.json` (local-only evidence; retained outside public Git)
+- `reports/bbsr-stage08-raw-coordinate-fk-readiness-20261127-local.md` (local-only evidence; retained outside public Git)
+- `reports/bbsr-stage09-validation-20261127T125024Z.json` (local-only evidence; retained outside public Git)
+- `reports/bbsr-stage09-validation-20261127T125024Z.md` (local-only evidence; retained outside public Git)
+- `reports/bbsr-stage09-validation-20261127.json` (local-only evidence; retained outside public Git)
+- `reports/bbsr-stage09-validation-20261127.md` (local-only evidence; retained outside public Git) (cross-checked because the Stage 07/08 evidence embeds that path)
 
 Stage 07 executed with exit code `0` and overall status `PASS`. Its mandatory
 failure list is empty and all 21 mandatory statuses pass. The approved source
@@ -1043,9 +1043,9 @@ powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File .\tools\
 
 It will create timestamped JSON and text evidence under `reports\`.
 The sandbox-only identity-gate evidence is preserved at
-[`../reports/bbsr-stage10-verification-20261201T123927Z.json`](../reports/bbsr-stage10-verification-20261201T123927Z.json)
+`reports/bbsr-stage10-verification-20261201T123927Z.json` (historical evidence unavailable; no substitute fabricated)
 and
-[`../reports/bbsr-stage10-verification-20261201T123927Z.txt`](../reports/bbsr-stage10-verification-20261201T123927Z.txt).
+`reports/bbsr-stage10-verification-20261201T123927Z.txt` (historical evidence unavailable; no substitute fabricated).
 Until that run succeeds, the remaining limitations are unchanged: historical
 RAW/ctl immutability is not proven by a present-day read-only check, and
 unrelated semantic mapping questions remain unresolved. The Stage 10 final

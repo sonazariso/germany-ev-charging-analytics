@@ -365,8 +365,8 @@ exactly checked `decimal(21,17)` sidecar, and `bev25` remains text beside its
 `Gemeindereferenz.col_bz` coordinate retained as provenance.
 
 Runtime evidence is retained in
-[`../reports/bbsr-stage05-runtime.txt`](../reports/bbsr-stage05-runtime.txt)
-and [`../reports/bbsr-stage06-runtime.txt`](../reports/bbsr-stage06-runtime.txt):
+`reports/bbsr-stage05-runtime.txt` (local-only evidence; retained outside public Git)
+and `reports/bbsr-stage06-runtime.txt` (local-only evidence; retained outside public Git):
 both final gates report `FailureCount=0 PASS`; Stage 06 reports 157 exact text
 fields with zero mismatches, zero numeric failures, 131 exact/269 genuine
 district area outcomes, and a passing grain-safe aggregation check.
@@ -374,9 +374,9 @@ district area outcomes, and a passing grain-safe aggregation check.
 ## Hardened post-deployment acceptance validation — 2026-11-27 UTC — v2026-11-27.1
 
 The current read-only evidence is
-[`../reports/bbsr-stage05-runtime-20261127-hardened.txt`](../reports/bbsr-stage05-runtime-20261127-hardened.txt)
+`reports/bbsr-stage05-runtime-20261127-hardened.txt` (local-only evidence; retained outside public Git)
 and
-[`../reports/bbsr-stage06-runtime-20261127-hardened.txt`](../reports/bbsr-stage06-runtime-20261127-hardened.txt).
+`reports/bbsr-stage06-runtime-20261127-hardened.txt` (local-only evidence; retained outside public Git).
 These checks were executed after the migration had already committed and did
 not rerun, rebuild, replace, or modify any table.
 
@@ -404,9 +404,9 @@ rechecked, so Excel-to-RAW fidelity is outside this acceptance run.
 
 The independent Stage 07 audit passed against the exact approved workbook and
 `ctl.SourceFileId = 5`. Evidence is retained in
-[`../reports/bbsr-stage07-excel-to-raw-integrity-audit-20261127.json`](../reports/bbsr-stage07-excel-to-raw-integrity-audit-20261127.json)
+`reports/bbsr-stage07-excel-to-raw-integrity-audit-20261127.json` (local-only evidence; retained outside public Git)
 and
-[`../reports/bbsr-stage07-excel-to-raw-integrity-audit-20261127.md`](../reports/bbsr-stage07-excel-to-raw-integrity-audit-20261127.md).
+`reports/bbsr-stage07-excel-to-raw-integrity-audit-20261127.md` (local-only evidence; retained outside public Git).
 The workbook identity was `8768335` bytes with SHA-256
 `083f7740c3cf2d858c79482e63ca6c7e4680248c5bd6e207ebc9df6ede953525`.
 
@@ -427,7 +427,7 @@ reported missing canonical RAW-coordinate foreign keys from the typed model.
 ## Stage 08 - RAW coordinate foreign-key readiness audit - 2026-11-27 UTC
 
 Stage 08 produced new read-only evidence in
-[`../reports/bbsr-stage08-raw-coordinate-fk-readiness-20261127-runtime.json`](../reports/bbsr-stage08-raw-coordinate-fk-readiness-20261127-runtime.json)
+`reports/bbsr-stage08-raw-coordinate-fk-readiness-20261127-runtime.json` (local-only evidence; retained outside public Git)
 and its Markdown summary. No database object or row was modified; no
 migration or import was rerun.
 
@@ -458,14 +458,14 @@ closeout; it does not authorize or execute a migration, import, DDL, or DML.
 
 Evidence checked:
 
-- [`../reports/bbsr-stage07-local-20261127-130601.json`](../reports/bbsr-stage07-local-20261127-130601.json)
-- [`../reports/bbsr-stage07-local-20261127-130601.md`](../reports/bbsr-stage07-local-20261127-130601.md)
-- [`../reports/bbsr-stage08-raw-coordinate-fk-readiness-20261127-local.json`](../reports/bbsr-stage08-raw-coordinate-fk-readiness-20261127-local.json)
-- [`../reports/bbsr-stage08-raw-coordinate-fk-readiness-20261127-local.md`](../reports/bbsr-stage08-raw-coordinate-fk-readiness-20261127-local.md)
-- [`../reports/bbsr-stage09-validation-20261127T125024Z.json`](../reports/bbsr-stage09-validation-20261127T125024Z.json)
-- [`../reports/bbsr-stage09-validation-20261127T125024Z.md`](../reports/bbsr-stage09-validation-20261127T125024Z.md)
-- [`../reports/bbsr-stage09-validation-20261127.json`](../reports/bbsr-stage09-validation-20261127.json)
-- [`../reports/bbsr-stage09-validation-20261127.md`](../reports/bbsr-stage09-validation-20261127.md) (cross-checked because the Stage 07/08 evidence embeds that path)
+- `reports/bbsr-stage07-local-20261127-130601.json` (local-only evidence; retained outside public Git)
+- `reports/bbsr-stage07-local-20261127-130601.md` (local-only evidence; retained outside public Git)
+- `reports/bbsr-stage08-raw-coordinate-fk-readiness-20261127-local.json` (local-only evidence; retained outside public Git)
+- `reports/bbsr-stage08-raw-coordinate-fk-readiness-20261127-local.md` (local-only evidence; retained outside public Git)
+- `reports/bbsr-stage09-validation-20261127T125024Z.json` (local-only evidence; retained outside public Git)
+- `reports/bbsr-stage09-validation-20261127T125024Z.md` (local-only evidence; retained outside public Git)
+- `reports/bbsr-stage09-validation-20261127.json` (local-only evidence; retained outside public Git)
+- `reports/bbsr-stage09-validation-20261127.md` (local-only evidence; retained outside public Git) (cross-checked because the Stage 07/08 evidence embeds that path)
 
 Stage 07 executed with exit code `0` and overall status `PASS`. Its mandatory
 failure list is empty and all 21 mandatory statuses pass. The approved source
@@ -543,9 +543,9 @@ powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File .\tools\
 
 It will create timestamped JSON and text evidence under `reports\`.
 The sandbox-only identity-gate evidence is preserved at
-[`../reports/bbsr-stage10-verification-20261201T123927Z.json`](../reports/bbsr-stage10-verification-20261201T123927Z.json)
+`reports/bbsr-stage10-verification-20261201T123927Z.json` (historical evidence unavailable; no substitute fabricated)
 and
-[`../reports/bbsr-stage10-verification-20261201T123927Z.txt`](../reports/bbsr-stage10-verification-20261201T123927Z.txt).
+`reports/bbsr-stage10-verification-20261201T123927Z.txt` (historical evidence unavailable; no substitute fabricated).
 Until that run succeeds, the remaining limitations are unchanged: historical
 RAW/ctl immutability is not proven by a present-day read-only check, and
 unrelated semantic mapping questions remain unresolved. The Stage 10 final

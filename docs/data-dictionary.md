@@ -1,5 +1,21 @@
 # Data dictionary
 
+## Parallel source-of-truth lanes — 2026-12-07
+
+The SQL Server and DuckDB artifacts are not duplicate claims about one
+completed migration. SQL Server preserves the recorded production RAW lineage
+and the validated typed BBSR/KBA stages. DuckDB remains the active local
+analytical/export store used to produce the current static dashboard inputs.
+Power BI has no populated semantic model in this repository, and no Tableau
+artifact is current. A typed observation is not automatically a dashboard KPI
+or a reporting fact: source grain, reference date, geography, suppression
+markers, exact text, and numeric sidecars remain explicit for each lane.
+
+The bounded typed evidence is 10,949 municipalities, 400 districts, and 856
+regional memberships for BBSR, plus 61,193 KBA observations and 917,895 KBA
+field occurrences. These counts do not establish a BBSR-to-KBA bridge,
+DuckDB-to-SQL Server KPI parity, or a completed Power BI model.
+
 ## Tracked BBSR reference (outside DuckDB)
 
 Batch 10 adds a separately versioned, source-derived CSV reference. The CSV
