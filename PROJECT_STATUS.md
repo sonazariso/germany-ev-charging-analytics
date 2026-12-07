@@ -2,6 +2,35 @@
 
 ## Current Batch
 
+## Batch 54 — BNetzA typed separation integration — 2026-12-07
+
+Result: `BNETZA_MAC_LOCAL_INTEGRATION_COMPLETE`.
+
+The verified V2 BNetzA handoff was integrated as 49 project payload files in
+two local commits. This includes the typed migration, validators, deployment
+helpers, regression tests, BNetzA documentation, final evidence, roadmap
+update, and the two recovered authoritative reports. The handoff README and
+`FILE_INVENTORY.tsv` remain outside the repository.
+
+The approved `docs/sqlserver-raw-ingestion.md` merge preserves all original
+Mac content and adds the verified BNetzA typed-separation documentation. KBA,
+BBSR, RAW-ingestion history, historical failed-deployment evidence, and the
+superseded offline-ready sections were retained. No unrelated pre-existing
+untracked path was overwritten or deleted. `CHANGELOG.md` and this status
+record were updated as the required batch documentation, and
+`docs/data-dictionary.md` now records the new SQL Server typed-object grains
+and lossless text-preservation rules. No KPI definition or approved decision
+changed.
+
+The payload inventory, migration and validator hashes, approved RAW-document
+hash, BNetzA implementation links, focused BNetzA tests, negative contract
+tests, and the available Python regression suite passed on Mac. Two
+PowerShell-dependent tests and one pre-existing suite skip were not executed
+on Mac; Windows-only checks remain unverified. Three pre-existing non-BNetzA
+documentation targets remain unresolved outside the handoff scope. No SQL
+Server connection, migration execution, database, Power BI, source workbook,
+remote, upload, or GitHub synchronization changed.
+
 ## Batch 53 — remove legacy presentation archive — 2026-12-01
 
 Result: `LEGACY_PRESENTATION_ARCHIVE_REMOVED; SHARED_DOCS_RECONCILED; VALIDATED`.

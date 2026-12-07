@@ -1,0 +1,122 @@
+{
+  "status": "BNETZA_TYPED_READY_FOR_APPROVED_DEPLOYMENT",
+  "audit": "BNETZA_DEPLOYMENT_RUNNER_REPAIR",
+  "generated_utc": "2026-12-07T14:42:59Z",
+  "database_connection_attempted": false,
+  "writes_attempted": false,
+  "writes_performed": false,
+  "migration_invoked": false,
+  "source_workbook_modified": false,
+  "root_causes": {
+    "readiness_output_parsing": {
+      "original_behavior": "The runner searched for (?im)FinalStatus\\s+PASS, but sqlcmd emitted data rows without column headers.",
+      "corrected_behavior": "The runner requires exactly one anchored BNETZA_READONLY_SOURCE_READINESS PASS row with the documented scope sentence, rejects conflicting or malformed readiness rows, and requires SQL exit code zero before migration.",
+      "confirmed_record": "BNETZA_READONLY_SOURCE_READINESS PASS No RAW, CTL, typed, workbook, dashboard, or export data were modified."
+    },
+    "json_serialization": {
+      "original_behavior": "Captured stdout/stderr from Get-Content -Raw retained a Windows PowerShell 5.1 PSObject wrapper that failed in nested ConvertTo-Json evidence serialization.",
+      "corrected_behavior": "Captured text is normalized through File.ReadAllText as plain System.String values; centralized reporting uses one serializer and a diagnostic fallback that preserves the original status and full evidence tree.",
+      "stdout_and_stderr_separate": true,
+      "original_failure_preserved": true
+    }
+  },
+  "offline_tests": {
+    "powershell_syntax": {
+      "status": "PASS",
+      "files": [
+        "tools/bnetza_runner_contract.ps1",
+        "tools/deploy_bnetza_typed_model.ps1",
+        "tools/test_bnetza_runner_contracts.ps1"
+      ],
+      "parser_errors": 0
+    },
+    "runner_contract_fixtures": {
+      "status": "PASS",
+      "test_count": 12,
+      "passed": 12,
+      "failed": 0,
+      "database_connection_attempted": false,
+      "writes_performed": false,
+      "migration_invoked": false,
+      "cases": [
+        "successful readiness fixture",
+        "captured readiness stdout fixture",
+        "missing PASS record",
+        "duplicate PASS records",
+        "explicit FAIL record",
+        "contradictory PASS and FAIL",
+        "nonzero SQL exit code",
+        "malformed stdout",
+        "unrelated PASS text",
+        "JSON serialization success",
+        "JSON serialization failure handling",
+        "failed readiness cannot invoke migration"
+      ]
+    },
+    "json_evidence_generation": {
+      "success_path_json_valid": true,
+      "failure_path_json_valid": true,
+      "serialization_fallback_json_valid": true,
+      "stdout_preserved": true,
+      "stderr_preserved": true,
+      "evidence_fields_preserved_in_fallback": true,
+      "original_failure_status_preserved": true,
+      "reporting_error_cannot_change_original_exit_code": true
+    },
+    "focused_bnetza_unittest": {
+      "status": "PASS",
+      "test_count": 12,
+      "passed": 12,
+      "failed": 0
+    },
+    "negative_contracts": {
+      "status": "PASS",
+      "test_count": 23,
+      "passed": 23,
+      "failed": 0,
+      "report": "reports/bnetza-negative-tests-runner-repair-20261207.json"
+    },
+    "focused_kba_unittest": {
+      "status": "PASS",
+      "test_count": 37,
+      "passed": 37,
+      "failed": 0
+    },
+    "complete_unittest": {
+      "status": "PASS",
+      "test_count": 235,
+      "passed": 235,
+      "failed": 0
+    },
+    "sql_parser": {
+      "status": "PASS_UNCHANGED_SQL_EVIDENCE",
+      "report": "reports/bnetza-sql-parser-20261207.json",
+      "parser": "TSql170Parser",
+      "parser_errors": 0,
+      "note": "The six BNetzA SQL files were byte-for-byte unchanged and retain the existing zero-error ScriptDom evidence; no SQL connection was used for this repair."
+    }
+  },
+  "sql_sha256_verified_unchanged": {
+    "sql/migrations/20261207_01_create_bnetza_typed_model.sql": "176a2e7009b2e9040afd6b17a0c77bfd4780a105f9567b41fb4cb9d353dc1fb2",
+    "sql/bnetza_validation/00_bnetza_source_readiness.sql": "89af05260b316a3082aeb5906d3e37eea3ebf9496b5c00c31a302bfea445afaa",
+    "sql/bnetza_validation/01_validate_bnetza_typed_model.sql": "d85b93bcfa065fbc4d0847b60e9905bdb8e70fbc6c374eaa673ff5f8fb859a97",
+    "sql/bnetza_validation/02_diagnose_bnetza_position_slot.sql": "c1a22c4fd398081a1a220ee8159415e059eb48027470bde4cb4db8f3221f12a3",
+    "sql/bnetza_validation/03_bnetza_raw_baseline.sql": "648107a438d80c933c4be7507171f68fa918d9ae664ba08db56ceb7558daa4d8",
+    "sql/bnetza_validation/04_verify_bnetza_rollback_state.sql": "4c1cd6d6f1e824200b2fa768e2cf09ebd9a480f01fb69a560d46c2a1e80cf16e"
+  },
+  "changed_files": [
+    "tools/deploy_bnetza_typed_model.ps1",
+    "tools/bnetza_runner_contract.ps1",
+    "tools/test_bnetza_runner_contracts.ps1",
+    "tests/test_bnetza_typed_separation_static.py",
+    "docs/bnetza-typed-model-separation.md",
+    "docs/sqlserver-raw-ingestion.md",
+    "docs/project-roadmap.md"
+  ],
+  "remaining_deployment_blockers": [
+    "Live execution remains pending the approved ws2025\\saeed identity.",
+    "The migration and independent post-commit validator were not run in this repair.",
+    "No deployment-completion claim is made."
+  ],
+  "required_operator_command": ".\\tools\\deploy_bnetza_typed_model.ps1"
+}

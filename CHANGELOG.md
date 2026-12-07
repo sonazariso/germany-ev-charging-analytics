@@ -2,6 +2,26 @@
 
 This changelog records project milestones and local repository changes. Historical Batch 01–03 entries describe work evidenced by local reports; they do not imply historical Git commits or inferred dates.
 
+## 2026-12-07 — Batch 54 BNetzA typed separation integration
+
+- Integrated the verified V2 BNetzA handoff as 49 project payload files,
+  including the typed migration, validators, deployment helpers, regression
+  tests, documentation, roadmap update, final evidence, and two recovered
+  reports. The handoff README and inventory remain outside the repository.
+- Applied the approved `docs/sqlserver-raw-ingestion.md` reconciliation and
+  preserved its original Mac content, KBA/BBSR documentation, historical
+  deployment evidence, and superseded offline-ready documentation.
+- Updated `docs/data-dictionary.md` with the SQL Server typed-object grains and
+  lossless text-preservation rules; no KPI definition or approved decision
+  changed.
+- Focused BNetzA tests, negative contract tests, the available Python
+  regression suite, payload hash checks, and BNetzA documentation-link checks
+  passed on Mac. Windows/PowerShell-only checks were not claimed as executed;
+  three pre-existing non-BNetzA documentation targets remain outside this
+  handoff scope.
+- No SQL Server connection, migration execution, database, Power BI, source
+  workbook, remote, upload, or GitHub synchronization changed.
+
 ## 2026-12-01 — Batch 53 legacy presentation archive removal
 
 - Removed 17 tracked legacy presentation-authoring and diagnostic documents,

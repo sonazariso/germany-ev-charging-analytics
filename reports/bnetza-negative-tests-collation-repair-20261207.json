@@ -1,0 +1,150 @@
+{
+  "database_connection_attempted": false,
+  "generated_utc": "2026-12-07T15:42:25.708260Z",
+  "results": [
+    {
+      "expected": "REJECTED",
+      "name": "wrong_login",
+      "observed": "REJECTED",
+      "success": true
+    },
+    {
+      "expected": "REJECTED",
+      "name": "wrong_database",
+      "observed": "REJECTED",
+      "success": true
+    },
+    {
+      "expected": "REJECTED",
+      "name": "wrong_server",
+      "observed": "REJECTED",
+      "success": true
+    },
+    {
+      "expected": "REJECTED",
+      "name": "wrong_source_hash",
+      "observed": "REJECTED",
+      "success": true
+    },
+    {
+      "expected": "REJECTED",
+      "name": "changed_header_position",
+      "observed": "REJECTED",
+      "success": true
+    },
+    {
+      "expected": "REJECTED",
+      "name": "changed_grouped_header_position",
+      "observed": "REJECTED",
+      "success": true
+    },
+    {
+      "expected": "REJECTED",
+      "name": "omitted_field",
+      "observed": "REJECTED",
+      "success": true
+    },
+    {
+      "expected": "REJECTED",
+      "name": "one_byte_mismatch",
+      "observed": "REJECTED",
+      "success": true
+    },
+    {
+      "expected": "REJECTED",
+      "name": "null_vs_empty_text",
+      "observed": "REJECTED",
+      "success": true
+    },
+    {
+      "expected": "REJECTED",
+      "name": "trimmed_value",
+      "observed": "REJECTED",
+      "success": true
+    },
+    {
+      "expected": "REJECTED",
+      "name": "changed_decimal_comma",
+      "observed": "REJECTED",
+      "success": true
+    },
+    {
+      "expected": "REJECTED",
+      "name": "split_multi_value_power_text",
+      "observed": "REJECTED",
+      "success": true
+    },
+    {
+      "expected": "REJECTED",
+      "name": "odd_unicode_value",
+      "observed": "REJECTED",
+      "success": true
+    },
+    {
+      "expected": "REJECTED",
+      "name": "missing_slot",
+      "observed": "REJECTED",
+      "success": true
+    },
+    {
+      "expected": "REJECTED",
+      "name": "multiple_slot",
+      "observed": "REJECTED",
+      "success": true
+    },
+    {
+      "expected": "REJECTED",
+      "name": "orphan_parent",
+      "observed": "REJECTED",
+      "success": true
+    },
+    {
+      "expected": "REJECTED",
+      "name": "duplicate_coordinate",
+      "observed": "REJECTED",
+      "success": true
+    },
+    {
+      "expected": "REJECTED",
+      "name": "incomplete_source_data_coverage",
+      "observed": "REJECTED",
+      "success": true
+    },
+    {
+      "expected": "REJECTED",
+      "name": "extra_non_data_promotion",
+      "observed": "REJECTED",
+      "success": true
+    },
+    {
+      "expected": "REJECTED",
+      "name": "precision_changing_cast",
+      "observed": "REJECTED",
+      "success": true
+    },
+    {
+      "expected": "REJECTED",
+      "name": "wrong_source_version",
+      "observed": "REJECTED",
+      "success": true
+    },
+    {
+      "expected": "REJECTED",
+      "name": "missing_or_disabled_fk",
+      "observed": "REJECTED",
+      "success": true
+    },
+    {
+      "expected": "REJECTED",
+      "name": "induced_transactional_rollback_not_proven",
+      "observed": "REJECTED",
+      "success": true
+    }
+  ],
+  "status": "PASS",
+  "success_count": 23,
+  "success_exit_code": 0,
+  "test_count": 23,
+  "test_suite": "BNETZA_LOSSLESS_TYPED_SEPARATION_NEGATIVE_CONTRACTS",
+  "writes_performed": false
+}
