@@ -1,5 +1,21 @@
 # Data dictionary
 
+## Parallel source-of-truth lanes — 2026-12-07
+
+The SQL Server and DuckDB artifacts are not duplicate claims about one
+completed migration. SQL Server preserves the recorded production RAW lineage
+and the validated typed BBSR/KBA stages. DuckDB remains the active local
+analytical/export store used to produce the current static dashboard inputs.
+Power BI has no populated semantic model in this repository, and no Tableau
+artifact is current. A typed observation is not automatically a dashboard KPI
+or a reporting fact: source grain, reference date, geography, suppression
+markers, exact text, and numeric sidecars remain explicit for each lane.
+
+The bounded typed evidence is 10,949 municipalities, 400 districts, and 856
+regional memberships for BBSR, plus 61,193 KBA observations and 917,895 KBA
+field occurrences. These counts do not establish a BBSR-to-KBA bridge,
+DuckDB-to-SQL Server KPI parity, or a completed Power BI model.
+
 ## Tracked BBSR reference (outside DuckDB)
 
 Batch 10 adds a separately versioned, source-derived CSV reference. The CSV
@@ -103,6 +119,29 @@ The current local database is data/analytics/ev_charging.duckdb. It contains fou
 | analytics | charging_by_bbsr_type_2025 | view | 5 settlement/reporting groups |
 
 All columns are nullable according to the current DuckDB information schema. Nullability in this document therefore describes the database definition; the quality section reports observed null or exception counts.
+
+## SQL Server BNetzA typed separation (Batch 54)
+
+The verified BNetzA SQL Server migration adds a lossless typed separation while
+leaving existing `raw.*`, `ctl.*`, BBSR, KBA, and dashboard/export objects
+unchanged. The source-coordinate grain is authoritative:
+`(SourceFileId, SourceWorksheetId, SourceRowNumber)`. The Mac integration
+contains the definitions and handoff evidence; no SQL Server connection or
+migration execution was performed on Mac.
+
+| Object | Grain | Important fields and rules |
+|---|---|---|
+| `dbo.BnetzaEquipmentObservation` | One row per approved RAW `Data` source coordinate | Source version, worksheet, row number, source identifier, source-row SHA-256, six-byte presence mask, original control reference date, and the 23 lossless equipment-position text values (`col_a`–`col_w`) |
+| `dbo.BnetzaPointSlotOccurrence` | Six fixed slot rows per equipment source coordinate | Four lossless source texts for each slot (`col_x`–`col_au`), source-position ordinals 24–47, and the same lineage metadata; empty slots are retained |
+| `dbo.vBnetzaPopulatedPointSlot` | Read-only classification of a point-slot occurrence | Includes a slot when any of its four texts is non-empty after trimming for classification only; stored source values are unchanged |
+
+The migration and complete 47-position mapping are documented in
+[`sql/migrations/20261207_01_create_bnetza_typed_model.sql`](../sql/migrations/20261207_01_create_bnetza_typed_model.sql)
+and [`docs/bnetza-typed-model-separation.md`](bnetza-typed-model-separation.md).
+The typed model keeps original text authoritative: it does not add numeric,
+date, geolocation, connector, or other parsed sidecars. Equipment records,
+point-slot occurrences, connector values, and physical charging equipment
+remain distinct concepts.
 
 ## Raw schemas
 
@@ -382,7 +421,7 @@ assessment is:
 
 | Output | Grain | Rule |
 |---|---|---|
-| `reports/batch18_kpi_readiness_register.csv` | One row per stable KPI/candidate ID | 59 rows; 19 fields; canonical publication status, exact formula, numerator/denominator, source scope, grain, dates and presentation treatment. |
+| `reports/batch18_kpi_readiness_register.csv` | One row per stable KPI/candidate ID | 59 rows; 19 fields; canonical publication status, exact formula, numerator/denominator, source scope, grain, dates and historical presentation treatment. |
 | `reports/batch14_bbsr_district_metrics.csv` | One historical BBSR target unit | 400 rows; charging-only; BNetzA `2026-09-30` applied to BBSR stand `2025-12-31`. |
 | `reports/batch14_bbsr_type_metrics.csv` | One historical BBSR type | Four rows; category totals and within-category declared-power shares. |
 | `reports/batch16_state_comparison.csv` | One federal state | 16 state rows; KBA `2026-07-01` and BNetzA `2026-09-30` carried together. |
@@ -397,9 +436,9 @@ component count/name and both source dates and contain no KBA vehicle measure.
 The repeated infrastructure values in the existing combined KBA view must not
 be summed across its three KBA dates.
 
-## Batch 19 presentation export schemas
+## Batch 19 dashboard export schemas
 
-Batch 19 writes the machine-readable extracts described in
+Batch 19 writes the machine-readable dashboard extracts described in the
 [`reports/batch19_dashboard_data_validation.md`](../reports/batch19_dashboard_data_validation.md).
 The CSVs are outputs, not new DuckDB relations. They retain explicit dates and
 grains:
@@ -423,3 +462,133 @@ state rows, and keep PHEV as nested `darunter Plug-in` detail. The BBSR exports
 include historical BBSR identifiers, source-component provenance and both
 geographic/infrastructure dates; they contain no KBA vehicle fields. Blank
 cells are NULLs, not zeros.
+
+## Current web dashboard artifact
+
+`web/public/data/dashboard.json` is a deterministic presentation artifact
+generated from the ten dashboard CSV inputs. It is not a new DuckDB object,
+source dataset, or independent KPI calculation layer. The browser loads its
+arrays and derives the Report 04 status-only shares and percentage-point
+difference in memory:
+
+| JSON member | Grain / role | Current report use |
+|---|---|---|
+| `national`, `powerBands`, `equipmentStatus`, `history` | Germany snapshot, power-band/status categories, and national stock-date rows | National Summary |
+| `stateCharging` | One named federal state × BNetzA `2026-09-30` snapshot | Geographic View and Fleet & Charging Regional Distribution |
+| `stateComparison` | One named federal state with KBA `2026-07-01` and BNetzA `2026-09-30` fields | Geographic View and Fleet & Charging Regional Distribution |
+| `districts` | One historical BBSR target unit paired with BNetzA charging metrics | District drill-down inside Geographic View |
+| `urbanRural` | Four BBSR historical types paired with BNetzA charging metrics | Urban vs. Rural Charging Infrastructure |
+| `evAdoption` | One named federal state × KBA reference date; 16 states × 3 dates with prepared interval and cumulative fields | Regional EV Adoption Dynamics |
+| `operators` | One screened raw-operator bucket × named federal state × BNetzA snapshot date; aggregate counts only | Charging Operator Landscape |
+| `meta` | Source hashes, dates, validation totals, map provenance, and quality checks | All six reports and the unnumbered quality section |
+| `meta.quality` | Aggregate reconciliation, crosswalk, date, identifier and exception counts | Data Quality & Methodology |
+
+The `districts` member reuses the validated 400-row
+`bbsr_district_charging_2025_geography.csv` export. Its aggregate-safe fields
+retain the historical BBSR stand `2025-12-31`, BNetzA snapshot date
+`2026-09-30`, source-component count, boundary status, equipment count, point
+counts, and maximum-per-point power measures. Source component names, raw
+records, file paths and Public Key values are not exposed in the browser
+artifact. District rows never contain KBA vehicle stock or a district BEV
+ratio.
+
+## Report 07 operator contract
+
+The `operators` member is prepared from
+`operator_charging_2026_09_30.csv` at the exact trimmed raw `Betreiber` label ×
+state × date grain. The public artifact distinguishes `PUBLISHED_LABEL` from
+`WITHHELD_INDIVIDUAL_LABELS`; the latter always uses the fixed label
+`Withheld individual operators`. The member contains only
+`operatorLabel`, `operatorPrivacyStatus`, `bnetzaReferenceDate`, `stateName`,
+`equipmentCount`, `chargingPointCount`, `normalChargingPointCount`, and
+`fastChargingPointCount`. It contains no row-level source identifiers or
+personal operator names. Raw labels are not unique legal entities, and similar
+names are not merged.
+
+The preparation contract reconciles the operator rows to the national and
+state charging contracts before writing JSON: 117,662 equipment rows, 211,253
+point slots, 156,155 normal points and 55,098 fast points. Operator
+concentration is calculated only against the published BNetzA register
+denominators, never as total German market share.
+
+`meta.quality` records the already validated quality evidence used by the
+unnumbered page: 117,670 populated BNetzA rows, 117,662 normalized equipment
+rows, 211,253 point slots, 401 mapped source geographies, 400 KBA codes, 24
+provisional mappings, 1,200 KBA code/date rows, one coordinate exception, and
+the shared Trier handling. These values document the current snapshot; they do
+not claim complete public-charger coverage.
+
+Report 04 sums only the 16 named state rows, keeps `Deutschland`/`Sonstige`
+outside that scope, labels BEVs per point `CONTEXT_ONLY`, and derives BEV share,
+charging-point share, and their percentage-point difference in the browser
+without writing back to the artifact or analytical database. The former Batch
+27 target/additional-point simulator is superseded and is retained only in the
+historical validation record.
+
+## Report 05 regional EV adoption contract
+
+The `evAdoption` member is prepared from the validated
+`kba_state_ev_stock_2026.csv` export and the official national rows in
+`kba_national_stock_history.csv`. It contains exactly 16 named federal states
+at each of the KBA reference dates `2026-01-01`, `2026-04-01`, and
+`2026-07-01`. `Deutschland` and `Sonstige` are not state rows and remain
+outside the state array; official Germany is retained in `history` for a
+separate reconciliation display.
+
+| Field family | Definition | Null / scope rule |
+|---|---|---|
+| Passenger-car, BEV and PHEV stock | KBA registered passenger-car stock, `Elektro`, and `darunter Plug-in` values | Stock is not registrations or sales; one row per state/date |
+| Combined plug-in stock | `BEV stock + PHEV stock` | Derived only when both source values are present |
+| BEV/PHEV change from previous | Current stock minus the immediately previous KBA snapshot | January has no previous interval and remains null |
+| BEV/PHEV growth from previous | `100 × change / previous stock` | Null when the earlier stock is zero or missing |
+| BEV penetration | `100 × BEV stock / passenger-car stock` | Passenger-car stock is the denominator; null when zero/missing |
+| BEV penetration change | Current penetration minus previous penetration | Percentage points; null for January or missing values |
+| Change from January | Current stock minus January stock | Cumulative January baseline; January is zero |
+| Growth from January | `100 × change from January / January stock` | Null when the January baseline is zero/missing |
+| State contribution | `100 × state BEV change / total 16-state BEV change` | Interval or January-to-July denominator; null when total change is zero/missing |
+
+The preparation step validates the exact 16-state totals against the KBA
+state-level `Deutschland`/`Sonstige` distinction and checks official Germany
+history separately. The browser does not infer metrics from geometry, join
+charging infrastructure, call stock changes registrations, or make demand,
+adequacy, shortage, surplus, utilization, or causal claims. No DuckDB object or
+new dashboard CSV schema was added for this contract.
+
+## Historical Batch 20 semantic fact and dimension contracts
+
+Batch 20 adds no DuckDB schema. It documents logical historical facts and
+dimensions over the existing exports. The current fact grains are Germany ×
+BNetzA snapshot, state × BNetzA snapshot, historical BBSR target × BNetzA
+snapshot × BBSR vintage, BBSR type × the same date roles, KBA state or
+registration region × KBA date, national stock date, fixed state comparison,
+and fixed temporal sensitivity context.
+
+Actual source keys remain the current fields: `state_name`,
+`historical_bbsr_administrative_district_code`,
+`bbsr_settlement_type_code`, `kba_registration_region_code`,
+`kba_reference_date`, `stock_date`, and `bnetza_reference_date`. Candidate
+surrogate keys are explicitly conceptual and have not been added to DuckDB or
+the CSV exports. `core.charging_equipment` and `core.charging_point` remain
+separate; equipment nominal power must be aggregated before any point-level
+relationship.
+
+See the [KPI catalog](kpi-catalog.md) and [data sources](data-sources.md) for
+actual DuckDB types, attributes, vintage semantics, null rules, related facts,
+cardinality, filter behavior, expected unmatched records and prohibited paths.
+
+## Batch 21 dashboard presentation contracts
+
+Batch 21 adds two derived CSV contracts under
+`data/exports/dashboard/preparation/`. They are presentation shapes, not DuckDB
+tables and not replacements for the Batch 19 exports.
+
+| File | Grain / key | Fields and units | Derivation |
+|---|---|---|---|
+| `power_band_distribution_2026_09_30.csv` | one row per mutually exclusive power band; `power_band_order` | `power_band`, `bnetza_reference_date`, `charging_point_count` (point slots), `charging_point_share_pct` (percentage points) | normal = normal; fast <150 = fast - >=150; high power <350 = >=150 - >=350; ultra-fast = >=350 |
+| `equipment_status_breakdown_2026_09_30.csv` | one row per published equipment status; `status_order` | `equipment_status`, `bnetza_reference_date`, `equipment_count` (equipment records), `equipment_share_pct` (percentage points) | read-only `COUNT(*)` grouped by `core.charging_equipment.status` |
+
+The four power bands total exactly 211,253 and do not treat nested threshold
+counts as independent categories. The status file contains `In Betrieb`
+117,642 and `In Wartung` 20. The script and measured validation are in
+[`scripts/21_prepare_dashboard_overview.py`](../scripts/21_prepare_dashboard_overview.py)
+and [`reports/batch21_dashboard_overview_validation.md`](../reports/batch21_dashboard_overview_validation.md).

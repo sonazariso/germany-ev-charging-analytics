@@ -1,0 +1,21 @@
+{
+  "status": "PENDING_APPROVED_LIVE_READONLY_BASELINE",
+  "generated_utc": "2026-12-07T10:53:54.8384375Z",
+  "database_connection_attempted": false,
+  "writes_performed": false,
+  "raw_baseline_collected": false,
+  "control_baseline_collected": false,
+  "reason": "The baseline SQL is prepared but live read-only execution is restricted to ws2025\\saeed.",
+  "approved_identity": "ws2025\\saeed",
+  "actual_identity": "ws2025\\CodexSandboxOffline",
+  "server": "lpc:.\\SQLEXPRESS",
+  "database": "GermanyEVCharging",
+  "baseline_sql": "sql/bnetza_validation/03_bnetza_raw_baseline.sql",
+  "source_audit_reference": "reports/bnetza-source-audit-20261207.json",
+  "expected_raw_rows": 117673,
+  "expected_data_rows": 117662,
+  "expected_populated_cells_entire_retained_worksheet": 2797764,
+  "expected_total_six_slot_occurrences": 705972,
+  "expected_populated_point_slots": 211253,
+  "required_operator_command": ".\\tools\\deploy_bnetza_typed_model.ps1"
+}

@@ -1,14 +1,14 @@
-# Batch 21 — dashboard overview validation
+# Batch 21 — dashboard presentation validation
 
 **Status: DATA_PREPARATION_PASS**
 
-This report records the deterministic data preparation for the approved two-page dashboard overview. It does not claim that a report runtime or publication was created.
+This report records the deterministic presentation preparation for the approved two-page web dashboard. It does not connect to DuckDB at browser runtime and does not create a workbook artifact.
 
 ## Scope and implementation capability
 
 - Approved pages: `01 — National Summary` and `02 — Geographic View`.
-- Report rendering, browser screenshots and remote publication are outside this deterministic data-preparation step.
-- The validated outputs remain CSV contracts for the static web dashboard; no proprietary report container or remote upload was created.
+- The active presentation product is the React/TypeScript/Vite/ECharts dashboard; native workbook authoring is not part of the current stack.
+- No workbook, extract, remote, upload or publication was created.
 
 ## Inputs and immutability
 
@@ -58,7 +58,7 @@ All requested national infrastructure measures matched: 117,662 equipment; 211,2
 
 The state comparison remains a fixed, pre-combined 16-state fact at KBA 2026-07-01 versus BNetzA 2026-09-30. No state charging row was joined to multiple KBA dates. `Deutschland` and `Sonstige` remain outside the 16-state geographic view.
 
-## Derived dashboard contracts
+## Derived presentation contracts
 
 ### Mutually exclusive charging-power bands
 
@@ -78,7 +78,7 @@ The four bands total exactly 211,253 points. The derived rows use the national e
 | 1 | In Betrieb | 117,642 | 99.9830021587% |
 | 2 | In Wartung | 20 | 0.0169978413% |
 
-The small `In Wartung` category remains visible as a labelled row; any dashboard bar axis must start at zero and must not use a truncated axis or broken scale.
+The small `In Wartung` category remains visible as a labelled row; the web chart axis must start at zero and must not use a truncated axis or broken scale.
 
 ## Derived output hashes
 
@@ -89,5 +89,5 @@ The small `In Wartung` category remains visible as a labelled row; any dashboard
 
 ## Remaining verification
 
-- Browser rendering, visual clipping checks and any external publication require a separate validation step.
+- Browser visual QA, exact-size captures and GitHub Pages artifact verification remain release gates.
 - No external publication was attempted or authorized.

@@ -1,0 +1,4 @@
+Changed database context to 'GermanyEVCharging'.
+KBA_TYPED_DEPLOYMENT ROLLEDBACK 51220 KBA numeric sidecar conversion is missing, invalid, or precision-changing.
+Msg 51220, Level 16, State 1, Server ws2025\SQLEXPRESS, Line 733
+KBA numeric sidecar conversion is missing, invalid, or precision-changing.

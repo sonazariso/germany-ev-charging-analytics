@@ -56,6 +56,14 @@ The manifest points to the [GovData dataset page](https://www.govdata.de/suche/d
 
 The remaining worksheets, including title, imprint, contents, alternate vehicle categories, and footnotes, are retained in raw.kba_rows even when they are not currently normalized into a core table.
 
+Report 05 uses the three FZ 27.2 state snapshots dated `2026-01-01`,
+`2026-04-01`, and `2026-07-01` through the validated
+`kba_state_ev_stock_2026.csv` export. It uses exactly the 16 named federal
+states for the regional scope. The official `Deutschland` value and the
+`Sonstige` residual are retained separately for reconciliation; neither is
+distributed to a named state. The page uses registered stock measures only and
+does not interpret changes as registrations, sales, demand, or causality.
+
 ## Geography and granularity
 
 BNetzA supplies state and district names as part of each equipment record. KBA FZ 27.15 supplies KBA district codes and names. The current crosswalk retains 401 BNetzA state/district combinations and maps them to 400 distinct KBA codes. Trier city and Trier-Saarburg intentionally share code 07211 at the KBA registration-region level.
@@ -82,7 +90,7 @@ The download script validates the XLSX container and writes the hash inventory. 
 
 ## Licensing and publication considerations
 
-The source licenses and required attributions are metadata in the local manifest, not a blanket permission to publish every source-derived export. Before GitHub or presentation publication:
+The source licenses and required attributions are metadata in the local manifest, not a blanket permission to publish every source-derived export. Before any external publication:
 
 - Preserve the required BNetzA and KBA attribution.
 - Preserve the BBSR attribution and identify the tracked CSV as a changed/derived reference under Datenlizenz Deutschland – Namensnennung – Version 2.0.
@@ -256,7 +264,7 @@ The source roles are now fixed for publication planning:
   a retrospective survivor sensitivity only. They do not create historical
   infrastructure snapshots.
 
-The detailed readiness matrix and source-date/join rules are in
+The detailed readiness matrix and source-date/join rules are in the historical
 [`reports/batch18_kpi_readiness_register.csv`](../reports/batch18_kpi_readiness_register.csv).
 The historical-panel decision is in
 [`reports/batch18_historical_data_feasibility.md`](../reports/batch18_historical_data_feasibility.md).
@@ -285,5 +293,5 @@ new data files are deterministic presentation contracts: four mutually
 exclusive power bands derived from the national BNetzA counts, and a two-row
 equipment-status breakdown read from `core.charging_equipment.status` with a
 read-only DuckDB query. Both retain the BNetzA reference date and are
-documented in [`docs/web-dashboard-design.md`](web-dashboard-design.md)
+documented in the [web dashboard design](web-dashboard-design.md)
 and [`reports/batch21_dashboard_overview_validation.md`](../reports/batch21_dashboard_overview_validation.md).

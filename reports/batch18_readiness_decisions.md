@@ -170,7 +170,7 @@ ownership composition as supporting context, and (6) temporal sensitivity as
 a methods page. Defer genuine historical evolution.
 
 **Evidence:** The candidate-by-candidate assessment is in
-[Batch 18 KPI readiness register](batch18_kpi_readiness_register.csv).
+[Batch 18 KPI readiness register](../reports/batch18_kpi_readiness_register.csv).
 
 ### D12 — Next implementation boundary
 

@@ -1,5 +1,37 @@
 # Reproducibility
 
+## Superseding repository reconciliation — 2026-12-07
+
+Reproducibility has two verified data paths with different responsibilities.
+Recorded SQL Server evidence covers production RAW and the bounded lossless
+BBSR/KBA typed stages; the existing DuckDB-to-CSV/JSON path remains the
+reproducible source for the current static web dashboard. The Power BI PBIP is
+only a skeleton and is not a reproducible report runtime. No SQL migration,
+database write, source re-import, or Power BI fabrication is part of this
+reconciliation.
+
+The recovered BBSR migration, RAW extension, read-only Stage 01–06 validators,
+and source-audit/runner files are authentic byte-matched copies from the
+available Windows project workspace. Historical reports that remain outside
+the public tree are marked as local-only or unavailable in the affected
+documents rather than replaced with fabricated evidence. See
+[`docs/repository-reconciliation-audit-20261207.md`](repository-reconciliation-audit-20261207.md)
+for the exact inventory and branch status.
+
+## Batch 42 public release boundary — 2026-11-05
+
+The verified public repository is a sanitized dashboard snapshot containing
+React/TypeScript source and derived extracts. It is intentionally not the
+complete private upstream ingestion/DuckDB pipeline. Public reproducibility
+therefore covers the checked-in extract-to-runtime preparation and static build
+contract, while raw workbooks, database objects, internal reports, and the
+private Persian reference remain outside the public repository.
+
+The public README documents the local `npm ci`, `npm run check`, and
+Pages-base build commands. The release baseline remains the independent
+zero-parent commit `a04ce063b305e60d4b304efb02dc7fdaa7c84eb9`; a later local
+documentation follow-up must be pushed explicitly.
+
 ## Environment
 
 The current verified local environment is:
@@ -64,6 +96,71 @@ The existing build script uses the four verified primary BNetzA/KBA source profi
 This command is a read-write rebuild workflow. It is not part of normal read-only analysis and must not be run during a review unless a database rebuild is explicitly approved. The current database was not rebuilt in Batch 04.
 
 The current database contains raw, core, reference, and analytics objects described in [the data dictionary](data-dictionary.md). The original source files and local DuckDB file remain outside the Git baseline.
+
+## Current web-only presentation pipeline
+
+The supported presentation path is Python/DuckDB → validated dashboard CSV
+exports → deterministic JSON → React/TypeScript/Vite/ECharts → a manually
+dispatched GitHub Pages artifact. The browser never queries DuckDB or a live
+backend. The active export directory is `data/exports/dashboard/`; its files
+were migrated from the historical export path in Batch 25 with
+byte-identical SHA-256 values.
+
+The active reports are `/#national` (BNetzA national counts, power bands,
+equipment status, and KBA national history), `/#geographic` (16-state BNetzA/
+KBA comparison and local map), `/#urban-rural` (four historical BBSR
+charging-only types), and `/#fleet-charging` (16-state observed BEV/point
+distribution with a share-difference chart and context-ratio toggle). Their
+exact input files, KPI definitions, and limitations are in the [web dashboard
+user guide](web-user-guide.md). The first public Pages release is recorded at
+`https://sonazariso.github.io/germany-ev-charging-dashboard/`; the owner
+confirmed that all four routes opened on Mac and iPhone. This is not a claim of
+independent device testing in this documentation pass.
+
+Batch 28 audited the Pages workflow and removed its obsolete hero-file guard
+locally. The required web validation commands remain exactly:
+
+~~~bash
+cd web
+npm ci
+npm audit --json
+npm run check
+npm run build
+~~~
+
+Node.js `22.23.4` and npm `10.9.9` were available at `/usr/local/bin` for the
+recovery pass. In a disposable clean clone of the local Batch 27 commit,
+`npm ci`, `npm run check`, the root build, and the Pages-base build all passed.
+Batch 29 updated the development-only Vite dependency from `7.1.7` to `7.3.7`
+and its required locked `esbuild` dependency from `0.25.12` to `0.28.2`.
+`npm audit --json` and `npm audit --omit=dev --json` now complete with one
+unresolved moderate direct production advisory for `echarts@5.6.0`
+([GHSA-fgmj-fm8m-jvvx](https://github.com/advisories/GHSA-fgmj-fm8m-jvvx)).
+The patched `echarts@6.1.0` is a major release with compatibility implications,
+so it was not applied without owner approval. `npm audit fix --force` was not
+run. Exact versions and the full audit record are in the
+[dependency inventory](dependency-inventory.md) and [Batch 29 report](../reports/batch29_dependency_security_validation.md).
+
+The root and Pages-base production previews returned HTTP 200 for all four hash
+URLs and for `dashboard.json`, the 16-state GeoJSON, favicon, and icon assets.
+The clean clone had no tracked changes after preparation and build; the audit
+JSON was an explicitly captured review output and is not part of the project
+artifact.
+
+From the repository root, the two read-only export validators are:
+
+~~~bash
+.venv/bin/python scripts/19_prepare_dashboard_data.py
+.venv/bin/python scripts/21_prepare_dashboard_overview.py
+~~~
+
+The first command opens DuckDB with `read_only=True`, validates the approved
+source fingerprints and writes the neutral dashboard CSV contracts plus
+`data/exports/dashboard/export_manifest.json`. The second derives the two
+presentation contracts under `data/exports/dashboard/preparation/`. Both keep
+the historical Batch 19 export identifier for lineage, do not change
+DuckDB/raw/reference inputs, and write current neutral
+validation reports.
 
 ## Validation
 
@@ -354,12 +451,12 @@ July KBA registration regions. The database hash remained
 The deterministic readiness artifacts are
 `reports/batch18_analytics_readiness_review.md`,
 `reports/batch18_kpi_readiness_register.csv`,
-`reports/batch18_historical_data_feasibility.md` and
-`reports/batch18_readiness_decisions.md`. No presentation asset, extract, SQL
+`reports/batch18_historical_data_feasibility.md`,
+`reports/batch18_readiness_decisions.md`. No presentation artifact or extract, SQL
 object, source workbook, reference crosswalk or private file is generated by
 this batch.
 
-## Batch 19 dashboard export preparation
+## Historical Batch 19 export preparation
 
 From the repository root, run:
 
@@ -374,7 +471,7 @@ input fingerprints, and writes only the following controlled artifacts:
 - Nine UTF-8/LF CSVs under `data/exports/dashboard/`.
 - `data/exports/dashboard/export_manifest.json` with source/object identifiers,
   row/column counts and SHA-256 checksums.
-- `reports/batch19_dashboard_data_validation.md` with the maintained contract and measured results.
+- `reports/batch19_dashboard_data_validation.md` with current neutral-path results.
 
 The current successful run measured a database SHA-256 of
 `5d2dc0b3c5800499bf3d2e41fd82a899315bcb713c267572ade7dc1b4c6a66d3` before and
@@ -384,12 +481,12 @@ BBSR districts, 4 BBSR types, 48 KBA state/date rows, 1,200 KBA
 registration-region/date rows, 16 state comparison rows, 16 temporal rows and
 33 national-history rows.
 
-The exports are not proprietary report containers or uncontrolled extracts. Keep national,
+The exports are not workbooks or proprietary extracts. Keep national,
 state, KBA registration-region and historical BBSR sources separate unless the
 relationships in the Batch 19 contract are selected deliberately. No remote,
 upload or publication is part of this workflow.
 
-## Batch 21 dashboard overview preparation
+## Historical Batch 21 presentation preparation
 
 Run from the repository root:
 
@@ -412,20 +509,18 @@ The first derived file contains four mutually exclusive bands totalling
 The validation report records the nine unchanged Batch 19 hashes, the 12
 manifest-listed fingerprints, the unchanged DuckDB SHA-256
 `5d2dc0b3c5800499bf3d2e41fd82a899315bcb713c267572ade7dc1b4c6a66d3`, and the
-fact that no report runtime or screenshot exists yet. Browser rendering remains a
-manual step in
-[`docs/web-dashboard-design.md`](web-dashboard-design.md).
+fact that no workbook or screenshot is part of the current web-only product.
 
 ## Batch 23 local web dashboard
 
-The web dashboard is a static reporting layer over the validated Batch 19
+The web dashboard is a static presentation layer over the validated Batch 19
 and Batch 21 CSV contracts. It does not rebuild DuckDB and does not require a
 database connection at runtime. Use Node.js 22 or a compatible current LTS
 runtime from the `web/` directory:
 
 ~~~bash
 cd web
-npm install
+npm ci
 npm run check
 npm run build
 # Choose one local server:
@@ -442,8 +537,35 @@ four mutually exclusive power bands; then writes the deterministic
 `web/public/data/dashboard.json` artifact. It records source checksums, roles,
 dates and map provenance in that artifact.
 
-The browser routes are `/#national` and `/#geographic`. The map uses the
+The browser routes are `/#national`, `/#geographic`, `/#urban-rural` and
+`/#fleet-charging`. The map uses the
 versioned local asset `web/public/data/germany-states.geo.json`; its source and
 license metadata are in `web/public/data/geo-attribution.md`. `web/node_modules`
 and `web/dist` are ignored. The dashboard preparation script does not write
-DuckDB, raw workbooks, reference data, Batch 19 exports or uncontrolled dashboard artifacts.
+DuckDB, raw workbooks, reference data, Batch 19 exports, or historical presentation artifacts.
+
+### Batch 24.1 interaction verification
+
+The Batch 24.1 presentation-only polish was verified against the same
+deterministic artifact. `npm run check` and `npm run build` passed; local Chrome
+QA used 100% display interaction checks plus exact `1440x900` and `1920x1080`
+captures at device scale factor 1 for both hash routes. The checks covered
+tooltip hover/click display, hash navigation, mouse and keyboard focus, state
+selection/clearing, sorting, native table scrolling and all 16 state rows.
+No source, reference, export, DuckDB or KPI-definition file is written by
+these UI changes.
+
+### Batch 24 Pages-path rehearsal
+
+The publication-prep pass also ran `npm ci`, a root-base production build and
+`VITE_BASE_PATH=/germany-ev-charging-analytics/ npm run build`. The generated
+HTML used base-prefixed script, stylesheet and icon URLs, and the generated
+site contained the dashboard JSON, 16-state GeoJSON and icon PNG. The older
+Batch 24 rehearsal also checked the then-present hero PNG; Batch 25.1 removed
+that decorative asset from the active artifact. Serving `dist/` under the
+matching project directory returned HTTP 200 for the HTML, JSON files, map and
+remaining brand assets. The current browser has four hash routes; geographic
+selection, clearing, sorting, the 16-state table cue, urban/rural category
+selection, and Report 04 status-only chart-toggle/share-table checks are the
+active interaction contract. The former Report 04 scenario input/scope/reset
+checks remain only as historical Batch 27 evidence.

@@ -2,11 +2,11 @@
 
 **Batch status: PASS**
 
-This report records measured validation of deterministic CSV extracts prepared from the existing local analytical data. The phase creates dashboard-ready files only; it does not modify DuckDB, alter source workbooks, or join KBA stock to BBSR geography.
+This report records measured validation of deterministic CSV exports prepared from the existing local analytical data. The phase creates neutral dashboard inputs; it does not modify DuckDB, alter source workbooks, or join KBA stock to BBSR geography.
 
 ## 1. Executive summary
 
-Nine CSV extracts were generated under `data/exports/dashboard/`. The BNetzA source reconciles to 117,662 equipment records, 211,253 populated point slots, 156,155 normal points, 55,098 fast points, 40,950 points at or above 150 kW, 6,950 points at or above 350 kW, and 9215.4173 MW of declared equipment nominal power.
+Nine CSV exports were generated under `data/exports/dashboard/`. The BNetzA source reconciles to 117,662 equipment records, 211,253 populated point slots, 156,155 normal points, 55,098 fast points, 40,950 points at or above 150 kW, 6,950 points at or above 350 kW, and 9215.4173 MW of declared equipment nominal power.
 
 The BBSR district export contains 400 historical 2025 target units formed from 401 BNetzA source components. Hanau and the remaining Main-Kinzig-Kreis component aggregate to historical BBSR `06435000` type 2; Kassel city is `06611000` type 1; Trier city and Trier-Saarburg remain separate charging components. No KBA vehicle stock is joined to these rows.
 
@@ -128,7 +128,7 @@ Keep national, state, BBSR historical and KBA registration-region extracts as se
 
 ## 15. Recommended next step
 
-Review the contracts and export manifest with the owner before any separate dashboard implementation work. The current batch does not create a report runtime or publication.
+Review the contracts and export manifest with the owner before changing the dashboard contract. The web application consumes these exports through a deterministic JSON preparation step.
 
 ## Input fingerprints
 

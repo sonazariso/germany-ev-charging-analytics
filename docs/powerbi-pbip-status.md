@@ -1,5 +1,21 @@
 # Power BI PBIP status
 
+## Superseding repository reconciliation — 2026-12-07
+
+The SQL Server status is now documented as a parallel, bounded source/typed
+lane: recorded production RAW evidence and validated BBSR/KBA typed stages are
+preserved, including BBSR 10,949/400/856 row counts and the KBA closeout
+evidence. This does not make Power BI SQL-connected or make the full DuckDB
+reporting layer complete on SQL Server.
+
+The PBIP status remains unchanged in substance. The project is still an empty
+semantic-model/report skeleton: no SQL connector, query expressions, tables,
+measures, relationships, visuals, refresh, Desktop render, or report parity has
+been verified. The current static dashboard continues to consume the validated
+DuckDB-derived CSV/JSON path. The earlier `SQL_SERVER_NOT_VERIFIED` wording in
+the dated section below is retained as historical inventory for the 2026-12-01
+snapshot, not silently deleted.
+
 ## Batch scope
 
 This note records the repository state inspected for the 2026-12-01 Power BI
@@ -45,9 +61,6 @@ not an active runtime dependency. The verified analytical path remains
 read-only DuckDB → validated dashboard exports → static React/TypeScript/Vite/
 ECharts dashboard.
 
-## Documentation boundary
-
-The current documentation describes the active static web dashboard and the
-validated data, SQL, and KPI boundaries. Obsolete authoring and diagnostic
-records are not part of the current tracked documentation set. No new
-architecture decision or KPI definition was made in this inventory.
+No new approved architecture decision or KPI definition was made in this
+batch. Accordingly, `docs/decisions.md`, `docs/kpi-catalog.md`, and
+`docs/data-dictionary.md` were not semantically changed.

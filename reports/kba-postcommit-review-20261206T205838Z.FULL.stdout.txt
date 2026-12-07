@@ -1,0 +1,103 @@
+{
+  "batch_size": 200,
+  "connection_attempts": {},
+  "database_connection_attempted": false,
+  "dry_run": true,
+  "dry_run_checks": {
+    "batch_size_exactly_200": true,
+    "fixture_hash_verified": true,
+    "fixture_metadata_verified": true,
+    "no_database_write": true,
+    "no_sql_connection": true,
+    "scenarios_ordered_and_gated": [
+      "rollback",
+      "recovery",
+      "idempotency"
+    ]
+  },
+  "executed": false,
+  "execution_evidence": {
+    "confirmed_control_commits": {},
+    "confirmed_raw_commits": {},
+    "connection_attempts": {},
+    "rollback_outcomes": {},
+    "successful_connections": {},
+    "unknown_commit_outcomes": {},
+    "write_attempts": {}
+  },
+  "execution_state": "PREFLIGHT_PASSED",
+  "fixture": {
+    "data_rows": 3,
+    "data_source_rows": [
+      2,
+      3,
+      4
+    ],
+    "filename": "rollback-one-worksheet.xlsx",
+    "manifest_version": "transaction-test-fixture-v1",
+    "path": "C:\\PowerBI\\GermanyEVCharging\\test_fixtures\\rollback-one-worksheet.xlsx",
+    "presence_mask_chain_sha256": "20112c37fc8ecc6aa9b4c1b9be6379fb75f7109ff0f88afb2060c2ca0b1688b9",
+    "retained_source_rows": 4,
+    "row_hash_chain_sha256": "0f2d8df962e47cd754a6f816f84abd95620b99f6e7a1c5c4100bf820ccb26878",
+    "sha256": "5f23176e787ead5f230a3f57bf31191e63662c406a01ba100a8b4c0fe510fcdf",
+    "source_system": "KBA",
+    "unicode_and_missing_cells": true,
+    "width": 15,
+    "worksheet_name": "Rollback Fixture",
+    "worksheet_ordinal": 1
+  },
+  "no_live_operations": true,
+  "permitted_deltas": {
+    "idempotency": {
+      "ctl.IngestionBatches": 1,
+      "ctl.IngestionCheckpoints": 0,
+      "ctl.IngestionWorkItems": 1,
+      "ctl.SourceFileHashes": 0,
+      "ctl.SourceFileLocations": 0,
+      "ctl.SourceFiles": 0,
+      "ctl.SourceWorksheets": 0,
+      "raw.BnetzaRows": 0,
+      "raw.KbaRows": 0
+    },
+    "recovery": {
+      "ctl.IngestionBatches": 0,
+      "ctl.IngestionCheckpoints": 1,
+      "ctl.IngestionWorkItems": 0,
+      "ctl.SourceFileHashes": 0,
+      "ctl.SourceFileLocations": 0,
+      "ctl.SourceFiles": 0,
+      "ctl.SourceWorksheets": 0,
+      "raw.BnetzaRows": 0,
+      "raw.KbaRows": 4
+    },
+    "rollback": {
+      "ctl.IngestionBatches": 1,
+      "ctl.IngestionCheckpoints": 0,
+      "ctl.IngestionWorkItems": 1,
+      "ctl.SourceFileHashes": 1,
+      "ctl.SourceFileLocations": 1,
+      "ctl.SourceFiles": 1,
+      "ctl.SourceWorksheets": 1,
+      "raw.BnetzaRows": 0,
+      "raw.KbaRows": 0
+    }
+  },
+  "phase_status": "TRANSACTION_TEST_PREPARED_NOT_EXECUTED",
+  "scenarios": [],
+  "status": "PASS",
+  "successful_connections": {},
+  "suite": "rollback-recovery-idempotency",
+  "target": {
+    "authentication": "windows integrated",
+    "database": "GermanyEVCharging_TransactionTest",
+    "explicit_confirmation_supplied": false,
+    "instance": "SQLEXPRESS",
+    "login_expected": "ws2025\\saeed",
+    "machine": "ws2025",
+    "mode": "TRANSACTION-TEST",
+    "server": "localhost\\SQLEXPRESS",
+    "target_label": "phase-1c-b3-isolated-rollback"
+  },
+  "write_confirmation_required_for_execution": true,
+  "writes_performed": false
+}

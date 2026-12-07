@@ -6,7 +6,10 @@
   "scripts": {
     "dev": "vite",
     "prepare:data": "node scripts/prepare-data.mjs",
-    "check": "npm run prepare:data && tsc --noEmit",
+    "test:report04": "node scripts/test-report04.mjs",
+    "test:report05": "node scripts/test-report05.mjs",
+    "test:report07": "node scripts/test-report07.mjs",
+    "check": "npm run prepare:data && npm run test:report04 && npm run test:report05 && npm run test:report07 && tsc --noEmit",
     "build": "npm run prepare:data && tsc --noEmit && vite build",
     "preview": "vite preview"
   },
@@ -21,6 +24,6 @@
     "@types/react-dom": "19.1.6",
     "@vitejs/plugin-react": "5.0.4",
     "typescript": "5.9.3",
-    "vite": "7.1.7"
+    "vite": "7.3.7"
   }
 }

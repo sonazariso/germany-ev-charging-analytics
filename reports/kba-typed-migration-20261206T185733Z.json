@@ -1,0 +1,32 @@
+﻿{
+    "status":  "FAILED_OR_ROLLED_BACK",
+    "database_connection_attempted":  true,
+    "writes_attempted":  true,
+    "commit_confirmed":  false,
+    "writes_performed":  false,
+    "approved_identity":  "ws2025\\saeed",
+    "actual_identity":  "ws2025\\saeed",
+    "server":  "lpc:.\\SQLEXPRESS",
+    "database":  "GermanyEVCharging",
+    "migration":  "C:\\PowerBI\\GermanyEVCharging\\sql\\migrations\\20261201_02_create_kba_typed_model.sql",
+    "sqlcmd":  "C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\180\\Tools\\Binn\\SQLCMD.EXE",
+    "sqlcmd_arguments":  [
+                             "-S",
+                             "lpc:.\\SQLEXPRESS",
+                             "-d",
+                             "GermanyEVCharging",
+                             "-E",
+                             "-C",
+                             "-b",
+                             "-y",
+                             "0",
+                             "-Y",
+                             "0",
+                             "-i",
+                             "C:\\PowerBI\\GermanyEVCharging\\sql\\migrations\\20261201_02_create_kba_typed_model.sql"
+                         ],
+    "process_exit_code":  1,
+    "stdout_path":  "C:\\PowerBI\\GermanyEVCharging\\reports\\kba-typed-migration-20261206T185733Z.stdout.txt",
+    "stderr_path":  "C:\\PowerBI\\GermanyEVCharging\\reports\\kba-typed-migration-20261206T185733Z.stderr.txt",
+    "report_path":  "C:\\PowerBI\\GermanyEVCharging\\tools\\..\\reports\\kba-typed-migration-20261206T185733Z.json"
+}

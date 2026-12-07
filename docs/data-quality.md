@@ -8,6 +8,59 @@ This document separates measured checks from recommendations. The original repor
 - [Batch 03 crosswalk validation](../reports/batch03_crosswalk_validation.md)
 - [Batch 03 batch-runner demonstration](../reports/batch03_batch_runner_demo.md)
 
+## Batch 43 dashboard quality surface — 2026-11-09
+
+The unnumbered `/#quality` section is a presentation of existing validation
+evidence, not a new source-quality calculation or completeness claim. It uses
+the prepared `dashboard.json` metadata and keeps the following statuses
+explicit:
+
+| Area | Status | Evidence / boundary |
+|---|---|---|
+| Equipment-to-point reconciliation | `PASS` | 117,662 normalized equipment rows; 211,253 point slots; zero mismatch/orphan rows; source-aware equipment-row lineage |
+| Connector-power parsing | `PASS` | Zero point rows without a valid maximum parsed power; 156,155 normal and 55,098 fast point slots |
+| Snapshot coverage | `WARNING` | BNetzA is a published register snapshot, not a complete inventory of every public charger; private/workplace paths are not inferred |
+| Geographic mapping | `WARNING` | 401/401 source geographies map to 400 KBA codes; 24 mappings remain provisional and shared Trier code `07211` is not allocated |
+| KBA key integrity | `PASS` | 1,200 code/date rows and zero duplicate `(code, reference_date)` keys |
+| Cross-source dates | `WARNING` | BNetzA `2026-09-30`, KBA `2026-07-01` and BBSR `2025-12-31` are separate date/vintage roles |
+| District BEV-to-charger ratio | `NOT VERIFIED` | No district vehicle-stock join is published |
+| Utilization/service performance | `NOT APPLICABLE` | No sessions, energy, uptime, queueing or availability fields exist in the approved inputs |
+
+The page also records that the Public Key is excluded from the public joined
+analytics view and that no raw records or local source paths are exposed. These
+controls preserve the dashboard’s existing privacy and attribution boundary;
+they do not make a claim about all public charging infrastructure.
+
+## Batch 45 Report 07 privacy and operator checks — 2026-11-09
+
+| Area | Status | Evidence / boundary |
+|---|---|---|
+| Operator equipment/point reconciliation | `PASS` | 117,662 equipment rows and 211,253 point slots; 156,155 normal and 55,098 fast; zero duplicate/orphan/mismatch keys |
+| Operator grain | `PASS` | Exact trimmed raw `Betreiber` label × federal state × `2026-09-30`; labels are not merged into legal entities |
+| Privacy screen | `PASS` | 5,755 screened organization-marker labels plus the fixed `Withheld individual operators` bucket; 12,867 equipment and 19,936 points withheld; compound labels, GbR and explicit person/household cues remain withheld |
+| Public identifier boundary | `PASS` | Operator CSV/JSON contains aggregate fields only; no source IDs, point keys, addresses, coordinates, EVSE IDs, Public Keys or personal operator names |
+| Concentration interpretation | `PASS` | Named top-ten figures are explicitly denominated by the published BNetzA register, not total German market share |
+
+The automated contract is `web/scripts/test-report07.mjs`; the export
+preparation is `scripts/22_prepare_operator_export.py`. The privacy rule is
+conservative and is not a legal-entity classifier.
+
+## Batch 47 QA corrections — 2026-11-09
+
+The quality appendix now identifies the active numbered scope as Reports
+01–05 and 07; Reports 06 and 08 remain out of scope. Its KPI table explicitly
+defines the Report 07 equipment share, charging-point share, top-ten register
+concentration, and the fixed privacy-suppressed operator bucket.
+
+The Report 07 QA investigation found a filtering issue rather than an
+aggregation or axis-scaling defect. The validated export contains one row for
+`2wcom Systems GmbH`, with one equipment record and one charging point in
+Schleswig-Holstein. The UI now scopes operator choices to the selected state
+and clears an incompatible operator selection, so a state chart cannot appear
+empty solely because the two selectors have no shared row. KPI values,
+denominators, raw-label grain, and the `Withheld individual operators`
+privacy contract are unchanged.
+
 ## Verified checks
 
 ### Source preservation
@@ -252,7 +305,7 @@ contains BBSR type 1 and type 3 components. Its 503 charging points and 7,869
 July BEVs are counted once at the KBA code grain.
 
 This audit does not change the Crosswalk, BBSR CSV, DuckDB, KPI formulas, or
-presentation readiness. Unresolved regions remain in every denominator, and no
+Presentation readiness. Unresolved regions remain in every denominator, and no
 classification or vehicle stock is estimated or allocated.
 
 ### Batch 12 two-path BBSR integration investigation

@@ -74,6 +74,13 @@
       "row_count": 33,
       "sha256": "48bc403b70954366eec1977a7e3c025b54cf69b601cd0902e4630978ff0dd024",
       "validation_status": "PASS"
+    },
+    {
+      "column_count": 8,
+      "filename": "operator_charging_2026_09_30.csv",
+      "row_count": 7139,
+      "sha256": "5d3e790445bd708d2e24f8dce2aefb0f90a72dda5a6a0c807f1f5695996ef693",
+      "validation_status": "PASS"
     }
   ],
   "source_dataset_versions": [
@@ -180,6 +187,10 @@
       "core.kba_state_fuel_stock"
     ],
     "national_charging": [
+      "core.charging_equipment",
+      "core.charging_point"
+    ],
+    "operator_charging": [
       "core.charging_equipment",
       "core.charging_point"
     ],

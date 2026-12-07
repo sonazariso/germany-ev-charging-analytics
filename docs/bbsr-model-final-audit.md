@@ -13,10 +13,10 @@ Status: `VERIFIED — IMPLEMENTED AND RUNTIME-VALIDATED` (2026-11-27 UTC)
 
 This is an independent final audit of:
 
-- Historical source-design inputs (`bbsr-target-model-design.md`,
-  `bbsr-field-mapping.md`, `bbsr-source-review.md`, and `project-roadmap.md`)
-  are not tracked in this publication branch; the audit record below is
-  preserved.
+- [`bbsr-target-model-design.md`](bbsr-target-model-design.md)
+- [`bbsr-field-mapping.md`](bbsr-field-mapping.md)
+- [`bbsr-source-review.md`](bbsr-source-review.md)
+- [`project-roadmap.md`](project-roadmap.md)
 
 The original audit was prepared before typed promotion. The final closeout
 below records the subsequently authorized schema deployment; it did not
@@ -416,7 +416,7 @@ The former inline batch is retired from the execution instructions. It used a
 single-row source lookup and combined RAW and typed checks, so it could both
 silently select an identity and make validation depend on tables that were not
 approved for creation. The executable hand-off is only the six-script pack in
-`sql/bbsr_validation/README.md` (not tracked in this publication branch): scripts
+[`../sql/bbsr_validation/README.md`](../sql/bbsr_validation/README.md): scripts
 01–04 are pre-implementation RAW/source gates, while scripts 05–06 are
 post-implementation typed gates. Every script has an exact-one source identity
 fail-fast and every result must be recorded as `PASS` or `FAIL`, not inferred
@@ -511,7 +511,7 @@ typed double-counting results are retained in the Stage 05/06 runtime reports.
 **VERIFIED — IMPLEMENTED AND RUNTIME-VALIDATED.**
 
 The committed model is the three-table projection implemented by
-`sql/migrations/20261127_01_create_bbsr_typed_model.sql` (not tracked in this publication branch):
+[`../sql/migrations/20261127_01_create_bbsr_typed_model.sql`](../sql/migrations/20261127_01_create_bbsr_typed_model.sql):
 10,949 municipalities, 400 districts, and 856 regional rows. It is bound to
 the approved `SourceFileId=5` workbook and exact SHA-256
 `083f7740c3cf2d858c79482e63ca6c7e4680248c5bd6e207ebc9df6ede953525`.
@@ -526,9 +526,9 @@ of the pre-deployment state, not the current implementation status.
 
 The original Stage 05/06 runtime reports remain preserved. The superseding
 read-only evidence is
-`reports/bbsr-stage05-runtime-20261127-hardened.txt` (not tracked in this publication branch)
+`reports/bbsr-stage05-runtime-20261127-hardened.txt` (local-only evidence; retained outside public Git)
 and
-`reports/bbsr-stage06-runtime-20261127-hardened.txt` (not tracked in this publication branch).
+`reports/bbsr-stage06-runtime-20261127-hardened.txt` (local-only evidence; retained outside public Git).
 The migration committed before these separate runtime checks; this closeout
 does not rewrite that historical execution order.
 
@@ -556,9 +556,9 @@ read-only task and Excel-to-RAW fidelity was not independently rechecked.
 ## Stage 07 independent Excel-to-RAW audit - 2026-11-27 UTC
 
 Stage 07 is `PASS`. The new evidence is
-`reports/bbsr-stage07-excel-to-raw-integrity-audit-20261127.json` (not tracked in this publication branch)
+`reports/bbsr-stage07-excel-to-raw-integrity-audit-20261127.json` (local-only evidence; retained outside public Git)
 and
-`reports/bbsr-stage07-excel-to-raw-integrity-audit-20261127.md` (not tracked in this publication branch).
+`reports/bbsr-stage07-excel-to-raw-integrity-audit-20261127.md` (local-only evidence; retained outside public Git).
 It independently inspected the original OOXML and compared it with the
 existing reader output and `GermanyEVCharging` RAW state. The exact source was
 `C:\PowerBI\EVChargingRaw\bbsr\raumgliederungen-referenzen-2025.xlsx`,
@@ -584,7 +584,7 @@ RAW-coordinate foreign keys remain a separate unresolved limitation.
 ## Stage 08 - RAW coordinate foreign-key readiness audit - 2026-11-27 UTC
 
 The runtime evidence is
-`reports/bbsr-stage08-raw-coordinate-fk-readiness-20261127-runtime.json` (not tracked in this publication branch)
+`reports/bbsr-stage08-raw-coordinate-fk-readiness-20261127-runtime.json` (local-only evidence; retained outside public Git)
 with the companion Markdown report. This was a SELECT-only metadata and
 coordinate audit against `GermanyEVCharging`; it performed no DDL, DML,
 migration, or import.
@@ -615,14 +615,14 @@ closeout; it does not authorize or execute a migration, import, DDL, or DML.
 
 Evidence checked:
 
-- `reports/bbsr-stage07-local-20261127-130601.json`
-- `reports/bbsr-stage07-local-20261127-130601.md`
-- `reports/bbsr-stage08-raw-coordinate-fk-readiness-20261127-local.json`
-- `reports/bbsr-stage08-raw-coordinate-fk-readiness-20261127-local.md`
-- `reports/bbsr-stage09-validation-20261127T125024Z.json`
-- `reports/bbsr-stage09-validation-20261127T125024Z.md`
-- `reports/bbsr-stage09-validation-20261127.json`
-- `reports/bbsr-stage09-validation-20261127.md` (cross-checked because the Stage 07/08 evidence embeds that path; none is tracked in this publication branch)
+- `reports/bbsr-stage07-local-20261127-130601.json` (local-only evidence; retained outside public Git)
+- `reports/bbsr-stage07-local-20261127-130601.md` (local-only evidence; retained outside public Git)
+- `reports/bbsr-stage08-raw-coordinate-fk-readiness-20261127-local.json` (local-only evidence; retained outside public Git)
+- `reports/bbsr-stage08-raw-coordinate-fk-readiness-20261127-local.md` (local-only evidence; retained outside public Git)
+- `reports/bbsr-stage09-validation-20261127T125024Z.json` (local-only evidence; retained outside public Git)
+- `reports/bbsr-stage09-validation-20261127T125024Z.md` (local-only evidence; retained outside public Git)
+- `reports/bbsr-stage09-validation-20261127.json` (local-only evidence; retained outside public Git)
+- `reports/bbsr-stage09-validation-20261127.md` (local-only evidence; retained outside public Git) (cross-checked because the Stage 07/08 evidence embeds that path)
 
 Stage 07 executed with exit code `0` and overall status `PASS`. Its mandatory
 failure list is empty and all 21 mandatory statuses pass. The approved source
@@ -653,3 +653,83 @@ Stage 08 readiness is a constraint-review recommendation, not deployment.
 Historical RAW/ctl immutability remains unproven because these present-day
 read-only checks did not provide before/after historical snapshots. Earlier
 reports and their original timestamps are preserved.
+
+## Stage 10 implementation and live-verification handoff - 2026-12-01 UTC
+
+The approved live SQL result supplied for this stage confirms that the three
+canonical RAW-coordinate foreign keys now exist and are `ENABLED_TRUSTED`:
+
+| Parent table | Constraint | Parent/reference coordinate |
+|---|---|---|
+| `dbo.BbsrMunicipality` | `FK_BbsrMunicipality_RawCoordinate` | `SourceFileId, SourceWorksheetId, SourceRowNumber` -> the same columns on `raw.BbsrRows` |
+| `dbo.BbsrDistrict` | `FK_BbsrDistrict_RawCoordinate` | `SourceFileId, SourceWorksheetId, SourceRowNumber` -> the same columns on `raw.BbsrRows` |
+| `dbo.BbsrDistrictRegionMembership` | `FK_BbsrDistrictRegionMembership_RawCoordinate` | `SourceFileId, SourceWorksheetId, SourceRowNumber` -> the same columns on `raw.BbsrRows` |
+
+The migration was not rerun by this workspace. The Stage 10 SQL verifier is
+read-only and checks the exact names, parent/reference tables, all three
+mapping ordinals, enabled/trusted state, `NOT FOR REPLICATION = false`, and
+`NO ACTION` delete/update behavior through `sys.foreign_keys` and
+`sys.foreign_key_columns`. It also emits orphan and duplicate audits.
+
+The preserved pre-deployment Stage 08/09 counts were RAW retained `23,178`,
+RAW `Data` `23,154`, municipality `10,949`, district `400`, and membership
+`856`, with zero missing references and zero duplicate coordinate groups.
+Because Stage 10 is DDL-only, the expected post-deployment counts are the
+same; the approved-user read-only run must independently record those after
+counts before this stage can be marked complete.
+
+The runner correction is recorded in
+[`../tools/run_bbsr_stage10_migration.ps1`](../tools/run_bbsr_stage10_migration.ps1):
+report-directory initialization no longer evaluates `$PSScriptRoot` in the
+parameter default, and native commands use Windows PowerShell-compatible
+`System.Diagnostics.Process` capture with separate stdout/stderr and the
+actual process exit code. Informational `sqlcmd` stderr therefore does not
+become a false failure, while nonzero exits remain failures and full
+diagnostics are retained. The read-only handoff is
+[`../tools/run_bbsr_stage10_verification.ps1`](../tools/run_bbsr_stage10_verification.ps1).
+
+Offline runner regression tests passed with exit code `0` (`3` tests); the
+complete Python suite passed with exit code `0` (`183` tests). Historical
+Stage 09 evidence remains preserved: `179` tests, exit code `0`. The sandbox
+verification attempt correctly stopped at the identity gate with exit code
+`12`; it did not connect to SQL Server. An approved local run must use:
+
+```powershell
+powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File .\tools\run_bbsr_stage10_verification.ps1
+```
+
+It will create timestamped JSON and text evidence under `reports\`.
+The sandbox-only identity-gate evidence is preserved at
+`reports/bbsr-stage10-verification-20261201T123927Z.json` (historical evidence unavailable; no substitute fabricated)
+and
+`reports/bbsr-stage10-verification-20261201T123927Z.txt` (historical evidence unavailable; no substitute fabricated).
+Until that run succeeds, the remaining limitations are unchanged: historical
+RAW/ctl immutability is not proven by a present-day read-only check, and
+unrelated semantic mapping questions remain unresolved. The Stage 10 final
+At the time of this handoff entry, the Stage 10 final status was pending the
+approved-user evidence; the final result is recorded below.
+
+### Stage 10 final read-only verification - 2026-12-01 13:24:42 UTC
+
+The corrected verifier was executed under `ws2025\saeed` against local
+`ws2025\SQLEXPRESS` over Shared Memory. It returned SQLCMD exit code `0`,
+reported `Status = PASS`, and the runner reported
+`BBSR_TECHNICAL_SEPARATION_COMPLETE`. The worksheet catalog passed with
+explicit `Latin1_General_100_BIN2` comparisons on both sides of each textual
+set comparison; no `-W` or `-h` option is combined with the preserved `-y 0`
+and `-Y 0` options.
+
+The live evidence records RAW retained `23,178`, RAW `Data` `23,154`,
+municipality `10,949`, district `400`, and membership `856`. The approved
+source SHA-256 matched as `varbinary(32)` for `SourceFileId = 5`; the report's
+uppercase hexadecimal display is only formatting. All three canonical
+coordinate FKs are enabled and trusted with the exact three-column mappings,
+zero orphan coordinates, and zero duplicate coordinate groups. The runner
+records `read_only = true`, `database_modified = false`, and
+`migration_executed = false`.
+
+Final evidence: [`bbsr-stage10-verification-20261201T132442Z.json`](../reports/bbsr-stage10-verification-20261201T132442Z.json)
+and [`bbsr-stage10-verification-20261201T132442Z.txt`](../reports/bbsr-stage10-verification-20261201T132442Z.txt).
+The earlier blocked, failed, and pre-deployment reports remain preserved. The
+complete automated suite passed with `186` tests and one safety skip; the
+focused Stage 10 module passed with `6` tests and one safety skip.

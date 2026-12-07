@@ -1,0 +1,3 @@
+Changed database context to 'GermanyEVCharging'.
+BNETZA_TYPED_DEPLOYMENT_PRECOMMIT 1 1 117673 117662 2797764 655850b9f6431743a9ec5ac6b593f614e3b78ebd95143762822f58d8bcff7896 bf2e9df15fd09dd22d3bb9a0bf2eadc4cd550c4cc812262e2fe723fd091b72d0 117662 705972 0 211253 PASS
+BNETZA_TYPED_DEPLOYMENT COMMITTED_PENDING_INDEPENDENT_VALIDATION dbo.BnetzaEquipmentObservation dbo.BnetzaPointSlotOccurrence dbo.vBnetzaPopulatedPointSlot No RAW, CTL, BBSR, KBA, workbook, dashboard, or export object was modified.

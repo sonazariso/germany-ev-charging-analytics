@@ -1,8 +1,53 @@
 # Architecture
 
+## Repository reconciliation status — 2026-12-07
+
+The repository has three distinct architecture lanes. They share provenance
+and documentation but are not interchangeable:
+
+| Lane | Current verified state | Boundary that remains open |
+|---|---|---|
+| SQL Server source and typed data | Recorded production RAW evidence and independently validated BBSR/KBA typed stages are preserved. BBSR evidence covers 10,949 municipalities, 400 districts, and 856 regional memberships; KBA evidence records 61,193 observations, 917,895 field occurrences, and zero genuine mismatches. | No claim is made that the full DuckDB analytical/reporting layer has been replaced, and this reconciliation performs no SQL deployment or database write. |
+| DuckDB and static web dashboard | DuckDB remains the active local analytical/export path. `scripts/03_build_duckdb.py`, the validated export scripts, and the React/TypeScript/Vite/ECharts application remain the current dashboard implementation. | No claim is made that the browser reads SQL Server directly or that the SQL Server typed stages provide dashboard KPI parity. |
+| Power BI PBIP | The repository contains a valid project skeleton with one blank page and an empty TMDL semantic model. | SQL connector/query definitions, tables, measures, relationships, visuals, refresh, Desktop rendering, and report parity are not implemented or verified. |
+
+There are no current tracked Tableau artifacts. Historical Tableau documents
+remain observable in Git history only; they are not reintroduced as active
+architecture. The full reconciliation record is in
+[`docs/repository-reconciliation-audit-20261207.md`](repository-reconciliation-audit-20261207.md).
+
 ## Current architecture
 
-The project is a local, file-based analytical workflow. The current DuckDB database is a built artifact under data/analytics and is inspected read-only during analysis. Original workbooks remain under data/raw and are not changed by the ingestion scripts.
+The dashboard lane has two separate local layers. Its analytical layer is a
+file-based Python/DuckDB workflow whose database is inspected read-only during
+analysis. Its current runnable presentation layer is a deterministic, static
+React/TypeScript/Vite application built from validated CSV exports; it does not
+connect to DuckDB, raw workbooks, or an external API. The parallel SQL Server
+source/typed lane is a separately validated repository and production-evidence
+boundary, not a browser runtime dependency. Original workbooks remain under
+`data/raw` and are not changed by ingestion scripts.
+
+## Historical 2026-12-01 Power BI PBIP repository boundary
+
+The statements in this section are retained as the dated 2026-12-01
+inventory. The 2026-12-07 reconciliation above supersedes only its SQL Server
+availability wording for the narrowly validated RAW/BBSR/KBA stages; it does
+not change the Power BI skeleton conclusion.
+
+The repository also contains a valid Power BI project skeleton in
+`GermanyEVCharging.pbip`, `GermanyEVCharging.Report/`, and
+`GermanyEVCharging.SemanticModel/`. The root PBIP points to the Report, and
+`definition.pbir` points to the Semantic Model through a relative path. The
+current Report has one blank page and the current TMDL model has no tables or
+data-source expressions. This PBIP is therefore preserved as an inventoried
+project artifact, not treated as a runnable or complete Power BI delivery.
+
+No complete `.pbix` or fuller Germany PBIP source was available in the local
+search roots used for this batch. The local `.pbi` settings/cache are excluded
+from Git. No SQL Server connector, connection, data load, or report execution
+was verified; the active architecture remains DuckDB plus the static web
+dashboard described below. This boundary does not change the KPI definitions,
+source grains, SQL, or validated exports.
 
 ~~~mermaid
 flowchart LR
@@ -23,24 +68,52 @@ flowchart LR
     N --> O[data/reference/bnetza_kba_district_crosswalk_2026.csv]
     L --> P[scripts/batch_analysis.py]
     O --> P
-    M -. planned extract .-> Q[presentation Public]
     O --> R[Deployed geographic analytics layer]
     L --> R
     E --> S[scripts/10_build_bbsr_reference.py]
     S --> T[data/reference/bbsr_settlement_types_2025.csv]
     S --> U[data/reference/bbsr_source_manifest.json]
+    R --> V[scripts/19_prepare_dashboard_data.py]
+    V --> W[data/exports/dashboard]
+    W --> X[scripts/21_prepare_dashboard_overview.py]
+    X --> Y[web/scripts/prepare-data.mjs]
+    Y --> Z[React + TypeScript + ECharts]
+    Z --> AA[GitHub Pages static artifact]
 ~~~
 
-The presentation path remains planned. Batch 06 deployed the approved geographic reference table and analytics views to the local DuckDB file; the crosswalk mappings remain partly provisional and are not an official boundary gazetteer.
+The supported current path is Python/DuckDB → validated dashboard CSV exports →
+deterministic JSON → React/TypeScript/Vite/ECharts → a manually dispatched
+GitHub Pages artifact. The browser never queries DuckDB. Batch 06 deployed the
+approved geographic reference table and analytics views to the local DuckDB
+file; the crosswalk mappings remain partly provisional and are not an official
+boundary gazetteer.
 
-Batch 23 adds a separate static web presentation path. It starts from the
-validated Batch 19/21 CSV contracts, validates and normalizes them with
+Batch 27.1 maintains the static web presentation path. It starts from the
+validated Batch 19/21 CSV contracts under `data/exports/dashboard/`, validates
+and normalizes them with
 `web/scripts/prepare-data.mjs`, writes `web/public/data/dashboard.json`, and
-serves two React/ECharts pages through Vite. The browser never connects to
-DuckDB or an external API. The page-two map uses a locally verified 16-state
-GeoJSON asset with attribution and checksum metadata. See
+serves the React/ECharts reports through Vite. Batch 44 adds a fifth local
+report without changing the analytical storage layer. The browser never
+connects to DuckDB or an external API. The page-two map uses a locally verified
+16-state GeoJSON asset with attribution and checksum metadata. See
 [`web-dashboard-architecture.md`](web-dashboard-architecture.md) and
 [`web-dashboard-design.md`](web-dashboard-design.md).
+
+Batch 44 Report 05 uses the existing `core.kba_state_fuel_stock` data and
+validated `kba_state_ev_stock_2026.csv` export for the three KBA snapshots. The
+preparation layer validates 16 states × three dates, derives interval and
+cumulative stock changes, penetration and percentage-point changes, and state
+contribution. It separately reconciles the official national history and the
+`Sonstige` residual. No new DuckDB view, model, source workbook, or dashboard
+CSV schema is required; Report 07 remains future scope.
+
+The active browser reports are `/#national` (National Summary), `/#geographic`
+(Geographic View), `/#urban-rural` (Urban vs. Rural Charging Infrastructure),
+`/#fleet-charging` (EV Fleet & Charging Regional Distribution), and
+`/#ev-adoption` (Regional EV Adoption Dynamics). Their
+input contracts, KPI formulas, dates, and limitations are documented in
+[`web-user-guide.md`](web-user-guide.md). No report connects to DuckDB at
+runtime.
 
 ## Source and ingestion stages
 
@@ -133,7 +206,7 @@ current BBSR artifact was
 `raumgliederungen-referenzen-2025.xlsx` at geographic stand 31.12.2025. Its
 `Kreisreferenz` sheet contains 400 administrative Kreis rows and 362 Kreisregion
 keys. It was not a KBA registration-region table and, at that batch boundary,
-was not yet in the source manifest, DuckDB, Crosswalk, or presentation path.
+was not yet in the source manifest, DuckDB, or Crosswalk.
 
 The recommended future architecture is a separate versioned BBSR KRS/Kreisregion
 reference plus an explicit KBA compatibility relation. The compatibility relation

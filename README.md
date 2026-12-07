@@ -2,11 +2,27 @@
 
 ## Nationwide public-charging infrastructure versus registered electric-vehicle stock
 
+## Repository architecture status — 2026-12-07
+
+The repository now records three deliberately separate lanes. The SQL Server
+lane contains recorded, independently validated production RAW evidence and
+the bounded lossless BBSR/KBA typed stages; the current dashboard/export lane
+continues to use DuckDB and deterministic CSV/JSON outputs; and the Power BI
+PBIP remains a valid but empty project skeleton. These facts do not establish
+an end-to-end SQL Server reporting replacement or a completed Power BI model.
+The BBSR typed evidence covers 10,949 municipalities, 400 districts, and 856
+regional memberships. The KBA typed closeout remains bounded by
+`KBA_TECHNICAL_SEPARATION_COMPLETE`, 61,193 observations, 917,895 field
+occurrences, and zero genuine mismatches. No migration or database write was
+performed during this repository reconciliation. The detailed source recovery,
+link classification, branch reconciliation, and remaining gates are recorded
+in [`docs/repository-reconciliation-audit-20261207.md`](docs/repository-reconciliation-audit-20261207.md).
+
 This portfolio project builds a reproducible, Germany-wide analytical foundation for comparing the published public-charging register with registered passenger-car stock. It preserves the original BNetzA, KBA, and separately versioned BBSR reference workbooks, separates charging equipment from charging points, and keeps snapshot dates visible throughout the workflow.
 
-The analytical core is a validated local DuckDB model with a still-provisional KBA geographic layer, separate source-grain BBSR charging-only layers, the Batch 18 KPI readiness register, and validated Batch 19/21 export contracts. Batch 13.2 corrects the Kassel city/county join only in its new layer and aggregates Hanau with the remaining Main-Kinzig source row; the official baseline, Trier treatment, and source dates remain preserved.
+The current dashboard/export analytical lane is a validated local DuckDB model with a still-provisional KBA geographic layer, separate source-grain BBSR charging-only layers, the Batch 18 KPI readiness register, and validated Batch 19/21 export contracts. The parallel SQL Server lane is documented separately above and does not replace this DuckDB export path. Batch 13.2 corrects the Kassel city/county join only in its new layer and aggregates Hanau with the remaining Main-Kinzig source row; the official baseline, Trier treatment, and source dates remain preserved.
 
-The current runnable dashboard is a static React/TypeScript/Vite/ECharts application with `#national`, `#geographic`, `#urban-rural`, `#fleet-charging`, `#ev-adoption`, and `#operators` views plus the unnumbered `#quality` Data Quality & Methodology section. The Geographic View includes a charging-only historical BBSR district drill-down without district geometry or a BEV ratio. Report 05 adds dated regional EV adoption dynamics from the validated KBA state snapshots. Report 07 adds a privacy-safe charging-operator landscape from exact raw labels at state/date grain; individual and uncertain labels are grouped under `Withheld individual operators`, and raw labels are not treated as legal entities. It reads only validated tracked exports plus a locally attributed 16-state GeoJSON asset. The shell uses the exact recolored icon under `web/public/` as its project mark; there is no image hero/banner in the active runtime. Historical design and diagnostic records are not part of the supported current stack. The earlier four-route public baseline remains recorded at the [canonical dashboard URL](https://sonazariso.github.io/germany-ev-charging-dashboard/).
+The current runnable presentation layer is a static React/TypeScript/Vite/ECharts dashboard with `#national`, `#geographic`, `#urban-rural`, `#fleet-charging`, `#ev-adoption`, and `#operators` views plus the unnumbered `#quality` Data Quality & Methodology section. The Geographic View includes a charging-only historical BBSR district drill-down without district geometry or a BEV ratio. Report 05 adds dated regional EV adoption dynamics from the validated KBA state snapshots. Report 07 adds a privacy-safe charging-operator landscape from exact raw labels at state/date grain; individual and uncertain labels are grouped under `Withheld individual operators`, and raw labels are not treated as legal entities. It reads only validated tracked exports plus a locally attributed 16-state GeoJSON asset. The shell uses the exact recolored icon under `web/public/` as its project mark; there is no image hero/banner in the active runtime. Batch 46 prepared the independent sanitized candidate at `../germany-ev-charging-analytics-release-candidate-20261105`, commit `9981819f07771440f51c67d3ab5d6b1c9423c03f`; it contains all six approved reports and the quality appendix but has not been pushed or deployed. The earlier four-route public baseline remains recorded at [the canonical dashboard URL](https://sonazariso.github.io/germany-ev-charging-dashboard/) and in [the Batch 41 release report](reports/batch41_release_verification.md).
 
 ## Why this matters
 
@@ -57,6 +73,21 @@ The state-level KBA FZ 27.2 total labelled Deutschland is 2,365,047 BEVs for Jul
 - GitHub Pages as the owner-controlled static-hosting target; the workflow is
   manual-only and the first public deployment is verified in Batch 41.
 
+## Power BI PBIP repository status
+
+The repository contains a syntactically valid Power BI project skeleton at
+`GermanyEVCharging.pbip`, with `GermanyEVCharging.Report` linked to
+`GermanyEVCharging.SemanticModel` by the relative PBIP/Report definitions. The
+current Report definition contains one blank page and the Semantic Model
+definition contains no tables, columns, measures, partitions, relationships,
+or data-source expressions. No complete `.pbix` file or fuller Germany PBIP
+project was found in the available local search roots, so Power BI report
+execution and data loading are not verified. Local `.pbi` settings/cache are
+excluded from Git. No SQL Server connection, load, or execution evidence was
+found; the verified analytical storage remains read-only DuckDB and the
+supported runtime remains the static web dashboard. See
+[`docs/powerbi-pbip-status.md`](docs/powerbi-pbip-status.md).
+
 ## Current reports and routes
 
 The active application contains exactly six reports. Navigation is hash-based,
@@ -74,7 +105,7 @@ path.
 
 The browser reads the generated `web/public/data/dashboard.json`; it does not
 connect to DuckDB, raw workbooks, or an external API. Full interaction and
-limitation guidance is in the [reproducibility guide](docs/reproducibility.md).
+limitation guidance is in the [dashboard user guide](docs/web-user-guide.md).
 
 ## Publication status — Batch 41 verified on 2026-11-05
 
@@ -92,8 +123,8 @@ limitation guidance is in the [reproducibility guide](docs/reproducibility.md).
   the patched `echarts@6.1.0` is a major upgrade and remains an owner-approval
   decision. `npm ci`, check/build, root/Pages HTTP smoke tests and browser QA
   passed; `npm audit fix --force` was not run. See the
-  The dependency inventory and Batch 29 report are not tracked in this publication branch.
-- **GitHub Desktop:** push, Pages settings, manual dispatch, and post-deployment URL verification remain owner-controlled. No push, dispatch, upload, or deployment was performed.
+  [dependency inventory](docs/dependency-inventory.md) and [Batch 29 report](reports/batch29_dependency_security_validation.md).
+- **GitHub Desktop:** the owner-controlled push, Pages settings, manual dispatch, and post-deployment URL verification are documented in [the deployment guide](docs/deployment-github-pages.md). No push, dispatch, upload, or deployment was performed.
 
 ## Architecture and data flow
 
@@ -158,9 +189,9 @@ Batch 23 established the local web dashboard described in [docs/web-dashboard-de
 
 Batch 25 adds the third local web view, `#urban-rural`, titled “Urban vs. Rural Charging Infrastructure.” It uses the authoritative historical BBSR 2025 target-unit harmonization with the BNetzA 2026-09-30 charging register, preserves the 400-unit/401-source-component reconciliation, derives four mutually exclusive point-power bands in the frontend preparation contract, and keeps the Hanau/Main-Kinzig, Kassel and Trier boundary notes visible. The page is a descriptive charging-only comparison; it does not join KBA stock, claim adequacy, or change DuckDB, raw workbooks, reference exports or the existing executive pages.
 
-Batch 25.1 removes the shared photographic hero/banner and its unused asset, keeps compact report titles, source-date pills and methodology notes, and tightens shared spacing so the first KPI/chart content appears earlier at 100% desktop scale. It records the Report 04 design boundary later superseded and implemented by Batch 27.1; the measured layout evidence and before/after captures are not tracked in this publication branch.
+Batch 25.1 removes the shared photographic hero/banner and its unused asset, keeps compact report titles, source-date pills and methodology notes, and tightens shared spacing so the first KPI/chart content appears earlier at 100% desktop scale. It records the Report 04 design boundary later superseded and implemented by Batch 27.1; the measured layout evidence and before/after captures are in [the Batch 25.1 visual QA report](reports/batch25_1_visual_qa.md).
 
-Batch 27.1 supersedes the Batch 27 simulator design in the historical Report 04 record. The compact `#fleet-charging` page now derives the 16-state baseline from the validated state contracts, shows BEV share, charging-point share and their percentage-point difference, toggles to the dated `CONTEXT_ONLY` BEVs-per-point ratio, and excludes `Deutschland` and `Sonstige`. The old simulator validation remains historical; no target input, scenario chart, proposed-addition calculation, map, BBSR vehicle join, official threshold, raw export, DuckDB object, or investment recommendation is active.
+Batch 27.1 supersedes the Batch 27 simulator design in [Report 04](docs/report04_fleet_charging_design.md). The compact `#fleet-charging` page now derives the 16-state baseline from the validated state contracts, shows BEV share, charging-point share and their percentage-point difference, toggles to the dated `CONTEXT_ONLY` BEVs-per-point ratio, and excludes `Deutschland` and `Sonstige`. The old simulator validation remains historical; no target input, scenario chart, proposed-addition calculation, map, BBSR vehicle join, official threshold, raw export, DuckDB object, or investment recommendation is active.
 
 Batch 44 adds Report 05 at the local `#ev-adoption` route. It reads the existing validated `kba_state_ev_stock_2026.csv` contract and the official national history, validates 16 states × three KBA dates, derives interval and January-to-July stock changes, penetration and contribution measures, and keeps official Germany plus the `Sonstige` residual separate from the 16-state scope.
 
@@ -168,7 +199,7 @@ Batch 45 adds Report 07 at the local `#operators` route. It prepares the exact r
 
 The current neutral-path preparation records are [`reports/batch19_dashboard_data_validation.md`](reports/batch19_dashboard_data_validation.md) and [`reports/batch21_dashboard_overview_validation.md`](reports/batch21_dashboard_overview_validation.md). The immutable export-version string retains its historical Batch 19 lineage for reproducibility.
 
-Remaining analytical work includes a dated BBSR/KBA compatibility bridge, KBA-level BBSR classification, and genuine historical infrastructure-panel development. Batch 12 Path B remains at zero strict verified KBA regions; Batch 18 explicitly marks historical infrastructure-panel development blocked until multiple dated snapshots and identity/change evidence exist. The historical presentation experiments remain archived evidence, not a current implementation target. The first public dashboard release is verified; its source notices, owner-confirmed route availability boundary, and maintenance items are recorded in Batch 41.
+Remaining analytical work includes a dated BBSR/KBA compatibility bridge, KBA-level BBSR classification, and genuine historical infrastructure-panel development. Batch 12 Path B remains at zero strict verified KBA regions; Batch 18 explicitly marks historical infrastructure-panel development blocked until multiple dated snapshots and identity/change evidence exist. The first public dashboard release is verified; its source notices, owner-confirmed route availability boundary, and maintenance items are recorded in Batch 41.
 
 ## Reproducibility
 
@@ -254,7 +285,7 @@ web/          Batch 25 React/TypeScript dashboard and deterministic data prep
               (including public/data and public/branding assets)
 ~~~
 
-The local DuckDB database, virtual environment, raw workbooks, temporary files, and uncontrolled CSV exports are excluded from version control. See [.gitignore](.gitignore); security and release controls remain owner-reviewed before publication.
+The local DuckDB database, virtual environment, raw workbooks, temporary files, and uncontrolled CSV exports are excluded from version control. See [.gitignore](.gitignore), [the security policy](SECURITY.md), and [the release checklist](docs/release-checklist.md).
 
 ## Documentation index
 
@@ -262,7 +293,20 @@ The local DuckDB database, virtual environment, raw workbooks, temporary files, 
 - [Architecture](docs/architecture.md)
 - [Web dashboard architecture](docs/web-dashboard-architecture.md)
 - [Web dashboard design](docs/web-dashboard-design.md)
+- [Web setup and reproducibility](docs/setup.md)
+- [Web user guide](docs/web-user-guide.md)
+- [Regional EV adoption methodology](docs/regional-adoption-methodology.md)
+- [GitHub Pages boundary](docs/github-pages.md)
+- [GitHub Pages deployment guide](docs/deployment-github-pages.md)
+- [Publication readiness](docs/publication-readiness.md)
+- [Release checklist](docs/release-checklist.md)
+- [Contributing](CONTRIBUTING.md)
+- [Security](SECURITY.md)
+- [KPI summary and readiness boundary](docs/kpi-summary.md)
+- [Limitations](docs/limitations.md)
 - [Data sources](docs/data-sources.md)
+- [Attribution](docs/attribution.md)
+- [License and reuse decision](docs/license-choice.md)
 - [Data dictionary](docs/data-dictionary.md)
 - [KPI catalog](docs/kpi-catalog.md)
 - [Geographic methodology](docs/geographic-methodology.md)
@@ -270,6 +314,7 @@ The local DuckDB database, virtual environment, raw workbooks, temporary files, 
 - [Data quality](docs/data-quality.md)
 - [Analysis findings](docs/analysis-findings.md)
 - [Reproducibility](docs/reproducibility.md)
+- [Web dependency inventory](docs/dependency-inventory.md)
 - [Roadmap](docs/roadmap.md)
 - [Decision log](docs/decisions.md)
 - [Batch 18 analytics readiness review](reports/batch18_analytics_readiness_review.md)
@@ -277,6 +322,23 @@ The local DuckDB database, virtual environment, raw workbooks, temporary files, 
 - [Batch 18 historical data feasibility](reports/batch18_historical_data_feasibility.md)
 - [Batch 18 readiness decisions](reports/batch18_readiness_decisions.md)
 - [Batch 23 web dashboard validation](reports/batch23_web_dashboard_validation.md)
+- [Batch 24 visual refinement/readiness](reports/batch24_web_visual_refinement.md)
+- [Batch 24 publication prep and Pages subpath validation](reports/batch24_codex_publish_prep.md)
+- [Batch 25 web-only migration validation](reports/batch25_web_only_migration_validation.md)
+- [Batch 25 urban/rural dashboard validation](reports/batch25_urban_rural_dashboard_validation.md)
+- [Batch 25.1 visual and interaction QA](reports/batch25_1_visual_qa.md)
+- [Report 04 fleet and charging status-only contract](docs/report04_fleet_charging_design.md)
+- [Batch 27 Report 04 dashboard validation](reports/batch27_fleet_charging_dashboard_validation.md)
+- [Batch 27.1 Report 04 status-only validation](reports/batch27_1_fleet_charging_status_only_validation.md)
+- [Batch 28 GitHub publication-readiness audit](reports/batch28_publication_readiness.md)
+- [Batch 29 dependency security validation](reports/batch29_dependency_security_validation.md)
+- [Batch 41 public release verification](reports/batch41_release_verification.md)
+- [Batch 44 Report 05 regional EV adoption](reports/batch44_regional_ev_adoption.md)
+- [Batch 45 Report 07 charging operator landscape](reports/batch45_charging_operator_landscape.md)
+- [Report 07 operator landscape methodology](docs/operator-landscape-methodology.md)
+- [Publication readiness](docs/publication-readiness.md)
+- [GitHub Pages deployment boundary](docs/github-pages.md)
+- [Release checklist](docs/release-checklist.md)
 - [GitHub publication checklist](docs/github-publication-checklist.md)
 - [Phase validation reports](reports/phase01_data_profile.md), [Phase 02 schema inspection](reports/phase02_schema_inspection.md), [Phase 03 DuckDB validation](reports/phase03_duckdb_validation.md), [Batch 03 crosswalk validation](reports/batch03_crosswalk_validation.md), [Batch 06 geographic deployment](reports/batch06_geographic_deployment.md), [Batch 06.1 KPI documentation audit](reports/batch06-1_kpi_documentation_audit.md), [Batch 09 BBSR feasibility](reports/batch09_bbsr_feasibility.md), [Batch 10 BBSR reference validation](reports/batch10_bbsr_reference_validation.md), [Batch 11 BBSR/KBA compatibility audit](reports/batch11_bbsr_kba_compatibility.md), [Batch 12 two-path BBSR investigation](reports/batch12_bbsr_integration_paths.md), [Batch 13 BBSR charging-only deployment](reports/batch13_bbsr_charging_deployment.md), [Batch 13.1 owner-approved scenario](reports/batch13_1_bbsr_scenario_classification.md), [Batch 13.2 historical harmonization](reports/batch13_2_hanau_geographic_harmonization.md), [Batch 14 BBSR charging analysis](reports/batch14_bbsr_charging_analysis.md), [Batch 15 KBA EV stock analysis](reports/batch15_kba_ev_stock_analysis.md), [Batch 16 state EV/charging alignment](reports/batch16_state_ev_charging_alignment.md), and [Batch 17 temporal KPI validity](reports/batch17_temporal_kpi_validity.md)
 
@@ -303,19 +365,21 @@ The current roadmap is web-only: maintain the validated Python/DuckDB pipeline,
 neutral dashboard exports, deterministic JSON preparation, React/ECharts QA and
 the manual GitHub Pages release path. The first public dashboard release is
 verified; a dated KBA-to-BBSR bridge and a genuine historical infrastructure
-panel remain separate future decisions. The static web dashboard is the
-supported current reporting product.
+panel remain separate future decisions.
 The current BBSR layer remains source-grain and must not be reinterpreted as
 KBA integration.
 
-Project code is covered by the existing [MIT license](LICENSE). Official source data retain the licenses and attribution requirements declared in the source manifest; redistribution of derived extracts, identifiers, coordinates, screenshots, and final publication rights require separate license and attribution review.
+Project code is covered by the existing [MIT license](LICENSE). Official source data retain the licenses and attribution requirements declared in the source manifest; redistribution of derived extracts, identifiers, coordinates, screenshots, and final publication rights require the separate review in [license-choice.md](docs/license-choice.md) and [attribution.md](docs/attribution.md).
+
+The Batch 19 export section below records the validated neutral dashboard
+contracts and the current web-only stack.
 
 ## Batch 19 validated dashboard exports
 
 Batch 19 prepared and independently validated nine deterministic CSV extracts
 under `data/exports/dashboard/`, plus the export manifest and validation report.
-The files remain under the neutral dashboard export path without changing their
-CSV bytes or SHA-256 values:
+Batch 25 moved these files into the current dashboard export path without
+changing any CSV bytes or SHA-256 values:
 
 - National and 16-state BNetzA infrastructure at `2026-09-30`.
 - Charging-only BBSR historical district/type extracts using the `2025-12-31`
@@ -326,12 +390,8 @@ CSV bytes or SHA-256 values:
   extracts, retaining their publication statuses and date warnings.
 - The optional validated 33-observation national KBA history.
 
-The export contracts are in
-[`reports/batch19_dashboard_data_validation.md`](reports/batch19_dashboard_data_validation.md),
-the deterministic inventory is in
-[`data/exports/dashboard/export_manifest.json`](data/exports/dashboard/export_manifest.json),
-and measured checks are in
-[`reports/batch19_dashboard_data_validation.md`](reports/batch19_dashboard_data_validation.md).
+The deterministic inventory is in [`data/exports/dashboard/export_manifest.json`](data/exports/dashboard/export_manifest.json),
+and measured checks are in [`reports/batch19_dashboard_data_validation.md`](reports/batch19_dashboard_data_validation.md).
 This batch did not create a workbook or browser backend. State cross-source ratios remain
 contextual or exploratory, BBSR remains charging-only, and the 2025 BBSR
 geography must not be narrated as 2025 infrastructure.
@@ -341,4 +401,5 @@ geography must not be narrated as 2025 infrastructure.
 The local dashboard now includes `#urban-rural`, “Urban vs. Rural Charging
 Infrastructure,” with the validated 400-unit/401-source-component BBSR
 charging-only comparison, exclusive power-band derivation, linked selection,
-limitations and exact-size visual evidence, which are not tracked in this publication branch.
+limitations and exact-size visual evidence in
+[`reports/batch25_urban_rural_dashboard_validation.md`](reports/batch25_urban_rural_dashboard_validation.md).

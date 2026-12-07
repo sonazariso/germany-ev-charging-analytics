@@ -4,6 +4,30 @@
 
 The geographic layer aligns BNetzA charging records with KBA district stock without changing the source geography. It is a local-snapshot crosswalk, not an official boundary gazetteer. The current version is crosswalk_version 2026-07-01: it uses the BNetzA 2026-09-30 geography and the KBA 2026-07-01 district release for label matching. The KBA stock layer also contains 2026-01-01 and 2026-04-01; those dates remain separate observations in the combined model.
 
+## Active web-report use
+
+The current browser report is `/#geographic`, **Geographic View**. It does not
+render the 400-code district crosswalk. It reads the validated
+`data/exports/dashboard/state_charging_2026_09_30.csv` and
+`state_ev_charging_comparison_2026.csv` contracts plus the local 16-feature
+`web/public/data/germany-states.geo.json`. Its displayed BEV penetration is
+`bev_passenger_car_stock / passenger_car_stock` at the 16-state grain; fast
+share is `fast_point_count / charging_point_count`. The map is visual
+recognition only, and selection/sorting changes emphasis or row order rather
+than filtering or changing measures.
+
+The other active reports are `/#national` (**National Summary**),
+`/#urban-rural` (**Urban vs. Rural Charging Infrastructure**), and
+`/#fleet-charging` (**EV Fleet & Charging Regional Distribution**). The
+national report uses the Germany-level BNetzA and national KBA-history
+contracts. The BBSR report uses the four-type historical BBSR contract and
+BNetzA charging data only; it does not join KBA stock. The fleet report reuses
+the validated 16-state charging and KBA comparison contracts, keeps the
+91-day cross-source gap visible, derives the two state shares and their
+percentage-point difference, and labels BEVs per point `CONTEXT_ONLY`.
+The complete route/input/KPI/limitation matrix is in the [web dashboard user
+guide](web-user-guide.md).
+
 ## Observed geography
 
 - BNetzA contains 401 distinct state/district combinations in the current charging snapshot.
@@ -501,12 +525,12 @@ Batch 18 fixes the geographic meaning of the candidate portfolio:
 - No KBA-to-BBSR vehicle-stock ratio, BBSR BEV category or BBSR adequacy map is
   supported. The strict verified KBA-to-BBSR coverage remains zero.
 
-The source-date, grain and join-risk matrix is in
+The source-date, grain and join-risk matrix is in the historical
 [`reports/batch18_kpi_readiness_register.csv`](../reports/batch18_kpi_readiness_register.csv).
 
 ## Batch 19 export geography rules
 
-The presentation preparation keeps the project geographies as separate source
+The dashboard export preparation keeps the project geographies as separate source
 grains. State charging has 16 validated BNetzA state names. KBA stock has 16
 named states plus separate `Deutschland`, `Sonstige` and 400 registration-region
 reconciliation scopes. The KBA registration-region code `07211` remains the
@@ -522,7 +546,7 @@ component count/name fields make the 401-to-400 operation visible. This is a
 charging-only historical target reconstruction, not an official 2026 Hanau
 classification and not a KBA bridge.
 
-The contracts and measured validation are in
+The active contracts and measured validation are in
 [`reports/batch19_dashboard_data_validation.md`](../reports/batch19_dashboard_data_validation.md)
 and [`reports/batch19_dashboard_data_validation.md`](../reports/batch19_dashboard_data_validation.md).
 
@@ -534,6 +558,28 @@ codes in the prepared dashboard JSON; the geometry is not used to calculate,
 allocate, or infer any metric. The map therefore remains separate from the
 provisional BNetzA-to-KBA Crosswalk, the BBSR layers, and the shared Trier
 registration-region treatment.
+
+## Batch 43 district drill-down and quality boundary
+
+The existing `/#geographic` state map and interactions remain unchanged. Batch
+43 adds a non-geometric district detail below the state view using the already
+validated `analytics.charging_by_bbsr_district_2025_harmonized` result and
+`bbsr_district_charging_2025_geography.csv` export. The browser receives 400
+historical BBSR target rows formed from 401 BNetzA source components; the
+source-aware `source_id` plus equipment Excel-row lineage and the separate
+equipment/point grains remain part of the validation boundary.
+
+The district detail is charging-only: BNetzA infrastructure is dated
+`2026-09-30`, the historical BBSR geographic stand is `2025-12-31`, and no KBA
+stock is joined. The 24 provisional crosswalk mappings are not silently
+promoted. KBA code `07211` remains shared Trier/Trier-Saarburg stock and is
+not allocated or duplicated in the district view. No district geometry or
+district BEV-to-charger ratio is published.
+
+The companion `/#quality` section is an unnumbered evidence appendix. It
+surfaces the current source inventory, reconciliation controls, coverage and
+date caveats, identifier/privacy boundary, KPI definitions and limitations
+with explicit `PASS`, `WARNING`, `NOT VERIFIED` and `NOT APPLICABLE` statuses.
 
 The local geometry file is
 `web/public/data/germany-states.geo.json`, sourced from the low-resolution

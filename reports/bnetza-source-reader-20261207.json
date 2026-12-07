@@ -1,0 +1,137 @@
+{
+  "authentication": "none",
+  "database_connection_attempted": false,
+  "equipment_identifier_anomaly_failures": [],
+  "errors": [],
+  "files": [
+    {
+      "data_row_reconciliation": {
+        "difference": 0,
+        "expected_data_rows": 117662,
+        "observed_data_rows": 117662,
+        "status": "PASS"
+      },
+      "date_system": "1900",
+      "equipment_identifier_anomaly_count": 0,
+      "equipment_identifier_anomaly_status": "PASS",
+      "expected_width": 47,
+      "filename": "Ladesaeulenregister_BNetzA_2026-09-30.xlsx",
+      "full_reconciliation": true,
+      "header_validation": "PASS",
+      "inventory_reconciliation": {
+        "populated_cells": {
+          "difference": null,
+          "expected_populated_cells": null,
+          "observed_populated_cells": 2797764,
+          "status": "NOT_APPLICABLE"
+        },
+        "retained_rows": {
+          "difference": null,
+          "expected_retained_rows": null,
+          "observed_retained_rows": 117673,
+          "status": "NOT_APPLICABLE"
+        },
+        "worksheet_widths": {
+          "Ladesäulenregister": {
+            "expected": 47,
+            "observed": 47,
+            "status": "PASS"
+          }
+        }
+      },
+      "manifest_match": true,
+      "mtime_ns": 1792575176000000000,
+      "path": "C:\\PowerBI\\EVChargingRaw\\bnetza\\Ladesaeulenregister_BNetzA_2026-09-30.xlsx",
+      "populated_cell_reconciliation": {
+        "difference": null,
+        "expected_populated_cells": null,
+        "observed_populated_cells": 2797764,
+        "status": "NOT_APPLICABLE"
+      },
+      "retained_row_reconciliation": {
+        "difference": null,
+        "expected_retained_rows": null,
+        "observed_retained_rows": 117673,
+        "status": "NOT_APPLICABLE"
+      },
+      "sample_rows_per_worksheet": null,
+      "sha256": "1e82c1734b17e17e51092a0f9460a5e204888569fb12aa5940b30e9cdb726342",
+      "sha256_status": "MATCH_AFTER_READ",
+      "size": 31722320,
+      "source_system": "BNETZA",
+      "source_version": "2026-09-30",
+      "worksheet_count": 1,
+      "worksheets": [
+        {
+          "coordinate_uniqueness": "PASS",
+          "data_start_row": 12,
+          "duplicate_coordinates": 0,
+          "equipment_identifier_anomaly_count": 0,
+          "equipment_identifier_anomaly_rows": [],
+          "equipment_identifier_anomaly_status": "PASS",
+          "expected_width": 47,
+          "explicit_blank_cells": 0,
+          "first_source_identifier": "BNETZA|worksheet=1|row=1",
+          "first_source_row": 1,
+          "formula_cells": 0,
+          "header_row": 11,
+          "header_validation": "PASS",
+          "last_source_identifier": "BNETZA|worksheet=1|row=117673",
+          "last_source_row": 117673,
+          "maximum_populated_column": 47,
+          "missing_cells": 2732867,
+          "observed_width": 47,
+          "out_of_range_cells": 0,
+          "parsing_errors": 0,
+          "physical_source_row_count": 117673,
+          "populated_cells": 2797764,
+          "populated_row_count": 117670,
+          "presence_mask_chain_sha256": "bf2e9df15fd09dd22d3bb9a0bf2eadc4cd550c4cc812262e2fe723fd091b72d0",
+          "reference_date": "2026-09-30",
+          "retained_row_count": 117673,
+          "row_hash_chain_sha256": "655850b9f6431743a9ec5ac6b593f614e3b78ebd95143762822f58d8bcff7896",
+          "row_hash_errors": 0,
+          "row_kind_anomalies": [],
+          "row_kind_counts": {
+            "Blank": 3,
+            "Data": 117662,
+            "GroupedHeader": 1,
+            "Header": 1,
+            "Metadata": 6
+          },
+          "sampled": false,
+          "source_row_count": 117673,
+          "worksheet": "Ladesäulenregister",
+          "worksheet_ordinal": 1,
+          "worksheet_state": "visible"
+        }
+      ],
+      "writes_performed": false
+    }
+  ],
+  "global_reconciliation": {
+    "approved_file_count": 1,
+    "bnetza_data_row_status": "PASS",
+    "bnetza_header_validation_status": "PASS",
+    "coordinate_uniqueness": "PASS",
+    "equipment_identifier_anomaly_status": "PASS",
+    "expected_bnetza_data_rows": 117662,
+    "expected_kba_worksheet_count": 0,
+    "kba_worksheet_count_status": "PASS",
+    "no_silent_row_skipping": "PASS",
+    "observed_bnetza_data_rows": 117662,
+    "observed_kba_worksheet_count": 0,
+    "successful_file_count": 1
+  },
+  "mode": "DRY-RUN",
+  "reader": "GermanyEVCharging Phase 1A Python Raw Reader",
+  "reader_version": "1.0.0-phase1a",
+  "reconciliation_failures": [],
+  "sample_rows_per_worksheet": null,
+  "source_directory": "C:\\PowerBI\\EVChargingRaw",
+  "status": "PASS",
+  "target_database": "",
+  "target_label": "bnetza-lossless-typed-separation-20261207",
+  "target_server": "",
+  "writes_performed": false
+}

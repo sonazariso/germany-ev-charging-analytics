@@ -1,0 +1,75 @@
+{
+  "status": "BNETZA_TECHNICAL_SEPARATION_COMPLETE",
+  "audit": "BNETZA_FINAL_TECHNICAL_SEPARATION",
+  "generated_utc": "2026-12-07T16:31:32Z",
+  "approved_identity": "ws2025\\saeed",
+  "source_identity": {
+    "path": "C:\\PowerBI\\EVChargingRaw\\bnetza\\Ladesaeulenregister_BNetzA_2026-09-30.xlsx",
+    "sha256": "1e82c1734b17e17e51092a0f9460a5e204888569fb12aa5940b30e9cdb726342"
+  },
+  "migration_commit": {
+    "report": "reports/bnetza-typed-deployment-20261207T155053Z.json",
+    "stdout": "reports/bnetza-migration-20261207T155053Z.stdout.txt",
+    "stderr": "reports/bnetza-migration-20261207T155053Z.stderr.txt",
+    "exit_code": 0,
+    "status_record": "BNETZA_TYPED_DEPLOYMENT COMMITTED_PENDING_INDEPENDENT_VALIDATION",
+    "sha256": "204272a6eaaf36af40f164a8e25189f84006133ccc27a924c46478540d0d2455"
+  },
+  "independent_validation": {
+    "stdout": "reports/bnetza-postcommit-validation-20261207-163132.stdout.txt",
+    "stderr": "reports/bnetza-postcommit-validation-20261207-163132.stderr.txt",
+    "exit_code": 0,
+    "status_record": "BNETZA_TYPED_VALIDATION PASS",
+    "validator_sha256": "8602713dd54ab7cdd44c1115a85b9fe9d89a802fe21e41a24ee399fd39f35fc8",
+    "stderr_empty": true
+  },
+  "counts": {
+    "raw_rows": 117673,
+    "raw_data_rows": 117662,
+    "raw_populated_cells": 2797764,
+    "equipment_observations": 117662,
+    "point_slot_occurrences": 705972,
+    "populated_point_slots": 211253,
+    "declared_charging_points": 211253
+  },
+  "mismatch_checks": {
+    "source_text": 0,
+    "lineage": 0,
+    "presence_mask": 0,
+    "view_classification": 0,
+    "duplicate_keys": 0,
+    "orphan_points": 0,
+    "wrong_source_metadata": 0,
+    "untrusted_foreign_keys": 0,
+    "wrong_slot_mappings": 0
+  },
+  "fingerprint_preservation": {
+    "baseline_evidence": "reports/bnetza-baseline-before-20261207T155053Z.stdout.txt",
+    "raw_payload_sha256": "190DD24D760B6735E08A5788EE444BE06C70C3DA3769EDB05D4752BC71026236",
+    "ctl_sha256": "F07B780EB117991866A3926EECA2B95D6D256E0A58392321486060FE61BE0FE6",
+    "final_matches_baseline": true
+  },
+  "chain_evidence": {
+    "row_hash_chain": "655850b9f6431743a9ec5ac6b593f614e3b78ebd95143762822f58d8bcff7896",
+    "presence_mask_chain": "bf2e9df15fd09dd22d3bb9a0bf2eadc4cd550c4cc812262e2fe723fd091b72d0",
+    "validator_output_is_literal_print_constant": true,
+    "independent_recomputation_claim": false,
+    "verified_scope": "RAW/CTL fingerprint equality, final counts, and all validator mismatch gates"
+  },
+  "offline_verification": {
+    "powershell_syntax": "PASS",
+    "focused_bnetza_unittest": "15/15 PASS",
+    "focused_kba_unittest": "37/37 PASS",
+    "negative_contracts": "23/23 PASS",
+    "full_unittest": "238/238 PASS",
+    "tsql170_parser_evidence": "0 parser errors across six BNetzA SQL files"
+  },
+  "historical_failures_preserved": true,
+  "database_safety": {
+    "documentation_closeout_sql_connection_attempted": false,
+    "documentation_closeout_database_writes_performed": false,
+    "migration_rerun": false,
+    "raw_ctl_fingerprints_preserved": true
+  },
+  "report": "reports/bnetza-final-technical-separation-20261207T163132Z.md"
+}

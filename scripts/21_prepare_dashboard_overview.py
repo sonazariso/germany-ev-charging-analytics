@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Batch 21: prepare the approved two-page dashboard overview.
+"""Batch 21: prepare the approved two-page dashboard presentation contracts.
 
 The script reads the nine validated Batch 19 exports and inspects the existing
 DuckDB database read-only for the published equipment-status breakdown.  It
-creates only two small dashboard-shaped CSVs:
+creates only two small presentation-shaped CSVs:
 
 * ``power_band_distribution_2026_09_30.csv`` with four mutually exclusive
   charging-power bands; and
@@ -38,7 +38,7 @@ DEFAULT_DATABASE = ROOT / "data/analytics/ev_charging.duckdb"
 DEFAULT_EXPORT_DIR = ROOT / "data/exports/dashboard"
 DEFAULT_PREPARATION_DIR = DEFAULT_EXPORT_DIR / "preparation"
 DEFAULT_REPORT = ROOT / "reports/batch21_dashboard_overview_validation.md"
-EXPECTED_EXPORT_VERSION = "batch19-dashboard-exports-2026-11-03-v1"
+EXPECTED_EXPORT_VERSION = "batch19-tableau-exports-2026-11-03-v1"
 INFRASTRUCTURE_DATE = "2026-09-30"
 KBA_PRIMARY_DATE = "2026-07-01"
 NATIONAL_HISTORY_FILE = "kba_national_stock_history.csv"
@@ -398,17 +398,17 @@ def build_report(
     output_hashes: Mapping[str, str],
 ) -> str:
     lines = [
-        "# Batch 21 — dashboard overview validation",
+        "# Batch 21 — dashboard presentation validation",
         "",
         "**Status: DATA_PREPARATION_PASS**",
         "",
-        "This report records the deterministic data preparation for the approved two-page dashboard overview. It does not claim that a report runtime or publication was created.",
+        "This report records the deterministic presentation preparation for the approved two-page web dashboard. It does not connect to DuckDB at browser runtime and does not create a workbook artifact.",
         "",
         "## Scope and implementation capability",
         "",
         "- Approved pages: `01 — National Summary` and `02 — Geographic View`.",
-        "- Report rendering, browser screenshots and remote publication are outside this deterministic data-preparation step.",
-        "- The validated outputs remain CSV contracts for the static web dashboard; no proprietary report container or remote upload was created.",
+        "- The active presentation product is the React/TypeScript/Vite/ECharts dashboard; native workbook authoring is not part of the current stack.",
+        "- No workbook XML, `.twb`, `.twbx`, extract, remote, upload or publication was created.",
         "",
         "## Inputs and immutability",
         "",
@@ -453,7 +453,7 @@ def build_report(
             "",
             "The state comparison remains a fixed, pre-combined 16-state fact at KBA 2026-07-01 versus BNetzA 2026-09-30. No state charging row was joined to multiple KBA dates. `Deutschland` and `Sonstige` remain outside the 16-state geographic view.",
             "",
-            "## Derived dashboard contracts",
+            "## Derived presentation contracts",
             "",
             "### Mutually exclusive charging-power bands",
             "",
@@ -483,7 +483,7 @@ def build_report(
     lines.extend(
         [
             "",
-            "The small `In Wartung` category remains visible as a labelled row; any dashboard bar axis must start at zero and must not use a truncated axis or broken scale.",
+            "The small `In Wartung` category remains visible as a labelled row; the web chart axis must start at zero and must not use a truncated axis or broken scale.",
             "",
             "## Derived output hashes",
             "",
@@ -497,7 +497,7 @@ def build_report(
             "",
             "## Remaining verification",
             "",
-            "- Browser rendering, visual clipping checks and any external publication require a separate validation step.",
+            "- Browser visual QA, exact-size captures and GitHub Pages artifact verification remain release gates.",
             "- No external publication was attempted or authorized.",
             "",
         ]
@@ -506,7 +506,7 @@ def build_report(
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Prepare Batch 21 dashboard overview data contracts")
+    parser = argparse.ArgumentParser(description="Prepare Batch 21 dashboard presentation data contracts")
     parser.add_argument("--database", type=Path, default=DEFAULT_DATABASE)
     parser.add_argument("--export-dir", type=Path, default=DEFAULT_EXPORT_DIR)
     parser.add_argument("--preparation-dir", type=Path, default=DEFAULT_PREPARATION_DIR)

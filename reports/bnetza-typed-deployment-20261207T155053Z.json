@@ -1,0 +1,134 @@
+﻿{
+    "status":  "BNETZA_TYPED_DEPLOYMENT_COMMITTED_PENDING_VALIDATION",
+    "generated_utc":  "2026-12-07T15:50:53.6754928Z",
+    "database_connection_attempted":  true,
+    "writes_attempted":  true,
+    "writes_performed":  true,
+    "approved_identity":  "ws2025\\saeed",
+    "actual_identity":  "ws2025\\saeed",
+    "server":  "lpc:.\\SQLEXPRESS",
+    "database":  "GermanyEVCharging",
+    "source_identity":  {
+                            "path":  "C:\\PowerBI\\EVChargingRaw\\bnetza\\Ladesaeulenregister_BNetzA_2026-09-30.xlsx",
+                            "expected_sha256":  "1e82c1734b17e17e51092a0f9460a5e204888569fb12aa5940b30e9cdb726342",
+                            "observed_sha256":  "1e82c1734b17e17e51092a0f9460a5e204888569fb12aa5940b30e9cdb726342",
+                            "status":  "PASS"
+                        },
+    "scripts":  {
+                    "readiness":  "C:\\PowerBI\\GermanyEVCharging\\sql\\bnetza_validation\\00_bnetza_source_readiness.sql",
+                    "baseline":  "C:\\PowerBI\\GermanyEVCharging\\sql\\bnetza_validation\\03_bnetza_raw_baseline.sql",
+                    "migration":  "C:\\PowerBI\\GermanyEVCharging\\sql\\migrations\\20261207_01_create_bnetza_typed_model.sql",
+                    "validator":  "C:\\PowerBI\\GermanyEVCharging\\sql\\bnetza_validation\\01_validate_bnetza_typed_model.sql",
+                    "diagnostic":  "C:\\PowerBI\\GermanyEVCharging\\sql\\bnetza_validation\\02_diagnose_bnetza_position_slot.sql",
+                    "rollback":  "C:\\PowerBI\\GermanyEVCharging\\sql\\bnetza_validation\\04_verify_bnetza_rollback_state.sql"
+                },
+    "script_sha256":  {
+                          "readiness":  "89af05260b316a3082aeb5906d3e37eea3ebf9496b5c00c31a302bfea445afaa",
+                          "baseline":  "648107a438d80c933c4be7507171f68fa918d9ae664ba08db56ceb7558daa4d8",
+                          "migration":  "204272a6eaaf36af40f164a8e25189f84006133ccc27a924c46478540d0d2455",
+                          "validator":  "d85b93bcfa065fbc4d0847b60e9905bdb8e70fbc6c374eaa673ff5f8fb859a97",
+                          "diagnostic":  "c1a22c4fd398081a1a220ee8159415e059eb48027470bde4cb4db8f3221f12a3",
+                          "rollback":  "4c1cd6d6f1e824200b2fa768e2cf09ebd9a480f01fb69a560d46c2a1e80cf16e"
+                      },
+    "source_audit_report":  "C:\\PowerBI\\GermanyEVCharging\\reports\\bnetza-source-audit-20261207.json",
+    "steps":  {
+                  "baseline-before":  {
+                                          "script":  "C:\\PowerBI\\GermanyEVCharging\\sql\\bnetza_validation\\03_bnetza_raw_baseline.sql",
+                                          "arguments":  [
+                                                            "-S",
+                                                            "lpc:.\\SQLEXPRESS",
+                                                            "-E",
+                                                            "-C",
+                                                            "-d",
+                                                            "GermanyEVCharging",
+                                                            "-b",
+                                                            "-y",
+                                                            "0",
+                                                            "-Y",
+                                                            "0",
+                                                            "-i",
+                                                            "C:\\PowerBI\\GermanyEVCharging\\sql\\bnetza_validation\\03_bnetza_raw_baseline.sql"
+                                                        ],
+                                          "exit_code":  0,
+                                          "stdout_path":  "C:\\PowerBI\\GermanyEVCharging\\reports\\bnetza-baseline-before-20261207T155053Z.stdout.txt",
+                                          "stderr_path":  "C:\\PowerBI\\GermanyEVCharging\\reports\\bnetza-baseline-before-20261207T155053Z.stderr.txt",
+                                          "stdout":  "Changed database context to \u0027GermanyEVCharging\u0027.\r\nBNETZA_RAW_BASELINE_SOURCE_ID=1\r\nBNETZA_RAW_BASELINE_WORKSHEET_ID=1\r\nBNETZA_RAW_BASELINE_PAYLOAD_SHA256=190DD24D760B6735E08A5788EE444BE06C70C3DA3769EDB05D4752BC71026236\r\nBNETZA_RAW_BASELINE_CONTROL_SHA256=F07B780EB117991866A3926EECA2B95D6D256E0A58392321486060FE61BE0FE6\r\nBNETZA_RAW_BASELINE 1 1 117673 117662 190DD24D760B6735E08A5788EE444BE06C70C3DA3769EDB05D4752BC71026236 F07B780EB117991866A3926EECA2B95D6D256E0A58392321486060FE61BE0FE6 PASS\r\n",
+                                          "stderr":  ""
+                                      },
+                  "readiness":  {
+                                    "script":  "C:\\PowerBI\\GermanyEVCharging\\sql\\bnetza_validation\\00_bnetza_source_readiness.sql",
+                                    "arguments":  [
+                                                      "-S",
+                                                      "lpc:.\\SQLEXPRESS",
+                                                      "-E",
+                                                      "-C",
+                                                      "-d",
+                                                      "GermanyEVCharging",
+                                                      "-b",
+                                                      "-y",
+                                                      "0",
+                                                      "-Y",
+                                                      "0",
+                                                      "-i",
+                                                      "C:\\PowerBI\\GermanyEVCharging\\sql\\bnetza_validation\\00_bnetza_source_readiness.sql"
+                                                  ],
+                                    "exit_code":  0,
+                                    "stdout_path":  "C:\\PowerBI\\GermanyEVCharging\\reports\\bnetza-readiness-20261207T155053Z.stdout.txt",
+                                    "stderr_path":  "C:\\PowerBI\\GermanyEVCharging\\reports\\bnetza-readiness-20261207T155053Z.stderr.txt",
+                                    "stdout":  "Changed database context to \u0027GermanyEVCharging\u0027.\r\nBNETZA_READONLY_SOURCE_READINESS 1 1 117673 117662 11 2797764 705972 211253 211253 0 0 0 0 0 0 655850b9f6431743a9ec5ac6b593f614e3b78ebd95143762822f58d8bcff7896 bf2e9df15fd09dd22d3bb9a0bf2eadc4cd550c4cc812262e2fe723fd091b72d0\r\nBNETZA_READONLY_SOURCE_READINESS PASS No RAW, CTL, typed, workbook, dashboard, or export data were modified.\r\n",
+                                    "stderr":  ""
+                                },
+                  "migration":  {
+                                    "script":  "C:\\PowerBI\\GermanyEVCharging\\sql\\migrations\\20261207_01_create_bnetza_typed_model.sql",
+                                    "arguments":  [
+                                                      "-S",
+                                                      "lpc:.\\SQLEXPRESS",
+                                                      "-E",
+                                                      "-C",
+                                                      "-d",
+                                                      "GermanyEVCharging",
+                                                      "-b",
+                                                      "-y",
+                                                      "0",
+                                                      "-Y",
+                                                      "0",
+                                                      "-i",
+                                                      "C:\\PowerBI\\GermanyEVCharging\\sql\\migrations\\20261207_01_create_bnetza_typed_model.sql"
+                                                  ],
+                                    "exit_code":  0,
+                                    "stdout_path":  "C:\\PowerBI\\GermanyEVCharging\\reports\\bnetza-migration-20261207T155053Z.stdout.txt",
+                                    "stderr_path":  "C:\\PowerBI\\GermanyEVCharging\\reports\\bnetza-migration-20261207T155053Z.stderr.txt",
+                                    "stdout":  "Changed database context to \u0027GermanyEVCharging\u0027.\r\nBNETZA_TYPED_DEPLOYMENT_PRECOMMIT 1 1 117673 117662 2797764 655850b9f6431743a9ec5ac6b593f614e3b78ebd95143762822f58d8bcff7896 bf2e9df15fd09dd22d3bb9a0bf2eadc4cd550c4cc812262e2fe723fd091b72d0 117662 705972 0 211253 PASS\r\nBNETZA_TYPED_DEPLOYMENT COMMITTED_PENDING_INDEPENDENT_VALIDATION dbo.BnetzaEquipmentObservation dbo.BnetzaPointSlotOccurrence dbo.vBnetzaPopulatedPointSlot No RAW, CTL, BBSR, KBA, workbook, dashboard, or export object was modified.\r\n",
+                                    "stderr":  ""
+                                },
+                  "validator":  {
+                                    "script":  "C:\\PowerBI\\GermanyEVCharging\\sql\\bnetza_validation\\01_validate_bnetza_typed_model.sql",
+                                    "arguments":  [
+                                                      "-S",
+                                                      "lpc:.\\SQLEXPRESS",
+                                                      "-E",
+                                                      "-C",
+                                                      "-d",
+                                                      "GermanyEVCharging",
+                                                      "-b",
+                                                      "-y",
+                                                      "0",
+                                                      "-Y",
+                                                      "0",
+                                                      "-i",
+                                                      "C:\\PowerBI\\GermanyEVCharging\\sql\\bnetza_validation\\01_validate_bnetza_typed_model.sql"
+                                                  ],
+                                    "exit_code":  1,
+                                    "stdout_path":  "C:\\PowerBI\\GermanyEVCharging\\reports\\bnetza-validator-20261207T155053Z.stdout.txt",
+                                    "stderr_path":  "C:\\PowerBI\\GermanyEVCharging\\reports\\bnetza-validator-20261207T155053Z.stderr.txt",
+                                    "stdout":  "Changed database context to \u0027GermanyEVCharging\u0027.\r\nBNETZA_RAW_BASELINE_PAYLOAD_SHA256=190DD24D760B6735E08A5788EE444BE06C70C3DA3769EDB05D4752BC71026236\r\nBNETZA_RAW_BASELINE_CONTROL_SHA256=F07B780EB117991866A3926EECA2B95D6D256E0A58392321486060FE61BE0FE6\r\nBNETZA_INDEPENDENT_ROW_HASH_CHAIN=655850b9f6431743a9ec5ac6b593f614e3b78ebd95143762822f58d8bcff7896\r\nBNETZA_INDEPENDENT_PRESENCE_MASK_CHAIN=bf2e9df15fd09dd22d3bb9a0bf2eadc4cd550c4cc812262e2fe723fd091b72d0\r\nMsg 52307, Level 16, State 1, Server ws2025\\SQLEXPRESS, Line 434\r\nIndependent BNetzA typed separation validation failed.\r\n",
+                                    "stderr":  ""
+                                }
+              },
+    "blockers":  [
+                     "Independent post-commit validator did not pass, or RAW/CTL baseline fingerprints changed."
+                 ],
+    "baseline_fingerprint_match":  true,
+    "report_path":  "C:\\PowerBI\\GermanyEVCharging\\reports\\bnetza-typed-deployment-20261207T155053Z.json",
+    "original_exit_code":  1
+}

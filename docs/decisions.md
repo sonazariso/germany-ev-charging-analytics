@@ -1,8 +1,183 @@
 # Decision log
 
+## Batch 45 approved operator privacy and analytical grain (2026-11-09)
+
+- Decision: Implement Report 07 locally at `/#operators` using exact trimmed
+  raw BNetzA `Betreiber` label × federal state × `2026-09-30` snapshot date.
+  Preserve raw labels internally; never merge corporate entities or infer unique
+  legal entities from name similarity.
+- Decision: Apply privacy suppression before every public extract. Publish only
+  labels with an explicit organization/legal-form or institutional marker; map
+  individual and uncertain labels to the fixed public bucket
+  `Withheld individual operators`.
+- Decision: Public operator JSON/CSV/frontend data may contain only aggregate
+  bucket/state/date fields and equipment/point measures. No personal operator
+  names, source IDs, point keys, addresses, coordinates, EVSE IDs, display names
+  or Public Keys may appear.
+- Decision: Keep equipment and point grains separate and validate the
+  source-aware relationship using `source_id + equipment_excel_row`. Reconcile
+  all 117,662 equipment rows and 211,253 point slots without double counting.
+- Decision: Describe top-ten concentration only as a share within the published
+  BNetzA register. It must never be labelled total German market share.
+- Status: Approved and implemented locally. Reports 06/08, dependency changes,
+  push, deployment and source/DuckDB mutation remain out of scope.
+- Evidence: `scripts/22_prepare_operator_export.py`,
+  `data/exports/dashboard/operator_charging_2026_09_30.csv`,
+  `web/scripts/test-report07.mjs`, `web/src/pages/OperatorView.tsx`, and
+  `docs/operator-landscape-methodology.md`.
+
+## Batch 42 documentation-only release boundary (2026-11-05)
+
+- Decision: Describe the published repository as a sanitized dashboard source
+  and derived-extract snapshot, not as the complete private upstream analytics
+  pipeline.
+- Decision: Keep the four approved direct branding files and their exact hashes;
+  continue excluding all 34 screenshots and the three unused icon sizes. Do
+  not add screenshots or assets in this documentation follow-up.
+- Decision: Keep the owner’s ChatGPT generation declaration separate from the
+  pre-existing Adobe publish-kit/export byte-match evidence, exact file
+  identity, and service terms. Do not invent missing generation history.
+- Decision: Keep `echarts@5.6.0` unchanged under the accepted risk boundary
+  through `2026-12-04`.
+- Status: Documentation-only follow-up after `RELEASE_PUBLIC_VERIFIED`; no
+  application, data, KPI, dependency, remote, push, deployment, or history
+  change was made.
+
 This log separates approved decisions, implementation details, and pending proposals. A local document entry is not an official data-source decision.
 
+## Pending decisions
+
+### Batch 30 ECharts advisory and v6 compatibility decision (2026-11-04)
+
+- Evidence: The current four reports contain no ECharts series with
+  type: 'lines'. Report 01 has only two numeric type: 'line' series, with an
+  explicit confined tooltip formatter; Reports 02-04 use map, pie, and bar
+  series with explicit formatters. The exact source evidence is recorded in
+  [reports/batch30_echarts_compatibility.md](../reports/batch30_echarts_compatibility.md).
+- Trial result: A disposable ECharts 6.1.0 worktree passed both audits, the
+  data/type checks, root and Pages-base builds, four-route browser QA,
+  representative interactions, and desktop plus narrow-layout visual
+  comparison. The main dependency and application remain unchanged at ECharts
+  5.6.0.
+- Recommended decision A: approve a separate dependency-only ECharts 6.1.0
+  follow-up after true mobile-width QA and explicit owner approval. ECharts 6
+  is a major release, so the trial is evidence for approval, not permission to
+  mutate main.
+- Interim decision B: if A is not approved immediately, accept the remaining
+  npm advisory only as a time-limited risk acceptance through 2026-12-04.
+  Reassess sooner if a Lines series, user-authored data names, or an
+  unformatted tooltip is introduced. Do not publish while the decision,
+  licensing, history, Pages, and deployment gates remain open.
+- Status: The owner-approved interim risk boundary supersedes the pending
+  choice for this preflight: accept through `2026-12-04` only, with the
+  Lines-series condition unchanged. This remains a time-limited risk record,
+  not a dependency approval or publication approval.
+
 ## Approved decisions
+
+### Batch 33 final publication constraints (2026-11-04)
+
+- Decision: Accept the five documented historical local-path exposures for this
+  publication review; do not rewrite Git history in this batch. Any cleanup is
+  a separate backup-first project requiring its own authorization.
+- Decision: Keep `echarts@5.6.0` and accept its direct moderate advisory only
+  through `2026-12-04`, because the active reports do not use a vulnerable
+  Lines series. Do not silently extend the date or upgrade the dependency in
+  this preflight.
+- Decision: Publish only files with verified redistribution rights and
+  required attribution. The owner instruction does not by itself prove rights
+  for the 34 retained screenshots or seven active branding files.
+- Decision: Require real-device mobile QA for all four routes and independent
+  desktop-hover evidence before publication. The desktop pass is recorded;
+  mobile remains open.
+- Decision: Push, Pages configuration, manual workflow dispatch, and live URL
+  verification are authorized only after every gate passes; none was performed
+  in Batch 33.
+- Status: Recorded owner constraints, not a file-level rights approval or a
+  deployment approval. The current release result is `RELEASE_NO_GO`.
+
+### Batch 27.1 Report 04 status-only redesign (2026-11-04)
+
+- Decision: Report 04 remains at `#fleet-charging` but describes observed
+  regional distribution only. Remove the infrastructure expansion simulator,
+  target inputs, scenario charts, proposed-addition calculations, and
+  infrastructure recommendations from the active runtime.
+- Decision: Keep the three 16-state KPI cards for BEV stock, charging points,
+  and the weighted BEVs-per-point context ratio. Make the main chart a
+  diverging bar chart of `BEV share − charging-point share` in percentage
+  points, with a toggle to the existing BEVs-per-point ratio.
+- Decision: Preserve the sortable, linked, keyboard-accessible 16-state table
+  and add BEV share, charging-point share, and percentage-point difference.
+  Keep both source dates and the no-map compact green design.
+- Decision: Show one concise visible limitation and move the remaining
+  methodology/data limitations into a collapsible section. Positive and
+  negative differences remain descriptive composition measures; they are not
+  shortage or surplus evidence.
+- Reason: The validated exports support observed distribution and composition
+  comparisons, but not expansion need, adequacy, demand, or investment claims.
+- Status: Approved and implemented locally. The previous Batch 27 simulator
+  design is superseded and retained only as historical evidence.
+- Evidence: `web/src/pages/FleetChargingView.tsx`,
+  `web/scripts/test-report04.mjs`,
+  `docs/report04_fleet_charging_design.md`, and
+  `reports/batch27_1_fleet_charging_status_only_validation.md`.
+
+### Batch 27 Report 04 web implementation (2026-11-04)
+
+- Decision: Implement Report 04 as one hash-routed `#fleet-charging` page with
+  a 16-state regional ranking/table and a directly adjacent user-selected
+  infrastructure expansion simulator. Do not add a map, hero image, oversized
+  banner, BBSR vehicle join or KBA registration-region selector.
+- Decision: Reuse the validated `stateComparison` and `stateCharging` arrays
+  from `dashboard.json`. Derive the 16-state totals 2,362,218 BEVs and
+  211,253 charging-point slots in the frontend; keep the 2,829 `Sonstige` BEVs
+  outside the state scope.
+- Decision: Publish BEVs per charging point only as `CONTEXT_ONLY`, retaining
+  KBA `2026-07-01`, BNetzA `2026-09-30` and the 91-day gap. Do not label a
+  state adequate, inadequate, underserved, in shortage or in surplus.
+- Decision: Start the simulator without a target. After a valid positive input,
+  calculate `CEIL(BEV stock / target)` independently for every state and
+  `MAX(0, target - existing)` for additional points; sum those state results
+  for the all-state scope. Invalid, empty, zero, negative, non-finite and
+  numerically unsafe inputs produce no scenario output.
+- Reason: The validated data supports a transparent cross-snapshot comparison
+  and arithmetic scenario, but not an official infrastructure adequacy
+  threshold, demand model or investment recommendation.
+- Status: Historical Batch 27 implementation; superseded by Batch 27.1. The
+  simulator design remains documented for traceability but is no longer an
+  active Report 04 requirement. No export, DuckDB object, dependency, remote,
+  upload, deployment or publication changed in Batch 27.
+- Evidence: `web/src/pages/FleetChargingView.tsx`,
+  `web/public/data/dashboard.json`,
+  `reports/batch27_fleet_charging_dashboard_validation.md`.
+
+### Batch 25.1 compact shell and Report 04 boundary (2026-11-04)
+
+- Decision: Remove the shared photographic hero/banner from the active web
+  shell and keep report titles, source-date pills, methodology notes, the
+  approved palette, and natural document/table scrolling as the visual
+  hierarchy. Record Report 04 as a design proposal only until its scope and
+  evidence contract are approved.
+- Reason: The hero consumed vertical space without adding analytical evidence;
+  the future regional-alignment and expansion-scenario surfaces require
+  explicit date, grain, mapping and hypothetical-threshold decisions first.
+- Consequences: The hero asset and runtime reference are removed; no new
+  Report 04 route, simulator, sufficiency threshold, or cross-source join is
+  implemented in this batch. The future proposal must retain
+  `CONTEXT_ONLY` ratio language, the 91-day KBA/BNetzA date gap, Trier
+  aggregate-before-join treatment, and provisional mappings.
+- Status: Approved and implemented locally for the shell; Report 04 remains
+  `DESIGN PROPOSAL — NOT IMPLEMENTED`.
+- Evidence: `docs/report04_fleet_charging_design.md`,
+  `reports/batch25_1_visual_qa.md`, `web/src/App.tsx`, `web/src/styles.css`.
+
+### Batch 25 web-only presentation stack (2026-11-04)
+
+- Decision: The supported current presentation product is a static React/TypeScript/Vite/ECharts dashboard backed by validated tracked exports under `data/exports/dashboard/` and deployable as a GitHub Pages static artifact.
+- Reason: The active deliverable is reproducible in a browser without a workbook authoring session, while the validated preparation remains the audit trail.
+- Consequences: The browser reads generated JSON only; the preparation pipeline and export contract use neutral dashboard paths; publication remains approval-gated.
+- Status: Approved and implemented locally. No remote, upload, deployment or history rewrite was performed.
+- Evidence: `web/`, `data/exports/dashboard/`, `docs/web-dashboard-architecture.md`, `reports/batch25_web_only_migration_validation.md`.
 
 ### Full Germany coverage
 
@@ -189,12 +364,12 @@ This log separates approved decisions, implementation details, and pending propo
 - Decide whether a dated historical-boundary compatibility note and additional pre-2026 KBA snapshots are required before publishing any historical or cross-product regional trend.
 - Keep the deployed source-aware `analytics.charging_by_state` definition before any multi-snapshot loading.
 - Approve a reusable point-power parser/view.
-- Keep the Batch 13 source-grain BBSR category KPIs descriptive; approve any future BBSR-to-KBA bridge or presentation use separately.
+- Keep the Batch 13 source-grain BBSR category KPIs descriptive; approve any future BBSR-to-KBA bridge or reuse of archived presentation specifications separately.
 - Decide whether a post-2026 BBSR reference is required before any Hanau/Main-Kinzig category comparison; do not inherit Main-Kinzig type 2 for Hanau without authoritative evidence.
 - Decide whether to commission a product-specific, dated KBA-to-AGS/ARS/KRS bridge investigation; do not approve a universal five-digit prefix rule.
 - Reaffirm that KBA `07211` remains the combined Trier/Trier-Saarburg display region and that its 7,869 July BEVs are not allocated between BBSR rows.
 - Decide whether historical KBA snapshots are required before publishing pre-2026 or cross-vintage regional trends.
-- Approve any new source download, future KBA-level DuckDB object, or presentation enrichment separately; no KBA–BBSR integration is authorized by Batch 13.
+- Approve any new source download, future KBA-level DuckDB object, or new presentation technology separately; no KBA–BBSR integration is authorized by Batch 13.
 - Complete source-data redistribution and final public-extract licensing review.
 
 ## Batch 14 decision: use the harmonized layer for descriptive BBSR analysis
@@ -215,7 +390,7 @@ This log separates approved decisions, implementation details, and pending propo
 - Consequence: Batch 14 creates a read-only analyzer, report, and diagnostic
   CSVs only. No DuckDB view, table, mapping, source file, or official KPI
   deployment changes.
-- Status: Approved and applied for Batch 14; any presentation deployment still
+- Status: Approved and applied for Batch 14; presentation deployment still
   requires separate approval.
 
 ## Batch 15 — KBA stock analysis decisions (2026-11-03)
@@ -272,7 +447,7 @@ This log separates approved decisions, implementation details, and pending propo
   do not make significance or causal claims.
 - Consequence: Batch 16 creates one analyzer, one Markdown report and three
   deterministic CSV diagnostics. It does not modify DuckDB, raw workbooks, the
-  Crosswalk, BBSR layers, dependencies or presentation assets.
+  Crosswalk, BBSR layers, dependencies or presentation artifacts.
 - Status: Approved and applied for Batch 16; any same-date infrastructure
   panel, geographic bridge, presentation deployment or new source remains
   separately approval-gated.
@@ -309,7 +484,7 @@ This log separates approved decisions, implementation details, and pending propo
   `NOT_SUPPORTED`.
 - Consequence: Batch 17 creates one read-only analyzer, one report and four
   deterministic CSV diagnostics. It does not create or modify DuckDB objects,
-  source workbooks, references, the Crosswalk, dependencies, presentation assets,
+  source workbooks, references, the Crosswalk, dependencies, presentation artifacts,
   remotes or published outputs.
 - Status: Approved and applied for Batch 17. A historical infrastructure panel,
   activation/retirement semantics, demand, availability, presentation deployment or
@@ -341,18 +516,19 @@ The following decisions are the concise project-log form:
 - Decision: Mark genuine historical infrastructure-panel development
   `BLOCKED` with current data. Commissioning dates support a cohort profile and
   sensitivity only; they do not reconstruct observed historical stock.
-- Recommendation: If separately approved, implement a five-page presentation
-  narrative around the published register, geographic composition, registered
-  EV stock, cross-source context and methods/limitations. Keep ownership
-  optional and defer historical evolution, BBSR vehicle ratios and adequacy
-  scorecards.
+- Historical recommendation: a five-page presentation narrative was outlined
+  around the published register, geographic composition, registered EV stock,
+  cross-source context, and methods/limitations. Batch 25 superseded that
+  delivery concept with the web dashboard, and Batch 27 extended it to the
+  active four-report product; ownership, historical evolution, BBSR vehicle
+  ratios, and adequacy scorecards remain outside the current product.
 - Consequence: Batch 18 adds readiness reports and documentation only. It does
   not create dashboards, extracts, DuckDB objects, source files, new datasets,
   remotes or publication outputs.
 - Status: Batch 18 review complete; all implementation recommendations remain
   owner-approval gated for Batch 19.
 
-## Batch 19 — presentation data-preparation decisions (2026-11-03)
+## Batch 19 — dashboard data-preparation decisions (2026-11-03)
 
 - Decision: Prepare separate deterministic CSV extracts for national/state
   BNetzA infrastructure, charging-only historical BBSR geography, KBA state and
@@ -372,10 +548,10 @@ The following decisions are the concise project-log form:
   not actual July infrastructure; adequacy/shortage/surplus remains
   `NOT_SUPPORTED`.
 - Decision: Keep national, state, historical BBSR and KBA registration-region
-  sources separate in presentation unless a relationship at the documented grain is
+  sources separate unless a relationship at the documented grain is
   explicitly reviewed. Do not sum national and state aggregates or precomputed
   percentage fields.
-- Consequence: Batch 19 creates no presentation workbook, extract in presentation's
-  proprietary format, DuckDB object, source/reference modification, download,
+- Consequence: Batch 19 creates no workbook, proprietary extract, DuckDB object,
+  source/reference modification, download,
   remote, upload or publication. A separate owner-approved implementation
   batch is required for dashboard construction.

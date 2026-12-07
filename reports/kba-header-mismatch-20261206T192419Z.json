@@ -1,0 +1,67 @@
+{
+  "status": "READY_FOR_APPROVED_RETRY",
+  "review_utc": "2026-12-06T19:24:19Z",
+  "migration": "sql/migrations/20261201_02_create_kba_typed_model.sql",
+  "migration_executed": false,
+  "database_modified": false,
+  "raw_or_ctl_modified": false,
+  "approved_source_versions": 3,
+  "approved_worksheets": 60,
+  "header_anchors_compared_from_source_audit": 48,
+  "historical_mismatch_count": 1,
+  "corrected_contract_mismatch_count_from_source_audit": 0,
+  "regression_results": {
+    "focused_command": "python -m unittest tests.test_kba_typed_model_static -v",
+    "focused_tests": 12,
+    "focused_failures": 0,
+    "full_command": "python -m unittest discover -s tests -p 'test_*.py' -v",
+    "full_tests": 206,
+    "full_failures": 0,
+    "scriptdom_migration_errors": 0,
+    "scriptdom_diagnostic_errors": 0
+  },
+  "source_audit": "reports/kba-analytical-source-inventory-20261201T173216Z.json",
+  "semantic_audit": "reports/kba-semantic-reconciliation-20261201T173558Z.json",
+  "mismatches": [
+    {
+      "SourceFileId": 4,
+      "SourceWorksheetId": null,
+      "WorksheetName": "FZ 27.8",
+      "SourceVersionCode": "2026-07",
+      "SourceRowNumber": 8,
+      "SourceRowKind": "Subtotal",
+      "HeaderColumnPosition": 2,
+      "ExpectedHeaderText": "Fahrzeugklasse",
+      "ActualHeaderText": "Fahrzeugart",
+      "ExpectedPrimaryHeaderPosition": "row=8;column=2",
+      "ActualPrimaryHeaderPosition": "row=8;column=2",
+      "ExpectedUtf16ByteLength": 28,
+      "ActualUtf16ByteLength": 22,
+      "MismatchType": "Wrong header spelling; source-version mapping missing",
+      "CorrectedExpectedHeaderText": "Fahrzeugart",
+      "evidence_basis": "Existing source-audit header hierarchy and source-reader row-kind rules; SourceWorksheetId and live RAW confirmation require the approved read-only diagnostic."
+    }
+  ],
+  "source_consistency": "The source is consistent with the version-specific source audit. The failed migration used a worksheet-only header map and incorrectly applied the January/April FZ 27.8 spelling to July.",
+  "correction": "Make the migration header contract source-version-aware and validate the declared header column with exact binary Unicode comparison.",
+  "live_diagnostic": {
+    "script": "sql/kba_validation/02_diagnose_kba_header_validation.sql",
+    "executed_by_review": false,
+    "database_connection_attempted": true,
+    "sql_batch_executed": false,
+    "reason": "Current session identity is ws2025\\CodexSandboxOffline; the approved live diagnostic identity is ws2025\\saeed.",
+    "connection_error": "Encryption not supported on the client; SSL Provider: No credentials are available in the security package.",
+    "stdout_evidence": "reports/kba-header-diagnostic-20261206T192653Z.stdout.txt",
+    "stderr_evidence": "reports/kba-header-diagnostic-20261206T192653Z.stderr.txt"
+  },
+  "remaining_limitations": [
+    "The migration was not executed.",
+    "No deployment success or target-table row count is claimed.",
+    "The live diagnostic must populate SourceWorksheetId and confirm SourceRowKind from raw.KbaRows before approved retry."
+  ],
+  "preserved_failure_reports": [
+    "reports/kba-typed-migration-20261206T191525Z.json",
+    "reports/kba-typed-migration-20261206T191525Z.stdout.txt",
+    "reports/kba-typed-migration-20261206T191525Z.stderr.txt"
+  ]
+}

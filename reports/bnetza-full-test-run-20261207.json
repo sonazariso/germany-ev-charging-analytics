@@ -1,0 +1,21 @@
+{
+  "status": "FAILURE_IN_HISTORICAL_TEST_ONLY",
+  "command": "python -m unittest discover -s tests -v",
+  "python": "C:\\Users\\saeed\\AppData\\Local\\Python\\pythoncore-3.13-64\\python.exe",
+  "completed_date": "2026-12-07",
+  "total_tests": 233,
+  "passed": 232,
+  "failed": 1,
+  "exit_code": 1,
+  "database_connection_attempted": false,
+  "writes_performed": false,
+  "failure": {
+    "test": "test_kba_numeric_validation_static.KbaNumericValidationStaticTests.test_documentation_and_failure_report_exist",
+    "reason": "Historical docs/kba-numeric-sidecar-diagnostic.md lacks the REVIEW_REQUIRED marker expected by that pre-existing assertion.",
+    "scope": "BBSR/KBA historical artifact; not changed by this task"
+  },
+  "new_bnetza_results": {
+    "focused_static_tests": {"passed": 10, "failed": 0, "exit_code": 0},
+    "negative_contract_tests": {"passed": 23, "failed": 0, "exit_code": 0}
+  }
+}

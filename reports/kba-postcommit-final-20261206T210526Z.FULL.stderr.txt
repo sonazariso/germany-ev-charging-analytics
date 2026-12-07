@@ -1,0 +1,17 @@
+{"error_type": "RuntimeError", "event": "workbook_load_failed", "filename": "second.xlsx", "loader": "GermanyEVCharging SQL RAW Loader", "loader_version": "1.0.0-phase1c-b2", "message": "injected raw insert failure"}
+{"error_type": "RawRowConflictError", "event": "workbook_load_failed", "filename": "fz27_test.xlsx", "loader": "GermanyEVCharging SQL RAW Loader", "loader_version": "1.0.0-phase1c-b2", "message": "immutable raw-row conflict at KBA|file-coordinate=(1, 1)|KBA|worksheet=1|row=1"}
+{"error_type": "RuntimeError", "event": "workbook_load_failed", "filename": "fz27_test.xlsx", "loader": "GermanyEVCharging SQL RAW Loader", "loader_version": "1.0.0-phase1c-b2", "message": "injected raw insert failure"}
+{"error_type": "RuntimeError", "event": "workbook_load_failed", "filename": "fz27_test.xlsx", "loader": "GermanyEVCharging SQL RAW Loader", "loader_version": "1.0.0-phase1c-b2", "message": "injected raw insert failure"}
+{"event": "rollback_outcome_unknown", "loader": "GermanyEVCharging SQL RAW Loader", "loader_version": "1.0.0-phase1c-b2", "original_error_type": "RuntimeError", "rollback_error_type": "RuntimeError"}
+{"error_type": "RuntimeError", "event": "failure_status_skipped_manual_resolution_required", "loader": "GermanyEVCharging SQL RAW Loader", "loader_version": "1.0.0-phase1c-b2", "message": "injected raw insert failure"}
+{"error_type": "RuntimeError", "event": "workbook_load_failed", "filename": "fz27_test.xlsx", "loader": "GermanyEVCharging SQL RAW Loader", "loader_version": "1.0.0-phase1c-b2", "message": "injected raw insert failure"}
+{"error_type": "TransactionError", "event": "source_lock_release_failed", "loader": "GermanyEVCharging SQL RAW Loader", "loader_version": "1.0.0-phase1c-b2", "message": "fake database is closed"}
+{"error_type": "CommitOutcomeUnknownError", "event": "failure_status_skipped_manual_resolution_required", "loader": "GermanyEVCharging SQL RAW Loader", "loader_version": "1.0.0-phase1c-b2", "message": "injected commit failure with unknown outcome"}
+{"error_type": "CommitOutcomeUnknownError", "event": "workbook_load_failed", "filename": "fz27_test.xlsx", "loader": "GermanyEVCharging SQL RAW Loader", "loader_version": "1.0.0-phase1c-b2", "message": "injected commit failure with unknown outcome"}
+{"error_type": "TransactionError", "event": "source_lock_release_failed", "loader": "GermanyEVCharging SQL RAW Loader", "loader_version": "1.0.0-phase1c-b2", "message": "fake database is closed"}
+{"error_type": "IntentionalRollbackInjection", "event": "workbook_load_failed", "filename": "rollback-one-worksheet.xlsx", "loader": "GermanyEVCharging SQL RAW Loader", "loader_version": "1.0.0-phase1c-b2", "message": "intentional rollback injection after delegated fixture RAW executemany returned"}
+{"error_type": "IntentionalRollbackInjection", "event": "workbook_load_failed", "filename": "rollback-one-worksheet.xlsx", "loader": "GermanyEVCharging SQL RAW Loader", "loader_version": "1.0.0-phase1c-b2", "message": "intentional rollback injection after delegated fixture RAW executemany returned"}
+----------------------------------------------------------------------
+Ran 220 tests in 39.114s
+
+OK (skipped=1)

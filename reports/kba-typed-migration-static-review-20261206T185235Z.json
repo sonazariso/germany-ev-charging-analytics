@@ -1,0 +1,72 @@
+{
+  "status": "READY_FOR_APPROVED_RETRY",
+  "review_utc": "2026-12-06T18:52:35Z",
+  "migration_executed": false,
+  "database_connection_attempted": false,
+  "database_modified": false,
+  "source_data_modified": false,
+  "raw_or_ctl_modified": false,
+  "historical_failure": {
+    "error_number": 156,
+    "message": "Incorrect syntax near the keyword 'CONSTRAINT'.",
+    "reported_batch_line": 71,
+    "physical_line": 71,
+    "root_cause": "A named table-level CONSTRAINT was used inside the @ExpectedWorksheets table-variable declaration. SQL Server table-variable definitions support the inline PRIMARY KEY form, not a named CONSTRAINT declaration.",
+    "correction": "Replaced CONSTRAINT PK_ExpectedKbaWorksheets PRIMARY KEY (SourceFileId, WorksheetOrdinal) with PRIMARY KEY (SourceFileId, WorksheetOrdinal)."
+  },
+  "static_parser": {
+    "parser": "Microsoft.SqlServer.TransactSql.ScriptDom.TSql170Parser",
+    "execution": "in_memory_parse_only",
+    "corrected_script_error_count": 0,
+    "historical_defect_error_count": 1,
+    "historical_defect_error": {
+      "line": 71,
+      "column": 5,
+      "number": 46010,
+      "message": "Incorrect syntax near 'CONSTRAINT'."
+    }
+  },
+  "regression_tests": {
+    "focused_command": "python -m unittest tests.test_kba_typed_model_static -v",
+    "focused_tests": 7,
+    "focused_failures": 0,
+    "full_command": "python -m unittest discover -s tests -p 'test_*.py' -v",
+    "full_tests": 201,
+    "full_failures": 0,
+    "full_errors": 0
+  },
+  "static_review": {
+    "target_tables": [
+      "dbo.KbaFz27Observation",
+      "dbo.KbaFz27FieldOccurrence"
+    ],
+    "expected_observation_rows": 61193,
+    "expected_field_occurrence_rows": 917895,
+    "expected_worksheet_count": 60,
+    "inventory_entries_checked": 60,
+    "approved_source_versions": 3,
+    "raw_control_write_isolation_checked": true,
+    "binary_comparison_semantics_checked": true,
+    "transaction_and_rollback_checked": true,
+    "sqlcmd_flags_checked": [
+      "-b",
+      "-y 0",
+      "-Y 0"
+    ],
+    "forbidden_sqlcmd_combinations_absent": [
+      "-W with -y/-Y",
+      "-h with -y 0"
+    ],
+    "runner_changed": false,
+    "source_audits_rerun": false
+  },
+  "preserved_evidence": [
+    "reports/kba-typed-migration-20261206T183715Z.json",
+    "reports/kba-typed-migration-20261206T183715Z.stderr.txt",
+    "reports/kba-typed-migration-20261206T184038Z.json",
+    "reports/kba-typed-migration-20261206T184038Z.stdout.txt",
+    "reports/kba-analytical-source-inventory-20261201T173216Z.json",
+    "reports/kba-semantic-reconciliation-20261201T173558Z.json"
+  ],
+  "remaining_issue": "Production deployment and the post-deployment read-only validator still require separate approval and execution under ws2025\\saeed."
+}

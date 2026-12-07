@@ -21,6 +21,7 @@ These instructions apply to every future batch in this repository.
 ## Scope and safety boundaries
 
 - Never create a GitHub repository, add a remote, push, upload, or synchronize unless the user explicitly authorizes publication in a future task.
+- The supported current presentation product is a static React/TypeScript/Vite/ECharts web dashboard.
 - Do not modify original BNetzA or KBA workbooks.
 - Do not introduce BBSR or other external datasets without an approved scope change.
 - Do not fabricate results, KPIs, source verification, tests, or design decisions.

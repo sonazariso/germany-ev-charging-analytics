@@ -526,9 +526,90 @@ audit, official boundary evidence, layer comparison, and backup provenance are
 in
 [`reports/batch13_2_hanau_geographic_harmonization.md`](../reports/batch13_2_hanau_geographic_harmonization.md).
 
+## Batch 44 Report 05 regional EV adoption dynamics
+
+Report 05 is a local presentation of the validated KBA state snapshots already
+described by the vehicle-stock readiness work. It uses the existing
+`data/exports/dashboard/kba_state_ev_stock_2026.csv` contract at
+`2026-01-01`, `2026-04-01`, and `2026-07-01` for exactly 16 named states. The
+official national history remains a separate series, and the state scope never
+silently absorbs `Sonstige`.
+
+| Report 05 measure | Formula / source | Grain and status | Interpretation control |
+|---|---|---|---|
+| BEV stock | KBA state `Elektro` value | State × KBA date; `HEADLINE_READY_WITH_DATES` | Registered stock, not registrations, sales or demand |
+| PHEV stock | KBA state `darunter Plug-in` value | State × KBA date; `HEADLINE_READY_WITH_DATES` | Registered stock, not registrations, sales or demand |
+| BEV/PHEV interval change | Current stock − immediately previous snapshot | State × Jan–Apr or Apr–Jul; `HEADLINE_READY_WITH_DATES` | Absolute stock movement only; never label as registrations |
+| BEV/PHEV growth percentage | `100 × interval change / previous stock` | State × interval; `HEADLINE_READY_WITH_DATES` | Null for zero/missing denominator; denominator date remains visible |
+| BEV/PHEV January-to-July change | July stock − January stock | State × cumulative period; `HEADLINE_READY_WITH_DATES` | Cumulative stock difference, not a sales total |
+| BEV/PHEV January-to-July growth | `100 × cumulative change / January stock` | State × cumulative period; `HEADLINE_READY_WITH_DATES` | Null for zero/missing January baseline |
+| BEV penetration | `100 × BEV stock / passenger-car stock` | State × KBA date; `HEADLINE_READY_WITH_DATES` | Passenger-car stock is the denominator; not share of all vehicles |
+| BEV penetration change | Current penetration − previous penetration | State × interval; percentage points; `HEADLINE_READY_WITH_DATES` | Percentage-point change, not relative percent growth |
+| State contribution to 16-state BEV change | `100 × state BEV change / total 16-state BEV change` | State × interval/cumulative period; `EXPLORATORY` | Compositional contribution; null when denominator is zero/missing |
+| Official Germany reconciliation | Official KBA `Deutschland` history versus the separately summed 16 states and residual `Sonstige` | Germany × KBA date; `VALIDATED` | Official Germany is never substituted for the 16-state scope |
+
+The prepared browser contract stores these fields in `evAdoption`; it does not
+introduce a DuckDB view or a new CSV schema. The page shows absolute and
+percentage changes, penetration in percent, penetration change in percentage
+points, and contribution to the 16-state change. No Report 05 measure is an
+infrastructure adequacy, utilization, causal, or sales KPI.
+
+## Batch 45 Report 07 charging operator landscape
+
+Report 07 is implemented locally at `/#operators` using
+`data/exports/dashboard/operator_charging_2026_09_30.csv`. Its exact analytical
+grain is trimmed raw BNetzA `Betreiber` label × federal state × snapshot date.
+Raw labels are preserved internally and are never merged into corporate groups
+or unique legal entities based on name similarity. The public contract applies
+a conservative privacy screen before export; individual and uncertain labels
+are represented only by `Withheld individual operators`.
+
+| Report 07 measure | Formula / source | Grain and status | Interpretation control |
+|---|---|---|---|
+| Registered equipment | Count of equipment rows | Operator label/bucket × state × `2026-09-30`; `HEADLINE_READY_WITH_DATES` | Equipment records are not legal entities; denominator is 117,662 published-register rows |
+| Charging points | Count of populated point slots after source-aware `source_id + equipment_excel_row` join | Operator label/bucket × state × date; `HEADLINE_READY_WITH_DATES` | Point slots are separate from equipment; denominator is 211,253 |
+| Normal charging points | Maximum parsed point power `<=22 kW` | Same operator/state/date grain; `HEADLINE_READY_WITH_DATES` | Existing validated maximum-token classification |
+| Fast charging points | Maximum parsed point power `>22 kW` | Same operator/state/date grain; `HEADLINE_READY_WITH_DATES` | Declared power is not utilization or availability |
+| Equipment share | `equipment count / 117,662 × 100` | Operator bucket within published register; `HEADLINE_READY_WITH_DATES` | Not total German market share |
+| Charging-point share | `point count / 211,253 × 100` | Operator bucket within published register; `HEADLINE_READY_WITH_DATES` | Not total German market share |
+| Fast-point share | `fast points / operator points × 100` | Operator bucket; `HEADLINE_READY_WITH_DATES` | Mix of registered point slots only |
+| Top-10 concentration | Ten named published-label counts / corresponding register denominator | Published-label ranking; `EXPLORATORY` descriptive concentration | Excludes the withheld name bucket from the named ranking but includes its records in denominators; not market share |
+
+The public export has 7,139 rows, 5,756 buckets and 16 federal states. It
+reconciles to 117,662 equipment rows, 211,253 point slots, 156,155 normal
+points and 55,098 fast points. Compound labels, GbR labels and explicit
+person/household cues remain withheld. Public rows contain no equipment IDs,
+point keys, addresses, coordinates, display names, EVSE IDs, Public Keys or
+personal operator names.
+See the [Report 07 methodology](operator-landscape-methodology.md) for the
+release gate and privacy rule.
+
+Batch 47 does not alter these formulas or denominators. It only makes the
+state/operator filter contract explicit in the presentation: operator choices
+are scoped to the selected state, and an incompatible selection is cleared
+before the distribution chart renders. The `2wcom Systems GmbH` QA case is one
+equipment record and one point in Schleswig-Holstein, not a Bayern row.
+
+## Batch 43 dashboard presentation extensions
+
+Batch 43 presents KPI 26 through a searchable and sortable district drill-down
+inside the existing `/#geographic` report. It reuses the validated
+`analytics.charging_by_bbsr_district_2025_harmonized` result and its
+`bbsr_district_charging_2025_geography.csv` export; it does not create a new
+view, join KBA stock, or expose a district BEV-to-charger ratio. Equipment
+records and charging-point slots remain separate measures, and the 400 target
+units / 401 source components, historical BBSR stand, BNetzA date, boundary
+status, provisional mappings and shared Trier rule remain visible.
+
+Batch 43 also adds an unnumbered Data Quality & Methodology section. It is a
+documentation and evidence surface, not a new KPI or Report 05. Its labels
+are `PASS`, `WARNING`, `NOT VERIFIED` and `NOT APPLICABLE`; in particular,
+BNetzA coverage is described as a published snapshot rather than a complete
+public-charger census, and a district BEV ratio remains `NOT VERIFIED`.
+
 ## Batch 14 statistical KPI evaluation
 
-Batch 14 evaluates future presentation candidates from the harmonized layer without
+Batch 14 evaluates historical presentation candidates from the harmonized layer without
 deploying new database views. All candidates retain the BNetzA infrastructure
 date `2026-09-30`, the BBSR historical stand `2025-12-31`, and the 400-unit
 historical target grain unless stated otherwise.
@@ -545,7 +626,7 @@ historical target grain unless stated otherwise.
 | Declared equipment nominal power | `VALIDATED` | Sum equipment nominal kW / 1,000 | Harmonized district view over core equipment rows | MW; category or unit | Nominal power is not delivered energy or simultaneous capacity |
 | BBSR-based BEV-to-charger ratio | `UNSUPPORTED` | Would require a valid dated BBSR/KBA bridge | No approved BBSR/KBA source bridge | No approved current grain | KBA stock is intentionally excluded from Batch 14 |
 
-The recommended initial presentation set is category point count/share, fast
+The historical candidate set is category point count/share, fast
 count/share, nested high-power count/share, and a distribution view with
 P10/median/P90 context. The descriptive metrics must not be labelled as
 coverage, demand, utilization, accessibility, or causality measures.
@@ -604,7 +685,7 @@ new DuckDB KPI objects:
 
 The complete formulas, columns, reconciliation fields and limitations are in
 [`reports/batch15_kba_ev_stock_analysis.md`](../reports/batch15_kba_ev_stock_analysis.md).
-The recommended presentation set is limited to validated stock/penetration/change
+The historical presentation set is limited to validated stock/penetration/change
 measures plus clearly labelled exploratory distributions. No measure implies
 charging demand, utilization, access, quality, or causality.
 
@@ -613,25 +694,25 @@ charging demand, utilization, access, quality, or causality.
 Batch 16 adds a state-level candidate set without creating permanent DuckDB
 KPI views. KBA values use `2026-07-01`; BNetzA values use `2026-09-30`.
 
-| KPI | Formula | Numerator | Denominator | Unit | Source | Grain | Status | Interpretation / limitation | presentation suitability |
+| KPI | Formula | Numerator | Denominator | Unit | Source | Grain | Status | Interpretation / limitation | Historical presentation note |
 |---|---|---|---|---|---|---|---|---|---|
-| State BEV stock | `SUM(Elektro (BEV))` | Registered BEV passenger cars | None | Vehicles | KBA FZ 27.2 | 16 states | VALIDATED | Stock, not sales or demand | Recommended |
-| State PHEV stock | `SUM(darunter Plug-in)` | Registered PHEV passenger cars | None | Vehicles | KBA FZ 27.2 | 16 states | VALIDATED | Nested under `Hybrid insgesamt`; never add to the total fuel rows | Recommended |
-| Total registered passenger cars | Sum six mutually exclusive fuel rows | Benzin, Diesel, Gas, BEV, Hybrid insgesamt, Sonstige | None | Vehicles | KBA FZ 27.2 | 16 states | VALIDATED | Passenger-car denominator; PHEV is not added a second time | Recommended denominator |
-| BEV penetration | `BEV / total passenger cars` | State BEV stock | Same-state passenger cars | % | KBA FZ 27.2 | 16 states | VALIDATED | Registered-stock share | Recommended |
-| PHEV penetration | `PHEV / total passenger cars` | State PHEV stock | Same-state passenger cars | % | KBA FZ 27.2 | 16 states | VALIDATED | Registered-stock share | Recommended |
-| Combined plug-in penetration | `(BEV + PHEV) / total passenger cars` | BEV + PHEV stock | Same-state passenger cars | % | KBA FZ 27.2 | 16 states | VALIDATED | Valid only for mutually exclusive BEV/PHEV categories | Recommended |
-| Charging-point count | `COUNT(core.charging_point)` | Populated point slots | None | Points | BNetzA | 16 states | VALIDATED | Register stock; not connectors, availability or capacity | Recommended |
-| Fast/HPC point counts and shares | Count by maximum declared point power; divide by all points | Points >22, >=150, >=350 kW | All point slots | Points / % | BNetzA `connector_power_raw` | 16 states | VALIDATED | Nested declared-power mix; not utilization or simultaneous delivery | Recommended with definitions |
-| Nominal equipment power | `SUM(equipment_nominal_power_kw) / 1,000` | Equipment nominal kW | None | MW | BNetzA | 16 states | VALIDATED | Nominal power, not energy or grid capacity | Context |
-| BEVs per registered point | `BEV / points` | July state BEV stock | September registered points | BEVs/point | KBA + BNetzA | 16 states | EXPLORATORY | Date-mismatched and register-coverage dependent; not adequacy/accessibility | Clearly labelled exploratory only |
-| Points per 1,000 BEVs | `points * 1,000 / BEV` | September registered points | July state BEV stock | Points / 1,000 BEVs | KBA + BNetzA | 16 states | EXPLORATORY | Inverse date-mismatched ratio; not a service standard | Exploratory context |
-| Fast/HPC points per 1,000 BEVs | `threshold points * 1,000 / BEV` | Fast or >=150/350 kW points | July state BEV stock | Points / 1,000 BEVs | KBA + BNetzA | 16 states | EXPLORATORY | Denominator, date and source-coverage limitations | Exploratory context |
-| BEV share minus point share | `BEV share − point share` | State share of 16-state BEVs | State share of all registered points | Percentage points | KBA + BNetzA | 16 states | EXPLORATORY | Compositional gap; not shortage/surplus | Annotation, not standalone KPI |
-| State Pearson/Spearman associations | Correlation across state rows | Selected state metric | Selected state metric | Coefficient | KBA + BNetzA | 16 states | EXPLORATORY | Small cross-section; scale and denominators; no causality | Analyst diagnostic |
-| Adequacy/shortage/surplus | No defensible formula | — | — | Unsupported | Requires sessions/demand/availability/service standard | Not supported | UNSUPPORTED | Current sources cannot measure the concept | Do not deploy |
+| State BEV stock | `SUM(Elektro (BEV))` | Registered BEV passenger cars | None | Vehicles | KBA FZ 27.2 | 16 states | VALIDATED | Stock, not sales or demand | Historical presentation |
+| State PHEV stock | `SUM(darunter Plug-in)` | Registered PHEV passenger cars | None | Vehicles | KBA FZ 27.2 | 16 states | VALIDATED | Nested under `Hybrid insgesamt`; never add to the total fuel rows | Historical presentation |
+| Total registered passenger cars | Sum six mutually exclusive fuel rows | Benzin, Diesel, Gas, BEV, Hybrid insgesamt, Sonstige | None | Vehicles | KBA FZ 27.2 | 16 states | VALIDATED | Passenger-car denominator; PHEV is not added a second time | Historical denominator |
+| BEV penetration | `BEV / total passenger cars` | State BEV stock | Same-state passenger cars | % | KBA FZ 27.2 | 16 states | VALIDATED | Registered-stock share | Historical presentation |
+| PHEV penetration | `PHEV / total passenger cars` | State PHEV stock | Same-state passenger cars | % | KBA FZ 27.2 | 16 states | VALIDATED | Registered-stock share | Historical presentation |
+| Combined plug-in penetration | `(BEV + PHEV) / total passenger cars` | BEV + PHEV stock | Same-state passenger cars | % | KBA FZ 27.2 | 16 states | VALIDATED | Valid only for mutually exclusive BEV/PHEV categories | Historical presentation |
+| Charging-point count | `COUNT(core.charging_point)` | Populated point slots | None | Points | BNetzA | 16 states | VALIDATED | Register stock; not connectors, availability or capacity | Historical presentation |
+| Fast/HPC point counts and shares | Count by maximum declared point power; divide by all points | Points >22, >=150, >=350 kW | All point slots | Points / % | BNetzA `connector_power_raw` | 16 states | VALIDATED | Nested declared-power mix; not utilization or simultaneous delivery | Historical presentation with definitions |
+| Nominal equipment power | `SUM(equipment_nominal_power_kw) / 1,000` | Equipment nominal kW | None | MW | BNetzA | 16 states | VALIDATED | Nominal power, not energy or grid capacity | Historical context |
+| BEVs per registered point | `BEV / points` | July state BEV stock | September registered points | BEVs/point | KBA + BNetzA | 16 states | EXPLORATORY | Date-mismatched and register-coverage dependent; not adequacy/accessibility | Historical exploratory context only |
+| Points per 1,000 BEVs | `points * 1,000 / BEV` | September registered points | July state BEV stock | Points / 1,000 BEVs | KBA + BNetzA | 16 states | EXPLORATORY | Inverse date-mismatched ratio; not a service standard | Historical exploratory context |
+| Fast/HPC points per 1,000 BEVs | `threshold points * 1,000 / BEV` | Fast or >=150/350 kW points | July state BEV stock | Points / 1,000 BEVs | KBA + BNetzA | 16 states | EXPLORATORY | Denominator, date and source-coverage limitations | Historical exploratory context |
+| BEV share minus point share | `BEV share − point share` | State share of 16-state BEVs | State share of all registered points | Percentage points | KBA + BNetzA | 16 states | EXPLORATORY | Compositional gap; not shortage/surplus | Historical annotation only |
+| State Pearson/Spearman associations | Correlation across state rows | Selected state metric | Selected state metric | Coefficient | KBA + BNetzA | 16 states | EXPLORATORY | Small cross-section; scale and denominators; no causality | Historical analyst diagnostic |
+| Adequacy/shortage/surplus | No defensible formula | — | — | Unsupported | Requires sessions/demand/availability/service standard | Not supported | UNSUPPORTED | Current sources cannot measure the concept | Do not present |
 
-The recommended concise presentation set is state BEV stock, passenger-car stock,
+The historical concise presentation set is state BEV stock, passenger-car stock,
 BEV penetration, registered points, fast/HPC counts and shares, and nominal MW
 as context. Any cross-source ratio must show both reference dates and remain
 exploratory. A ratio must not be used to label a state adequately or
@@ -646,7 +727,7 @@ They are 91 days apart. The published comparison is labelled
 **CROSS-SNAPSHOT DESCRIPTIVE COMPARISON**. The cohort is labelled
 **RETROSPECTIVE SEPTEMBER-SURVIVOR COHORT — NOT ACTUAL JULY INFRASTRUCTURE**.
 
-| Candidate cross-source KPI | Formula | Published denominator | Survivor sensitivity | Batch 17 status | presentation recommendation |
+| Candidate cross-source KPI | Formula | Published denominator | Survivor sensitivity | Batch 17 status | Historical presentation note |
 |---|---|---|---|---|---|
 | BEVs per registered charging point | KBA BEV stock / BNetzA populated point rows | September 2026 BNetzA points | 11.181938 → 11.446796 BEVs/point; +2.37% | `CONTEXT_ONLY` | Secondary contextual KPI with both dates; not a headline or adequacy gauge |
 | Registered points per 1,000 BEVs | 1,000 × points / KBA BEV stock | July 2026 KBA BEVs | Inverse date/cohort sensitivity | `CONTEXT_ONLY` | Context table paired with absolute counts |
@@ -667,6 +748,36 @@ The BEVs-per-point measure may therefore appear only as a dated secondary
 context measure. It must not be framed as a contemporaneous adequacy or
 accessibility KPI, regardless of ranking stability.
 
+## Batch 27.1 Report 04 web presentation contract
+
+Report 04 exposes observed state distribution at `/#fleet-charging` without
+adding a database object or export. Its grain is exactly one row per named
+German federal state, with KBA stock dated `2026-07-01` and BNetzA point slots
+dated `2026-09-30`. The 16-state totals are 2,362,218 BEVs and 211,253
+charging-point slots; the published-national KBA `Deutschland` total and
+residual `Sonstige` are not included.
+
+| Web measure | Formula | Unit / grain | Status and control |
+|---|---|---|---|
+| Report 04 BEV stock | Sum validated state `bevPassengerCarStock` | Registered BEVs; 16 named states × KBA `2026-07-01` | `VALIDATED`; stock is not demand or sales |
+| Report 04 charging points | Sum validated state `chargingPointCount` | Point slots; 16 named states × BNetzA `2026-09-30` | `VALIDATED`; point slots are not equipment rows, connectors, availability or capacity |
+| Report 04 BEV share | `100 × state BEV stock / 16-state BEV total` | Percent; one named state | `EXPLORATORY`; compositional share, not demand or adequacy |
+| Report 04 charging-point share | `100 × state charging points / 16-state point total` | Percent; one named state | `EXPLORATORY`; published-register composition, not coverage quality |
+| Report 04 share difference | `BEV share − charging-point share` | Percentage points; one named state | `EXPLORATORY`; descriptive gap, not shortage or surplus |
+| Report 04 BEVs per point | `state BEV stock / state charging points`; 16-state total uses summed numerators/denominators | BEVs/point; state and 16-state total | `CONTEXT_ONLY`; keep both dates and the 91-day gap visible; never use as adequacy |
+
+The main chart defaults to the signed share difference and offers a metric
+toggle to the dated BEVs-per-point context ratio. The table preserves the
+existing counts, ratio, fast-point share, and BEV penetration and adds the two
+shares and percentage-point difference. The visible limitation and collapsible
+methodology are recorded in
+[`docs/report04_fleet_charging_design.md`](report04_fleet_charging_design.md)
+and [`reports/batch27_1_fleet_charging_status_only_validation.md`](../reports/batch27_1_fleet_charging_status_only_validation.md).
+
+The Batch 27 target/additional-point simulator is superseded. Its formulas and
+validation remain in the historical Batch 27 report and decision entry for
+traceability; they are not active Report 04 KPIs or runtime calculations.
+
 ## Batch 18 final publication readiness
 
 Batch 18 consolidates the definitions across the infrastructure, power,
@@ -674,8 +785,8 @@ geographic, BBSR, vehicle-stock, ownership, state-comparison and temporal
 domains. The machine-readable register contains 59 deterministic rows and
 stores, for each row, the English/German name, exact formula, numerator,
 denominator, unit, datasets, fields/objects, geographic grain, dates, source
-scope, limitations, interpretation controls, publication status and presentation
-treatment.
+scope, limitations, interpretation controls, publication status and historical
+presentation treatment.
 
 | Publication status | Count | Practical meaning |
 |---|---:|---|
@@ -696,7 +807,7 @@ shortage and surplus are `NOT_SUPPORTED`.
 
 The full formulas and source objects are in
 [`reports/batch18_kpi_readiness_register.csv`](../reports/batch18_kpi_readiness_register.csv).
-The decision rationale, presentation page recommendation and unresolved blockers
+The decision rationale, historical page recommendation and unresolved blockers
 are in [`reports/batch18_readiness_decisions.md`](../reports/batch18_readiness_decisions.md).
 
 ## Batch 19 export publication map
@@ -714,7 +825,7 @@ contracts; it does not change the canonical readiness register or its counts.
 | Published-versus-survivor state sensitivity | KBA July denominator + September register and inclusive July cutoff | `EXPLORATORY_SENSITIVITY`; survivor is not actual July infrastructure |
 
 All exported shares are numeric calculations from aggregated numerators and
-denominators; presentation must not sum them. Cross-source ratios remain descriptive
+denominators; the presentation layer must not sum them. Cross-source ratios remain descriptive
 and cannot be presented as adequacy, shortage, surplus, demand, utilization or
 accessibility measures. The full field contracts and permitted relationships
 are in [`reports/batch19_dashboard_data_validation.md`](../reports/batch19_dashboard_data_validation.md).
@@ -738,7 +849,7 @@ binds the approved dashboard elements to the existing statuses as follows:
 The page-two state rankings are descriptive and use the validated 16-state
 scope. No BBSR vehicle KPI, adequacy/shortage/surplus KPI, utilization KPI,
 historical infrastructure KPI or unapproved denominator is introduced. The
-worksheet-level implementation is in
+historical worksheet-level specification is in
 [`docs/web-dashboard-design.md`](web-dashboard-design.md).
 
 ## Batch 23 web-dashboard binding
@@ -762,3 +873,31 @@ introduce BBSR vehicle KPIs, adequacy, utilization, demand, shortage, surplus
 or causal claims. The full implementation and validation records are in
 [`docs/web-dashboard-architecture.md`](web-dashboard-architecture.md) and
 [`reports/batch23_web_dashboard_validation.md`](../reports/batch23_web_dashboard_validation.md).
+
+## Batch 25 urban/rural charging KPIs
+
+Batch 25 binds the historical BBSR charging-only export to the third web page.
+It does not add a KBA denominator or promote an adequacy interpretation. The
+source scope is BBSR historical target geography at `2025-12-31` combined with
+BNetzA charging-register rows at `2026-09-30`.
+
+| Type | Historical units | Source components | Charging points | Fast share | Normal | Fast <150 kW | High 150–<350 kW | Ultra-fast >=350 kW |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 — Independent urban districts | 68 | 69 | 69,863 | 18.75% | 56,761 | 3,409 | 8,515 | 1,178 |
+| 2 — Urban districts | 131 | 132 | 77,986 | 26.82% | 57,069 | 5,421 | 12,869 | 2,627 |
+| 3 — Rural districts with concentration approaches | 98 | 98 | 32,342 | 32.63% | 21,788 | 2,677 | 6,431 | 1,446 |
+| 4 — Sparsely populated rural districts | 103 | 103 | 31,062 | 33.88% | 20,537 | 2,641 | 6,185 | 1,699 |
+| **National total** | **400** | **401** | **211,253** | **26.08%** | **156,155** | **14,148** | **34,000** | **6,950** |
+
+The exclusive bands are deterministic frontend presentation derivations from
+the nested source counts: `normal`, `fast - >=150`, `>=150 - >=350`, and
+`>=350`. The fast-share column is the validated source `fast / total` value;
+the displayed national percentage is `55,098 / 211,253`. These fields are
+`HEADLINE_READY_WITH_DATES` for descriptive charging counts and shares only.
+
+The category assignment is the historical BBSR 2025 target harmonization, not
+an official 2026 boundary assertion. Hanau and remaining Main-Kinzig are
+consolidated to the historical Main-Kinzig target; the Kassel city correction
+is isolated in that historical layer; Trier and Trier-Saarburg remain separate.
+The page makes no KBA join and does not support claims about adequacy, demand,
+accessibility, utilization, availability or causality.
