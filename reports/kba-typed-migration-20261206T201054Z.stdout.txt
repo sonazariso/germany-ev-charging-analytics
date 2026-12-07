@@ -1,0 +1,4 @@
+Changed database context to 'GermanyEVCharging'.
+KBA_TYPED_DEPLOYMENT ROLLEDBACK 51221 KBA numeric lexical precision or locale semantics are not independently verified.
+Msg 51221, Level 16, State 1, Server ws2025\SQLEXPRESS, Line 737
+KBA numeric lexical precision or locale semantics are not independently verified.

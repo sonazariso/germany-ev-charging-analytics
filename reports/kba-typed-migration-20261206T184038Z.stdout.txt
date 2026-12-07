@@ -1,0 +1,2 @@
+Msg 156, Level 15, State 2, Server ws2025\SQLEXPRESS, Line 71
+Incorrect syntax near the keyword 'CONSTRAINT'.

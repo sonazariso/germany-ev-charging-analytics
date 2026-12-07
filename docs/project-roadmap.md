@@ -10,11 +10,12 @@ remain independent source facts, original source text stays in RAW, and typed
 conversion requires proof of exact preservation. The earlier four-decimal
 comparison is historical evidence only and is not a final-model rule.
 
-Status as of 2026-11-27 UTC.
+Status as of 2026-12-06 UTC.
 
 | Workstream | Status | Next gate |
 |---|---|---|
 | BNetzA/KBA XML-first reader and RAW loader | PASS | Maintain the validated contract |
+| KBA FZ27 lossless typed separation | `KBA_TECHNICAL_SEPARATION_COMPLETE` | Preserve the committed migration and final live evidence; do not rerun migration. |
 | SchemaTest full original-source import | PASS and closed | Preserve the report; do not rerun |
 | Production BNetzA/KBA RAW import | PASS and closed | Preserve live report and TLS exception evidence |
 | BBSR source review | PASS for source/RAW evidence; stage 02 technical PASS; stages 03–04 PASS; domain semantics pending | Preserve the source hash, inventory, complete domain export, and SSMS Stage 03/04 exports; review the corrected categorical mappings and obtain approval for the candidate typed model |
@@ -459,3 +460,116 @@ and [`bbsr-stage10-verification-20261201T132442Z.txt`](../reports/bbsr-stage10-v
 The earlier blocked, failed, and pre-deployment reports remain preserved. The
 complete automated suite passed with `186` tests and one safety skip; the
 focused Stage 10 module passed with `6` tests and one safety skip.
+
+## KBA FZ27 analytical separation handoff - 2026-12-01 UTC
+
+The three approved KBA FZ27 workbooks are inventoried read-only across all 60
+worksheets. The audit records 62,181 retained RAW rows, 61,173 RAW `Data`
+rows, 61,193 semantically promoted rows, 450,990 populated source cells, and
+917,895 positional field occurrences. Source hashes, worksheet ordinals,
+coordinates, presence masks, exact UTF-16 capacities, and source row hashes
+remain anchored to the existing RAW evidence.
+
+The consolidated migration is
+[`../sql/migrations/20261201_02_create_kba_typed_model.sql`](../sql/migrations/20261201_02_create_kba_typed_model.sql).
+The read-only validator is
+[`../sql/kba_validation/01_validate_kba_typed_model.sql`](../sql/kba_validation/01_validate_kba_typed_model.sql),
+and the approved-identity runner is
+[`../tools/run_kba_typed_model.ps1`](../tools/run_kba_typed_model.ps1).
+The runner was executed as `ws2025\saeed`; the committed migration and final
+read-only validation evidence are recorded below. The BBSR model and
+validation evidence are unchanged.
+
+### KBA semantic-row audit closure - 2026-12-01 17:36 UTC
+
+The final read-only KBA semantic audit is closed with status
+`READY_FOR_APPROVED_DEPLOYMENT`. The approved source audit was regenerated
+without changing XLSX, RAW, control, or typed data, and an independent second
+scan reconciled all three workbooks and all 60 worksheets.
+
+- Retained RAW rows: `62,181`; RAW `Data` rows: `61,173`.
+- Semantic observations: `61,193`; exact positional field occurrences:
+  `917,895`.
+- Worksheet deltas: positive `+312`, negative `-292`, net `+20`.
+- Workbook net deltas: January `+5`, April `+7`, July `+8`.
+- Selected coordinates: `61,193` unique; duplicates `0`; missing `0`.
+- Included `Subtotal` rows: `432`, all within approved statistical
+  boundaries. Excluded rows: `988`, each assigned a documented reason.
+- FZ 27.13 remains RAW-only after direct inspection of its chart/diagram
+  structure; its five populated cells are not a statistical table.
+- Historical RAW evidence remains PASS with `62,181` KBA rows, zero payload
+  mismatches, and zero duplicate coordinates; metadata and excluded rows were
+  not removed from `raw.KbaRows`.
+
+The complete worksheet table, row-kind distribution, preservation evidence,
+and remaining prerequisites are in
+[`../docs/kba-semantic-row-audit-20261201.md`](kba-semantic-row-audit-20261201.md).
+The exact generated evidence is
+[`../reports/kba-analytical-source-inventory-20261201T173216Z.json`](../reports/kba-analytical-source-inventory-20261201T173216Z.json)
+and
+[`../reports/kba-semantic-reconciliation-20261201T173558Z.json`](../reports/kba-semantic-reconciliation-20261201T173558Z.json).
+At the time of this 2026-12-01 handoff entry, the migration remained
+unexecuted and production deployment still required the separate
+approved-operator migration and post-deployment read-only validator. The
+later post-commit state is recorded below.
+
+## KBA post-commit validation review - 2026-12-06 UTC
+
+The KBA typed migration subsequently **committed** under the approved identity
+with the confirmed target counts of 61,193 observations and 917,895 field
+occurrences. The independent post-commit validator failed with Msg 51310.
+The exact cause was a validator predicate that expanded all 15 RAW fields but
+omitted `f.SourceColumnOrdinal = v.SourceColumnOrdinal`; the committed
+migration's corresponding 51220 guard already contains that correlation.
+
+The validator was corrected with that smallest ordinal join, and the same
+proven missing-ordinal pattern was corrected in the suppression-marker guard
+51312. No migration rerun, rollback, DDL, or data write occurred during this
+review. The SELECT-only committed-table diagnostic is
+[`06_diagnose_kba_postcommit_numeric.sql`](../sql/kba_validation/06_diagnose_kba_postcommit_numeric.sql).
+
+At the time of this historical handoff entry, live independent mismatch counts
+and source-coordinate examples were still pending execution as
+`ws2025\saeed`; no live pass was claimed in that entry. The final closeout
+below supersedes that status.
+
+### KBA post-commit runtime-defect correction - 2026-12-06 UTC
+
+The committed KBA migration remains unchanged. The read-only validator now
+uses safe `INT` worksheet arithmetic, explicitly rejects metadata/chart and
+other unexpected worksheet ordinals in guard `51318`, and rethrows all runtime
+errors before its PASS result. The independent numeric diagnostic now carries
+the derived `TypedFz27Number` alias from the actual committed `Fz27Number`
+column through every CTE scope. No migration, DDL, DML, RAW/CTL change,
+source change, or re-import is authorized or required.
+
+Regression and ScriptDom results are recorded in
+[`../reports/kba-postcommit-validation-20261206.md`](../reports/kba-postcommit-validation-20261206.md).
+The approved-identity live independent read-only validation is now complete;
+the final closeout is recorded below.
+
+## KBA technical separation closeout - 2026-12-06 UTC
+
+Project status: **`KBA_TECHNICAL_SEPARATION_COMPLETE`**.
+
+The approved migration report
+[`kba-typed-migration-20261206T203828Z.json`](../reports/kba-typed-migration-20261206T203828Z.json)
+records `COMMITTED` under `ws2025\saeed` with 61,193 observation rows and
+917,895 field-occurrence rows. The final validator output
+[`kba-live-final-20261206T212136Z.INDEPENDENT_VALIDATION.stdout.txt`](../reports/kba-live-final-20261206T212136Z.INDEPENDENT_VALIDATION.stdout.txt)
+reports `62181 / 61173 / 450990 / 61193 / 917895` and `PASS`, with zero
+reported validation failures.
+
+The final numeric diagnostic
+[`kba-live-final-20261206T212136Z.NUMERIC_DIAGNOSTIC.stdout.txt`](../reports/kba-live-final-20261206T212136Z.NUMERIC_DIAGNOSTIC.stdout.txt)
+reports zero actual precision, classification, parse, sidecar, lineage,
+source-text, presence, source-version, suppression, and unexpected-occurrence
+mismatches. Its 356,745 historical 51310 uncorrelated-join false positives
+are explicitly separated from actual data defects.
+
+The source text remains canonical beside the exact `DECIMAL(38,17)` numeric
+sidecar, and versioned source coordinates remain the lineage contract. The
+migration SQL, validator SQL, diagnostics, tests, RAW/CTL tables, committed
+typed tables, and source Excel files were not changed during this documentation
+closeout. The complete transfer and evidence inventory is in
+[`../reports/kba-postcommit-validation-20261206.md`](../reports/kba-postcommit-validation-20261206.md).

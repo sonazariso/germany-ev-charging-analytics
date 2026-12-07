@@ -1,0 +1,61 @@
+{
+  "status": "REVIEW_REQUIRED",
+  "review_utc": "2026-12-06",
+  "migration": "sql/migrations/20261201_02_create_kba_typed_model.sql",
+  "migration_executed_by_review": false,
+  "database_modified_by_review": false,
+  "raw_or_ctl_modified_by_review": false,
+  "confirmed_runtime_failure": {
+    "error_number": 207,
+    "message": "Invalid column name 'SourceVersionCode'.",
+    "reported_batch_line": 526,
+    "root_cause": "The observation INSERT selected e.SourceVersionCode even though e aliases @ExpectedWorksheets; SourceVersionCode is declared only by @ExpectedSources aliased as s.",
+    "correction": "Changed the observation INSERT projection from e.SourceVersionCode to s.SourceVersionCode."
+  },
+  "historical_failures_preserved": [
+    "reports/kba-typed-migration-20261206T183715Z.json",
+    "reports/kba-typed-migration-20261206T183715Z.stderr.txt",
+    "reports/kba-typed-migration-20261206T184038Z.json",
+    "reports/kba-typed-migration-20261206T184038Z.stdout.txt",
+    "reports/kba-typed-migration-20261206T185733Z.json",
+    "reports/kba-typed-migration-20261206T185733Z.stdout.txt"
+  ],
+  "static_audit": {
+    "source_schema": "sql/01_create_raw_schema.sql",
+    "objects_checked": [
+      "ctl.SourceFiles",
+      "ctl.SourceFileLocations",
+      "ctl.SourceFileHashes",
+      "ctl.SourceWorksheets",
+      "raw.KbaRows",
+      "dbo.KbaFz27Observation",
+      "dbo.KbaFz27FieldOccurrence",
+      "@ExpectedSources",
+      "@ExpectedWorksheets",
+      "@ExpectedHeaders",
+      "APPLY/CTE/catalog projections"
+    ],
+    "qualified_references_scanned": 556,
+    "qualified_column_errors": 0,
+    "insert_projection_errors": 0,
+    "foreign_key_reference_errors": 0,
+    "raw_control_write_violations": 0,
+    "source_version_scope_guard": "PASS"
+  },
+  "validation_layers": {
+    "tsql_syntax": "TSql170Parser in-memory parse: PASS, corrected 0 errors; synthetic old-alias copy 0 errors",
+    "sql_name_metadata_resolution": "repository DDL and alias-scope static audit only",
+    "runtime_data_validation": "not executed"
+  },
+  "regression_tests": {
+    "focused_kba": "NOT RUN: Python interpreter unavailable",
+    "shared_suite": "NOT RUN: Python interpreter unavailable",
+    "static_guard_equivalent": "PASS: PowerShell audit scanned 556 qualified references with 0 recognized scope errors"
+  },
+  "expected_counts": {
+    "raw_rows": 62181,
+    "observations": 61193,
+    "field_occurrences": 917895
+  },
+  "remaining_risk": "Run the focused KBA and shared Python regression suites in a Python-enabled environment before approved live deployment and read-only post-deployment validation."
+}
